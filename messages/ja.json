@@ -1397,6 +1397,12 @@
         "moveUp": "上へ移動",
         "moveDown": "下へ移動",
         "dragToReorder": "ドラッグして{title}を並べ替え"
+      },
+      "offline": {
+        "download": "オフライン用にダウンロード",
+        "downloading": "ダウンロード中 {done}/{total}…",
+        "downloaded": "ダウンロード済み · キャッシュを削除",
+        "failed": "オフラインの本を更新できませんでした。もう一度お試しください。"
       }
     },
     "view": {

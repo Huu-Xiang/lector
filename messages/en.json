@@ -1397,6 +1397,12 @@
         "moveUp": "Move up",
         "moveDown": "Move down",
         "dragToReorder": "Drag to reorder {title}"
+      },
+      "offline": {
+        "download": "Download offline",
+        "downloading": "Downloading {done}/{total}…",
+        "downloaded": "Downloaded · Remove cache",
+        "failed": "Could not update the offline book. Please try again."
       }
     },
     "view": {

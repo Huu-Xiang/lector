@@ -21,7 +21,7 @@
         reject(new Error('IndexedDB unavailable'));
         return;
       }
-      var req = indexedDB.open(DB_NAME, 1);
+      var req = indexedDB.open(DB_NAME);
       req.onupgradeneeded = function () {
         if (!req.result.objectStoreNames.contains(STORE_NAME)) {
           req.result.createObjectStore(STORE_NAME);

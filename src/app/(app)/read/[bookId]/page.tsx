@@ -1,6 +1,8 @@
 'use client';
 
 import { forgetLesson, rememberLesson } from '@/lib/offline/sync';
+import { prefetchNextChapter } from '@/lib/reading-prefetch';
+import { scheduleIdle } from '@/lib/offline/idle';
 import { useEffect, useLayoutEffect, useState, useCallback, use, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -225,7 +227,7 @@ function ReadingDifficulty({
 
 function rememberedLesson(lessonId: string): Lesson | null {
   const lesson = peekLesson(lessonId);
-  return lesson && peekKnownWordsMap() ? lesson : null;
+  return lesson ?? null;
 }
 
 function keepProgress(current: Lesson | null, next: Lesson): Lesson {
@@ -442,9 +444,12 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
       try {
         const remembered = rememberedLesson(lessonId);
         const rememberedStates = peekKnownWordsMap();
-        if (remembered && rememberedStates) {
-          readerWordStatesRef.current = rememberedStates;
-          setReaderWordStates(rememberedStates);
+        setError(null);
+        if (remembered) {
+          if (rememberedStates) {
+            readerWordStatesRef.current = rememberedStates;
+            setReaderWordStates(rememberedStates);
+          }
           setLesson((current) => keepProgress(current, remembered));
           setIsLoading(false);
         } else {
@@ -458,17 +463,23 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
           };
         }
         const [loadedLesson, loadedWordStates] = await Promise.all([
-          getLesson(lessonId),
-          readerWordStateLoadRef.current.promise,
+          getLesson(lessonId).then((loaded) => {
+            if (!cancelled && loaded) {
+              setLesson((current) => keepProgress(current, loaded));
+              setIsLoading(false);
+            }
+            return loaded;
+          }),
+          readerWordStateLoadRef.current.promise.catch(() => peekKnownWordsMap() ?? new Map()),
         ]);
         if (cancelled) return;
 
         if (!loadedLesson) {
-          void forgetLesson(lessonId);
+          void forgetLesson(lessonId).catch(() => {});
           setError(t('lessonNotFound'));
           return;
         }
-        void rememberLesson(loadedLesson);
+        void rememberLesson(loadedLesson).catch(() => {});
 
         readerWordStatesRef.current = loadedWordStates;
         setReaderWordStates(loadedWordStates);
@@ -507,7 +518,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
           setLesson((current) => keepProgress(current, updated));
           return;
         }
-        void forgetLesson(lessonId);
+        void forgetLesson(lessonId).catch(() => {});
         setError(t('lessonNotFound'));
       })
       .catch(() => undefined);
@@ -2430,7 +2441,20 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   // Navigate to prev/next lesson in collection
   const currentIndex = siblings.findIndex((l) => l.id === lessonId);
   const prevLesson = currentIndex > 0 ? siblings[currentIndex - 1] : null;
-  const nextLesson = currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
+  const nextLesson =
+    currentIndex >= 0 && currentIndex < siblings.length - 1 ? siblings[currentIndex + 1] : null;
+  const nextLessonId = nextLesson?.id;
+  useEffect(() => {
+    if (isLoading || lesson?.id !== lessonId || !nextLessonId) return;
+    const controller = new AbortController();
+    const stop = scheduleIdle(() => {
+      void prefetchNextChapter(lessonId, siblings, controller.signal);
+    });
+    return () => {
+      stop();
+      controller.abort();
+    };
+  }, [isLoading, lesson?.id, lessonId, nextLessonId, siblings]);
   const sectionTitle = (entry?: LessonSummary) =>
     entry?.sectionNumber === undefined
       ? undefined

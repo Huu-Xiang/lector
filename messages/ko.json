@@ -1397,6 +1397,12 @@
         "moveUp": "위로 이동",
         "moveDown": "아래로 이동",
         "dragToReorder": "끌어서 {title} 순서 변경"
+      },
+      "offline": {
+        "download": "오프라인 다운로드",
+        "downloading": "다운로드 중 {done}/{total}…",
+        "downloaded": "다운로드됨 · 캐시 삭제",
+        "failed": "오프라인 도서를 업데이트하지 못했습니다. 다시 시도해 주세요."
       }
     },
     "view": {

@@ -522,7 +522,7 @@
     summary: "On phones, a compact language/search/import bar leads one continue-reading card and a three-column cover grid. Discover holds daily articles and the free-book catalog. The iPad library features a book and links to its current chapter. Saved books and recommendations reflow with the window.",
   });
   N("file:discover-page", "file", "Discover page", { path: "src/app/(app)/discover/page.tsx", domain: "library", summary: "Daily reading and the inline free-book catalog share the existing import, search, and category filters." });
-  N("file:collection-page", "file", "Collection page", { path: "src/app/collection/[id]/page.tsx", domain: "library", summary: "On iPhone, author and lesson counts sit below the title in smaller text. Each lesson row opens the reader or a menu of lesson actions. Rows show opening words for repeated library labels." });
+  N("file:collection-page", "file", "Collection page", { path: "src/app/collection/[id]/page.tsx", domain: "library", summary: "Download offline saves every chapter and image for the current account; the control shows chapter progress and removes the saved book. On iPhone, author and lesson counts sit below the title in smaller text. Each lesson row opens the reader or a menu of lesson actions. Rows show opening words for repeated library labels." });
   N("file:read-page", "file", "Read page", { path: "src/app/read/[bookId]/page.tsx", domain: "translation" });
   N("file:markdown-reader", "file", "MarkdownReader", { path: "src/components/MarkdownReader/index.tsx", domain: "library" });
   N('file:reader-article', 'file', 'ReaderArticle', {
@@ -575,6 +575,7 @@
   N("file:billing-guard", "file", "BillingGuard", { path: "src/components/BillingGuard/index.tsx", domain: "billing" });
   N("file:beta-login-page", "file", "Readfox beta login continuation", { path: "src/app/(auth)/beta-login/BetaLogin.tsx", domain: "auth" });
   N("file:login-page", "file", "Login page", { path: "src/app/(auth)/login/page.tsx", domain: "auth" });
+  N("file:offline-books", "file", "Offline book downloads", { path: "src/lib/offline/books.ts", domain: "library", summary: "Atomic user and language scoped book manifests, private asset caches, launcher v1 mirroring and account purge." });
   N("file:query-cache", "file", "query-cache.ts", { path: "src/lib/query-cache.ts", domain: "library" });
   N("file:query-cache-store", "file", "query-cache-store.ts", { path: "src/lib/query-cache-store.ts", domain: "library" });
   N("file:tab-preloader", "file", "TabPreloader", { path: "src/components/TabPreloader/index.tsx", domain: "library" });
@@ -1437,6 +1438,8 @@
   edge("file:tab-preloader", "file:tab-preload", "calls");
   edge("file:tab-preload", "file:data-layer", "calls");
   edge("file:data-layer", "file:query-cache", "uses");
+  edge("file:data-layer", "file:offline-books", "uses");
+  edge("file:collection-page", "file:offline-books", "calls");
   edge("file:query-cache", "file:query-cache-store", "uses");
   edge("file:beta-login-page", "file:login-page", "then");
   edge("file:beta-login-page", "route:auth-handler", "http");

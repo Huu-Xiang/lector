@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowDownUp, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
-import Image from 'next/image';
+import OfflineImage from '@/components/OfflineImage';
 import { useEffect, useRef, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -23,7 +23,9 @@ import {
   QUERY_SCOPES,
   addLibraryBook,
   addReadingFeedArticle,
-  getReadingFeed,
+  getReadingFeedCached,
+  peekReadingFeed,
+  peekSettingCached,
   getSettingCached,
   type LibraryBook,
   type ReadingFeedArticle,
@@ -124,21 +126,29 @@ export function FreeBooksContent({
   const format = useFormatter();
   const locale = useLocale();
   const activeLang = useActiveLanguage();
-  const [books, setBooks] = useState<LibraryBook[] | null>(null);
+  const [books, setBooks] = useState<LibraryBook[] | null>(() => cachedCatalog(activeLang.code));
   const [failed, setFailed] = useState(false);
   const [adding, setAdding] = useState<string | null>(null);
   const [native, setNative] = useState<string>(locale);
   const [yourLevel, setYourLevel] = useState<CefrLevel | null>(null);
   const [filter, setFilter] = useState<CefrLevel | 'all'>('all');
   const [readingInterests, setReadingInterests] = useState<string[]>([]);
-  const [tab, setTab] = useState<TabId | null>(presentation === 'feed' ? null : 'books');
+  const [tab, setTab] = useState<TabId | null>(() => {
+    if (presentation !== 'feed') return 'books';
+    const interests = peekSettingCached<string[]>('readingInterests');
+    return (
+      (interests?.find((interest) => (FEED_INTERESTS as readonly string[]).includes(interest)) as
+        | FeedInterest
+        | undefined) ?? 'news'
+    );
+  });
   const [query, setQuery] = useState('');
   const nativeApp = useIsNativeApp();
   const compact = nativeApp || presentation !== 'modal';
   const [refresh, setRefresh] = useState(0);
   const [profileRefresh, setProfileRefresh] = useState(0);
   const initializedProfile = useRef('');
-  useQueryRefresh([QUERY_SCOPES.feed, QUERY_SCOPES.collections], () =>
+  useQueryRefresh([QUERY_SCOPES.feed, QUERY_SCOPES.collections, QUERY_SCOPES.catalog], () =>
     setRefresh((value) => value + 1),
   );
   useQueryRefresh([QUERY_SCOPES.settings], () => setProfileRefresh((value) => value + 1));
@@ -172,7 +182,9 @@ export function FreeBooksContent({
     });
   }
   const [category, setCategory] = useState<LibraryCategory | 'all'>('all');
-  const [feed, setFeed] = useState<ReadingFeedArticle[] | null>(null);
+  const [feed, setFeed] = useState<ReadingFeedArticle[] | null>(() =>
+    tab && tab !== 'books' ? (peekReadingFeed(activeLang.code, tab) ?? null) : null,
+  );
   const [feedFailed, setFeedFailed] = useState(false);
   const languageName = languageDisplayName(activeLang.code, locale, activeLang.name);
   const [showDescriptions] = useShowDescriptions();
@@ -256,9 +268,9 @@ export function FreeBooksContent({
       return;
     }
     let cancelled = false;
-    setFeed(null);
+    setFeed(peekReadingFeed(activeLang.code, tab) ?? null);
     setFeedFailed(false);
-    getReadingFeed(activeLang.code, tab)
+    getReadingFeedCached(activeLang.code, tab)
       .then((list) => !cancelled && setFeed(list))
       .catch(() => !cancelled && setFeedFailed(true));
     return () => {
@@ -598,7 +610,7 @@ export function FreeBooksContent({
                           data-testid={`free-book-${book.slug}`}
                         >
                           {book.cover && (
-                            <Image
+                            <OfflineImage
                               width={56}
                               height={75}
                               sizes={compact ? '36px' : '56px'}

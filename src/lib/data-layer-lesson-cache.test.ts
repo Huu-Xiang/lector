@@ -65,7 +65,7 @@ const lesson = (id: string) => ({ id, title: `Lesson ${id}`, textContent: `Text 
 describe('recently read lessons', () => {
   it('opening a sixth lesson evicts the oldest from storage', async () => {
     apiFetch.mockImplementation(async (path: string) =>
-      jsonResponse(lesson(path.split('/').pop()!)),
+      jsonResponse(lesson(new URL(path, 'http://test').pathname.split('/').pop()!)),
     );
     for (const id of ['1', '2', '3', '4', '5', '6']) {
       await getLesson(id);
@@ -148,4 +148,24 @@ describe('recently read lessons', () => {
     expect(map?.get('haus')).toBe('known');
     expect(map?.get('baum')).toBe('level2');
   });
+});
+
+it('a foreground reader retries when a speculative request was aborted by navigation', async () => {
+  let reject!: (error: Error) => void;
+  apiFetch.mockImplementationOnce(
+    () =>
+      new Promise<Response>((_resolve, fail) => {
+        reject = fail;
+      }),
+  );
+  const controller = new AbortController();
+  const speculative = getLesson('next', { signal: controller.signal }).catch(() => undefined);
+  // Cold IDB hydration is async; wait until the shared network request starts.
+  await vi.waitFor(() => expect(apiFetch).toHaveBeenCalledTimes(1));
+  const reader = getLesson('next');
+  apiFetch.mockResolvedValueOnce(jsonResponse(lesson('next')));
+  controller.abort();
+  reject(new DOMException('Aborted', 'AbortError'));
+  await speculative;
+  await expect(reader).resolves.toMatchObject({ id: 'next', textContent: 'Text next' });
 });

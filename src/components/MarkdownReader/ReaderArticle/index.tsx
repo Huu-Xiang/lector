@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
-import { assetUrl } from '@/lib/asset-url';
+import OfflineImage from '@/components/OfflineImage';
 import type { LanguageConfig, WordSegmentation } from '@/lib/languages';
 import { foldWord, lookupByVocabKeys, vocabKeys } from '@/lib/languages';
 import type { WordState } from '@/types';
@@ -57,7 +57,7 @@ function LessonLink({ href, children }: { href?: string; children: ReactNode }) 
   return (
     <span
       data-testid="lesson-link"
-      className="underline decoration-primary/50 decoration-dotted underline-offset-4"
+      className="reader-lesson-link underline decoration-primary/50 decoration-dotted underline-offset-4"
     >
       {children}
       {external && (
@@ -385,14 +385,7 @@ export const READER_MARKDOWN_COMPONENTS: Components = {
   em: ({ children }) => <em className="italic">{children}</em>,
   a: ({ href, children }) => <LessonLink href={href}>{children}</LessonLink>,
   img: ({ src, alt }) =>
-    typeof src === 'string' && src ? (
-      <img
-        src={assetUrl(src)}
-        alt={alt ?? ''}
-        loading="lazy"
-        className="my-3 h-auto max-w-full rounded-lg"
-      />
-    ) : null,
+    typeof src === 'string' && src ? <OfflineImage src={src} alt={alt ?? ''} /> : null,
   th: createBlockComponent('th'),
   td: createBlockComponent('td'),
   table: ({ children }) => (

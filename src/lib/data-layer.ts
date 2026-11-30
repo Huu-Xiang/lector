@@ -17,6 +17,12 @@ import { apiFetch, apiUrl } from './api-base';
 import { VOCAB_SAVED_EVENT } from '@/constants/storage';
 import { activeTenantId, readLanguageCache } from './language-cache';
 import { ONBOARDING_QUERY_SCOPE } from './onboarding';
+import { getOfflineIdentityVersion } from './offline/identity';
+import {
+  readDownloadedCollection,
+  readDownloadedLesson,
+  readDownloadedLessons,
+} from './offline/books';
 import {
   cachedQuery,
   clearTenantQueries,
@@ -25,6 +31,7 @@ import {
   markQueriesStale,
   patchQuery,
   peekQuery,
+  primeQuery,
   type QueryKey,
 } from './query-cache';
 
@@ -99,6 +106,7 @@ export const QUERY_SCOPES = {
   review: REVIEW_QUERY_SCOPE,
   settings: SETTINGS_QUERY_SCOPE,
   feed: FEED_QUERY_SCOPE,
+  catalog: 'catalog',
   lessons: LESSONS_QUERY_SCOPE,
   onboarding: ONBOARDING_QUERY_SCOPE,
 } as const;
@@ -109,6 +117,7 @@ export function refreshActiveQueries(): void {
 
 function invalidateCollections(): void {
   invalidateActiveScope(COLLECTIONS_QUERY_SCOPE);
+  invalidateActiveScope('catalog');
 }
 
 function invalidateVocab(): void {
@@ -149,10 +158,31 @@ function invalidateLessons(): void {
 /** Pass `fresh` where a stale value would mislead, e.g. a transcription poll. */
 export interface ReadOptions {
   fresh?: boolean;
+  signal?: AbortSignal;
 }
 
 function persisted(options?: ReadOptions) {
   return { persist: true, forceFresh: options?.fresh ?? false } as const;
+}
+
+async function seedDownload<T>(
+  key: QueryKey | null,
+  load: () => Promise<T>,
+  options?: ReadOptions,
+): Promise<void> {
+  if (!key || options?.fresh || peekQuery(key) !== undefined) return;
+  const identity = getOfflineIdentityVersion();
+  const value = await load();
+  if (
+    value !== undefined &&
+    value !== null &&
+    !options?.signal?.aborted &&
+    key.tenant === activeTenantId() &&
+    key.language === getActiveLanguage() &&
+    identity === getOfflineIdentityVersion()
+  ) {
+    primeQuery(key, value);
+  }
 }
 
 function invalidateDailyStats(): void {
@@ -235,10 +265,11 @@ import type {
 // ============================================================================
 
 export async function getAllCollections(): Promise<Collection[]> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(COLLECTIONS_QUERY_SCOPE),
     async () => {
-      const res = await apiFetch(`/api/collections${langParam()}`);
+      const res = await apiFetch(`/api/collections${languageQuery}`);
       await requireOk(res, 'Could not load your library');
       return res.json();
     },
@@ -254,20 +285,44 @@ export async function getCollection(
   id: string,
   options?: ReadOptions,
 ): Promise<Collection | undefined> {
+  const tenant = activeTenantId();
+  const language = getActiveLanguage();
+  const identity = getOfflineIdentityVersion();
+  const key = activeLanguageQueryKey(COLLECTIONS_QUERY_SCOPE, ['one', id], language);
+  await seedDownload(key, () => readDownloadedCollection(tenant!, language, id), options);
+  if (
+    tenant !== activeTenantId() ||
+    language !== getActiveLanguage() ||
+    identity !== getOfflineIdentityVersion()
+  )
+    throw new DOMException('Account or language changed', 'AbortError');
+  options?.signal?.throwIfAborted();
   return cachedQuery(
-    activeTenantQueryKey(COLLECTIONS_QUERY_SCOPE, ['one', id]),
+    key,
     async () => {
-      const res = await apiFetch(`/api/collections/${id}`);
-      if (res.status === 404) return undefined;
-      await requireOk(res, 'Could not load the book');
-      return (await res.json()) as Collection;
+      try {
+        const res = await apiFetch(
+          `/api/collections/${id}?language=${encodeURIComponent(language)}`,
+          { signal: options?.signal },
+        );
+        if (res.status === 404) return undefined;
+        await requireOk(res, 'Could not load the book');
+        const value = (await res.json()) as Collection | undefined;
+        return value;
+      } catch (error) {
+        if (options?.fresh || options?.signal?.aborted || !tenant || tenant !== activeTenantId())
+          throw error;
+        const downloaded = await readDownloadedCollection(tenant, language, id);
+        if (downloaded !== undefined && downloaded !== null) return downloaded;
+        throw error;
+      }
     },
     persisted(options),
   );
 }
 
 export function peekCollection(id: string): Collection | undefined {
-  return peekQuery(activeTenantQueryKey(COLLECTIONS_QUERY_SCOPE, ['one', id]));
+  return peekQuery(activeLanguageQueryKey(COLLECTIONS_QUERY_SCOPE, ['one', id]));
 }
 
 export async function createCollection(data: {
@@ -379,44 +434,108 @@ export async function getLessonsForCollection(
   collectionId: string,
   options?: ReadOptions,
 ): Promise<LessonSummary[]> {
+  const tenant = activeTenantId();
+  const language = getActiveLanguage();
+  const identity = getOfflineIdentityVersion();
+  const key = activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['list', collectionId], language);
+  await seedDownload(key, () => readDownloadedLessons(tenant!, language, collectionId), options);
+  if (
+    tenant !== activeTenantId() ||
+    language !== getActiveLanguage() ||
+    identity !== getOfflineIdentityVersion()
+  )
+    throw new DOMException('Account or language changed', 'AbortError');
+  options?.signal?.throwIfAborted();
   return cachedQuery(
-    activeTenantQueryKey(LESSONS_QUERY_SCOPE, ['list', collectionId]),
+    key,
     async () => {
-      const res = await apiFetch(`/api/collections/${collectionId}/lessons`);
-      await requireOk(res, 'Could not load the chapters');
-      return (await res.json()) as LessonSummary[];
+      try {
+        const res = await apiFetch(
+          `/api/collections/${collectionId}/lessons?language=${encodeURIComponent(language)}`,
+          { signal: options?.signal },
+        );
+
+        await requireOk(res, 'Could not load the chapters');
+        const value = (await res.json()) as LessonSummary[];
+        return value;
+      } catch (error) {
+        if (options?.fresh || options?.signal?.aborted || !tenant || tenant !== activeTenantId())
+          throw error;
+        const downloaded = await readDownloadedLessons(tenant, language, collectionId);
+        if (downloaded !== undefined && downloaded !== null) return downloaded;
+        throw error;
+      }
     },
     persisted(options),
   );
 }
 
 export function peekLessonsForCollection(collectionId: string): LessonSummary[] | undefined {
-  return peekQuery(activeTenantQueryKey(LESSONS_QUERY_SCOPE, ['list', collectionId]));
+  return peekQuery(activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['list', collectionId]));
 }
 
 export async function getLesson(id: string, options?: ReadOptions): Promise<Lesson | undefined> {
-  const lesson = await cachedQuery(
-    activeTenantQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id]),
-    async () => {
-      const res = await apiFetch(`/api/lessons/${id}`);
-      if (res.status === 404) return undefined;
-      await requireOk(res, 'Could not load the lesson');
-      const fetched = (await res.json()) as Lesson;
-      const tenant = activeTenantId();
-      if (tenant !== null) {
-        setTimeout(() =>
-          keepNewestQueries({ tenant, scope: LESSONS_QUERY_SCOPE }, 'lesson', REMEMBERED_LESSONS),
-        );
-      }
-      return fetched;
-    },
-    persisted(options),
-  );
-  return lesson;
+  const tenant = activeTenantId();
+  const language = getActiveLanguage();
+  const identity = getOfflineIdentityVersion();
+  const key = activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id], language);
+  await seedDownload(key, () => readDownloadedLesson(tenant!, language, id), options);
+  if (
+    tenant !== activeTenantId() ||
+    language !== getActiveLanguage() ||
+    identity !== getOfflineIdentityVersion()
+  )
+    throw new DOMException('Account or language changed', 'AbortError');
+  options?.signal?.throwIfAborted();
+  const read = () =>
+    cachedQuery(
+      key,
+      async () => {
+        try {
+          const res = await apiFetch(
+            `/api/lessons/${id}?language=${encodeURIComponent(language)}`,
+            { signal: options?.signal },
+          );
+          if (res.status === 404) return undefined;
+          await requireOk(res, 'Could not load the lesson');
+          const value = (await res.json()) as Lesson | undefined;
+          if (tenant !== null) {
+            setTimeout(() =>
+              keepNewestQueries(
+                { tenant, language, scope: LESSONS_QUERY_SCOPE },
+                'lesson',
+                REMEMBERED_LESSONS,
+              ),
+            );
+          }
+          return value;
+        } catch (error) {
+          if (options?.fresh || options?.signal?.aborted || !tenant || tenant !== activeTenantId())
+            throw error;
+          const downloaded = await readDownloadedLesson(tenant, language, id);
+          if (downloaded !== undefined && downloaded !== null) return downloaded;
+          throw error;
+        }
+      },
+      persisted(options),
+    );
+  try {
+    return await read();
+  } catch (error) {
+    if (
+      !options?.signal &&
+      error instanceof Error &&
+      error.name === 'AbortError' &&
+      tenant === activeTenantId()
+    ) {
+      return getLesson(id, { fresh: true });
+    }
+    throw error;
+  }
 }
 
 export function peekLesson(id: string): Lesson | undefined {
-  return peekQuery(activeTenantQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id]));
+  return peekQuery(activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id]));
 }
 
 export interface LessonSearchMatch {
@@ -539,7 +658,7 @@ export async function updateLessonProgress(
   // failure must not interrupt reading or create an unhandled rejection.
   if (res.ok) {
     patchQuery<Lesson | undefined>(
-      activeTenantQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id]),
+      activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id]),
       (lesson) =>
         lesson && {
           ...lesson,
@@ -745,10 +864,11 @@ function vocabFromRows(rows: Record<string, unknown>[]): VocabEntry[] {
 }
 
 export async function getAllVocab(): Promise<VocabEntry[]> {
+  const languageQuery = langParam();
   const rows = await cachedQuery(
     activeLanguageQueryKey(VOCAB_QUERY_SCOPE, ['all']),
     async () => {
-      const res = await apiFetch(`/api/vocab${langParam()}`);
+      const res = await apiFetch(`/api/vocab${languageQuery}`);
       await requireOk(res, 'Could not load your words');
       return (await res.json()) as Record<string, unknown>[];
     },
@@ -813,10 +933,11 @@ export async function getVocabEntry(id: string): Promise<VocabEntry | undefined>
 }
 
 export async function getVocabByText(text: string): Promise<VocabEntry | undefined> {
+  const languageQuery = langParam();
   // The server filters by exact text (#240) — newest row first, so [0] matches
   // what the old client-side `.find()` over the DESC-ordered list returned.
   return cachedQuery(activeLanguageQueryKey(VOCAB_QUERY_SCOPE, ['text', text]), async () => {
-    const res = await apiFetch(`/api/vocab${langParam()}&text=${encodeURIComponent(text)}`);
+    const res = await apiFetch(`/api/vocab${languageQuery}&text=${encodeURIComponent(text)}`);
     const vocab = await res.json();
     const match = vocab[0];
     if (!match) return undefined;
@@ -914,8 +1035,9 @@ export async function updateVocabEntry(
 }
 
 export async function getVocabByState(state: WordState): Promise<VocabEntry[]> {
+  const languageQuery = langParam();
   return cachedQuery(activeLanguageQueryKey(VOCAB_QUERY_SCOPE, ['state', state]), async () => {
-    const res = await apiFetch(`/api/vocab${langParam()}&state=${state}`);
+    const res = await apiFetch(`/api/vocab${languageQuery}&state=${state}`);
     const vocab = await res.json();
     return vocab.map((v: Record<string, unknown>) => ({
       ...v,
@@ -926,8 +1048,9 @@ export async function getVocabByState(state: WordState): Promise<VocabEntry[]> {
 }
 
 export async function getVocabForBook(bookId: string): Promise<VocabEntry[]> {
+  const languageQuery = langParam();
   return cachedQuery(activeLanguageQueryKey(VOCAB_QUERY_SCOPE, ['book', bookId]), async () => {
-    const res = await apiFetch(`/api/vocab${langParam()}&bookId=${bookId}`);
+    const res = await apiFetch(`/api/vocab${languageQuery}&bookId=${bookId}`);
     const vocab = await res.json();
     return vocab.map((v: Record<string, unknown>) => ({
       ...v,
@@ -938,8 +1061,9 @@ export async function getVocabForBook(bookId: string): Promise<VocabEntry[]> {
 }
 
 export async function getUnpushedVocab(): Promise<VocabEntry[]> {
+  const languageQuery = langParam();
   return cachedQuery(activeLanguageQueryKey(VOCAB_QUERY_SCOPE, ['unpushed']), async () => {
-    const res = await apiFetch(`/api/vocab${langParam()}&unpushed=true`);
+    const res = await apiFetch(`/api/vocab${languageQuery}&unpushed=true`);
     const vocab = await res.json();
     return vocab.map((v: Record<string, unknown>) => ({
       ...v,
@@ -1018,10 +1142,11 @@ export async function updateWordState(word: string, state: WordState): Promise<b
 }
 
 export async function getKnownWordsMap(): Promise<Map<string, WordState>> {
+  const languageQuery = langParam();
   const data = await cachedQuery(
     activeLanguageQueryKey(VOCAB_QUERY_SCOPE, ['known']),
     async () => {
-      const res = await apiFetch(`/api/known-words${langParam()}`);
+      const res = await apiFetch(`/api/known-words${languageQuery}`);
       await requireOk(res, 'Could not load word states');
       return (await res.json()) as Record<string, WordState>;
     },
@@ -1181,10 +1306,11 @@ export async function getAllClozeSentences(): Promise<ClozeSentence[]> {
 type ClozeTotals = { timesCorrect: number; timesIncorrect: number };
 
 export async function getClozeTotals(): Promise<ClozeTotals> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(CLOZE_QUERY_SCOPE, ['totals']),
     async () => {
-      const res = await apiFetch(`/api/cloze/stats${langParam()}`);
+      const res = await apiFetch(`/api/cloze/stats${languageQuery}`);
       await requireOk(res, 'Could not load practice totals');
       return res.json();
     },
@@ -1310,10 +1436,11 @@ export async function getNewSentencesByCollection(
 type CollectionCounts = Record<ClozeCollection, { total: number; due: number; mastered: number }>;
 
 export async function getCollectionCounts(): Promise<CollectionCounts> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(CLOZE_QUERY_SCOPE, ['counts']),
     async () => {
-      const res = await apiFetch(`/api/cloze/counts${langParam()}`);
+      const res = await apiFetch(`/api/cloze/counts${languageQuery}`);
       await requireOk(res, 'Could not load practice counts');
       return res.json();
     },
@@ -1326,10 +1453,11 @@ export function peekCollectionCounts(): CollectionCounts | undefined {
 }
 
 export async function getStreak(options?: ReadOptions): Promise<StreakStatus> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(DAILY_STATS_QUERY_SCOPE, ['streak']),
     async () => {
-      const res = await apiFetch(`/api/stats/streak${langParam()}`);
+      const res = await apiFetch(`/api/stats/streak${languageQuery}`);
       await requireOk(res, 'Could not load the streak');
       return res.json();
     },
@@ -1403,10 +1531,11 @@ export function peekFluencyStats(language: string = getActiveLanguage()): Fluenc
 }
 
 export async function getReadingStats(): Promise<import('./stats-derive').ReadingStats> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(READING_STATS_QUERY_SCOPE),
     async () => {
-      const res = await apiFetch(`/api/stats/reading${langParam()}`);
+      const res = await apiFetch(`/api/stats/reading${languageQuery}`);
       await requireOk(res, 'Could not load reading stats');
       return res.json();
     },
@@ -1450,10 +1579,13 @@ export async function getJournalEntries(
   limit: number = 20,
   offset: number = 0,
 ): Promise<JournalEntry[]> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(JOURNAL_QUERY_SCOPE, [limit, offset]),
     async () => {
-      const res = await apiFetch(`/api/journal?limit=${limit}&offset=${offset}${langParam('&')}`);
+      const res = await apiFetch(
+        `/api/journal?limit=${limit}&offset=${offset}${languageQuery.replace('?', '&')}`,
+      );
       await requireOk(res, 'Could not load your journal');
       return res.json();
     },
@@ -1531,18 +1663,22 @@ export async function deleteJournalEntry(id: string): Promise<void> {
 // ============================================================================
 
 export async function getDailyStats(date: string): Promise<DailyStats | undefined> {
+  const languageQuery = langParam();
   return cachedQuery(activeLanguageQueryKey(DAILY_STATS_QUERY_SCOPE, ['date', date]), async () => {
-    const res = await apiFetch(`/api/stats?startDate=${date}&endDate=${date}${langParam('&')}`);
+    const res = await apiFetch(
+      `/api/stats?startDate=${date}&endDate=${date}${languageQuery.replace('?', '&')}`,
+    );
     const stats = await res.json();
     return stats[0];
   });
 }
 
 export async function getTodayStats(): Promise<DailyStats> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(DAILY_STATS_QUERY_SCOPE, ['today']),
     async () => {
-      const res = await apiFetch(`/api/stats/today${langParam()}`);
+      const res = await apiFetch(`/api/stats/today${languageQuery}`);
       await requireOk(res, 'Could not load today');
       return res.json();
     },
@@ -1576,11 +1712,12 @@ export async function getStatsForDateRange(
   startDate: string,
   endDate: string,
 ): Promise<DailyStats[]> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(DAILY_STATS_QUERY_SCOPE, ['range', startDate, endDate]),
     async () => {
       const res = await apiFetch(
-        `/api/stats?startDate=${startDate}&endDate=${endDate}${langParam('&')}`,
+        `/api/stats?startDate=${startDate}&endDate=${endDate}${languageQuery.replace('?', '&')}`,
       );
       return res.json();
     },
@@ -1590,10 +1727,11 @@ export async function getStatsForDateRange(
 // All daily-stats rows, oldest first — used by the stats page so the "All" range
 // and full-history cumulative series have everything to work with.
 export async function getAllDailyStats(): Promise<DailyStats[]> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(DAILY_STATS_QUERY_SCOPE, ['all']),
     async () => {
-      const res = await apiFetch(`/api/stats${langParam()}`);
+      const res = await apiFetch(`/api/stats${languageQuery}`);
       await requireOk(res, 'Could not load your stats');
       return res.json();
     },
@@ -1629,10 +1767,11 @@ export function peekAppWideActivity(): AppWideActivity | undefined {
 }
 
 export async function getRecentStats(days: number = 7): Promise<DailyStats[]> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(DAILY_STATS_QUERY_SCOPE, ['recent', days]),
     async () => {
-      const res = await apiFetch(`/api/stats?days=${days}${langParam('&')}`);
+      const res = await apiFetch(`/api/stats?days=${days}${languageQuery.replace('?', '&')}`);
       return res.json();
     },
   );
@@ -1711,10 +1850,11 @@ const REVIEW_GOAL_SETTING_KEY = 'reviewGoal';
 
 /** `fresh` skips the remembered value, for a count that must reflect a save just made. */
 export async function getReviewCounts(options: { fresh?: boolean } = {}): Promise<ReviewCounts> {
+  const languageQuery = langParam();
   return cachedQuery(
     activeLanguageQueryKey(REVIEW_QUERY_SCOPE, ['counts']),
     async () => {
-      const res = await apiFetch(`/api/review/counts${langParam()}`);
+      const res = await apiFetch(`/api/review/counts${languageQuery}`);
       await requireOk(res, 'Could not load your review');
       return res.json();
     },
@@ -2035,9 +2175,19 @@ export interface LibraryBook {
 }
 
 export async function getLibraryCatalog(language: string): Promise<LibraryBook[]> {
-  const res = await apiFetch(`/api/library/catalog?language=${encodeURIComponent(language)}`);
-  await requireOk(res, 'Could not load the free books');
-  return ((await res.json()) as { books: LibraryBook[] }).books;
+  return cachedQuery(
+    activeLanguageQueryKey('catalog', undefined, language),
+    async () => {
+      const res = await apiFetch(`/api/library/catalog?language=${encodeURIComponent(language)}`);
+      await requireOk(res, 'Could not load the free books');
+      return ((await res.json()) as { books: LibraryBook[] }).books;
+    },
+    PERSIST,
+  );
+}
+
+export function peekLibraryCatalog(language: string): LibraryBook[] | undefined {
+  return peekQuery(activeLanguageQueryKey('catalog', undefined, language));
 }
 
 export async function addLibraryBook(language: string, slug: string): Promise<string> {
@@ -2080,7 +2230,7 @@ export async function getReadingFeedCached(
   interest: string,
 ): Promise<ReadingFeedArticle[]> {
   return cachedQuery(
-    activeTenantQueryKey(FEED_QUERY_SCOPE, [language, interest]),
+    activeLanguageQueryKey(FEED_QUERY_SCOPE, [interest], language),
     () => getReadingFeed(language, interest),
     PERSIST,
   );
@@ -2090,7 +2240,7 @@ export function peekReadingFeed(
   language: string,
   interest: string,
 ): ReadingFeedArticle[] | undefined {
-  return peekQuery(activeTenantQueryKey(FEED_QUERY_SCOPE, [language, interest]));
+  return peekQuery(activeLanguageQueryKey(FEED_QUERY_SCOPE, [interest], language));
 }
 
 export interface ArticleDescription {

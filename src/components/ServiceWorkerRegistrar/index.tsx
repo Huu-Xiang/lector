@@ -41,7 +41,7 @@ export default function ServiceWorkerRegistrar() {
 
     const flush = (userId: string | null) => {
       if (cancelled || !userId || !navigator.onLine) return;
-      void syncOfflineWords(userId);
+      void syncOfflineWords(userId).catch(() => {});
     };
 
     if (navigator.onLine) {

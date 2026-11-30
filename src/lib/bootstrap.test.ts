@@ -87,3 +87,21 @@ describe('bootstrap client cache', () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 });
+
+it('does not restore a signed-out identity from a late bootstrap response', async () => {
+  const { getOfflineUser, setOfflineUser } = await import('./offline/identity');
+  let finish!: (response: Response) => void;
+  resetBootstrapCache();
+  const pending = fetchBootstrap(
+    () =>
+      new Promise<Response>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  resetBootstrapCache();
+  setOfflineUser(null);
+  finish(new Response(JSON.stringify(samplePayload)));
+  await expect(pending).resolves.toEqual({ ok: false, status: 0 });
+  expect(peekBootstrap()).toBeNull();
+  expect(getOfflineUser()).toBeNull();
+});

@@ -7,6 +7,7 @@ import {
   dropOtherUsersRecords,
   invalidateQueries,
   peekQuery,
+  primeQuery,
   wipePersistedQueries,
   type QueryKey,
 } from './query-cache';
@@ -293,5 +294,55 @@ describe('persisted stale-while-revalidate', () => {
     dropOtherUsersRecords('user-b');
     expect(peekQuery(key('user-a', 'af'))).toBeUndefined();
     expect(peekQuery(key('user-b', 'af'))).toEqual(['b']);
+  });
+});
+
+describe('primeQuery', () => {
+  it('serves the seeded value immediately while revalidating in the background', async () => {
+    const queryKey = key('user-a', 'en');
+    primeQuery(queryKey, 'downloaded');
+    expect(peekQuery(queryKey)).toBe('downloaded');
+    let resolve!: (value: string) => void;
+    const loader = vi.fn(
+      () =>
+        new Promise<string>((done) => {
+          resolve = done;
+        }),
+    );
+    await expect(cachedQuery(queryKey, loader, { persist: true })).resolves.toBe('downloaded');
+    expect(loader).toHaveBeenCalledTimes(1);
+    resolve('fresh');
+    await Promise.resolve();
+    expect(peekQuery(queryKey)).toBe('fresh');
+  });
+
+  it('preserves existing values and undefined tombstones', async () => {
+    const queryKey = key('user-a', 'en');
+    await cachedQuery(queryKey, async () => undefined, { persist: true });
+    primeQuery(queryKey, 'deleted book');
+    expect(peekQuery(queryKey)).toBeUndefined();
+
+    const other = key('user-a', 'fr');
+    primeQuery(other, 'current');
+    primeQuery(other, 'older download');
+    expect(peekQuery(other)).toBe('current');
+    expect(peekQuery(key('user-b', 'fr'))).toBeUndefined();
+  });
+
+  it('preserves an already running request when supplying a fallback', async () => {
+    const queryKey = key('user-a', 'en');
+    let resolve!: (value: string) => void;
+    const pending = cachedQuery(
+      queryKey,
+      () =>
+        new Promise<string>((done) => {
+          resolve = done;
+        }),
+    );
+    primeQuery(queryKey, 'fallback');
+    expect(peekQuery(queryKey)).toBe('fallback');
+    resolve('network');
+    await pending;
+    expect(peekQuery(queryKey)).toBe('network');
   });
 });
