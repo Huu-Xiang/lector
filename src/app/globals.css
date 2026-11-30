@@ -104,9 +104,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-ui, var(--font-nunito));
-  --font-heading: var(--font-nunito);
-  --font-reading: var(--font-literata); /* MarkdownReader body */
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-ui);
+  --font-reading: var(--font-prose);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -916,6 +916,7 @@ html[data-native-app] {
   /* The root size follows the iOS text size setting (17px at the default), so every rem
      scales with it. The shorthand resets line-height, which Tailwind's base sets to 1.5. */
   font: -apple-system-body;
+  font-family: var(--font-ui);
   line-height: 1.5;
 }
 
@@ -1021,34 +1022,35 @@ html[data-native-app] [data-native-sheet] {
   }
 }
 
-html[data-native-app] body {
+/* Hosted CJK faces precede system fonts, whose glyph assets may be absent on iOS. */
+:root {
   --font-cjk:
-    'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Apple SD Gothic Neo',
     var(--font-cjk-sc, 'Noto Sans SC'), var(--font-cjk-jp, 'Noto Sans JP'),
-    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-tc, 'Noto Sans TC');
+    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-tc, 'Noto Sans TC'), 'PingFang SC',
+    'PingFang TC', 'Hiragino Sans', 'Apple SD Gothic Neo';
   --font-ui: var(--font-nunito, 'Nunito'), var(--font-cjk), -apple-system, sans-serif;
-  --font-reading: var(--font-literata, 'Literata'), var(--font-cjk), serif;
+  --font-prose: var(--font-literata, 'Literata'), var(--font-cjk), Georgia, serif;
 }
 
-html[data-native-app]:is(:lang(zh-TW), :lang(zh-HK), :lang(zh-Hant)) body {
+:root:is(:lang(zh-TW), :lang(zh-HK), :lang(zh-Hant)) {
   --font-cjk:
-    'PingFang TC', 'PingFang SC', 'Hiragino Sans', 'Apple SD Gothic Neo',
     var(--font-cjk-tc, 'Noto Sans TC'), var(--font-cjk-sc, 'Noto Sans SC'),
-    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-kr, 'Noto Sans KR');
+    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-kr, 'Noto Sans KR'), 'PingFang TC',
+    'PingFang SC', 'Hiragino Sans', 'Apple SD Gothic Neo';
 }
 
-html[data-native-app]:lang(ja) body {
+:root:lang(ja) {
   --font-cjk:
-    'Hiragino Sans', 'PingFang SC', 'PingFang TC', 'Apple SD Gothic Neo',
     var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-sc, 'Noto Sans SC'),
-    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-tc, 'Noto Sans TC');
+    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-tc, 'Noto Sans TC'), 'Hiragino Sans',
+    'PingFang SC', 'PingFang TC', 'Apple SD Gothic Neo';
 }
 
-html[data-native-app]:lang(ko) body {
+:root:lang(ko) {
   --font-cjk:
-    'Apple SD Gothic Neo', 'PingFang SC', 'PingFang TC', 'Hiragino Sans',
     var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-sc, 'Noto Sans SC'),
-    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-tc, 'Noto Sans TC');
+    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-tc, 'Noto Sans TC'), 'Apple SD Gothic Neo',
+    'PingFang SC', 'PingFang TC', 'Hiragino Sans';
 }
 
 html[data-native-app] .language-emoji {
@@ -1297,8 +1299,8 @@ html[data-native-app]::view-transition-new(native-page) {
   }
 }
 
-html[data-ios-appearance] body {
-  --font-ui: system-ui, var(--font-cjk), sans-serif;
+html[data-ios-appearance] {
+  --font-ui: var(--font-cjk), system-ui, sans-serif;
 }
 
 html[data-ios-appearance] {
@@ -1320,7 +1322,7 @@ html[data-ios-appearance] .native-scroll-title {
 }
 
 html[data-ios-appearance='glass'] .ipad-tabs {
-  font-family: ui-rounded, system-ui, var(--font-cjk), sans-serif;
+  font-family: var(--font-ui);
 }
 
 html[data-ios-appearance='glass'] .ipad-tabs [aria-current] {

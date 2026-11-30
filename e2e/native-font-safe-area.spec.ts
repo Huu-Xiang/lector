@@ -22,8 +22,12 @@ async function renderShell(page: Page, { beta = false, topbar = true, native = t
         <div>
           ${beta ? '<aside class="readfox-beta-notice px-4 py-2.5"><a>Beta 书库</a></aside>' : ''}
           ${topbar ? '<header class="native-topbar sticky top-0 pt-[env(safe-area-inset-top)]"><span>书库</span></header>' : ''}
-          <main style="min-height: 200vh">书库 書庫 日本語 한국어</main>
-          <p class="reading-probe" style="font-family: var(--font-reading)">书库 書庫 日本語 한국어</p>
+          <main style="min-height: 200vh">
+            <h1 class="font-heading">书库 書庫 日本語 한국어</h1>
+            <button class="font-sans">书库</button>
+            <input class="font-sans" placeholder="搜索书库" />
+          </main>
+          <p class="reading-probe font-reading">书库 書庫 日本語 한국어</p>
           <nav class="ipad-tabs">书库</nav>
         </div>
       </body>
@@ -32,37 +36,89 @@ async function renderShell(page: Page, { beta = false, topbar = true, native = t
   await page.addStyleTag({ content: css });
 }
 
-for (const [locale, preferredFont] of [
-  ['zh-CN', 'PingFang SC'],
-  ['zh-TW', 'PingFang TC'],
-  ['zh-HK', 'PingFang TC'],
-  ['zh-Hant', 'PingFang TC'],
-  ['ja', 'Hiragino Sans'],
-  ['ko', 'Apple SD Gothic Neo'],
+for (const [locale, preferredFont, hostedFont] of [
+  ['zh-CN', 'PingFang SC', 'Noto Sans SC'],
+  ['zh-TW', 'PingFang TC', 'Noto Sans TC'],
+  ['zh-HK', 'PingFang TC', 'Noto Sans TC'],
+  ['zh-Hant', 'PingFang TC', 'Noto Sans TC'],
+  ['ja', 'Hiragino Sans', 'Noto Sans JP'],
+  ['ko', 'Apple SD Gothic Neo', 'Noto Sans KR'],
 ]) {
-  test(`${locale} has local CJK fonts without downloaded font variables`, async ({ page }) => {
-    await renderShell(page);
-    await page.evaluate((lang) => {
-      document.documentElement.lang = lang;
-    }, locale);
-    for (const appearance of ['', 'classic', 'modern', 'glass']) {
-      await page.evaluate((value) => {
-        if (value) document.documentElement.setAttribute('data-ios-appearance', value);
-        else document.documentElement.removeAttribute('data-ios-appearance');
-      }, appearance);
-      for (const selector of ['body', 'main', '.reading-probe', '.ipad-tabs']) {
-        const family = await page
-          .locator(selector)
-          .evaluate((element) => getComputedStyle(element).fontFamily);
-        for (const font of ['PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Apple SD Gothic Neo']) {
-          expect(family, `${appearance}: ${selector}`).toContain(font);
+  for (const native of [false, true]) {
+    test(`${locale} prioritizes hosted CJK fonts: native=${native}`, async ({ page }) => {
+      await renderShell(page, { native });
+      await page.evaluate((lang) => {
+        document.documentElement.lang = lang;
+      }, locale);
+      for (const appearance of ['', 'classic', 'modern', 'glass']) {
+        await page.evaluate((value) => {
+          if (value) document.documentElement.setAttribute('data-ios-appearance', value);
+          else document.documentElement.removeAttribute('data-ios-appearance');
+        }, appearance);
+        for (const selector of [
+          'html',
+          'body',
+          'h1',
+          'button',
+          'input',
+          '.reading-probe',
+          '.ipad-tabs',
+        ]) {
+          const family = await page
+            .locator(selector)
+            .evaluate((element) => getComputedStyle(element).fontFamily);
+          expect(family, `${appearance}: ${selector}`).toContain(hostedFont);
+          expect(family.indexOf(hostedFont)).toBeLessThan(family.indexOf(preferredFont));
+          if (family.includes('system-ui')) {
+            expect(family.indexOf(hostedFont)).toBeLessThan(family.indexOf('system-ui'));
+          }
+          const cjk = family.match(/Noto Sans (?:SC|TC|JP|KR)/g);
+          expect(cjk?.[0]).toBe(hostedFont);
         }
-        const cjk = family.match(/PingFang SC|PingFang TC|Hiragino Sans|Apple SD Gothic Neo/g);
-        expect(cjk?.[0]).toBe(preferredFont);
       }
-    }
-  });
+    });
+  }
 }
+
+test('served CJK glyphs use a downloaded Noto face instead of system fallback', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Platform font inspection uses CDP');
+  await page.goto('/privacy');
+  await page.evaluate(() => {
+    document.documentElement.setAttribute('data-native-app', '');
+    document.documentElement.setAttribute('data-ios-appearance', 'modern');
+    const probe = document.createElement('div');
+    probe.id = 'cjk-glyph-probe';
+    probe.className = 'font-sans';
+    probe.textContent = '书库書庫日本語한국어';
+    document.body.append(probe);
+  });
+  await page.evaluate(async () => {
+    const probe = document.getElementById('cjk-glyph-probe')!;
+    await document.fonts.load(getComputedStyle(probe).font, probe.textContent!);
+    await document.fonts.ready;
+  });
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send('DOM.enable');
+    await session.send('CSS.enable');
+    const { root } = await session.send('DOM.getDocument');
+    const { nodeId } = await session.send('DOM.querySelector', {
+      nodeId: root.nodeId,
+      selector: '#cjk-glyph-probe',
+    });
+    const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
+    expect(fonts.length).toBeGreaterThan(0);
+    for (const font of fonts) {
+      expect(font.isCustomFont, font.familyName).toBe(true);
+      expect(font.familyName).toMatch(/Noto Sans (SC|TC|JP|KR)/);
+    }
+  } finally {
+    await session.detach();
+  }
+});
 
 for (const width of [393, 834]) {
   for (const beta of [false, true]) {

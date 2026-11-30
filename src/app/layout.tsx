@@ -95,7 +95,12 @@ export default async function RootLayout({
   const beta = process.env.READFOX_BETA_NOTICE === '1';
   const t = beta ? await getTranslations('betaNotice') : null;
   return (
-    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={isRtl(locale) ? 'rtl' : 'ltr'}
+      className={`${nunito.variable} ${literata.variable} ${chinese.variable} ${traditional.variable} ${japanese.variable} ${korean.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Runtime browser config: docker-entrypoint.sh writes /__env.js from
             the container's env (API_URL, LECTOR_MODE); the client reads it as
@@ -122,9 +127,7 @@ export default async function RootLayout({
         </Script>
       </head>
 
-      <body
-        className={`${nunito.variable} ${literata.variable} ${chinese.variable} ${traditional.variable} ${japanese.variable} ${korean.variable} flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased`}
-      >
+      <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider locale={locale} messages={publicMessages}>
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             {t && (
