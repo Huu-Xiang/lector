@@ -1,3 +1,4 @@
+import { imagesStorageBytes, insertImages, prepareLessonContent } from '../lib/image-assets';
 import type { SQLQueryBindings } from 'bun:sqlite';
 import { Hono } from 'hono';
 import { db, CollectionRow, LessonRow } from '../db';
@@ -279,6 +280,7 @@ app.delete('/:id', (c) => {
            )
          )`,
     ).run(userId, id, id, userId, lang);
+    db.prepare('DELETE FROM image_assets WHERE collectionId = ? AND userId = ?').run(id, userId);
     db.prepare('DELETE FROM lessons WHERE collectionId = ? AND userId = ? AND language = ?').run(
       id,
       userId,
@@ -363,7 +365,12 @@ app.post('/:id/lessons', async (c) => {
 
   // Text ingress (#289): pasted lesson text gets NFC'd like every other
   // import path, so reader tokens match dictionary and vocab keys.
-  const textContent = normalizeText(body.textContent || '');
+  const prepared = prepareLessonContent(body.textContent || '', {
+    userId,
+    collectionId,
+    lessonId: id,
+  });
+  const textContent = prepared.markdown;
   const title = normalizeText(body.title || '');
   const contentBytes = lessonTextBytes(textContent, title);
 
@@ -374,7 +381,10 @@ app.post('/:id/lessons', async (c) => {
     [
       { metric: 'maxLessons' },
       ...growingRowCheck('maxLessonTextBytes', contentBytes),
-      ...aggregateGrowthCheck('maxLessonTextBytesTotal', contentBytes),
+      ...aggregateGrowthCheck(
+        'maxLessonTextBytesTotal',
+        contentBytes + imagesStorageBytes(prepared.images),
+      ),
     ],
     () => {
       db.prepare(
@@ -395,6 +405,8 @@ app.post('/:id/lessons', async (c) => {
         now,
         userId,
       );
+
+      insertImages(userId, collectionId, id, prepared.images);
 
       db.prepare('UPDATE collections SET lastReadAt = ? WHERE id = ? AND userId = ?').run(
         now,

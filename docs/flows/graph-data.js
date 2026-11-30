@@ -524,7 +524,11 @@
   N("file:collection-page", "file", "Collection page", { path: "src/app/collection/[id]/page.tsx", domain: "library", summary: "On iPhone, author and lesson counts sit below the title in smaller text. Each lesson row opens the reader or a menu of lesson actions. Rows show opening words for repeated library labels." });
   N("file:read-page", "file", "Read page", { path: "src/app/read/[bookId]/page.tsx", domain: "translation" });
   N("file:markdown-reader", "file", "MarkdownReader", { path: "src/components/MarkdownReader/index.tsx", domain: "library" });
-  N("file:reader-article", "file", "ReaderArticle", { path: "src/components/MarkdownReader/ReaderArticle.tsx", domain: "library", summary: "Uses the shared prose font stack with hosted CJK faces before system fallback." });
+  N('file:reader-article', 'file', 'ReaderArticle', {
+    path: 'src/components/MarkdownReader/ReaderArticle/index.tsx',
+    domain: 'library',
+    summary: 'Renders GFM tables and resolves owned image URLs through the configured API origin.',
+  });
   N("file:transcript-reader", "file", "TranscriptReader", { path: "src/components/MarkdownReader/TranscriptReader.tsx", domain: "listen" });
   N("file:word-cell", "file", "WordCell", { path: "src/components/WordCell/index.tsx", domain: "library" });
   N("file:translation-drawer", "file", "TranslationDrawer", { path: "src/components/TranslationDrawer/index.tsx", domain: "translation", summary: "The iOS reader puts the first meaning and original sentence before optional actions in a 34dvh phone sheet or a wide-window side panel." });
@@ -1013,6 +1017,20 @@
   edge("file:markdown-reader", "fn:updateLessonProgress", "calls");
 
   // ── Import ────────────────────────────────────────────────────────────────
+
+  N('table:image-assets', 'table', 'image_assets', { path: 'api/src/db.ts' });
+  N('file:image-assets', 'file', 'image-assets.ts', {
+    path: 'api/src/lib/image-assets.ts',
+    domain: 'library',
+  });
+  N('route:image-assets', 'route', 'GET /api/assets/:id', {
+    path: 'api/src/routes/assets.ts',
+    domain: 'library',
+  });
+  edge('route:import-epub', 'file:image-assets', 'calls');
+  edge('file:image-assets', 'table:image-assets', 'writes');
+  edge('file:reader-article', 'route:image-assets', 'http');
+  edge('route:image-assets', 'table:image-assets', 'reads');
 
   edge("flow:import", "file:home-page", "starts");
   edge("flow:import", "fn:importEpub", "calls");

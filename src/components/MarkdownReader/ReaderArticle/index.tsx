@@ -8,6 +8,7 @@ import {
   memo,
   useContext,
   useMemo,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from 'react';
@@ -15,6 +16,8 @@ import { ExternalLink } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
+import remarkGfm from 'remark-gfm';
+import { assetUrl } from '@/lib/asset-url';
 import type { LanguageConfig, WordSegmentation } from '@/lib/languages';
 import { foldWord, lookupByVocabKeys, vocabKeys } from '@/lib/languages';
 import type { WordState } from '@/types';
@@ -75,9 +78,10 @@ function LessonLink({ href, children }: { href?: string; children: ReactNode }) 
 }
 
 export interface ReaderBlockProps {
-  as: 'p' | 'li' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  as: 'p' | 'li' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'th' | 'td';
   /** Tailwind classes for the rendered tag; p/li keep their own fixed look. */
   className?: string;
+  style?: CSSProperties;
   children: ReactNode;
   blockId: number;
   contentVersion: string;
@@ -115,6 +119,7 @@ export function readerBlockPropsEqual(previous: ReaderBlockProps, next: ReaderBl
   if (
     previous.as !== next.as ||
     previous.className !== next.className ||
+    previous.style?.textAlign !== next.style?.textAlign ||
     previous.blockId !== next.blockId ||
     previous.contentVersion !== next.contentVersion ||
     previous.pack.code !== next.pack.code ||
@@ -171,6 +176,7 @@ export function readerBlockPropsEqual(previous: ReaderBlockProps, next: ReaderBl
 const ReaderBlock = memo(function ReaderBlock({
   as: Tag,
   className,
+  style,
   children,
   blockId,
   pack,
@@ -285,7 +291,7 @@ const ReaderBlock = memo(function ReaderBlock({
       data-block-id={blockId}
       data-concordance-highlighted={isConcordanceHighlighted || undefined}
       className={blockClassName}
-      style={{ lineHeight }}
+      style={{ ...style, lineHeight }}
     >
       {content}
     </Tag>
@@ -301,15 +307,36 @@ type ReaderBlockSharedProps = Omit<
 
 const ReaderBlockContext = createContext<ReaderBlockSharedProps | null>(null);
 
-const REMARK_PLUGINS = [remarkBreaks];
+interface MarkdownNode {
+  type: string;
+  value?: string;
+  children?: MarkdownNode[];
+}
+
+function remarkCellBreaks() {
+  return (tree: MarkdownNode) => {
+    const visit = (node: MarkdownNode) => {
+      if (node.type === 'html' && /^<br\s*\/?>$/i.test(node.value ?? '')) {
+        node.type = 'break';
+        delete node.value;
+      }
+      node.children?.forEach(visit);
+    };
+    visit(tree);
+  };
+}
+
+const REMARK_PLUGINS = [remarkGfm, remarkBreaks, remarkCellBreaks];
 
 function createBlockComponent(as: ReaderBlockProps['as'], className?: string) {
   return function ContextualReaderBlock({
     node,
     children,
+    style,
   }: {
     node?: TextNode & { position?: { start?: { offset?: number } } };
     children?: ReactNode;
+    style?: CSSProperties;
   }) {
     const shared = useContext(ReaderBlockContext);
     if (!shared) return null;
@@ -327,6 +354,7 @@ function createBlockComponent(as: ReaderBlockProps['as'], className?: string) {
       <ReaderBlock
         as={as}
         className={className}
+        style={style}
         blockId={node?.position?.start?.offset ?? 0}
         {...blockProps}
       >
@@ -356,6 +384,22 @@ export const READER_MARKDOWN_COMPONENTS: Components = {
   strong: ({ children }) => <strong className="font-bold">{children}</strong>,
   em: ({ children }) => <em className="italic">{children}</em>,
   a: ({ href, children }) => <LessonLink href={href}>{children}</LessonLink>,
+  img: ({ src, alt }) =>
+    typeof src === 'string' && src ? (
+      <img
+        src={assetUrl(src)}
+        alt={alt ?? ''}
+        loading="lazy"
+        className="my-3 h-auto max-w-full rounded-lg"
+      />
+    ) : null,
+  th: createBlockComponent('th'),
+  td: createBlockComponent('td'),
+  table: ({ children }) => (
+    <div className="reader-table my-5 overflow-x-auto">
+      <table>{children}</table>
+    </div>
+  ),
   hr: () => <hr className="my-8 border-border" />,
 };
 

@@ -43,6 +43,7 @@ export const VALID_SCOPES = new Set([
  * the resource is unreachable with a token at all.
  */
 export const SCOPE_MAP: Record<string, { read: string; write: string }> = {
+  assets: { read: 'collections:read', write: 'collections:write' },
   collections: { read: 'collections:read', write: 'collections:write' },
   groups: { read: 'collections:read', write: 'collections:write' },
   lessons: { read: 'collections:read', write: 'collections:write' },

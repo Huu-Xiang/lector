@@ -185,7 +185,11 @@ flowchart TD
 | API | `api/src/routes/import.ts` | `POST /epub` |
 | Parser | `api/src/lib/epub-parser.ts` | `parseEpub` |
 
-One collection, one lesson per chapter. Caps: 50 MB body, 100 MB uncompressed.
+One collection, one lesson per chapter. Caps: 50 MB body, 100 MB uncompressed. XML uses namespace-aware parsing and declared encodings. Archive paths decode URI escapes once and resolve relative to the OPF or chapter.
+
+Images and EPUB 2/3 covers are stored in `image_assets`, keyed by `(userId, id)`. Each image is at most 5 MiB; each import permits at most 512 images and 50 MiB of image bytes. PNG, JPEG, GIF, WebP, SVG and AVIF are accepted after type validation. Images and their metadata count toward the lesson-content storage allowance. The collection, lessons and assets commit together.
+
+`GET /api/assets/:id` checks the owner, sends a validated image MIME type with `nosniff` and private caching, and sandboxes SVG. Reader images and collection covers use the runtime API origin. GFM tables scroll within the reader and retain word lookup in cells. Collection and account deletion remove their assets.
 
 ### Paste and markdown
 
@@ -195,6 +199,8 @@ One collection, one lesson per chapter. Caps: 50 MB body, 100 MB uncompressed.
 | Client | `src/lib/data-layer.ts` | `createStandaloneLesson`, `addLessonToCollection` |
 | API | `api/src/routes/collections.ts` | `POST /`, `POST /:id/lessons` |
 | Words | `api/src/lib/html-to-markdown.ts` | `countWords`, `buildSegmentWords` |
+
+`api/src/lib/image-assets.ts` converts HTML fragments and embedded data images before lesson writes. It uses the Markdown AST to keep code examples intact. Image references copied to another collection receive new owned assets, so deleting the source collection keeps the copied lesson readable.
 
 `createStandaloneLesson` creates a collection, then a lesson. If the lesson write fails, the client deletes the collection.
 

@@ -1,4 +1,6 @@
 import { Hono } from 'hono';
+import { imagesStorageBytes, insertImages, prepareLessonContent } from '../lib/image-assets';
+import { validateImages } from '../lib/image-validation';
 import { bodyLimit } from 'hono/body-limit';
 import path from 'path';
 import { db } from '../db';
@@ -91,6 +93,13 @@ export function makeImportRoutes({
         const buffer = Buffer.from(await file.arrayBuffer());
         const parsed = parse(buffer, getLanguageConfig(lang));
 
+        const images = [...(parsed.images ?? [])];
+        const chapters = parsed.chapters.map((chapter) => {
+          const prepared = prepareLessonContent(chapter.markdown);
+          images.push(...prepared.images);
+          return { ...chapter, markdown: prepared.markdown };
+        });
+        validateImages(images);
         const collectionId = randomUUID();
         const now = new Date().toISOString();
 
@@ -108,7 +117,7 @@ export function makeImportRoutes({
         // lands if the cap is hit, and the count can't race a concurrent import
         // (#222 review). This final reservation is authoritative; the preflight
         // above deliberately provides no security guarantee.
-        const chapterBytes = parsed.chapters.map((chapter) =>
+        const chapterBytes = chapters.map((chapter) =>
           lessonTextBytes(chapter.markdown, chapter.title),
         );
         const verdict = engine.reserveCount(
@@ -122,7 +131,8 @@ export function makeImportRoutes({
             },
             {
               metric: 'maxLessonTextBytesTotal',
-              requested: chapterBytes.reduce((total, size) => total + size, 0),
+              requested:
+                chapterBytes.reduce((total, size) => total + size, 0) + imagesStorageBytes(images),
             },
             {
               metric: 'maxCollectionMetadataBytes',
@@ -134,7 +144,7 @@ export function makeImportRoutes({
               collectionId,
               parsed.title,
               parsed.author,
-              null,
+              parsed.coverImageId ? `/api/assets/${parsed.coverImageId}` : null,
               groupId,
               lang,
               now,
@@ -142,8 +152,9 @@ export function makeImportRoutes({
               userId,
             );
 
-            for (let i = 0; i < parsed.chapters.length; i++) {
-              const chapter = parsed.chapters[i];
+            insertImages(userId, collectionId, null, images);
+            for (let i = 0; i < chapters.length; i++) {
+              const chapter = chapters[i];
               insertLesson.run(
                 randomUUID(),
                 collectionId,

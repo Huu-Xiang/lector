@@ -34,6 +34,7 @@ import { BYOK_PROVIDERS, decryptCredential, encryptCredential } from './byok';
  * cannot silently escape adoption.
  */
 export const TENANT_TABLES = [
+  'image_assets',
   'collections',
   'lessons',
   'vocab',

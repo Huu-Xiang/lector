@@ -22,6 +22,7 @@ const TARGET = 'user-uuid-1';
  * userId in the PK; api_tokens id-only), plus Better Auth's `user` table. */
 function createSchema(db: Database): void {
   db.exec(`
+    CREATE TABLE image_assets (userId TEXT NOT NULL DEFAULT 'local', id TEXT NOT NULL, PRIMARY KEY (userId,id));
     CREATE TABLE collections      (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
     CREATE TABLE lessons          (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
     CREATE TABLE vocab            (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));

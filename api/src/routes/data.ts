@@ -1,4 +1,10 @@
 import { Hono } from 'hono';
+import {
+  imageStorageBytes,
+  MAX_IMAGE_BYTES,
+  validateImages,
+  type ImportImage,
+} from '../lib/image-validation';
 import { bodyLimit } from 'hono/body-limit';
 import { createMiddleware } from 'hono/factory';
 import { db } from '../db';
@@ -11,6 +17,7 @@ import {
   type VocabReportBackup,
 } from '../lib/vocab-test-report-store';
 import { countWords } from '../lib/html-to-markdown';
+import { normalizeMarkdown } from '../lib/image-assets';
 import { segmentWordsFor } from '../lib/segment-words';
 import {
   countTypedWords,
@@ -134,6 +141,7 @@ const planAwareRestoreBodyLimit = createMiddleware((c, next) => {
 // SQLite loops. These limits are above normal takeouts (including long-lived
 // Plus accounts) while bounding a crafted payload whose rows contain only `{}`.
 const RESTORE_ARRAY_LIMITS = {
+  imageAssets: 25_000,
   collectionGroups: 10_000,
   collections: 10_000,
   lessons: 25_000,
@@ -488,6 +496,40 @@ app.post(
     // validateRestoreEnvelope established the finite array-of-object boundary;
     // individual legacy row fields intentionally retain their permissive shape.
     const data = rawData as RestorePayload;
+    const restoredImages: Array<ImportImage & { collectionId: string; lessonId: string | null }> =
+      [];
+    const imageIds = new Set<string>();
+    for (const row of data.imageAssets ?? []) {
+      if (
+        typeof row.id !== 'string' ||
+        !/^[A-Za-z0-9_-]{1,128}$/.test(row.id) ||
+        validatePersistedId(row.id) ||
+        validatePersistedId(row.collectionId) ||
+        (row.lessonId != null && validatePersistedId(row.lessonId)) ||
+        typeof row.mimeType !== 'string' ||
+        typeof row.data !== 'string' ||
+        row.data.length > Math.ceil(MAX_IMAGE_BYTES / 3) * 4 ||
+        !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(row.data) ||
+        imageIds.has(row.id)
+      )
+        return c.json({ error: 'Invalid image asset' }, 400);
+      imageIds.add(row.id);
+      restoredImages.push({
+        id: row.id,
+        collectionId: row.collectionId,
+        lessonId: row.lessonId ?? null,
+        mimeType: row.mimeType,
+        data: Buffer.from(row.data, 'base64'),
+      });
+    }
+    try {
+      validateImages(restoredImages, {
+        count: RESTORE_ARRAY_LIMITS.imageAssets,
+        bytes: MAX_NON_FREE_RESTORE_BODY_BYTES,
+      });
+    } catch {
+      return c.json({ error: 'Invalid or oversized image assets' }, 400);
+    }
     const vocabTestReports: VocabReportBackup[] = [];
     for (const row of data.vocabTestReports ?? []) {
       const report = parseVocabReportBackup(row);
@@ -1181,6 +1223,30 @@ app.post(
       finalAccepted.set(`${identity.language}\0${identity.word}`, entry);
     }
 
+    for (const image of restoredImages) {
+      const parent =
+        finalCollections.has(image.collectionId) ||
+        db
+          .prepare('SELECT 1 FROM collections WHERE userId = ? AND id = ?')
+          .get(userId, image.collectionId);
+      const lesson =
+        image.lessonId == null ||
+        (finalLessons.has(image.lessonId)
+          ? finalLessons.get(image.lessonId)?.collectionId === image.collectionId
+          : db
+              .prepare('SELECT 1 FROM lessons WHERE userId = ? AND id = ? AND collectionId = ?')
+              .get(userId, image.lessonId, image.collectionId));
+      if (!parent || !lesson)
+        return c.json({ error: 'Image asset must reference an owned collection and lesson' }, 400);
+    }
+    const imageGrowth = restoredImages.reduce((total, image) => {
+      const previous = db
+        .prepare(
+          'SELECT length(data) + 1024 AS bytes FROM image_assets WHERE userId = ? AND id = ?',
+        )
+        .get(userId, image.id) as { bytes: number } | undefined;
+      return total + imageStorageBytes(image) - (previous?.bytes ?? 0);
+    }, 0);
     const referenceChecks = [
       {
         label: 'collections.groupId',
@@ -1347,7 +1413,11 @@ app.post(
       ...growingRowCheck('maxGroupNameBytes', groupGrowth.largestGrowingRow),
       ...growingRowCheck('maxCollectionMetadataBytes', collectionGrowth.largestGrowingRow),
       ...growingRowCheck('maxLessonTextBytes', lessonGrowth.largestGrowingRow),
-      ...aggregateGrowthCheck('maxLessonTextBytesTotal', lessonGrowth.next, lessonGrowth.previous),
+      ...aggregateGrowthCheck(
+        'maxLessonTextBytesTotal',
+        lessonGrowth.next + imageGrowth,
+        lessonGrowth.previous,
+      ),
       ...growingRowCheck('maxVocabEntryBytes', vocabGrowth.largestGrowingRow),
       ...aggregateGrowthCheck('maxVocabTextBytesTotal', vocabGrowth.next, vocabGrowth.previous),
       ...growingRowCheck('maxKnownWordBytes', largestNewKnown),
@@ -1449,7 +1519,7 @@ app.post(
         language = excluded.language, createdAt = excluded.createdAt, lastReadAt = excluded.lastReadAt
     `);
         for (const l of data.lessons) {
-          const textContent = normalizeText(l.textContent || '');
+          const textContent = normalizeMarkdown(l.textContent || '');
           stmt.run(
             l.id,
             l.collectionId || null,
@@ -1471,6 +1541,19 @@ app.post(
           results.lessons++;
         }
       }
+
+      const insertImage =
+        db.prepare(`INSERT INTO image_assets (userId,id,collectionId,lessonId,mimeType,data) VALUES (?,?,?,?,?,?)
+        ON CONFLICT(userId,id) DO UPDATE SET collectionId=excluded.collectionId,lessonId=excluded.lessonId,mimeType=excluded.mimeType,data=excluded.data`);
+      for (const image of restoredImages)
+        insertImage.run(
+          userId,
+          image.id,
+          image.collectionId,
+          image.lessonId,
+          image.mimeType,
+          image.data,
+        );
 
       // Legacy: import old books as collections+lessons. Pre-dates multi-language, so
       // these are Afrikaans ('af'). Same (userId, id) upsert shape (book.id is
@@ -1548,7 +1631,8 @@ app.post(
             v.type || 'word',
             v.sentence || '',
             v.translation || '',
-            v.translation && (isNativeLanguageCode(v.translationLang) || isValidLanguageCode(v.translationLang))
+            v.translation &&
+              (isNativeLanguageCode(v.translationLang) || isValidLanguageCode(v.translationLang))
               ? v.translationLang
               : null,
             v.translationSource ?? null,

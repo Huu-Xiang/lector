@@ -61,6 +61,7 @@ export function calculateFreeTakeoutUpperBound(limits: PlanLimits) {
     collections: [],
     collectionGroups: [],
     lessons: [],
+    imageAssets: [],
     vocab: [],
     knownWords: [],
     clozeSentences: [],
