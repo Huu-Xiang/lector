@@ -100,6 +100,12 @@
   --w-wash-l1: color-mix(in srgb, var(--w-l1-bg) 55%, transparent);
   --w-wash-l2: color-mix(in srgb, var(--w-l2-bg) 36%, transparent);
   --w-wash-l3: color-mix(in srgb, var(--w-l3-bg) 18%, transparent);
+  /* calm gapped whisper-bar underlines for saved reader words (Scheme B) */
+  --reader-u-l1: color-mix(in srgb, var(--w-l1-fg) 64%, transparent);
+  --reader-u-l2: color-mix(in srgb, var(--w-l1-fg) 40%, transparent);
+  --reader-u-l3: color-mix(in srgb, var(--w-l1-fg) 23%, transparent);
+  --reader-u-smart: color-mix(in srgb, #687580 62%, transparent);
+  --reader-u-offset: 5px;
   /* known -> no chip (plain text). ignored -> --muted bg, --muted-foreground, .6 opacity */
 }
 
@@ -241,6 +247,11 @@
   --w-wash-l1: rgba(217, 162, 78, 0.24);
   --w-wash-l2: rgba(217, 162, 78, 0.16);
   --w-wash-l3: rgba(214, 168, 92, 0.1);
+  /* dark-mode gapped whisper-bar underlines */
+  --reader-u-l1: color-mix(in srgb, var(--w-l1-fg) 72%, transparent);
+  --reader-u-l2: color-mix(in srgb, var(--w-l1-fg) 48%, transparent);
+  --reader-u-l3: color-mix(in srgb, var(--w-l1-fg) 28%, transparent);
+  --reader-u-smart: color-mix(in srgb, #a1adb6 62%, transparent);
 }
 
 @layer components {
@@ -643,6 +654,73 @@ html {
   color: inherit;
 }
 
+/* Reader saved-word gapped whisper-bar underlines (Scheme B) */
+.reader-saved-l1 {
+  --reader-u-ink: var(--reader-u-l1);
+  --reader-u-height: 1.25px;
+}
+.reader-saved-l2 {
+  --reader-u-ink: var(--reader-u-l2);
+  --reader-u-height: 1px;
+}
+.reader-saved-l3 {
+  --reader-u-ink: var(--reader-u-l3);
+  --reader-u-height: 1px;
+}
+.reader-word-ink {
+  display: inline-block;
+  line-height: 1;
+  padding-bottom: 4px;
+  margin-bottom: -4px;
+  text-decoration-skip-ink: auto;
+}
+:is(.reader-saved-l1, .reader-saved-l2, .reader-saved-l3) > .reader-word-ink {
+  background-image:
+    radial-gradient(ellipse closest-side, var(--reader-u-ink) 99%, transparent),
+    linear-gradient(var(--reader-u-ink), var(--reader-u-ink)),
+    radial-gradient(ellipse closest-side, var(--reader-u-ink) 99%, transparent);
+  background-size:
+    2px var(--reader-u-height),
+    max(0px, calc(100% - 6px)) var(--reader-u-height),
+    2px var(--reader-u-height);
+  background-position:
+    left 2px bottom,
+    center bottom,
+    right 2px bottom;
+  background-repeat: no-repeat;
+}
+.reader-smart-hint > .reader-word-ink {
+  text-decoration: underline dotted var(--reader-u-smart) 1px;
+  text-underline-offset: var(--reader-u-offset);
+}
+.reader-word-selected {
+  background-color: color-mix(in srgb, var(--clay) 22%, transparent);
+}
+.reader-word-selected > .reader-word-ink {
+  background-image: none;
+  text-decoration: underline solid var(--clay) 2px;
+  text-underline-offset: var(--reader-u-offset);
+}
+[data-phrase-dragging] > .reader-word-ink {
+  background-image: none;
+}
+.reader-word-ruby-overhang {
+  position: relative;
+}
+/* Coexistence with LessonLink: link dotted underline wins over saved/smart cues,
+   and suppresses itself while a word inside the link is actively selected. */
+.reader-lesson-link .reader-word-ink {
+  background-image: none;
+  text-decoration-line: none;
+}
+.reader-lesson-link:has([data-active-word='true'], [data-phrase-highlighted='true']) {
+  text-decoration-line: none;
+}
+.reader-lesson-link .reader-word-selected > .reader-word-ink {
+  text-decoration: underline solid var(--clay) 2px;
+  text-underline-offset: var(--reader-u-offset);
+}
+
 @media (hover: none) and (pointer: coarse) {
   /* The long-press belongs to the phrase gesture, not to the iOS callout. This
      covers every word chip, so the settings preview and listen-along drop the
@@ -787,12 +865,15 @@ html {
   /* Reader word-state chips → plain text. Every reader word/punctuation leaf
      carries `data-leaf`, so this collapses the coloured known/level/new pills
      and the all-bold weight back to ordinary book copy. */
-  [data-leaf] {
+  [data-leaf],
+  [data-leaf] .reader-word-ink {
     font-weight: normal !important;
     padding: 0 !important;
+    margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
+    background-image: none !important;
     text-decoration: none !important;
   }
 

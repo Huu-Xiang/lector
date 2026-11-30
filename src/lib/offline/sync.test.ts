@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Lesson } from '@/types';
 import { setOfflineUser } from './identity';
 import {
@@ -54,6 +54,44 @@ describe('offline sync & multi-tenant isolation', () => {
 
     await clearOfflineData(adapter);
     expect(await readCachedLesson('lesson-1', adapter)).toBeNull();
+  });
+
+  it('rejects a late remembered write after sign-out and return to the same user', async () => {
+    let release!: (raw: string | null) => void;
+    const write = vi.fn(async () => undefined);
+    const adapter: OfflineStorageAdapter = {
+      read: () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+      write,
+    };
+    setOfflineUser('user-a');
+    const pending = rememberLesson(sampleLesson, adapter);
+    await vi.waitFor(() => expect(release).toBeDefined());
+    setOfflineUser(null);
+    setOfflineUser('user-a');
+    release(null);
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    expect(write).not.toHaveBeenCalled();
+  });
+
+  it('does not return a cached read from a previous identity lifetime', async () => {
+    let release!: (raw: string | null) => void;
+    setOfflineUser('user-a');
+    const pending = readCachedLesson('lesson-1', {
+      read: () =>
+        new Promise((resolve) => {
+          release = resolve;
+        }),
+      write: async () => undefined,
+    });
+    setOfflineUser(null);
+    setOfflineUser('user-a');
+    release(
+      JSON.stringify({ version: 1, lessons: [{ userId: 'user-a', id: 'lesson-1' }], queue: [] }),
+    );
+    expect(await pending).toBeNull();
   });
 
   it('degrades gracefully when indexedDB is unavailable', async () => {

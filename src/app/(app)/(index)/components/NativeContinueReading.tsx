@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { prefetchLesson } from '@/lib/reading-prefetch';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import CollectionArtwork from '@/components/CollectionCard/CollectionArtwork';
@@ -12,13 +14,14 @@ import { resumeReadingLesson } from './resume-reading';
 
 export default function NativeContinueReading({ collection }: { collection: Collection }) {
   const t = useTranslations('library');
+  const router = useRouter();
   const { title, original } = useCollectionDisplay(collection);
   const [resume, setResume] = useState<string | null>(null);
   const { id, onlyLessonId, lastReadAt } = collection;
   useEffect(() => {
     if (onlyLessonId) return;
     let cancelled = false;
-    void getLessonsForCollection(id, { fresh: true })
+    void getLessonsForCollection(id)
       .then((lessons) => {
         if (!cancelled) setResume(resumeReadingLesson(lessons));
       })
@@ -34,6 +37,14 @@ export default function NativeContinueReading({ collection }: { collection: Coll
     <Link
       href={`/read/${lessonId}`}
       data-testid="native-continue-reading"
+      onPointerDown={() => {
+        router.prefetch(`/read/${lessonId}`);
+        void prefetchLesson(lessonId);
+      }}
+      onTouchStart={() => {
+        router.prefetch(`/read/${lessonId}`);
+        void prefetchLesson(lessonId);
+      }}
       onClick={() => {
         void haptic();
       }}

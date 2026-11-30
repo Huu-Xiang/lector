@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'readfox-static-v1';
+const STATIC_CACHE = 'readfox-static-v2';
 const PRECACHE_URLS = ['/offline.html', '/offline-reader.js'];
 
 self.addEventListener('install', (event) => {
@@ -15,7 +15,11 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== STATIC_CACHE).map((k) => caches.delete(k))),
+        Promise.all(
+          keys
+            .filter((k) => k.startsWith('readfox-static-') && k !== STATIC_CACHE)
+            .map((k) => caches.delete(k)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
@@ -27,7 +31,9 @@ self.addEventListener('message', (event) => {
       caches
         .keys()
         .then((keys) =>
-          Promise.all(keys.filter((k) => k !== STATIC_CACHE).map((k) => caches.delete(k))),
+          Promise.all(
+            keys.filter((k) => k.startsWith('readfox-runtime-')).map((k) => caches.delete(k)),
+          ),
         ),
     );
   }
@@ -37,6 +43,7 @@ function isStaticAsset(pathname) {
   return (
     pathname.startsWith('/_next/static/') ||
     pathname.startsWith('/icons/') ||
+    pathname.startsWith('/library-covers/') ||
     pathname === '/logo.png' ||
     pathname === '/offline.html' ||
     pathname === '/offline-reader.js'
@@ -55,12 +62,13 @@ self.addEventListener('fetch', (event) => {
 
   if (isStaticAsset(url.pathname)) {
     event.respondWith(
-      caches.match(req).then(async (cached) => {
+      caches.open(STATIC_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
         if (cached) return cached;
         const response = await fetch(req);
         if (response.status === 200 && response.type === 'basic') {
           const clone = response.clone();
-          caches.open(STATIC_CACHE).then((cache) => cache.put(req, clone));
+          event.waitUntil(cache.put(req, clone).catch(() => {}));
         }
         return response;
       }),
@@ -73,7 +81,8 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).catch(async () => {
-        const fallback = await caches.match('/offline.html');
+        const cache = await caches.open(STATIC_CACHE);
+        const fallback = await cache.match('/offline.html');
         return fallback || Response.error();
       }),
     );

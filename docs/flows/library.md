@@ -31,7 +31,7 @@ Tab pages (library, discover, practice, journal, vocab, stats) and the 5 most re
 | Preload | `src/lib/tab-preload.ts` | `preloadTabs`, mounted by SetupGuard |
 | Scroll | `src/lib/tab-scroll.ts` | `useTabScroll` |
 
-- Records live in `localStorage` under `lector-qc:`, keyed by user, language and query. They expire after 14 days.
+- Snapshots live in IndexedDB (`readfox-offline`, version 2, `snapshots`), with a small localStorage mirror under `lector-qc:` for synchronous rendering. Keys include user, language and resource. They expire after 14 days. AuthGuard hydrates the active user before opening the app. The `state` store and `offline.json` keep the version 1 launcher format.
 - An edit (create, delete, rename) calls `invalidateQueries`: the records go, and the next read waits for the server.
 - A save made while reading (progress, a saved word, a lookup count) calls `markQueriesStale`: the records stay, and the next read shows them, then refreshes. `updateLessonProgress` also writes the new position into the remembered lesson.
 - A refreshed value that differs fires `lector-query-updated`. Pages listen with `useQueryRefresh`.
@@ -39,6 +39,14 @@ Tab pages (library, discover, practice, journal, vocab, stats) and the 5 most re
 - Sign-out and a signed-out login page call `forgetLocalData` (`src/lib/sign-out.ts`). A switch of account drops the other user's records.
 
 The entire For you header toggles the recommendations. On iPhone, the free-book picker shows compact rows. Tap a book title to expand its details. The collection page puts lesson actions, including reordering, in each row menu. Author and lesson counts use smaller text under the collection title.
+
+## Prefetch and offline books
+
+Shell idle work prefetches active native tab routes and the current continue-reading chapter. Library cards, Continue Reading and chapter rows warm data on pointer down or touch start. Reader text can render before word-state requests finish; idle work then prefetches N+1 with shared request deduplication and cancellation on navigation.
+
+Collection pages offer Download offline, chapter progress and Remove cache. `src/lib/offline/books.ts` stores a complete user/language/book manifest in IndexedDB and image responses in a per-book Cache Storage cache. Partial downloads are discarded. Downloaded text also goes into unchanged version 1 `offline.json` for the native launcher, beyond the five recent chapters. Offline image components resolve only the signed-in user's assets to temporary blob URLs. Sign-out and account switches purge other users' snapshots, manifests, images and launcher text, fencing late requests.
+
+`LibraryWarmer` warms only the active language's public covers at concurrency two; Data Saver skips this work. The service worker caches `/library-covers/` with static assets and deletes only obsolete caches it owns.
 
 ## Load library item
 

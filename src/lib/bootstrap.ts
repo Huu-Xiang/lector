@@ -23,6 +23,7 @@ export interface BootstrapPayload {
 
 export type BootstrapResult = { ok: true; data: BootstrapPayload } | { ok: false; status: number };
 
+let generation = 0;
 let cachedResult: BootstrapResult | null = null;
 let inflight: Promise<BootstrapResult> | null = null;
 
@@ -33,6 +34,7 @@ export function peekBootstrap(): BootstrapPayload | null {
 
 /** Clear cached/in-flight bootstrap state (call on sign-out, retry, or tests). */
 export function resetBootstrapCache(): void {
+  generation++;
   cachedResult = null;
   inflight = null;
 }
@@ -46,6 +48,7 @@ export function fetchBootstrap(fetcher: typeof apiFetch = apiFetch): Promise<Boo
   if (cachedResult?.ok) return Promise.resolve(cachedResult);
   if (inflight) return inflight;
 
+  const epoch = generation;
   inflight = (async (): Promise<BootstrapResult> => {
     try {
       const res = await fetcher('/api/bootstrap');
@@ -53,6 +56,7 @@ export function fetchBootstrap(fetcher: typeof apiFetch = apiFetch): Promise<Boo
         return { ok: false, status: res.status };
       }
       const data = (await res.json()) as BootstrapPayload;
+      if (epoch !== generation) return { ok: false, status: 0 };
       setOfflineUser(data.user?.id ?? 'local');
       const result: BootstrapResult = { ok: true, data };
       cachedResult = result;
@@ -60,7 +64,7 @@ export function fetchBootstrap(fetcher: typeof apiFetch = apiFetch): Promise<Boo
     } catch {
       return { ok: false, status: 0 };
     } finally {
-      inflight = null;
+      if (epoch === generation) inflight = null;
     }
   })();
 

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { activeTenantId } from '@/lib/language-cache';
 import { markVisited, preloadTabs } from '@/lib/tab-preload';
+import LibraryWarmer from './LibraryWarmer';
 
 const FALLBACK_DELAY_MS = 1500;
 
@@ -24,5 +25,5 @@ export default function TabPreloader() {
     return () => clearTimeout(id);
   }, [pathname, router]);
 
-  return null;
+  return <LibraryWarmer />;
 }

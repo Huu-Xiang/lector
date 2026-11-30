@@ -168,6 +168,12 @@
         "moveUp": "上移",
         "moveDown": "下移",
         "dragToReorder": "拖动以调整 {title} 的顺序"
+      },
+      "offline": {
+        "download": "下载离线",
+        "downloading": "正在下载 {done}/{total}…",
+        "downloaded": "已下载 · 移除缓存",
+        "failed": "无法更新离线书籍，请重试。"
       }
     },
     "view": {

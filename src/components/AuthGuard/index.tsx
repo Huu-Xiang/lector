@@ -48,10 +48,17 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
 }
 
 function SelfhostPassThrough({ children }: { children: React.ReactNode }) {
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    setOfflineUser('local');
+    let cancelled = false;
+    void setActiveTenant('local').then(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
-  return <>{children}</>;
+  return ready ? <>{children}</> : null;
 }
 
 function CloudSessionGate({ children }: { children: React.ReactNode }) {
@@ -63,9 +70,7 @@ function CloudSessionGate({ children }: { children: React.ReactNode }) {
   const [userId, setUserId] = useState<string | null>(
     () => cached?.user?.id ?? (cached?.mode === 'cloud' ? 'local' : null),
   );
-  const [resolved, setResolved] = useState<boolean>(() =>
-    Boolean(cached && (cached.user?.id || cached.mode === 'cloud')),
-  );
+  const [resolved, setResolved] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -82,6 +87,8 @@ function CloudSessionGate({ children }: { children: React.ReactNode }) {
         if (result.data.targetLanguage) {
           writeLanguageCache(result.data.targetLanguage);
         }
+        await setActiveTenant(result.data.user.id);
+        if (cancelled) return;
         setUserId(result.data.user.id);
         setResolved(true);
         return;
@@ -92,6 +99,8 @@ function CloudSessionGate({ children }: { children: React.ReactNode }) {
         if (result.data.targetLanguage) {
           writeLanguageCache(result.data.targetLanguage);
         }
+        await setActiveTenant('local');
+        if (cancelled) return;
         setUserId('local');
         setResolved(true);
         return;
@@ -109,6 +118,8 @@ function CloudSessionGate({ children }: { children: React.ReactNode }) {
           if (uid) {
             setActiveTenant(uid);
             setOfflineUser(uid);
+            await setActiveTenant(uid);
+            if (cancelled) return;
             setUserId(uid);
             setResolved(true);
             return;

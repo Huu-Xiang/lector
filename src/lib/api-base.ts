@@ -189,7 +189,7 @@ export function bounceToLogin(): void {
   const target = authHref(isNativeApp() ? '/welcome' : '/login', returnPath);
   const cleanup = Promise.allSettled([
     import('./bootstrap').then((m) => m.resetBootstrapCache()),
-    import('./offline/sync').then((m) => m.clearOfflineData()),
+    import('./sign-out').then((m) => m.forgetLocalData()),
   ]);
   const deadline = new Promise<void>((resolve) => setTimeout(resolve, 250));
   void Promise.race([cleanup, deadline]).finally(() => {

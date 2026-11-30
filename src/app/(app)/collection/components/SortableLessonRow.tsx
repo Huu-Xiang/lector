@@ -14,6 +14,8 @@ import {
 } from 'lucide-react';
 import { LessonSummary } from '@/types';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { prefetchLesson } from '@/lib/reading-prefetch';
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -46,6 +48,11 @@ export default function SortableLessonRow({
   onRetryTranscription?: (id: string) => void;
 }) {
   const t = useTranslations('library.collection.row');
+  const router = useRouter();
+  const warm = () => {
+    router.prefetch(`/read/${lesson.id}`);
+    void prefetchLesson(lesson.id);
+  };
   const tc = useTranslations('library.common');
   const {
     attributes,
@@ -100,6 +107,8 @@ export default function SortableLessonRow({
 
       <Link
         href={`/read/${lesson.id}`}
+        onPointerDown={warm}
+        onTouchStart={warm}
         title={heading}
         className="group flex min-h-11 min-w-0 flex-1 items-center gap-2 pr-2 md:gap-4 md:pr-0"
       >

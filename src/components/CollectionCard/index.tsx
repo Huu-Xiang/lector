@@ -2,6 +2,8 @@
 
 import { Clock, Ellipsis } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { prefetchCollection } from '@/lib/reading-prefetch';
 import { useTranslations } from 'next-intl';
 import CollectionArtwork from './CollectionArtwork';
 import type { Collection } from '@/lib/data-layer';
@@ -16,6 +18,11 @@ interface CollectionCardProps {
 
 export default function CollectionCard({ collection, minimal = false }: CollectionCardProps) {
   const t = useTranslations('library.card');
+  const router = useRouter();
+  const warm = () => {
+    router.prefetch(href);
+    void prefetchCollection(collection);
+  };
   const { title, original, description } = useCollectionDisplay(collection);
   const [showDescriptions] = useShowDescriptions();
   const [view] = useLibraryView();
@@ -48,6 +55,8 @@ export default function CollectionCard({ collection, minimal = false }: Collecti
       <div className="group relative">
         <Link
           href={href}
+          onPointerDown={warm}
+          onTouchStart={warm}
           data-testid="collection-row"
           className="flex items-stretch gap-4 overflow-hidden rounded-xl border border-border bg-card p-3 transition-shadow hover:shadow-lg"
         >
@@ -104,6 +113,8 @@ export default function CollectionCard({ collection, minimal = false }: Collecti
     <div className="group relative h-full">
       <Link
         href={href}
+        onPointerDown={warm}
+        onTouchStart={warm}
         data-testid="collection-card"
         className="library-cover-card flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:hover:shadow-none"
       >

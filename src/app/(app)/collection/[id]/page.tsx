@@ -47,6 +47,8 @@ import {
   type CollectionGroup,
   type LessonSummary,
 } from '@/lib/data-layer';
+import BookDownloadControl from '../components/BookDownloadControl';
+import { prefetchLesson } from '@/lib/reading-prefetch';
 import SortableLessonRow from '../components/SortableLessonRow';
 import CollectionFormModal, { type CollectionFormData } from '../components/CollectionFormModal';
 import { Button } from '@/components/ui/button';
@@ -417,6 +419,8 @@ export default function CollectionPage({ params }: { params: Promise<{ id: strin
           </div>
         )}
 
+        <BookDownloadControl key={collection.id} collection={collection} />
+
         <div
           className={
             nativeApp
@@ -427,6 +431,14 @@ export default function CollectionPage({ params }: { params: Promise<{ id: strin
           {continueLesson && (
             <Link
               href={`/read/${continueLesson.id}`}
+              onPointerDown={() => {
+                router.prefetch(`/read/${continueLesson.id}`);
+                void prefetchLesson(continueLesson.id);
+              }}
+              onTouchStart={() => {
+                router.prefetch(`/read/${continueLesson.id}`);
+                void prefetchLesson(continueLesson.id);
+              }}
               className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
               {t('collection.continueReading')}

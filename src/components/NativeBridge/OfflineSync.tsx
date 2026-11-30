@@ -33,10 +33,10 @@ export default function OfflineSync() {
     };
     const onOnline = () => {
       setOffline(false);
-      void flush();
+      void flush().catch(() => {});
     };
     const onOffline = () => setOffline(true);
-    void flush();
+    void flush().catch(() => {});
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
     return () => {

@@ -24,12 +24,20 @@
  */
 
 import { lectorMode } from './api-base';
-import { clearQueryCache, clearTenantQueries, dropOtherUsersRecords } from './query-cache';
+import {
+  clearQueryCache,
+  clearTenantQueries,
+  dropOtherUsersRecords,
+  hydratePersistedQueries,
+} from './query-cache';
+import { setOfflineUser } from './offline/identity';
 import { LANGUAGE_CHANGE_EVENT } from '@/constants/storage';
 
 const LEGACY_KEY = 'lector-target-language';
 
 let cloudTenant: string | null = null;
+let preparation: Promise<void> = Promise.resolve();
+let preparationVersion = 0;
 
 /**
  * Record the cloud session's user id as the active cache tenant. Called from
@@ -38,14 +46,33 @@ let cloudTenant: string | null = null;
  * synchronously — we may be mid-render) so components outside the session
  * gate re-read their snapshots under the new namespace.
  */
-export function setActiveTenant(userId: string): void {
-  if (cloudTenant === userId) return;
+export function setActiveTenant(userId: string): Promise<void> {
+  if (cloudTenant === userId) return preparation;
+  const version = ++preparationVersion;
   clearQueryCache();
-  dropOtherUsersRecords(userId);
+  const purged = dropOtherUsersRecords(userId);
   cloudTenant = userId;
+  setOfflineUser(userId);
+  preparation = Promise.allSettled([
+    purged.then(() => hydratePersistedQueries(userId)),
+    import('./offline/books').then((books) => {
+      if (version === preparationVersion) return books.purgeDownloadedBooks(userId);
+    }),
+    import('./offline/sync').then((sync) => {
+      if (version === preparationVersion) return sync.retainOfflineUser(userId);
+    }),
+  ]).then(() => undefined);
   if (typeof window !== 'undefined') {
     queueMicrotask(() => window.dispatchEvent(new Event(LANGUAGE_CHANGE_EVENT)));
   }
+  return preparation;
+}
+
+export function resetActiveTenant(): void {
+  preparationVersion++;
+  preparation = Promise.resolve();
+  cloudTenant = null;
+  clearQueryCache();
 }
 
 function tenantId(): string | null {

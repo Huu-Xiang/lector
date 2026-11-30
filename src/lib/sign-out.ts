@@ -3,6 +3,8 @@ import { resetBootstrapCache } from './bootstrap';
 import { setOfflineUser } from './offline/identity';
 import { clearOfflineData } from './offline/sync';
 import { wipePersistedQueries } from './query-cache';
+import { purgeDownloadedBooks } from './offline/books';
+import { resetActiveTenant } from './language-cache';
 
 async function purgeServiceWorkerRuntimeCaches(): Promise<void> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
@@ -15,11 +17,17 @@ async function purgeServiceWorkerRuntimeCaches(): Promise<void> {
 }
 
 export async function forgetLocalData(): Promise<void> {
-  wipePersistedQueries();
+  const queriesPurged = wipePersistedQueries();
+  resetActiveTenant();
   resetBootstrapCache();
   setOfflineUser(null);
   try {
-    await Promise.allSettled([clearOfflineData(), purgeServiceWorkerRuntimeCaches()]);
+    await Promise.allSettled([
+      queriesPurged,
+      purgeDownloadedBooks(),
+      clearOfflineData(),
+      purgeServiceWorkerRuntimeCaches(),
+    ]);
   } catch {
     // A failed wipe must not keep the user signed in; the login page wipes again.
   }

@@ -16,6 +16,7 @@ import {
 import { coversTabBar, hasOwnHeader, ME_TAB, nativeTabs, selectedNativeTab } from './tab-bar';
 import { useTabPreference } from './use-tab-preference';
 import { iosAppearance, useIPadTopTabs } from './ipad-layout';
+import { scheduleIdle } from '@/lib/offline/idle';
 import { useReviewReady } from '@/components/NavHeader/useReviewReady';
 
 /** Drives the shell's UITabBar from the web routes. Mounted only inside the app. */
@@ -35,6 +36,13 @@ export default function NativeTabBarSync() {
         icon,
       })),
     [extra, tNav],
+  );
+  useEffect(
+    () =>
+      scheduleIdle(() => {
+        for (const tab of tabs) router.prefetch(tab.id);
+      }),
+    [router, tabs],
   );
   const selected = selectedNativeTab(pathname, extra);
   const dueCount = useReviewReady();

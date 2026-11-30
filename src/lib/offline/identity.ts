@@ -1,11 +1,22 @@
+export const OFFLINE_IDENTITY_EVENT = 'readfox-offline-identity';
 const OFFLINE_USER_STORAGE_KEY = 'readfox-offline-user';
 
 let current: string | null = null;
+let version = 0;
+
+export function getOfflineIdentityVersion(): number {
+  return version;
+}
 const waiting = new Set<(userId: string) => void>();
 
 /** The signed-in account id (or 'local' in selfhost); tags every offline entry. */
 export function setOfflineUser(userId: string | null): void {
+  const changed = current !== userId;
+  if (changed) version++;
   current = userId;
+  if (changed && typeof window !== 'undefined' && window.dispatchEvent) {
+    queueMicrotask(() => window.dispatchEvent(new Event(OFFLINE_IDENTITY_EVENT)));
+  }
   if (typeof window !== 'undefined') {
     try {
       if (userId) {
