@@ -15,6 +15,10 @@ Practise it. Send it to Anki. A self-host stores data in one SQLite file.
 
 ![The Lector reader with colour-coded word states](https://lector.dev/images/reader.png)
 
+On phones, Library shows a continue-reading card and a three-column cover grid.
+Discover has daily reading and a free book catalog with search and category filters.
+The iOS tabs are Library, Discover, Statistics, and Me. You can add Practice or Journal.
+
 A local dictionary covers common words with no API key.
 
 Optional local models run through the bundled Ollama service.

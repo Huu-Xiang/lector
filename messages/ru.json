@@ -223,7 +223,8 @@
     "stats": "Статистика",
     "settings": "Настройки",
     "back": "Назад",
-    "reviewReady": "К повторению: {count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}"
+    "reviewReady": "К повторению: {count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}",
+    "discover": "Обзор"
   },
   "auth": {
     "welcome": {
@@ -1417,6 +1418,12 @@
       "searchAllLibrary": "Искать по всей библиотеке",
       "resultCount": "{count, plural, one {# совпадение} few {# совпадения} many {# совпадений} other {# совпадения}}",
       "truncated": "Показаны первые {count} совпадений"
+    },
+    "discover": {
+      "title": "Обзор",
+      "daily": "Чтение на каждый день",
+      "books": "Бесплатные книги",
+      "empty": "Найдите следующую книгу в разделе «Обзор»"
     }
   },
   "readingLevel": {

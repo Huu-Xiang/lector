@@ -9,7 +9,7 @@ test.use({
 test('Reduce Motion removes native press transforms and transitions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const action = page.getByTestId('free-books-btn');
+  const action = page.getByTestId('library-import');
   await action.hover();
   await page.mouse.down();
   try {
@@ -126,6 +126,7 @@ test('Continue Reading resumes the latest unfinished chapter and hides during se
     const resume = page.getByTestId('native-continue-reading').filter({ hasText: title });
     await expect(resume).toHaveAttribute('href', `/read/${lessons[1].id}`);
     await expect(resume).toBeVisible();
+    await page.getByTestId('library-search-toggle').click();
     await page.getByTestId('library-search-input').fill('no-matching-book');
     await expect(resume).toBeHidden();
     await page.getByTestId('library-search-input').fill('');

@@ -14,8 +14,12 @@ function snapshot() {
   return window.matchMedia('(width < 40rem)').matches;
 }
 
+export function useIsNarrowViewport() {
+  return useSyncExternalStore(subscribe, snapshot, () => false);
+}
+
 export function useIsNativePhone() {
   const native = useIsNativeApp();
-  const phone = useSyncExternalStore(subscribe, snapshot, () => false);
+  const phone = useIsNarrowViewport();
   return native && phone && !isIPadApp();
 }

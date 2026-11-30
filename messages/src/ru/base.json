@@ -43,7 +43,8 @@
     "stats": "Статистика",
     "settings": "Настройки",
     "back": "Назад",
-    "reviewReady": "К повторению: {count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}"
+    "reviewReady": "К повторению: {count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}",
+    "discover": "Обзор"
   },
   "auth": {
     "welcome": {

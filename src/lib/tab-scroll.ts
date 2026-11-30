@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
-const TAB_PATHS = new Set(['/', '/practice', '/journal', '/vocab', '/stats']);
+const TAB_PATHS = new Set(['/', '/discover', '/practice', '/journal', '/vocab', '/stats']);
 const offsets = new Map<string, number>();
 
 export function isTabPath(path: string): boolean {

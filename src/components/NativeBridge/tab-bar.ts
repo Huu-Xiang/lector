@@ -1,4 +1,5 @@
 const library = { href: '/', labelKey: 'library', icon: 'books.vertical.fill' } as const;
+const discover = { href: '/discover', labelKey: 'discover', icon: 'safari' } as const;
 const stats = { href: '/stats', labelKey: 'stats', icon: 'chart.bar.fill' } as const;
 export const ME_TAB = { href: '/me', labelKey: 'me', icon: 'person.crop.circle.fill' } as const;
 
@@ -18,7 +19,7 @@ export function parseOptionalTab(
 }
 
 export function nativeTabs(extra: OptionalTab) {
-  return [library, stats, ...(extra === 'none' ? [] : [OPTIONAL_TABS[extra]]), ME_TAB];
+  return [library, discover, stats, ...(extra === 'none' ? [] : [OPTIONAL_TABS[extra]]), ME_TAB];
 }
 
 export function selectedNativeTab(pathname: string, extra: OptionalTab): string | null {

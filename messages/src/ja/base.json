@@ -47,7 +47,8 @@
     "stats": "統計",
     "settings": "設定",
     "back": "戻る",
-    "reviewReady": "復習できる単語 {count} 語"
+    "reviewReady": "復習できる単語 {count} 語",
+    "discover": "見つける"
   },
   "auth": {
     "welcome": {

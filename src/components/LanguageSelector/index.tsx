@@ -36,10 +36,12 @@ export default function LanguageSelector({
   compact = false,
   collapsed = false,
   align,
+  codeOnly = false,
 }: {
   compact?: boolean;
   collapsed?: boolean;
   align?: 'start' | 'end';
+  codeOnly?: boolean;
 }) {
   const t = useTranslations('chrome.language');
   const locale = useLocale();
@@ -231,18 +233,20 @@ export default function LanguageSelector({
         title={variant === 'collapsed' ? activeLang.native : undefined}
         className={`${triggerClass} ${isNativeApp() ? 'min-h-11 min-w-11' : ''}`}
       >
-        <span
-          className={variant === 'full' ? 'language-emoji text-lg' : 'language-emoji'}
-          aria-hidden
-        >
-          {activeLang.flag}
-        </span>
+        {!codeOnly && (
+          <span
+            className={variant === 'full' ? 'language-emoji text-lg' : 'language-emoji'}
+            aria-hidden
+          >
+            {activeLang.flag}
+          </span>
+        )}
         {variant === 'compact' && <span>{activeLang.code.toUpperCase()}</span>}
         {variant === 'collapsed' && (
           <span className="native-language-code hidden">{activeLang.code.toUpperCase()}</span>
         )}
         {variant === 'full' && <span className="flex-1 text-left">{activeLang.native}</span>}
-        {variant !== 'collapsed' && knownBadge}
+        {variant !== 'collapsed' && !codeOnly && knownBadge}
         {variant !== 'collapsed' && <ChevronDown className="size-4" />}
       </DropdownMenuTrigger>
       <DropdownMenuContent

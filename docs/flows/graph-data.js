@@ -414,7 +414,7 @@
   N("flow:save-settings", "flow", "Save settings", {
     domain: "settings",
     md: "settings.md#save-settings",
-    summary: "Settings writes account keys through the API. The iPhone tab bar defaults to Library, Statistics, and Me. The device stores the optional Practice or Journal tab.",
+    summary: "Settings writes account keys through the API. The iPhone tab bar defaults to Library, Discover, Statistics, and Me. The device stores the optional Practice or Journal tab.",
     steps: ["file:settings-page", "fn:setSetting", "route:settings-put", "table:settings"],
   });
   N("flow:configure-llm", "flow", "Configure LLM", {
@@ -519,8 +519,9 @@
   N("file:home-page", "file", "Home page", {
     path: "src/app/(index)/page.tsx",
     domain: "library",
-    summary: "On iPhone, a large title, one action strip, and search lead the library. The iPad library features a book and links to its current chapter. Saved books and recommendations reflow with the window.",
+    summary: "On phones, a compact language/search/import bar leads one continue-reading card and a three-column cover grid. Discover holds daily articles and the free-book catalog. The iPad library features a book and links to its current chapter. Saved books and recommendations reflow with the window.",
   });
+  N("file:discover-page", "file", "Discover page", { path: "src/app/(app)/discover/page.tsx", domain: "library", summary: "Daily reading and the inline free-book catalog share the existing import, search, and category filters." });
   N("file:collection-page", "file", "Collection page", { path: "src/app/collection/[id]/page.tsx", domain: "library", summary: "On iPhone, author and lesson counts sit below the title in smaller text. Each lesson row opens the reader or a menu of lesson actions. Rows show opening words for repeated library labels." });
   N("file:read-page", "file", "Read page", { path: "src/app/read/[bookId]/page.tsx", domain: "translation" });
   N("file:markdown-reader", "file", "MarkdownReader", { path: "src/components/MarkdownReader/index.tsx", domain: "library" });
@@ -569,7 +570,7 @@
   N("file:youtube-import", "file", "YouTubeImportModal", { path: "src/components/YouTubeImportModal/index.tsx", domain: "library" });
   N("file:paste-import", "file", "PasteImportModal", { path: "src/components/PasteImportModal/index.tsx", domain: "library" });
   N("file:definition-links", "file", "definition-links.ts", { path: "src/lib/definition-links.ts", domain: "translation" });
-  N("file:layout", "file", "Root layout", { path: "src/app/layout.tsx", domain: "auth", summary: "Mounts the app chrome and root-scoped hosted CJK font variables. iPad defaults to Library, Statistics, Practice, and Me, with native Liquid Glass tabs in regular iPadOS 26 windows." });
+  N("file:layout", "file", "Root layout", { path: "src/app/layout.tsx", domain: "auth", summary: "Mounts the app chrome and root-scoped hosted CJK font variables. iPad defaults to Library, Discover, Statistics, Practice, and Me, with native Liquid Glass tabs in regular iPadOS 26 windows." });
   N("file:auth-guard", "file", "AuthGuard", { path: "src/components/AuthGuard/index.tsx", domain: "auth" });
   N("file:billing-guard", "file", "BillingGuard", { path: "src/components/BillingGuard/index.tsx", domain: "billing" });
   N("file:beta-login-page", "file", "Readfox beta login continuation", { path: "src/app/(auth)/beta-login/BetaLogin.tsx", domain: "auth" });
@@ -1056,6 +1057,7 @@
   edge("flow:import", "route:import-audio", "http");
   edge("route:import-audio", "file:transcribe-worker", "then");
   edge("file:transcribe-worker", "table:transcript_segments", "writes");
+  edge("file:home-page", "file:discover-page", "opens");
   edge("file:home-page", "file:web-import", "opens");
   edge("file:home-page", "file:youtube-import", "opens");
   edge("file:home-page", "file:paste-import", "opens");

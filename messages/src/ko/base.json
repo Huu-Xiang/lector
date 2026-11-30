@@ -47,7 +47,8 @@
     "stats": "통계",
     "settings": "설정",
     "back": "뒤로",
-    "reviewReady": "복습할 단어 {count}개"
+    "reviewReady": "복습할 단어 {count}개",
+    "discover": "둘러보기"
   },
   "auth": {
     "welcome": {

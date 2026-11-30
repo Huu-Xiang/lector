@@ -2245,3 +2245,104 @@ html[data-native-app] .native-vocab-swipe-content {
 .reader-table td {
   background: var(--card);
 }
+
+.discover-page {
+  --background: #f3eee3;
+  --card: #fffdf7;
+  --primary: #287866;
+  --primary-text: #226553;
+  --primary-soft: #28786612;
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  background: var(--background);
+  min-height: 100%;
+}
+
+html.dark .discover-page {
+  --background: #1c211f;
+  --card: #252d29;
+  --primary: #87c8af;
+  --primary-text: #a0d7c2;
+  --primary-soft: #87c8af18;
+}
+
+@media (width < 40rem) {
+  body:has(.library-home) :is(.native-topbar, .web-topbar) {
+    display: none;
+  }
+
+  .library-home {
+    --primary: #287866;
+    --card: #fffdf7;
+    background: #f3eee3;
+    padding-top: calc(0.75rem + env(safe-area-inset-top));
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  html[data-native-app] .library-home {
+    padding-block-start: calc(0.75rem + env(safe-area-inset-top));
+  }
+
+  html.dark .library-home {
+    --primary: #87c8af;
+    --card: #252d29;
+    background: #1c211f;
+  }
+
+  .library-home .page-header > :first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .library-home .page-header [data-testid='daily-goal-badge'] {
+    display: none;
+  }
+
+  .library-home .native-library-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .library-home .mobile-library-language {
+    display: block;
+  }
+
+  .library-home .mobile-library-search {
+    display: inline-flex;
+  }
+
+  html .library-home :is(.mobile-library-search, [data-testid='library-import']) {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .library-home [data-testid='library-import'] > span {
+    display: none;
+  }
+
+  html
+    .library-home
+    .native-library-actions
+    > :is([data-testid='new-group-btn'], [data-testid='free-books-btn'], .ml-auto) {
+    display: none;
+  }
+
+  html[data-ipad-app] .library-home [data-testid='native-continue-reading'] {
+    display: flex;
+  }
+
+  .library-home .library-cover-meta {
+    display: none;
+  }
+}

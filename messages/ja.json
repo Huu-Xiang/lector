@@ -227,7 +227,8 @@
     "stats": "統計",
     "settings": "設定",
     "back": "戻る",
-    "reviewReady": "復習できる単語 {count} 語"
+    "reviewReady": "復習できる単語 {count} 語",
+    "discover": "見つける"
   },
   "auth": {
     "welcome": {
@@ -1417,6 +1418,12 @@
       "searchAllLibrary": "すべてのライブラリを検索",
       "resultCount": "{count} 件の一致",
       "truncated": "最初の {count} 件を表示中"
+    },
+    "discover": {
+      "title": "見つける",
+      "daily": "毎日の読み物",
+      "books": "無料の本",
+      "empty": "見つけるで次の本を探す"
     }
   },
   "readingLevel": {

@@ -7,6 +7,7 @@ import {
   ChartBar,
   ChevronLeft,
   Clipboard,
+  Compass,
   MessageCircle,
   Pencil,
   Settings,
@@ -33,6 +34,7 @@ import { useNativeDrillAction } from '@/lib/native-drill';
 
 const tabletIcons = {
   '/': BookOpen,
+  '/discover': Compass,
   '/stats': ChartBar,
   '/journal': Pencil,
   '/practice': Clipboard,

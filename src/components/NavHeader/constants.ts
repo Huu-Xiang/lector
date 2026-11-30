@@ -1,7 +1,17 @@
-import { Clipboard, Pencil, List, Library, ChartBar, Settings, UserRound } from 'lucide-react';
+import {
+  Clipboard,
+  Compass,
+  Pencil,
+  List,
+  Library,
+  ChartBar,
+  Settings,
+  UserRound,
+} from 'lucide-react';
 
 export const navLinks = [
   { href: '/', labelKey: 'library' },
+  { href: '/discover', labelKey: 'discover' },
   { href: '/practice', labelKey: 'practice' },
   { href: '/journal', labelKey: 'journal' },
   { href: '/vocab', labelKey: 'vocab' },
@@ -11,6 +21,7 @@ export const navLinks = [
 
 export const iconMap: Record<string, React.FC<{ size?: number | string }>> = {
   '/': Library,
+  '/discover': Compass,
   '/practice': Clipboard,
   '/journal': Pencil,
   '/vocab': List,

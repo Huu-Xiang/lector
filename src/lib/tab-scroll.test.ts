@@ -26,5 +26,8 @@ describe('tab scroll memory', () => {
     expect(isTabPath('/read/abc')).toBe(false);
     expect(savedTabScroll('/read/abc')).toBe(0);
     expect(isTabPath('/stats')).toBe(true);
+    expect(isTabPath('/discover')).toBe(true);
+    recordTabScroll('/discover', 240);
+    expect(savedTabScroll('/discover')).toBe(240);
   });
 });
