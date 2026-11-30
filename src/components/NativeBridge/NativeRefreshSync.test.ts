@@ -6,7 +6,7 @@ vi.mock('@/lib/auth-client', () => ({
 }));
 
 describe('native pull to refresh routes', () => {
-  it.each(['/', '/stats', '/vocab', '/journal', '/me', '/collection/book'])(
+  it.each(['/', '/discover', '/stats', '/vocab', '/journal', '/me', '/collection/book'])(
     'enables %s',
     (path) => {
       expect(nativeRefreshAllowed(path)).toBe(true);

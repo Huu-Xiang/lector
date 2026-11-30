@@ -189,6 +189,12 @@
       "searchAllLibrary": "在全部书库中搜索",
       "resultCount": "{count} 条匹配",
       "truncated": "仅显示前 {count} 条匹配"
+    },
+    "discover": {
+      "title": "发现",
+      "daily": "每日推送",
+      "books": "免费书库",
+      "empty": "去发现，找一本想读的书"
     }
   }
 }

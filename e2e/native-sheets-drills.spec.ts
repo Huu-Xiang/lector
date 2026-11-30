@@ -50,7 +50,7 @@ test('Import preserves destinations and opens the audio chooser from a bottom sh
   }
 });
 
-test('Free books inherits the sheet and Reader Display keeps native menu roles and keyboard movement', async ({
+test('Discover shows free books inline and Reader Display keeps native menu roles and keyboard movement', async ({
   page,
 }) => {
   const previousAutoPronounce = await (
@@ -73,28 +73,17 @@ test('Free books inherits the sheet and Reader Display keeps native menu roles a
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => localStorage.setItem('lector-target-language', 'en'));
     await page.reload();
-    await page.getByTestId('free-books-btn').click();
-    const booksSheet = page.getByRole('dialog');
-    await expectSheet(booksSheet);
-    const tabs = booksSheet.getByTestId('free-books-tabs');
+    await page.goto('/discover');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const tabs = page.getByTestId('free-books-tabs');
     await expect(tabs).toBeVisible();
-    await expect(tabs.getByRole('button')).toHaveCount(4);
-    const tabsBox = (await tabs.boundingBox())!;
-    const sheetBox = (await booksSheet.boundingBox())!;
-    expect(tabsBox.height).toBeGreaterThanOrEqual(44);
-    expect(tabsBox.y).toBeGreaterThanOrEqual(sheetBox.y);
-    expect(tabsBox.y + tabsBox.height).toBeLessThanOrEqual(sheetBox.y + sheetBox.height);
+    await expect(tabs.getByRole('button')).toHaveCount(3);
     for (const tab of await tabs.getByRole('button').all()) {
       await expect(tab).toBeVisible();
-      const box = (await tab.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(44);
-      expect(box.y).toBeGreaterThanOrEqual(tabsBox.y);
-      expect(box.y + box.height).toBeLessThanOrEqual(tabsBox.y + tabsBox.height);
-      expect(box.x).toBeGreaterThanOrEqual(sheetBox.x);
-      expect(box.x + box.width).toBeLessThanOrEqual(sheetBox.x + sheetBox.width);
+      expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       await expect(tab).toBeInViewport({ ratio: 1 });
     }
-    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('free-books-search')).toBeVisible();
     await page.request.put(apiUrl('/api/settings/targetLanguage'), { data: { value: 'af' } });
     await page.evaluate(() => localStorage.setItem('lector-target-language', 'af'));
     const collection = await page.request.post(apiUrl('/api/collections'), {
@@ -217,8 +206,7 @@ for (const device of [
       await page.getByTestId('library-import').click();
       await expect(page.getByTestId('native-import-sheet')).toHaveCount(0);
       await expect(page.getByRole('button', { name: 'Import Audio', exact: true })).toBeVisible();
-      await page.keyboard.press('Escape');
-      await page.getByTestId('free-books-btn').click();
+      await page.getByRole('button', { name: 'Paste Text', exact: true }).click();
       const dialog = page.getByRole('dialog');
       await expect(dialog).toBeVisible();
       await expect(dialog.locator('[data-slot="dialog-grabber"]')).toBeHidden();

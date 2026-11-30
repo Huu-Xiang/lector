@@ -31,18 +31,27 @@ describe('coversTabBar', () => {
 });
 
 describe('nativeTabs', () => {
-  it('defaults to three tabs with Me last on iPhone', () => {
+  it('defaults to four tabs with Me last on iPhone', () => {
     expect(nativeTabs(parseOptionalTab(null)).map((tab) => tab.href)).toEqual([
       '/',
+      '/discover',
       '/stats',
       '/me',
     ]);
+    expect(nativeTabs('none')[1]).toEqual({
+      href: '/discover',
+      labelKey: 'discover',
+      icon: 'safari',
+    });
+    expect(selectedNativeTab('/discover', 'none')).toBe('/discover');
+    expect(nativeTabs('practice')).toHaveLength(5);
     expect(parseOptionalTab('unexpected')).toBe('none');
   });
 
   it('defaults to Practice on iPad and respects an explicit choice', () => {
     expect(nativeTabs(parseOptionalTab(null, 'practice')).map((tab) => tab.href)).toEqual([
       '/',
+      '/discover',
       '/stats',
       '/practice',
       '/me',
@@ -54,6 +63,7 @@ describe('nativeTabs', () => {
   it('adds one shortcut without losing access to the other pages under Me', () => {
     expect(nativeTabs('journal').map((tab) => tab.href)).toEqual([
       '/',
+      '/discover',
       '/stats',
       '/journal',
       '/me',
@@ -76,6 +86,7 @@ describe('hasOwnHeader', () => {
   it('is true for the reader only', () => {
     expect(hasOwnHeader('/read/abc')).toBe(true);
     expect(hasOwnHeader('/')).toBe(false);
+    expect(hasOwnHeader('/discover')).toBe(false);
     expect(hasOwnHeader('/practice')).toBe(false);
   });
 });

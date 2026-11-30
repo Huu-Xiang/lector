@@ -189,6 +189,12 @@
       "searchAllLibrary": "Search all library",
       "resultCount": "{count, plural, one {# match} other {# matches}}",
       "truncated": "Showing first {count} matches"
+    },
+    "discover": {
+      "title": "Discover",
+      "daily": "Daily reading",
+      "books": "Free books",
+      "empty": "Find your next book in Discover"
     }
   }
 }

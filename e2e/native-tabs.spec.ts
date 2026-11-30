@@ -54,7 +54,11 @@ test('Me opens the hidden pages and Settings can restore an extra native tab', a
   await expect(
     page.getByRole('main').getByRole('heading', { name: 'Me', exact: true }),
   ).toBeVisible();
-  await expect.poll(tabIds).toEqual(['/', '/stats', '/me']);
+  await expect.poll(tabIds).toEqual(['/', '/discover', '/stats', '/me']);
+  await selectTab('/discover');
+  await expect(page).toHaveURL('/discover');
+  await expect(page.getByRole('heading', { name: 'Discover', exact: true })).toBeVisible();
+  await selectTab('/me');
   await page.getByRole('main').getByRole('link', { name: 'Vocab', exact: true }).click();
   await expect(page).toHaveURL('/vocab');
   await page.getByTestId('native-back').click();
@@ -74,7 +78,7 @@ test('Me opens the hidden pages and Settings can restore an extra native tab', a
   await expect(extra).toBeHidden();
   await page.getByText('Appearance and navigation', { exact: true }).click();
   await extra.selectOption('journal');
-  await expect.poll(tabIds).toEqual(['/', '/stats', '/journal', '/me']);
+  await expect.poll(tabIds).toEqual(['/', '/discover', '/stats', '/journal', '/me']);
   await page.reload();
   await page.getByText('Appearance and navigation', { exact: true }).click();
   await expect(extra).toHaveValue('journal');
@@ -86,14 +90,14 @@ test('Me opens the hidden pages and Settings can restore an extra native tab', a
   await page.getByRole('main').getByRole('link', { name: 'Settings' }).click();
   await page.getByText('Appearance and navigation', { exact: true }).click();
   await extra.selectOption('practice');
-  await expect.poll(tabIds).toEqual(['/', '/stats', '/practice', '/me']);
+  await expect.poll(tabIds).toEqual(['/', '/discover', '/stats', '/practice', '/me']);
   await selectTab('/practice');
   await expect(page).toHaveURL('/practice');
   await selectTab('/me');
   await page.getByRole('main').getByRole('link', { name: 'Settings' }).click();
   await page.getByText('Appearance and navigation', { exact: true }).click();
   await extra.selectOption('none');
-  await expect.poll(tabIds).toEqual(['/', '/stats', '/me']);
+  await expect.poll(tabIds).toEqual(['/', '/discover', '/stats', '/me']);
 });
 
 test('iPhone settings show compact groups and expand a directly linked setting', async ({
@@ -135,7 +139,7 @@ test('iPhone settings show compact groups and expand a directly linked setting',
 test('iPad moves the same app tabs between the toolbar and the narrow layout', async ({ page }) => {
   await page.setViewportSize({ width: 1180, height: 820 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const defaults = ['/', '/stats', '/practice', '/me'];
+  const defaults = ['/', '/discover', '/stats', '/practice', '/me'];
   const bottomTabs = () =>
     page.evaluate(() => (window as unknown as { configuredTabs: string[] }).configuredTabs);
 
@@ -175,7 +179,13 @@ test('iPad moves the same app tabs between the toolbar and the narrow layout', a
     '700',
   );
   await expect(tabs).toHaveCSS('backdrop-filter', 'none');
-  await expect(tabs.getByRole('link')).toHaveText(['Library', 'Statistics', 'Practice', 'Me']);
+  await expect(tabs.getByRole('link')).toHaveText([
+    'Library',
+    'Discover',
+    'Statistics',
+    'Practice',
+    'Me',
+  ]);
   await expect(tabs.getByRole('link', { name: 'Me' })).toHaveAttribute('aria-current', 'location');
   await tabs.getByRole('link', { name: 'Library' }).click();
   await expect(page).toHaveURL('/');
@@ -208,13 +218,19 @@ test('iPad moves the same app tabs between the toolbar and the narrow layout', a
   const extra = page.getByLabel('Extra tab');
   await expect(extra).toHaveValue('practice');
   await extra.selectOption('journal');
-  await expect(tabs.getByRole('link')).toHaveText(['Library', 'Statistics', 'Journal', 'Me']);
-  await expect.poll(bottomTabs).toEqual(['/', '/stats', '/journal', '/me']);
+  await expect(tabs.getByRole('link')).toHaveText([
+    'Library',
+    'Discover',
+    'Statistics',
+    'Journal',
+    'Me',
+  ]);
+  await expect.poll(bottomTabs).toEqual(['/', '/discover', '/stats', '/journal', '/me']);
   await extra.selectOption('none');
   await page.reload();
   await page.getByText('Appearance and navigation', { exact: true }).click();
   await expect(extra).toHaveValue('none');
-  await expect(tabs.getByRole('link')).toHaveText(['Library', 'Statistics', 'Me']);
+  await expect(tabs.getByRole('link')).toHaveText(['Library', 'Discover', 'Statistics', 'Me']);
   await page.getByTestId('native-back').click();
   await expect(page).toHaveURL('/me');
 });

@@ -8,7 +8,9 @@ Native phone collection details use a cover hero and numbered chapter rows; Add 
 
 The free-book picker keeps its title and tabs at their full height while the list scrolls. Unread collection heroes omit the progress pill until rounded progress is above zero.
 
-On iOS, saved books and groups come before recommendations. Recommendations still open first in an empty library.
+On phones, Library has a compact language/search/import toolbar, one continue-reading card, and a three-column cover grid across groups. An empty Library links to `/discover`. Desktop Library keeps group management, recommendations, and the free-book dialog.
+
+`/discover` shows daily articles and the free-book catalog inline through `FreeBooksContent`. Readers can filter by category and level, search, and add a book in one tap. Native pull to refresh reloads both sections.
 
 This domain holds collections, groups, lessons, and import. Word colour in the reader comes from the Vocabulary domain. A tap of a word is the Translation domain.
 
@@ -18,7 +20,7 @@ The library header holds Import, Free books, and New group. The collapsible reco
 
 **App domain:** Library
 
-Tab pages (library, practice, journal, vocab, stats) and the 5 most recently read lessons draw the last content they had at once, then refresh in the background.
+Tab pages (library, discover, practice, journal, vocab, stats) and the 5 most recently read lessons draw the last content they had at once, then refresh in the background.
 
 | Role | Path | Function |
 | --- | --- | --- |
@@ -98,7 +100,7 @@ sequenceDiagram
 
 ### Branches
 
-- The iPad library features a book with reading progress first and places recommendations alongside books when there is room. Regular windows on iPadOS 18 and later use top tabs. On iPadOS 26 and later, the shell draws the tabs in UIKit Liquid Glass when the layout has enough room. Narrow iPad windows, iPadOS 17 and earlier, and iPhone use bottom tabs. iPad defaults to Library, Statistics, Practice, and Me in either position. Settings can replace Practice with Journal or remove the extra tab. The reader provides its own Back button.
+- The iPad library features a book with reading progress first and places recommendations alongside books when there is room. Regular windows on iPadOS 18 and later use top tabs. On iPadOS 26 and later, the shell draws the tabs in UIKit Liquid Glass when the layout has enough room. Narrow iPad windows, iPadOS 17 and earlier, and iPhone use bottom tabs. iPad defaults to Library, Discover, Statistics, Practice, and Me in either position. Settings can replace Practice with Journal or remove the extra tab. The reader provides its own Back button.
 
 - A collection that holds one lesson links from the library to `/read/:id` (`onlyLessonId` in the collection list). The card's details link opens its page, and Back in the reader returns to the library.
 - A free-book section with a generated title that reuses a book label shows its opening words in the collection and its section number in the reader. Original source headings stay visible.

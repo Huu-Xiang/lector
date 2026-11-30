@@ -2,14 +2,14 @@
 
 import { ArrowDownUp, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { buttonVariants, Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { useIsNativeApp } from '@/lib/native-app';
-import { haptic } from '@/lib/native-app';
+import { haptic, onNativeRefresh } from '@/lib/native-app';
 import { useIsNativePhone } from '@/lib/use-native-phone';
 import {
   DropdownMenu,
@@ -20,10 +20,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import {
+  QUERY_SCOPES,
   addLibraryBook,
   addReadingFeedArticle,
   getReadingFeed,
-  getSetting,
+  getSettingCached,
   type LibraryBook,
   type ReadingFeedArticle,
 } from '@/lib/data-layer';
@@ -40,11 +41,12 @@ import { trackProductEvent } from '@/lib/product-analytics';
 import {
   CEFR_LEVELS,
   examLabels,
-  getReadingLevel,
+  levelFor,
   setReadingLevel,
   type CefrLevel,
 } from '@/lib/reading-level';
 import { useActiveLanguage } from '@/utils/hooks';
+import { useQueryRefresh } from '@/lib/use-query-refresh';
 import { readingMinutes } from '@/lib/reading-time';
 import {
   LIBRARY_CATEGORIES,
@@ -79,6 +81,45 @@ export default function FreeBooksModal({
   onAdded: () => void;
 }) {
   const t = useTranslations('library.freeBooks');
+  const inApp = useIsNativeApp();
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        className={`flex max-w-2xl flex-col overflow-hidden ${inApp ? 'max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-1.5rem)]' : 'max-h-[85vh]'}`}
+      >
+        <div
+          className={`flex shrink-0 items-center justify-between border-b border-border ${inApp ? 'px-3' : 'px-6 py-4'}`}
+        >
+          <DialogTitle className={inApp ? 'text-base' : undefined}>{t('title')}</DialogTitle>
+          <DialogClose
+            className={buttonVariants({
+              variant: 'ghost',
+              size: 'icon',
+              className: inApp && 'size-11',
+            })}
+            aria-label={t('close')}
+          >
+            <X className="h-5 w-5" />
+          </DialogClose>
+        </div>
+        <FreeBooksContent isOpen={isOpen} onAdded={onAdded} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export function FreeBooksContent({
+  isOpen = true,
+  onAdded,
+  presentation = 'modal',
+  onReady,
+}: {
+  isOpen?: boolean;
+  onAdded?: () => void;
+  presentation?: 'modal' | 'books' | 'feed';
+  onReady?: () => void;
+}) {
+  const t = useTranslations('library.freeBooks');
   const tl = useTranslations('readingLevel');
   const format = useFormatter();
   const locale = useLocale();
@@ -90,20 +131,35 @@ export default function FreeBooksModal({
   const [yourLevel, setYourLevel] = useState<CefrLevel | null>(null);
   const [filter, setFilter] = useState<CefrLevel | 'all'>('all');
   const [readingInterests, setReadingInterests] = useState<string[]>([]);
-  const [tab, setTab] = useState<TabId>('books');
+  const [tab, setTab] = useState<TabId | null>(presentation === 'feed' ? null : 'books');
   const [query, setQuery] = useState('');
-  const inApp = useIsNativeApp();
+  const nativeApp = useIsNativeApp();
+  const compact = nativeApp || presentation !== 'modal';
+  const [refresh, setRefresh] = useState(0);
+  const [profileRefresh, setProfileRefresh] = useState(0);
+  const initializedProfile = useRef('');
+  useQueryRefresh([QUERY_SCOPES.feed, QUERY_SCOPES.collections], () =>
+    setRefresh((value) => value + 1),
+  );
+  useQueryRefresh([QUERY_SCOPES.settings], () => setProfileRefresh((value) => value + 1));
+  useEffect(() => {
+    if (!nativeApp || !isOpen) return;
+    return onNativeRefresh(() => {
+      setRefresh((value) => value + 1);
+      setProfileRefresh((value) => value + 1);
+    });
+  }, [nativeApp, isOpen]);
   const nativePhone = useIsNativePhone();
   const [sort, setSort] = useState<BookSort>('default');
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(presentation === 'books');
 
   useEffect(() => {
     try {
-      setFiltersOpen(localStorage.getItem(FILTERS_OPEN_KEY) === '1');
+      setFiltersOpen(presentation === 'books' || localStorage.getItem(FILTERS_OPEN_KEY) === '1');
     } catch {
       // storage unavailable: keep the filters folded
     }
-  }, []);
+  }, [presentation]);
 
   function toggleFilters() {
     setFiltersOpen((open) => {
@@ -135,50 +191,70 @@ export default function FreeBooksModal({
   const otherFeedInterests = availableFeedInterests.filter(
     (id) => !chosenFeedInterests.includes(id),
   );
-  const tabOrder: TabId[] = [...chosenFeedInterests, 'books', ...otherFeedInterests];
+  const tabOrder: TabId[] =
+    presentation === 'books'
+      ? []
+      : presentation === 'feed'
+        ? [...chosenFeedInterests, ...otherFeedInterests]
+        : [...chosenFeedInterests, 'books', ...otherFeedInterests];
 
   useEffect(() => {
     if (!isOpen) return;
+    let cancelled = false;
+    Promise.all([
+      getSettingCached<string>('nativeLanguage').catch(() => undefined),
+      getSettingCached<Record<string, string>>('readingLevels').catch(() => undefined),
+      getSettingCached<string[]>('readingInterests').catch(() => undefined),
+    ]).then(([ownLanguage, levels, savedInterests]) => {
+      if (cancelled) return;
+      setNative(
+        displayLanguage(ownLanguage || nativeLanguageFromLocale(navigator.language), locale),
+      );
+      const level = levelFor(levels, activeLang.code);
+      const interests = Array.isArray(savedInterests) ? savedInterests : [];
+      setYourLevel(level);
+      setReadingInterests(interests);
+      const profileKey = `${activeLang.code}:${locale}:${presentation}`;
+      if (initializedProfile.current !== profileKey) {
+        initializedProfile.current = profileKey;
+        setFilter(level ?? 'all');
+        const firstAvailable = interests.find((id) =>
+          (FEED_INTERESTS as readonly string[]).includes(id),
+        );
+        if (presentation === 'books' || !FEED_LANGUAGES.has(activeLang.code)) {
+          setTab(presentation === 'feed' ? 'news' : 'books');
+        } else {
+          setTab(
+            (firstAvailable as FeedInterest | undefined) ??
+              (presentation === 'feed' ? 'news' : 'books'),
+          );
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, activeLang.code, locale, presentation, profileRefresh]);
+
+  useEffect(() => {
+    if (!isOpen || presentation === 'feed') return;
     let cancelled = false;
     setBooks(cachedCatalog(activeLang.code));
     setFailed(false);
     loadCatalog(activeLang.code)
       .then((list) => !cancelled && setBooks(list))
       .catch(() => !cancelled && setFailed(true));
-    getSetting<string>('nativeLanguage')
-      .catch(() => undefined)
-      .then((code) => {
-        if (!cancelled) {
-          setNative(displayLanguage(code || nativeLanguageFromLocale(navigator.language), locale));
-        }
-      });
-    getReadingLevel(activeLang.code).then((level) => {
-      if (cancelled) return;
-      setYourLevel(level);
-      setFilter(level ?? 'all');
-    });
-    getSetting<string[]>('readingInterests')
-      .catch(() => undefined)
-      .then((list) => {
-        if (cancelled) return;
-        const interests = Array.isArray(list) ? list : [];
-        setReadingInterests(interests);
-        const firstAvailable = interests.find((id) =>
-          (FEED_INTERESTS as readonly string[]).includes(id),
-        );
-        setTab(
-          FEED_LANGUAGES.has(activeLang.code) && firstAvailable
-            ? (firstAvailable as TabId)
-            : 'books',
-        );
-      });
     return () => {
       cancelled = true;
     };
-  }, [isOpen, activeLang.code, locale]);
+  }, [isOpen, activeLang.code, presentation, refresh]);
 
   useEffect(() => {
-    if (!isOpen || tab === 'books') return;
+    if (!isOpen || !tab || tab === 'books') return;
+    if (!FEED_LANGUAGES.has(activeLang.code)) {
+      setFeed([]);
+      return;
+    }
     let cancelled = false;
     setFeed(null);
     setFeedFailed(false);
@@ -188,7 +264,12 @@ export default function FreeBooksModal({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, tab, activeLang.code]);
+  }, [isOpen, tab, activeLang.code, refresh]);
+
+  useEffect(() => {
+    const ready = presentation === 'books' ? books !== null || failed : feed !== null || feedFailed;
+    if (ready) onReady?.();
+  }, [presentation, books, failed, feed, feedFailed, onReady]);
 
   async function add(book: LibraryBook) {
     setAdding(book.slug);
@@ -204,7 +285,7 @@ export default function FreeBooksModal({
         (list) => list?.map((b) => (b.slug === book.slug ? { ...b, added: true } : b)) ?? null,
       );
       toast.success(t('added', { title: titleFor(book) }));
-      onAdded();
+      onAdded?.();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t('errAdd'));
     } finally {
@@ -218,7 +299,7 @@ export default function FreeBooksModal({
       await addReadingFeedArticle(article.id);
       trackProductEvent({ event: 'content_selected', language: activeLang.code, feature: 'feed' });
       toast.success(t('feedAdded', { title: article.title }));
-      onAdded();
+      onAdded?.();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : t('feedErrAdd'));
     } finally {
@@ -269,457 +350,428 @@ export default function FreeBooksModal({
     ).join(' · ');
 
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        className={`flex max-w-2xl flex-col overflow-hidden ${inApp ? 'max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-1.5rem)]' : 'max-h-[85vh]'}`}
-      >
+    <>
+      {tabOrder.length > 1 && (
         <div
-          className={`flex items-center justify-between border-b border-border ${nativePhone ? 'shrink-0' : ''} ${inApp ? 'px-3' : 'px-6 py-4'}`}
+          className={`flex gap-1 border-b border-border ${nativePhone ? 'shrink-0' : ''} ${presentation !== 'modal' ? 'mb-3' : compact ? 'px-3' : 'px-6 pt-3'}`}
+          data-testid="free-books-tabs"
         >
-          <DialogTitle className={inApp ? 'text-base' : undefined}>{t('title')}</DialogTitle>
-          <DialogClose
-            className={buttonVariants({
-              variant: 'ghost',
-              size: 'icon',
-              className: inApp && 'size-11',
-            })}
-            aria-label={t('close')}
-          >
-            <span
-              className={
-                nativePhone
-                  ? 'grid size-8 place-items-center rounded-full bg-[var(--ios-fill)]'
-                  : 'contents'
-              }
+          {tabOrder.map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={tab === id}
+              onClick={() => {
+                if (nativePhone && tab !== id) void haptic();
+                setTab(id);
+              }}
+              data-testid={`free-books-tab-${id}`}
+              className={`rounded-t-lg px-3 py-2 text-sm font-medium transition-colors ${compact ? 'min-h-11' : ''} ${
+                tab === id
+                  ? 'border-b-2 border-primary text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
             >
-              <X className="h-5 w-5" />
-            </span>
-          </DialogClose>
+              {t(`tab.${id}`)}
+            </button>
+          ))}
         </div>
-        {tabOrder.length > 1 && (
-          <div
-            className={`flex gap-1 border-b border-border ${nativePhone ? 'shrink-0' : ''} ${inApp ? 'px-3' : 'px-6 pt-3'}`}
-            data-testid="free-books-tabs"
-          >
-            {tabOrder.map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={tab === id}
-                onClick={() => {
-                  if (nativePhone && tab !== id) void haptic();
-                  setTab(id);
-                }}
-                data-testid={`free-books-tab-${id}`}
-                className={`rounded-t-lg px-3 py-2 text-sm font-medium transition-colors ${inApp ? 'min-h-11' : ''} ${
-                  tab === id
-                    ? 'border-b-2 border-primary text-foreground'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {t(`tab.${id}`)}
-              </button>
-            ))}
-          </div>
-        )}
-        {tab === 'books' ? (
-          <div
-            className={`min-h-0 overflow-y-auto ${inApp ? 'px-3 py-2' : 'px-6 py-4'}`}
-            data-testid="free-books-list"
-          >
-            {!inApp && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm text-muted-foreground">
-                  {t('intro', { language: languageName })}
-                </p>
-                <DescriptionToggle />
-              </div>
-            )}
-            {failed && <p className="text-sm text-destructive">{t('errLoad')}</p>}
-            {!failed && books === null && (
-              <p className="text-sm text-muted-foreground">{t('loading')}</p>
-            )}
-            {books?.length === 0 && (
-              <p className="text-sm text-muted-foreground" data-testid="free-books-empty">
-                {t('none', { language: languageName })}
+      )}
+      {tab === 'books' ? (
+        <div
+          className={`${presentation === 'modal' ? 'min-h-0 overflow-y-auto' : ''} ${presentation !== 'modal' ? '' : compact ? 'px-3 py-2' : 'px-6 py-4'}`}
+          data-testid="free-books-list"
+        >
+          {!compact && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-muted-foreground">
+                {t('intro', { language: languageName })}
               </p>
-            )}
-            {(books?.length ?? 0) > 0 && (
-              <div
-                className={`mb-3 flex gap-2 ${nativePhone ? 'shrink-0' : ''} ${inApp ? 'items-stretch' : ''}`}
-              >
-                <Input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder={t('search')}
-                  aria-label={t('search')}
-                  className={`min-w-0 flex-1 ${inApp ? 'min-h-11' : ''}`}
-                  data-testid="free-books-search"
-                />
-                {inApp ? (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
-                      render={<Button variant="outline" size="icon-lg" />}
-                      aria-label={t('sortLabel')}
-                      data-testid="free-books-sort-menu"
-                    >
-                      <ArrowDownUp aria-hidden />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-max min-w-36">
-                      <DropdownMenuRadioGroup
-                        value={sort}
-                        onValueChange={(value) => setSort(value as BookSort)}
-                      >
-                        <DropdownMenuRadioItem className="min-h-11" value="default">
-                          {t('sortDefault')}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem className="min-h-11" value="short">
-                          {t('sortShort')}
-                        </DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem className="min-h-11" value="long">
-                          {t('sortLong')}
-                        </DropdownMenuRadioItem>
-                      </DropdownMenuRadioGroup>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                ) : (
-                  <Select
-                    value={sort}
-                    onChange={(event) => setSort(event.target.value as BookSort)}
+              <DescriptionToggle />
+            </div>
+          )}
+          {failed && <p className="text-sm text-destructive">{t('errLoad')}</p>}
+          {!failed && books === null && (
+            <p className="text-sm text-muted-foreground">{t('loading')}</p>
+          )}
+          {books?.length === 0 && (
+            <p className="text-sm text-muted-foreground" data-testid="free-books-empty">
+              {t('none', { language: languageName })}
+            </p>
+          )}
+          {(books?.length ?? 0) > 0 && (
+            <div
+              className={`mb-3 flex gap-2 ${nativePhone ? 'shrink-0' : ''} ${compact ? 'items-stretch' : ''}`}
+            >
+              <Input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t('search')}
+                aria-label={t('search')}
+                className={`min-w-0 flex-1 ${compact ? 'min-h-11' : ''}`}
+                data-testid="free-books-search"
+              />
+              {compact ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={<Button variant="outline" size="icon-lg" />}
                     aria-label={t('sortLabel')}
-                    wrapperClassName="w-32 shrink-0 sm:w-40"
-                    data-testid="free-books-sort"
+                    data-testid="free-books-sort-menu"
                   >
-                    <option value="default">{t('sortDefault')}</option>
-                    <option value="short">{t('sortShort')}</option>
-                    <option value="long">{t('sortLong')}</option>
-                  </Select>
-                )}
-                <Button
-                  type="button"
-                  variant={filtersOpen ? 'secondary' : 'outline'}
-                  onClick={toggleFilters}
-                  aria-expanded={filtersOpen}
-                  className={inApp ? 'min-w-11 px-2' : undefined}
-                  data-testid="free-books-filters-toggle"
+                    <ArrowDownUp aria-hidden />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-max min-w-36">
+                    <DropdownMenuRadioGroup
+                      value={sort}
+                      onValueChange={(value) => setSort(value as BookSort)}
+                    >
+                      <DropdownMenuRadioItem className="min-h-11" value="default">
+                        {t('sortDefault')}
+                      </DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem className="min-h-11" value="short">
+                        {t('sortShort')}
+                      </DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem className="min-h-11" value="long">
+                        {t('sortLong')}
+                      </DropdownMenuRadioItem>
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Select
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value as BookSort)}
+                  aria-label={t('sortLabel')}
+                  wrapperClassName="w-32 shrink-0 sm:w-40"
+                  data-testid="free-books-sort"
                 >
-                  <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                  <span className={inApp ? 'sr-only' : undefined}>{t('filters')}</span>
-                  {activeFilters > 0 && (
-                    <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
-                      {activeFilters}
-                    </span>
+                  <option value="default">{t('sortDefault')}</option>
+                  <option value="short">{t('sortShort')}</option>
+                  <option value="long">{t('sortLong')}</option>
+                </Select>
+              )}
+              <Button
+                type="button"
+                variant={filtersOpen ? 'secondary' : 'outline'}
+                onClick={toggleFilters}
+                aria-expanded={filtersOpen}
+                className={compact ? 'min-w-11 px-2' : undefined}
+                data-testid="free-books-filters-toggle"
+              >
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+                <span className={compact ? 'sr-only' : undefined}>{t('filters')}</span>
+                {activeFilters > 0 && (
+                  <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
+                    {activeFilters}
+                  </span>
+                )}
+              </Button>
+            </div>
+          )}
+          {shownLevels.length === 0 && allBooks.length > 0 && (
+            <p className="text-sm text-muted-foreground" data-testid="free-books-no-match">
+              {searching ? t('noMatch', { query: query.trim() }) : t('noMatchFilters')}
+            </p>
+          )}
+          {filtersOpen && levels.length > 0 && !searching && (
+            <div className="mb-3 flex flex-wrap gap-2" data-testid="free-books-levels">
+              {(['all', ...levels] as const).map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  aria-pressed={current === level}
+                  disabled={level !== 'all' && !levelsInCategory.has(level)}
+                  onClick={() => pickLevel(level)}
+                  data-testid={`free-books-level-${level}`}
+                  className={`shrink-0 rounded-xl border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40 ${
+                    current === level
+                      ? 'border-primary bg-[var(--primary-soft)] text-[var(--primary-text)]'
+                      : 'border-border bg-background text-foreground hover:bg-accent'
+                  }`}
+                >
+                  {level === 'all' ? tl('all') : `${level} · ${tl(`names.${level}`)}`}
+                  {level === yourLevel && (
+                    <span className="ml-1 text-xs text-muted-foreground">({tl('yours')})</span>
                   )}
-                </Button>
-              </div>
-            )}
-            {shownLevels.length === 0 && allBooks.length > 0 && (
-              <p className="text-sm text-muted-foreground" data-testid="free-books-no-match">
-                {searching ? t('noMatch', { query: query.trim() }) : t('noMatchFilters')}
-              </p>
-            )}
-            {filtersOpen && levels.length > 0 && !searching && (
-              <div className="mb-3 flex flex-wrap gap-2" data-testid="free-books-levels">
-                {(['all', ...levels] as const).map((level) => (
+                </button>
+              ))}
+            </div>
+          )}
+          {filtersOpen && presentCategories.length > 1 && (
+            <div
+              className="mb-4 flex flex-wrap gap-2"
+              role="group"
+              aria-label={t('categoryFilter')}
+              data-testid="free-books-categories"
+            >
+              {(['all', ...presentCategories] as const).map((id) => {
+                const total = id === 'all' ? sumCounts(counts) : counts[id];
+                const selected = activeCategory === id;
+                return (
                   <button
-                    key={level}
+                    key={id}
                     type="button"
-                    aria-pressed={current === level}
-                    disabled={level !== 'all' && !levelsInCategory.has(level)}
-                    onClick={() => pickLevel(level)}
-                    data-testid={`free-books-level-${level}`}
-                    className={`shrink-0 rounded-xl border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40 ${
-                      current === level
+                    aria-pressed={selected}
+                    disabled={id !== 'all' && total === 0}
+                    onClick={() => setCategory(id)}
+                    data-testid={`free-books-category-${id}`}
+                    className={`rounded-full border px-3 py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40 ${
+                      selected
                         ? 'border-primary bg-[var(--primary-soft)] text-[var(--primary-text)]'
                         : 'border-border bg-background text-foreground hover:bg-accent'
                     }`}
                   >
-                    {level === 'all' ? tl('all') : `${level} · ${tl(`names.${level}`)}`}
-                    {level === yourLevel && (
-                      <span className="ml-1 text-xs text-muted-foreground">({tl('yours')})</span>
-                    )}
+                    {id === 'all' ? t('categoryAll') : t(`categories.${id}`)}
+                    <span className="ml-1 text-xs text-muted-foreground">{total}</span>
                   </button>
-                ))}
-              </div>
-            )}
-            {filtersOpen && presentCategories.length > 1 && (
-              <div
-                className="mb-4 flex flex-wrap gap-2"
-                role="group"
-                aria-label={t('categoryFilter')}
-                data-testid="free-books-categories"
-              >
-                {(['all', ...presentCategories] as const).map((id) => {
-                  const total = id === 'all' ? sumCounts(counts) : counts[id];
-                  const selected = activeCategory === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={selected}
-                      disabled={id !== 'all' && total === 0}
-                      onClick={() => setCategory(id)}
-                      data-testid={`free-books-category-${id}`}
-                      className={`rounded-full border px-3 py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40 ${
-                        selected
-                          ? 'border-primary bg-[var(--primary-soft)] text-[var(--primary-text)]'
-                          : 'border-border bg-background text-foreground hover:bg-accent'
-                      }`}
-                    >
-                      {id === 'all' ? t('categoryAll') : t(`categories.${id}`)}
-                      <span className="ml-1 text-xs text-muted-foreground">{total}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-            {shownLevels.map((level) => {
-              const exams = examLine(level);
-              return (
-                <section key={level} className="mb-5" data-testid={`free-books-group-${level}`}>
-                  <h3 className="text-sm font-bold text-foreground">
-                    {level} · {tl(`names.${level}`)}
-                  </h3>
-                  {!inApp && exams && (
-                    <p className="mb-2 text-xs text-muted-foreground" title={tl('approx')}>
-                      {exams}
-                    </p>
-                  )}
-                  <ul className={inApp ? 'divide-y divide-border' : 'space-y-3'}>
-                    {sorted
-                      .filter((book) => book.level === level)
-                      .map((book) => {
-                        const shownTitle = titleFor(book);
-                        const blurb = translationFor(book.blurbs, native);
-                        const details = (
-                          <>
-                            {shownTitle !== book.title && (
-                              <p className="text-xs text-muted-foreground">
-                                {tl('original', { title: book.title })}
-                              </p>
-                            )}
-                            <p className="text-sm text-muted-foreground">
-                              {book.author}
-                              {book.category && ` · ${t(`categories.${book.category}`)}`}
+                );
+              })}
+            </div>
+          )}
+          {shownLevels.map((level) => {
+            const exams = examLine(level);
+            return (
+              <section key={level} className="mb-5" data-testid={`free-books-group-${level}`}>
+                <h3 className="text-sm font-bold text-foreground">
+                  {level} · {tl(`names.${level}`)}
+                </h3>
+                {!compact && exams && (
+                  <p className="mb-2 text-xs text-muted-foreground" title={tl('approx')}>
+                    {exams}
+                  </p>
+                )}
+                <ul className={compact ? 'divide-y divide-border' : 'space-y-3'}>
+                  {sorted
+                    .filter((book) => book.level === level)
+                    .map((book) => {
+                      const shownTitle = titleFor(book);
+                      const blurb = translationFor(book.blurbs, native);
+                      const details = (
+                        <>
+                          {shownTitle !== book.title && (
+                            <p className="text-xs text-muted-foreground">
+                              {tl('original', { title: book.title })}
                             </p>
-                            {(inApp || showDescriptions) && blurb && (
-                              <p className="mt-1 text-sm text-foreground">{blurb}</p>
-                            )}
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              {t('size', {
-                                words: format.number(book.wordCount),
-                                lessons: format.number(book.lessonCount),
-                              })}
-                              {' · '}
-                              {timeLabel(book)}
-                              {' · '}
-                              <BookReviewLink
-                                native={native}
-                                title={book.title}
-                                author={book.author}
-                                nativeTitle={shownTitle}
-                              />
-                              {' · '}
-                              <a
-                                href={book.sourceUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="underline"
-                              >
-                                {book.sourceName}
-                              </a>
-                            </p>
-                          </>
-                        );
-                        return (
-                          <li
-                            key={book.slug}
-                            className={
-                              inApp
-                                ? 'flex items-start gap-2 py-2'
-                                : 'flex flex-wrap items-start gap-x-4 gap-y-3 rounded-xl border border-border bg-card p-4 sm:flex-nowrap'
-                            }
-                            data-testid={`free-book-${book.slug}`}
-                          >
-                            {book.cover && (
-                              <Image
-                                width={56}
-                                height={75}
-                                sizes={inApp ? '36px' : '56px'}
-                                src={book.cover.url}
-                                alt=""
-                                loading="lazy"
-                                data-testid="free-book-cover"
-                                className={`aspect-[3/4] shrink-0 rounded-md bg-muted object-cover ${inApp ? 'w-9' : 'w-12 sm:w-14'}`}
-                              />
-                            )}
-                            <div
-                              className={
-                                inApp
-                                  ? 'min-w-0 flex-1'
-                                  : 'min-w-0 flex-1 basis-[calc(100%-4.75rem)] sm:basis-0'
-                              }
+                          )}
+                          <p className="text-sm text-muted-foreground">
+                            {book.author}
+                            {book.category && ` · ${t(`categories.${book.category}`)}`}
+                          </p>
+                          {(compact || showDescriptions) && blurb && (
+                            <p className="mt-1 text-sm text-foreground">{blurb}</p>
+                          )}
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {t('size', {
+                              words: format.number(book.wordCount),
+                              lessons: format.number(book.lessonCount),
+                            })}
+                            {' · '}
+                            {timeLabel(book)}
+                            {' · '}
+                            <BookReviewLink
+                              native={native}
+                              title={book.title}
+                              author={book.author}
+                              nativeTitle={shownTitle}
+                            />
+                            {' · '}
+                            <a
+                              href={book.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline"
                             >
-                              {inApp ? (
-                                <details className="group">
-                                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
-                                    <span className="min-w-0 flex-1">
-                                      <span className="block text-sm leading-snug font-semibold">
-                                        {shownTitle}
-                                      </span>
-                                      <span className="block truncate text-xs text-muted-foreground">
-                                        {book.author}
-                                      </span>
+                              {book.sourceName}
+                            </a>
+                          </p>
+                        </>
+                      );
+                      return (
+                        <li
+                          key={book.slug}
+                          className={
+                            compact
+                              ? 'flex items-start gap-2 py-2'
+                              : 'flex flex-wrap items-start gap-x-4 gap-y-3 rounded-xl border border-border bg-card p-4 sm:flex-nowrap'
+                          }
+                          data-testid={`free-book-${book.slug}`}
+                        >
+                          {book.cover && (
+                            <Image
+                              width={56}
+                              height={75}
+                              sizes={compact ? '36px' : '56px'}
+                              src={book.cover.url}
+                              alt=""
+                              loading="lazy"
+                              data-testid="free-book-cover"
+                              className={`aspect-[3/4] shrink-0 rounded-md bg-muted object-cover ${compact ? 'w-9' : 'w-12 sm:w-14'}`}
+                            />
+                          )}
+                          <div
+                            className={
+                              compact
+                                ? 'min-w-0 flex-1'
+                                : 'min-w-0 flex-1 basis-[calc(100%-4.75rem)] sm:basis-0'
+                            }
+                          >
+                            {compact ? (
+                              <details className="group">
+                                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden">
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-sm leading-snug font-semibold">
+                                      {shownTitle}
                                     </span>
-                                    <ChevronRight
-                                      className="size-3 shrink-0 text-muted-foreground group-open:rotate-90"
-                                      aria-hidden
-                                    />
-                                  </summary>
-                                  <div className="space-y-1 pb-2">{details}</div>
-                                </details>
-                              ) : (
-                                <>
-                                  <h4 className="font-semibold text-foreground">{shownTitle}</h4>
-                                  {details}
-                                </>
-                              )}
-                            </div>
-                            <Button
-                              size={inApp ? 'default' : 'sm'}
+                                    <span className="block truncate text-xs text-muted-foreground">
+                                      {book.author}
+                                    </span>
+                                  </span>
+                                  <ChevronRight
+                                    className="size-3 shrink-0 text-muted-foreground group-open:rotate-90"
+                                    aria-hidden
+                                  />
+                                </summary>
+                                <div className="space-y-1 pb-2">{details}</div>
+                              </details>
+                            ) : (
+                              <>
+                                <h4 className="font-semibold text-foreground">{shownTitle}</h4>
+                                {details}
+                              </>
+                            )}
+                          </div>
+                          <Button
+                            size={compact ? 'default' : 'sm'}
+                            className={
+                              nativePhone
+                                ? 'native-free-book-add min-h-11 min-w-11 p-0 text-xs'
+                                : compact
+                                  ? 'min-w-11 px-2 text-xs'
+                                  : 'ml-16 sm:ml-0'
+                            }
+                            variant={nativePhone ? 'ghost' : book.added ? 'outline' : 'default'}
+                            disabled={book.added || adding !== null}
+                            onClick={() => {
+                              if (nativePhone) void haptic();
+                              void add(book);
+                            }}
+                            data-testid={`free-book-add-${book.slug}`}
+                          >
+                            <span
                               className={
                                 nativePhone
-                                  ? 'native-free-book-add min-h-11 min-w-11 p-0 text-xs'
-                                  : inApp
-                                    ? 'min-w-11 px-2 text-xs'
-                                    : 'ml-16 sm:ml-0'
+                                  ? 'inline-flex h-8 items-center rounded-full bg-[var(--primary-soft)] px-4 font-semibold text-primary'
+                                  : 'contents'
                               }
-                              variant={nativePhone ? 'ghost' : book.added ? 'outline' : 'default'}
-                              disabled={book.added || adding !== null}
-                              onClick={() => {
-                                if (nativePhone) void haptic();
-                                void add(book);
-                              }}
-                              data-testid={`free-book-add-${book.slug}`}
                             >
-                              <span
-                                className={
-                                  nativePhone
-                                    ? 'inline-flex h-8 items-center rounded-full bg-[var(--primary-soft)] px-4 font-semibold text-primary'
-                                    : 'contents'
-                                }
-                              >
-                                {book.added
-                                  ? t('addedLabel')
-                                  : adding === book.slug
-                                    ? t('adding')
-                                    : t('add')}
-                              </span>
-                            </Button>
-                          </li>
-                        );
-                      })}
-                  </ul>
-                </section>
-              );
-            })}
-            {!inApp && levels.length > 0 && (
-              <p className="text-xs text-muted-foreground">{tl('approx')}</p>
-            )}
-          </div>
-        ) : (
-          <div
-            className={`min-h-0 overflow-y-auto ${inApp ? 'px-3 py-2' : 'px-6 py-4'}`}
-            data-testid="reading-feed-list"
-          >
-            {!inApp && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm text-muted-foreground">
-                  {t('feedIntro', { interest: t(`tab.${tab}`), language: languageName })}
-                </p>
-                <DescriptionToggle />
-              </div>
-            )}
-            {feedFailed && <p className="text-sm text-destructive">{t('feedErrLoad')}</p>}
-            {!feedFailed && feed === null && (
-              <p className="text-sm text-muted-foreground">{t('feedLoading')}</p>
-            )}
-            {feed?.length === 0 && (
-              <p className="text-sm text-muted-foreground" data-testid="reading-feed-empty">
-                {t('feedNone')}
+                              {book.added
+                                ? t('addedLabel')
+                                : adding === book.slug
+                                  ? t('adding')
+                                  : t('add')}
+                            </span>
+                          </Button>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </section>
+            );
+          })}
+          {!compact && levels.length > 0 && (
+            <p className="text-xs text-muted-foreground">{tl('approx')}</p>
+          )}
+        </div>
+      ) : (
+        <div
+          className={`${presentation === 'modal' ? 'min-h-0 overflow-y-auto' : ''} ${presentation !== 'modal' ? '' : compact ? 'px-3 py-2' : 'px-6 py-4'}`}
+          data-testid="reading-feed-list"
+        >
+          {!compact && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-muted-foreground">
+                {t('feedIntro', { interest: t(`tab.${tab}`), language: languageName })}
               </p>
-            )}
-            <ul className="space-y-3">
-              {feed?.map((article) => (
-                <li
-                  key={article.id}
-                  className="flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-4"
-                  data-testid={`reading-feed-article-${article.id}`}
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="font-semibold text-foreground">
-                        {described[article.id]?.title ?? article.title}
-                      </h4>
-                      <LevelTags language={activeLang.code} level={article.level} native={native} />
-                    </div>
-                    {described[article.id] && (
-                      <>
-                        <p className="text-xs text-muted-foreground">
-                          {tl('original', { title: article.title })}
-                        </p>
-                        {showDescriptions && (
-                          <p className="mt-1 text-sm text-foreground">
-                            {described[article.id].summary}
-                          </p>
-                        )}
-                      </>
-                    )}
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {t('feedSize', { words: format.number(article.wordCount) })}
-                      {' · '}
-                      {new Date(article.publishedAt).toLocaleDateString(locale)}
-                      {' · '}
-                      <a
-                        href={article.licenseUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline"
-                      >
-                        {t('feedSource', { source: article.source, license: article.license })}
-                      </a>
-                    </p>
+              <DescriptionToggle />
+            </div>
+          )}
+          {feedFailed && <p className="text-sm text-destructive">{t('feedErrLoad')}</p>}
+          {!feedFailed && feed === null && (
+            <p className="text-sm text-muted-foreground">{t('feedLoading')}</p>
+          )}
+          {feed?.length === 0 && (
+            <p className="text-sm text-muted-foreground" data-testid="reading-feed-empty">
+              {t('feedNone')}
+            </p>
+          )}
+          <ul className="space-y-3">
+            {feed?.map((article) => (
+              <li
+                key={article.id}
+                className="flex items-start justify-between gap-4 rounded-xl border border-border bg-card p-4"
+                data-testid={`reading-feed-article-${article.id}`}
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h4 className="font-semibold text-foreground">
+                      {described[article.id]?.title ?? article.title}
+                    </h4>
+                    <LevelTags language={activeLang.code} level={article.level} native={native} />
                   </div>
-                  <Button
-                    size="sm"
-                    variant={nativePhone ? 'ghost' : 'default'}
-                    className={
-                      nativePhone ? 'native-free-book-add min-h-11 min-w-11 p-0' : undefined
-                    }
-                    disabled={adding !== null}
-                    onClick={() => {
-                      if (nativePhone) void haptic();
-                      void addArticle(article);
-                    }}
-                    data-testid={`reading-feed-add-${article.id}`}
-                  >
-                    <span
-                      className={
-                        nativePhone
-                          ? 'inline-flex h-8 items-center rounded-full bg-[var(--primary-soft)] px-4 text-xs font-semibold text-primary'
-                          : 'contents'
-                      }
+                  {described[article.id] && (
+                    <>
+                      <p className="text-xs text-muted-foreground">
+                        {tl('original', { title: article.title })}
+                      </p>
+                      {showDescriptions && (
+                        <p className="mt-1 text-sm text-foreground">
+                          {described[article.id].summary}
+                        </p>
+                      )}
+                    </>
+                  )}
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {t('feedSize', { words: format.number(article.wordCount) })}
+                    {' · '}
+                    {new Date(article.publishedAt).toLocaleDateString(locale)}
+                    {' · '}
+                    <a
+                      href={article.licenseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline"
                     >
-                      {adding === article.id ? t('feedAdding') : t('feedAdd')}
-                    </span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
+                      {t('feedSource', { source: article.source, license: article.license })}
+                    </a>
+                  </p>
+                </div>
+                <Button
+                  size="sm"
+                  variant={nativePhone ? 'ghost' : 'default'}
+                  className={nativePhone ? 'native-free-book-add min-h-11 min-w-11 p-0' : undefined}
+                  disabled={adding !== null}
+                  onClick={() => {
+                    if (nativePhone) void haptic();
+                    void addArticle(article);
+                  }}
+                  data-testid={`reading-feed-add-${article.id}`}
+                >
+                  <span
+                    className={
+                      nativePhone
+                        ? 'inline-flex h-8 items-center rounded-full bg-[var(--primary-soft)] px-4 text-xs font-semibold text-primary'
+                        : 'contents'
+                    }
+                  >
+                    {adding === article.id ? t('feedAdding') : t('feedAdd')}
+                  </span>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   );
 }

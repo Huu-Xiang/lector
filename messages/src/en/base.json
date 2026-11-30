@@ -47,7 +47,8 @@
     "stats": "Statistics",
     "settings": "Settings",
     "back": "Back",
-    "reviewReady": "{count, plural, one {# word} other {# words}} ready to review"
+    "reviewReady": "{count, plural, one {# word} other {# words}} ready to review",
+    "discover": "Discover"
   },
   "auth": {
     "welcome": {

@@ -2,12 +2,14 @@
 
 import { useIsNativeApp } from '@/lib/native-app';
 import { useRegularIPadWindow } from '@/components/NativeBridge/ipad-layout';
-import { useIsNativePhone } from '@/lib/use-native-phone';
+import { useIsNativePhone, useIsNarrowViewport } from '@/lib/use-native-phone';
 import { useEffect, useState, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { ArrowRight, BookMarked, ChevronDown, Folder, Plus, Sparkles } from 'lucide-react';
+import { ArrowRight, BookMarked, ChevronDown, Folder, Plus, Search, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import LanguageSelector from '@/components/LanguageSelector';
 import PageOutline from '@/components/PageOutline';
 import AddCollectionTile from './components/AddCollectionTile';
 import EmptyState from './components/EmptyState';
@@ -99,6 +101,8 @@ export default function Home() {
   const nativeApp = useIsNativeApp();
   const regularIPad = useRegularIPadWindow();
   const nativePhone = useIsNativePhone();
+  const minimalLibrary = useIsNarrowViewport();
+  const [searchOpen, setSearchOpen] = useState(false);
   const router = useRouter();
   const activeLanguage = useActiveLanguage().code;
   const [libraryView] = useLibraryView();
@@ -476,10 +480,36 @@ export default function Home() {
       : undefined;
 
   return (
-    <main className="native-compact-page ipad-library mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
+    <main
+      data-minimal-library={minimalLibrary || undefined}
+      className="library-home native-compact-page ipad-library mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8"
+    >
       <PendingBookOpener />
       <PageHeader title={t('page.title')} titleAside={<DailyGoalBadge />} className="mb-3 sm:mb-6">
         <div className="native-library-actions relative flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="mobile-library-language mr-auto hidden">
+            <LanguageSelector compact codeOnly align="start" />
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="mobile-library-search hidden"
+            aria-label={t('search.ariaLabel')}
+            aria-expanded={searchOpen || isSearchActive}
+            aria-controls="library-search-panel"
+            data-testid="library-search-toggle"
+            onClick={() => {
+              setSearchOpen((open) => !open);
+              if (!searchOpen)
+                requestAnimationFrame(() =>
+                  document
+                    .querySelector<HTMLInputElement>('[data-testid="library-search-input"]')
+                    ?.focus(),
+                );
+            }}
+          >
+            <Search className="size-5" aria-hidden />
+          </Button>
           {isCreatingGroup ? (
             <form
               onSubmit={(e) => {
@@ -539,6 +569,7 @@ export default function Home() {
             disabled={isImporting}
             isImporting={isImporting && importGroupId === libraryDestination}
             testId="library-import"
+            minimalOnMobile
             anchorToToolbarOnMobile
             destinations={visibleGroups.map((g) => ({ id: g.id, name: g.name }))}
             destinationId={libraryDestination}
@@ -567,15 +598,21 @@ export default function Home() {
           />
         </div>
       </PageHeader>
-      <LibrarySearch
-        activeLanguage={activeLanguage}
-        groups={visibleGroups}
-        hasUngrouped={ungrouped.length > 0}
-        onActiveChange={setIsSearchActive}
-      />
-      {!isSearchActive && !isLoading && onboarding?.progress?.status !== 'in_progress' && (
-        <AnnouncementBanner />
-      )}
+      <div
+        id="library-search-panel"
+        className={minimalLibrary && !searchOpen && !isSearchActive ? 'hidden' : undefined}
+      >
+        <LibrarySearch
+          activeLanguage={activeLanguage}
+          groups={visibleGroups}
+          hasUngrouped={ungrouped.length > 0}
+          onActiveChange={setIsSearchActive}
+        />
+      </div>
+      {!minimalLibrary &&
+        !isSearchActive &&
+        !isLoading &&
+        onboarding?.progress?.status !== 'in_progress' && <AnnouncementBanner />}
       {!isSearchActive && onboarding?.progress?.status === 'in_progress' && (
         <section
           aria-labelledby="resume-guide-heading"
@@ -668,12 +705,13 @@ export default function Home() {
             />
           )}
 
-          {!isSearchActive && (!nativeApp || (collections.length === 0 && !hasGroups)) && (
-            <HomeRecommendations language={activeLanguage} defaultOpen={collections.length < 3} />
-          )}
+          {!minimalLibrary &&
+            !isSearchActive &&
+            (!nativeApp || (collections.length === 0 && !hasGroups)) && (
+              <HomeRecommendations language={activeLanguage} defaultOpen={collections.length < 3} />
+            )}
 
-          {nativeApp &&
-            !regularIPad &&
+          {minimalLibrary &&
             !isSearchActive &&
             unfinishedBook &&
             onboarding?.progress?.status !== 'in_progress' && (
@@ -682,13 +720,32 @@ export default function Home() {
                 collection={unfinishedBook}
               />
             )}
-          {!isSearchActive && featuredBook && (
+          {!minimalLibrary && !isSearchActive && featuredBook && (
             <IPadFeaturedBook
               key={`${featuredBook.id}:${featuredBook.lastReadAt}`}
               collection={featuredBook}
             />
           )}
-          {!isSearchActive && (
+          {!isSearchActive && minimalLibrary && (
+            <>
+              {collections.length > 0 ? (
+                <div className="grid grid-cols-3 gap-x-3 gap-y-5" data-testid="mobile-library-grid">
+                  {collections.map((collection) => (
+                    <CollectionCard key={collection.id} collection={collection} minimal />
+                  ))}
+                </div>
+              ) : (
+                <Link
+                  href="/discover"
+                  className="inline-flex min-h-11 items-center text-sm text-primary"
+                  data-testid="library-empty-discover"
+                >
+                  {t('discover.empty')}
+                </Link>
+              )}
+            </>
+          )}
+          {!isSearchActive && !minimalLibrary && (
             <div className="ipad-library-columns">
               {collections.length > 0 || hasGroups ? (
                 <div className="min-w-0 space-y-6 sm:space-y-10">

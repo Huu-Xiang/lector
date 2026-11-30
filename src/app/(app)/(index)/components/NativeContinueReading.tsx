@@ -53,10 +53,7 @@ export default function NativeContinueReading({ collection }: { collection: Coll
         </p>
         <p className="mt-0.5 line-clamp-1 text-[17px] font-semibold">{title}</p>
         <div className="mt-2 flex items-center gap-2">
-          <div
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--ios-fill)]"
-            aria-hidden
-          >
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
             <div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} />
           </div>
           <span className="text-xs text-muted-foreground tabular-nums">{progress}%</span>

@@ -2,7 +2,6 @@
 
 import clsx from 'clsx';
 import { useIsNativeApp } from '@/lib/native-app';
-import { isIPadApp } from '@/components/NativeBridge/ipad-layout';
 import { useTabPreference } from '@/components/NativeBridge/use-tab-preference';
 import { hasOwnHeader, nativeTabs, selectedNativeTab } from '@/components/NativeBridge/tab-bar';
 import { usePathname } from 'next/navigation';
@@ -36,10 +35,9 @@ import type { NavTourTip } from './components/NavLink';
 export default function NavHeader() {
   const pathname = usePathname();
   const inApp = useIsNativeApp();
-  const ipad = inApp && isIPadApp();
   const [extra] = useTabPreference();
-  const bottomLinks = ipad ? nativeTabs(extra) : navLinks;
-  const selected = ipad ? selectedNativeTab(pathname, extra) : undefined;
+  const bottomLinks = nativeTabs(inApp ? extra : 'none');
+  const selected = selectedNativeTab(pathname, inApp ? extra : 'none');
   const tNav = useTranslations('nav');
   const tTour = useTranslations('chrome.tour');
   const postOnboardingTour = usePostOnboardingTour();
@@ -176,13 +174,12 @@ export default function NavHeader() {
                   key={link.href}
                   link={{ href: link.href, label: tNav(link.labelKey) }}
                   isMobile
-                  active={ipad ? selected === link.href : undefined}
+                  active={selected === link.href}
                   tourTip={tourTipFor(link.href)}
                   badge={badgeFor(link.href)}
                 />
               );
             })}
-            {!ipad && <AdminNavLink isMobile />}
           </div>
         </nav>
       )}

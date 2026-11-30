@@ -11,9 +11,10 @@ import { useShowDescriptions } from '@/lib/show-descriptions';
 
 interface CollectionCardProps {
   collection: Collection;
+  minimal?: boolean;
 }
 
-export default function CollectionCard({ collection }: CollectionCardProps) {
+export default function CollectionCard({ collection, minimal = false }: CollectionCardProps) {
   const t = useTranslations('library.card');
   const { title, original, description } = useCollectionDisplay(collection);
   const [showDescriptions] = useShowDescriptions();
@@ -42,7 +43,7 @@ export default function CollectionCard({ collection }: CollectionCardProps) {
     </Link>
   );
 
-  if (view === 'list') {
+  if (view === 'list' && !minimal) {
     return (
       <div className="group relative">
         <Link
@@ -135,19 +136,21 @@ export default function CollectionCard({ collection }: CollectionCardProps) {
               {description}
             </p>
           )}
-          <div className="library-cover-meta mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pt-2 text-xs text-muted-foreground max-sm:hidden">
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {lastRead}
-            </span>
-            {progressPercent > 0 ? (
-              <span>{t('complete', { percent: progressPercent })}</span>
-            ) : (
-              collection.lessonCount > 1 && (
-                <span>{t('lessons', { count: collection.lessonCount })}</span>
-              )
-            )}
-          </div>
+          {!minimal && (
+            <div className="library-cover-meta mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 pt-2 text-xs text-muted-foreground max-sm:hidden">
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {lastRead}
+              </span>
+              {progressPercent > 0 ? (
+                <span>{t('complete', { percent: progressPercent })}</span>
+              ) : (
+                collection.lessonCount > 1 && (
+                  <span>{t('lessons', { count: collection.lessonCount })}</span>
+                )
+              )}
+            </div>
+          )}
         </div>
       </Link>
       {details}

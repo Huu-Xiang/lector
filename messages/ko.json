@@ -227,7 +227,8 @@
     "stats": "통계",
     "settings": "설정",
     "back": "뒤로",
-    "reviewReady": "복습할 단어 {count}개"
+    "reviewReady": "복습할 단어 {count}개",
+    "discover": "둘러보기"
   },
   "auth": {
     "welcome": {
@@ -1417,6 +1418,12 @@
       "searchAllLibrary": "전체 서재에서 검색",
       "resultCount": "일치 항목 {count}개",
       "truncated": "처음 {count}개 결과 표시 중"
+    },
+    "discover": {
+      "title": "둘러보기",
+      "daily": "매일 읽을거리",
+      "books": "무료 도서",
+      "empty": "둘러보기에서 읽고 싶은 책 찾기"
     }
   },
   "readingLevel": {

@@ -11,7 +11,7 @@ export function nativeRefreshAllowed(pathname: string): boolean {
   return (
     !isBareRoute(pathname) &&
     !hasOwnHeader(pathname) &&
-    (['/', '/stats', '/vocab', '/journal', '/me'].includes(pathname) ||
+    (['/', '/discover', '/stats', '/vocab', '/journal', '/me'].includes(pathname) ||
       pathname.startsWith('/collection/'))
   );
 }

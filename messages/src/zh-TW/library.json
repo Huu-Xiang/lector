@@ -189,6 +189,12 @@
       "searchAllLibrary": "在全部書庫中搜尋",
       "resultCount": "{count} 筆符合",
       "truncated": "僅顯示前 {count} 筆符合"
+    },
+    "discover": {
+      "title": "發現",
+      "daily": "每日推薦",
+      "books": "免費書庫",
+      "empty": "前往發現，找一本想讀的書"
     }
   }
 }
