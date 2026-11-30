@@ -861,6 +861,15 @@ html[data-native-app] .app-shell {
   html[data-native-app] body:has(.native-topbar) {
     padding-top: 0;
   }
+
+  html[data-native-app] body:has(.readfox-beta-notice) {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  html[data-native-app] body:has(.readfox-beta-notice) .native-topbar {
+    top: env(safe-area-inset-top);
+    padding-top: 0;
+  }
   html[data-native-app]:not([data-native-tabbar]) .native-bottom-nav {
     display: block;
     padding-bottom: env(safe-area-inset-bottom);
@@ -1013,21 +1022,33 @@ html[data-native-app] [data-native-sheet] {
 }
 
 html[data-native-app] body {
-  --font-cjk: var(--font-cjk-sc), var(--font-cjk-jp), var(--font-cjk-kr), var(--font-cjk-tc);
-  --font-ui: var(--font-nunito), var(--font-cjk), -apple-system, sans-serif;
-  --font-reading: var(--font-literata), var(--font-cjk), serif;
+  --font-cjk:
+    'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Apple SD Gothic Neo',
+    var(--font-cjk-sc, 'Noto Sans SC'), var(--font-cjk-jp, 'Noto Sans JP'),
+    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-tc, 'Noto Sans TC');
+  --font-ui: var(--font-nunito, 'Nunito'), var(--font-cjk), -apple-system, sans-serif;
+  --font-reading: var(--font-literata, 'Literata'), var(--font-cjk), serif;
 }
 
-html[data-native-app]:lang(zh-TW) body {
-  --font-cjk: var(--font-cjk-tc), var(--font-cjk-sc), var(--font-cjk-jp), var(--font-cjk-kr);
+html[data-native-app]:is(:lang(zh-TW), :lang(zh-HK), :lang(zh-Hant)) body {
+  --font-cjk:
+    'PingFang TC', 'PingFang SC', 'Hiragino Sans', 'Apple SD Gothic Neo',
+    var(--font-cjk-tc, 'Noto Sans TC'), var(--font-cjk-sc, 'Noto Sans SC'),
+    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-kr, 'Noto Sans KR');
 }
 
 html[data-native-app]:lang(ja) body {
-  --font-cjk: var(--font-cjk-jp), var(--font-cjk-sc), var(--font-cjk-kr), var(--font-cjk-tc);
+  --font-cjk:
+    'Hiragino Sans', 'PingFang SC', 'PingFang TC', 'Apple SD Gothic Neo',
+    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-sc, 'Noto Sans SC'),
+    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-tc, 'Noto Sans TC');
 }
 
 html[data-native-app]:lang(ko) body {
-  --font-cjk: var(--font-cjk-kr), var(--font-cjk-sc), var(--font-cjk-jp), var(--font-cjk-tc);
+  --font-cjk:
+    'Apple SD Gothic Neo', 'PingFang SC', 'PingFang TC', 'Hiragino Sans',
+    var(--font-cjk-kr, 'Noto Sans KR'), var(--font-cjk-sc, 'Noto Sans SC'),
+    var(--font-cjk-jp, 'Noto Sans JP'), var(--font-cjk-tc, 'Noto Sans TC');
 }
 
 html[data-native-app] .language-emoji {
