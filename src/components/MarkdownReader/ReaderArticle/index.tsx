@@ -439,7 +439,7 @@ function ReaderArticle({
       // and WordCell read the custom properties, so no component has to pass the
       // resolved style into the memoized block props.
       style={{
-        fontFamily: 'var(--font-literata), Georgia, serif',
+        fontFamily: 'var(--font-prose)',
         fontSize: 'var(--reader-font-size)',
         letterSpacing: 'var(--reader-letter-spacing)',
         ...proseStyleVars(prose, pack),
