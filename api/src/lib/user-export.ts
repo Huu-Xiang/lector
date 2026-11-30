@@ -18,6 +18,7 @@ export interface UserExport {
   collections: unknown[];
   collectionGroups: unknown[];
   lessons: unknown[];
+  imageAssets: unknown[];
   vocab: unknown[];
   knownWords: unknown[];
   clozeSentences: unknown[];
@@ -151,6 +152,19 @@ export function buildUserExport(userId: string): UserExport {
         .prepare('SELECT id, name, sortOrder, createdAt FROM collection_groups WHERE userId = ?')
         .all(userId),
     ),
+    imageAssets: (
+      db
+        .prepare(
+          'SELECT id, collectionId, lessonId, mimeType, data FROM image_assets WHERE userId = ?',
+        )
+        .all(userId) as Array<{
+        id: string;
+        collectionId: string;
+        lessonId: string | null;
+        mimeType: string;
+        data: Uint8Array;
+      }>
+    ).map((row) => ({ ...row, data: Buffer.from(row.data).toString('base64') })),
     lessons: portableRows(
       db
         .prepare(

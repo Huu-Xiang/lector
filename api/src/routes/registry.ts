@@ -1,6 +1,7 @@
 import type { Hono } from 'hono';
 
 import collections from './collections';
+import assets from './assets';
 import groups from './groups';
 import knownWords from './known-words';
 import studyPing from './study-ping';
@@ -75,6 +76,7 @@ export type RouteMount = {
  */
 export const routeMounts: readonly RouteMount[] = [
   { prefix: '/api/collections', app: collections },
+  { prefix: '/api/assets', app: assets },
   { prefix: '/api/groups', app: groups },
   { prefix: '/api/known-words', app: knownWords },
   { prefix: '/api/study-ping', app: studyPing },

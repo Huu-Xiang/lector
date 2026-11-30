@@ -27,6 +27,23 @@ export const AUDIO_DIR = path.join(DATA_DIR, 'audio');
 
 let _db: Database | null = null;
 
+export function migrateImageAssets(database: Database): void {
+  database.exec(`
+    CREATE TABLE IF NOT EXISTS image_assets (
+      userId TEXT NOT NULL DEFAULT 'local',
+      id TEXT NOT NULL,
+      collectionId TEXT NOT NULL,
+      lessonId TEXT,
+      mimeType TEXT NOT NULL,
+      data BLOB NOT NULL,
+      PRIMARY KEY (userId, id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_image_assets_collection ON image_assets(userId, collectionId);
+    CREATE INDEX IF NOT EXISTS idx_image_assets_lesson ON image_assets(userId, lessonId);
+
+  `);
+}
+
 function getDb(): Database {
   if (_db) return _db;
 
@@ -48,6 +65,7 @@ function getDb(): Database {
   // Litestream takes the write lock briefly in each checkpoint; wait instead of failing.
   _db.exec('PRAGMA busy_timeout = 5000');
 
+  migrateImageAssets(_db);
   _db.exec(`
     CREATE TABLE IF NOT EXISTS collections (
       id TEXT PRIMARY KEY,
@@ -2107,7 +2125,7 @@ interface BookRow {
   lastReadAt: string;
 }
 
-function migrateBooks(database: Database) {
+export function migrateBooks(database: Database) {
   const tables = database
     .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='books'")
     .all();
@@ -2136,12 +2154,17 @@ function migrateBooks(database: Database) {
         try {
           const buffer = fs.readFileSync(book.filePath);
           const parsed = parseEpub(buffer);
+          const insertImage = database.prepare(
+            'INSERT INTO image_assets (userId,id,collectionId,mimeType,data) VALUES (?, ?, ?, ?, ?)',
+          );
+          for (const image of parsed.images ?? [])
+            insertImage.run('local', image.id, collectionId, image.mimeType, image.data);
 
           insertCollection.run(
             collectionId,
             parsed.title || book.title,
             parsed.author || book.author,
-            book.coverUrl,
+            parsed.coverImageId ? `/api/assets/${parsed.coverImageId}` : book.coverUrl,
             book.createdAt,
             book.lastReadAt,
           );

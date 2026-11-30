@@ -74,6 +74,7 @@ export function makeExtractUrlRoutes({
       }
 
       let html: string;
+      let finalUrl = url;
       try {
         // safeFetch enforces http(s) + blocks internal/metadata addresses (SSRF)
         // and re-validates every redirect hop. The 15s deadline bounds the whole
@@ -96,6 +97,7 @@ export function makeExtractUrlRoutes({
           );
         }
 
+        finalUrl = response.url || url;
         const bytes = await readPageBody(response, MAX_RESPONSE_BYTES);
         // Decode using the declared charset, falling back to UTF-8 for an absent
         // or unrecognised label (TextDecoder throws on an unknown encoding).
@@ -149,7 +151,9 @@ export function makeExtractUrlRoutes({
         );
       }
 
-      const markdownContent = htmlToMarkdown(article.content);
+      const baseHref = document.querySelector('base[href]')?.getAttribute('href');
+      const baseUrl = baseHref ? new URL(baseHref, finalUrl).href : finalUrl;
+      const markdownContent = htmlToMarkdown(article.content, { baseUrl });
       if (!markdownContent.trim()) {
         return c.json(
           { error: 'No readable content found on this page.', code: 'NO_CONTENT' },

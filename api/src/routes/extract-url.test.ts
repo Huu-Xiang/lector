@@ -241,3 +241,19 @@ describe('extract URL fetch and readability boundaries', () => {
     expect(body.wordCount).toBeGreaterThan(40);
   });
 });
+
+describe('rich article extraction', () => {
+  test('resolves image URLs against the final response URL and retains tables', async () => {
+    const response = new Response(
+      `<html><head><title>Guide</title></head><body><article><h1>Guide</h1><p>${'This is a sufficiently long article about reading, books and daily learning. '.repeat(20)}</p><figure><img src='../images/book%20one.png' alt='Book'><figcaption>A book</figcaption></figure><table><tr><th>Day</th><th>Minutes</th></tr><tr><td>Monday</td><td>12</td></tr></table></article></body></html>`,
+      { headers: { 'Content-Type': 'text/html' } },
+    );
+    Object.defineProperty(response, 'url', { value: 'https://example.org/redirected/article' });
+    const result = await extract(appWithFetch(async () => response));
+    expect(result.status).toBe(200);
+    const body = await result.json();
+    expect(body.content).toContain('https://example.org/images/book%20one.png');
+    expect(body.content).toContain('| Day | Minutes |');
+    expect(body.content).toContain('| Monday | 12 |');
+  });
+});

@@ -30,7 +30,7 @@ sequenceDiagram
 | API | `api/src/routes/data.ts` | `GET /` |
 | Pack | `api/src/lib/user-export.ts` | `buildUserExport` |
 
-The payload holds collections, lessons, vocab, known words, cloze, journal, and stats. It also holds settings that are not secrets.
+The payload holds collections, lessons, vocab, known words, cloze, journal, and stats. `imageAssets` carries owned image bytes as base64, with collection and optional lesson references. Restore validates image types, sizes and owned references, then restores the assets in the same transaction as the lessons. It also holds settings that are not secrets.
 
 Admin export of one member uses the same pack. See [Admin](admin.md).
 

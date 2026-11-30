@@ -173,3 +173,39 @@ describe('ReaderArticle', () => {
     expect(readerBlockPropsEqual(base, thisBlockHighlighted)).toBe(false);
   });
 });
+
+describe('imported tables and images', () => {
+  function render(content: string) {
+    return renderToStaticMarkup(
+      <ReaderArticle
+        content={content}
+        pack={fr}
+        prose={DEFAULT_PROSE_STYLE}
+        segmentation={null}
+        knownWordsMap={new Map()}
+        readings={null}
+        annotationMode="off"
+        highlightedPhrase={[]}
+        activeWord={null}
+        onWordClick={vi.fn()}
+        onActivateWord={vi.fn()}
+        onClearPhrase={vi.fn()}
+      />,
+    );
+  }
+  it('renders GFM tables in a horizontal scroll container with cell line breaks', () => {
+    const html = render('| Name | Note |\n| --- | --- |\n| Bonjour | one<br>two |');
+    expect(html).toContain('<table');
+    expect(html).toContain('overflow-x-auto');
+    expect(html).toContain('<th');
+    expect(html).toMatch(/<td[^>]*>[\s\S]*?cursor-pointer/);
+    expect(html).toContain('<br');
+    expect(html).not.toContain('&lt;br&gt;');
+  });
+  it('resolves authenticated images to the API origin and rejects unsafe schemes', () => {
+    const html = render('![photo](/api/assets/test-image)\n\n![bad](javascript:alert)');
+    expect(html).toContain('src="http://localhost:3457/api/assets/test-image"');
+    expect(html).toContain('max-w-full');
+    expect(html).not.toContain('javascript:');
+  });
+});

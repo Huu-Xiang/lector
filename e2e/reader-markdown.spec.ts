@@ -118,4 +118,37 @@ test.describe('Reader markdown rendering', () => {
     expect(await page.locator('article br').count()).toBeGreaterThan(0);
     expect(await page.locator('article p').count()).toBe(2);
   });
+  test('renders imported data images and keeps a wide table inside the mobile reader', async ({
+    page,
+  }) => {
+    const lessons = await (
+      await page.request.get(apiUrl(`/api/collections/${collectionId}/lessons`))
+    ).json();
+    const png =
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jN1sAAAAASUVORK5CYII=';
+    const response = await page.request.put(apiUrl(`/api/lessons/${lessons[0].id}?language=af`), {
+      data: {
+        textContent: `![Imported image](data:image/png;base64,${png})
+
+| One | Two | Three | Four | Five |
+| --- | --- | --- | --- | --- |
+| A | B | C | D | E |`,
+      },
+    });
+    expect(response.ok()).toBeTruthy();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    const image = page.locator('article img[alt="Imported image"]');
+    await expect(image).toBeVisible();
+    expect(await image.getAttribute('src')).toContain('/api/assets/');
+    await expect
+      .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+    const wrapper = page.locator('article .reader-table');
+    await expect(wrapper.locator('table')).toBeVisible();
+    expect(await wrapper.evaluate((node) => node.scrollWidth > node.clientWidth)).toBeTruthy();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBeTruthy();
+  });
 });

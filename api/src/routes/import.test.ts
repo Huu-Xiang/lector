@@ -67,6 +67,7 @@ function localCount(table: 'collections' | 'lessons'): number {
 }
 
 beforeEach(() => {
+  db.prepare("DELETE FROM image_assets WHERE userId = 'local'").run();
   db.prepare("DELETE FROM lessons WHERE userId = 'local'").run();
   db.prepare("DELETE FROM collections WHERE userId = 'local'").run();
   db.prepare("DELETE FROM collection_groups WHERE id LIKE 'grp-%'").run();
@@ -75,6 +76,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  db.prepare("DELETE FROM image_assets WHERE userId = 'local'").run();
   db.prepare("DELETE FROM lessons WHERE userId = 'local'").run();
   db.prepare("DELETE FROM collections WHERE userId = 'local'").run();
   db.prepare("DELETE FROM collection_groups WHERE id LIKE 'grp-%'").run();
@@ -567,5 +569,67 @@ describe('audio import (#185)', () => {
     expect(response.status).toBe(200);
     // A tiny probe-less file still reserves the 1-minute floor — never free.
     expect(engine.getUsage('local', 'audioTranscriptionMinutesPerMonth')).toBe(1);
+  });
+});
+
+describe('EPUB image persistence', () => {
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jN1sAAAAASUVORK5CYII=',
+    'base64',
+  );
+  const book = (): ParsedEpub => ({
+    ...parsed(1),
+    coverImageId: 'cover-test',
+    images: [{ id: 'cover-test', mimeType: 'image/png', data: png }],
+    chapters: [{ title: 'Image', markdown: '![image](/api/assets/cover-test)', wordCount: 0 }],
+  });
+  test('stores the cover and referenced bytes with the importing owner', async () => {
+    const response = await makeImportRoutes({
+      engine: strictEngine({ maxCollections: 10, maxLessons: 10 }),
+      parse: book,
+    }).request('/epub', { method: 'POST', body: upload() });
+    expect(response.status).toBe(200);
+    const { collectionId } = await response.json();
+    const col = db
+      .prepare('SELECT coverUrl FROM collections WHERE id = ? AND userId = ?')
+      .get(collectionId, 'local') as { coverUrl: string };
+    expect(col.coverUrl).toBe('/api/assets/cover-test');
+    const asset = db
+      .prepare('SELECT userId, data, collectionId FROM image_assets WHERE id = ?')
+      .get('cover-test') as { userId: string; data: Uint8Array; collectionId: string };
+    expect(asset.userId).toBe('local');
+    expect(Buffer.from(asset.data)).toEqual(png);
+    expect(asset.collectionId).toBe(collectionId);
+  });
+  test('does not save assets when the final entitlement reservation fails', async () => {
+    const response = await makeImportRoutes({
+      engine: strictEngine({ maxCollections: 10, maxLessons: 0 }),
+      parse: book,
+    }).request('/epub', { method: 'POST', body: upload() });
+    expect(response.status).toBe(429);
+    expect(
+      db.prepare("SELECT COUNT(*) AS n FROM image_assets WHERE userId = 'local'").get(),
+    ).toEqual({ n: 0 });
+  });
+});
+
+test('EPUB image bytes participate in the same atomic storage reservation as chapter text', async () => {
+  const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jN1sAAAAASUVORK5CYII=',
+    'base64',
+  );
+  const app = makeImportRoutes({
+    engine: strictEngine({ maxCollections: 10, maxLessons: 10, maxLessonTextBytesTotal: 1000 }),
+    parse: () => ({
+      ...parsed(1),
+      images: [{ id: 'asset-quota', mimeType: 'image/png', data: png }],
+    }),
+  });
+  const response = await app.request('/epub', { method: 'POST', body: upload() });
+  expect(response.status).toBe(429);
+  expect((await response.json()).metric).toBe('maxLessonTextBytesTotal');
+  expect(localCount('collections')).toBe(0);
+  expect(db.prepare("SELECT COUNT(*) n FROM image_assets WHERE id='asset-quota'").get()).toEqual({
+    n: 0,
   });
 });

@@ -2220,3 +2220,28 @@ html[data-native-app] .native-vocab-swipe-content {
     -webkit-backdrop-filter: none;
   }
 }
+
+.reader-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.reader-table th,
+.reader-table td {
+  border: 1px solid var(--border);
+  padding: 0.6em 0.85em;
+  text-align: start;
+  vertical-align: top;
+  min-width: 7em;
+}
+
+.reader-table th {
+  background: var(--primary-soft);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.reader-table td {
+  background: var(--card);
+}

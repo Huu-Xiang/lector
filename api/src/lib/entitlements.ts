@@ -963,7 +963,12 @@ export function makeEntitlements(deps: EntitlementsDeps): EntitlementsEngine {
              ), 0) AS used
                FROM lessons WHERE userId = ?`,
             userId,
-          ) - libraryAllowance(userId).bytes
+          ) -
+          libraryAllowance(userId).bytes +
+          scalarUsage(
+            'SELECT COALESCE(SUM(length(data) + 1024), 0) AS used FROM image_assets WHERE userId = ?',
+            userId,
+          )
         );
       case 'maxVocabTextBytesTotal':
         return scalarUsage(

@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/asset-url';
 import { useTranslations } from 'next-intl';
 import CollectionCover from '@/components/CollectionCover';
 import type { Collection } from '@/lib/data-layer';
@@ -18,7 +19,7 @@ export default function CollectionArtwork({
   if (collection.coverUrl && collection.coverKind !== 'art') {
     return (
       <img
-        src={collection.coverUrl}
+        src={assetUrl(collection.coverUrl)}
         alt={t('coverAlt', { title })}
         loading="lazy"
         className="h-full w-full object-cover"
@@ -32,7 +33,11 @@ export default function CollectionArtwork({
       title={original ?? title}
       author={collection.author}
       article={Boolean(collection.onlyLessonId)}
-      artUrl={collection.coverKind === 'art' ? collection.coverUrl : undefined}
+      artUrl={
+        collection.coverKind === 'art' && collection.coverUrl
+          ? assetUrl(collection.coverUrl)
+          : undefined
+      }
       variant={variant}
     />
   );

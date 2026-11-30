@@ -359,7 +359,8 @@ export const schemas: Record<string, JsonSchema> = {
       matchEnd: {
         type: 'integer',
         minimum: 0,
-        description: 'UTF-16 end offset (exclusive) of the matched word or phrase within `snippet`.',
+        description:
+          'UTF-16 end offset (exclusive) of the matched word or phrase within `snippet`.',
       },
       occ: {
         type: 'integer',
@@ -725,6 +726,30 @@ export const schemas: Record<string, JsonSchema> = {
       collections: { type: 'array', items: { $ref: '#/components/schemas/Collection' } },
       collectionGroups: { type: 'array', items: { $ref: '#/components/schemas/CollectionGroup' } },
       lessons: { type: 'array', items: { $ref: '#/components/schemas/LessonExport' } },
+      imageAssets: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            id: { type: 'string' },
+            collectionId: { type: 'string' },
+            lessonId: NULLABLE_STRING,
+            mimeType: {
+              type: 'string',
+              enum: [
+                'image/png',
+                'image/jpeg',
+                'image/gif',
+                'image/webp',
+                'image/svg+xml',
+                'image/avif',
+              ],
+            },
+            data: { type: 'string', contentEncoding: 'base64' },
+          },
+          required: ['id', 'collectionId', 'mimeType', 'data'],
+        },
+      },
       vocab: { type: 'array', items: { $ref: '#/components/schemas/VocabEntryExport' } },
       knownWords: {
         type: 'array',
@@ -819,6 +844,21 @@ const LANG = ['LanguageQuery'];
  * reported by `gen-openapi.ts --check`.
  */
 const libraryOps: Record<string, OperationDoc> = {
+  'GET /api/assets/{id}': {
+    summary: 'Read an owned lesson image',
+    tag: 'Library',
+    pathParams: { id: 'Image asset identifier.' },
+    notFound: true,
+    description:
+      'Returns only images owned by the authenticated user. Uses a validated image MIME type, private caching and nosniff. SVG documents are sandboxed.',
+    responses: {
+      '200': {
+        description: 'Image bytes. The Content-Type is the stored image MIME type.',
+        contentType: 'application/octet-stream',
+        schema: { type: 'string', format: 'binary' },
+      },
+    },
+  },
   // ── Library: collections ───────────────────────────────────────────────────
   'GET /api/collections': {
     summary: 'List collections',
