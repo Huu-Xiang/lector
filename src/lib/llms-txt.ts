@@ -35,14 +35,12 @@ export function buildLlmsTxt(): string {
     `- Localized entry URLs: English (${SITE_ORIGIN}), Simplified Chinese (${SITE_ORIGIN}/zh-cn), Traditional Chinese (${SITE_ORIGIN}/zh-tw), Japanese (${SITE_ORIGIN}/ja), Korean (${SITE_ORIGIN}/ko), Russian (${SITE_ORIGIN}/ru).`,
     `- Plans & monthly allowances (monthly or yearly billing; ${paymentMethods} at ${SITE_ORIGIN}/pricing):`,
     `  - Free ($0): ${fmt(TIER_ALLOWANCES.free.glosses)} AI word lookups and ${fmt(TIER_ALLOWANCES.free.detailed)} detailed AI explanations/month, up to ${TIER_ALLOWANCES.free.phraseWords}-word phrase selections, and unlimited reading of all free-library books.`,
-    `  - Plus (from $3/month): ${fmt(TIER_ALLOWANCES.cloud.glosses)} AI word lookups and ${fmt(TIER_ALLOWANCES.cloud.detailed)} detailed AI explanations/month, up to ${TIER_ALLOWANCES.cloud.phraseWords}-word phrases, bigger library, managed TTS/transcription, and BYOK (your own OpenRouter or Anthropic API key).`,
-    `  - Pro: ${fmt(TIER_ALLOWANCES.plus.glosses)} AI word lookups and ${fmt(TIER_ALLOWANCES.plus.detailed)} detailed AI explanations/month, unlimited library, managed TTS/transcription, and BYOK.`,
-    `  - Max: ${fmt(TIER_ALLOWANCES.max.glosses)} AI word lookups and ${fmt(TIER_ALLOWANCES.max.detailed)} detailed AI explanations/month, unlimited phrase length, unlimited library, managed TTS/transcription, and BYOK.`,
+    `  - Pro (from $3/month): ${fmt(TIER_ALLOWANCES.cloud.glosses)} AI word lookups and ${fmt(TIER_ALLOWANCES.cloud.detailed)} detailed AI explanations/month, up to ${TIER_ALLOWANCES.cloud.phraseWords}-word phrases, unlimited collections and lessons, managed TTS/transcription, and BYOK (your own OpenRouter or Anthropic API key).`,
     `- Free library: ${books.length} public-domain or openly licensed books, ${PUBLIC_BOOK_LANGUAGES.map((code) => `${name(code)} ${books.filter((b) => b.language === code).length}`).join(', ')}. Every book has a CEFR level (A1 to C2).`,
     '- Learning tools: tap-to-translate words and phrases with optional monolingual AI explanations, server-scheduled FSRS spaced-repetition word review with real example sentences, library concordance word search, zero-cost browser text-to-speech follow-along, EPUB/article import, and LingQ CSV known-words import.',
     ...(welcomeOfferOpen()
       ? [
-          `- Welcome offer: a new account that verifies its email gets 15 days of Plus free, with no code needed. Valid until ${WELCOME_OFFER_ENDS.slice(0, 10)} (end of 15 December, Beijing time), once per account. Accounts made earlier can enter the redeem code ${WELCOME_CODE} in Settings → Plan. 新账号验证邮箱即可免费领 15 天 Plus，无需兑换码，12 月 15 日前有效；老账号可在设置 → 套餐输入兑换码 ${WELCOME_CODE}。`,
+          `- Welcome offer: a new account that verifies its email gets 15 days of Pro free, with no code needed. Valid until ${WELCOME_OFFER_ENDS.slice(0, 10)} (end of 15 December, Beijing time), once per account. Accounts made earlier can enter the redeem code ${WELCOME_CODE} in Settings → Plan. 新账号验证邮箱即可免费领 15 天 Pro，无需兑换码，12 月 15 日前有效；老账号可在设置 → 套餐输入兑换码 ${WELCOME_CODE}。`,
         ]
       : []),
     '- Reading a free-library book does not use the Free plan lesson allowance.',

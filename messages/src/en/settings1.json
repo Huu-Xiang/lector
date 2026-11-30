@@ -43,13 +43,13 @@
       "wordHighlightLabel": "Word marking in reader",
       "wordHighlightHint": "Choose how vocabulary is marked while reading.",
       "wordHighlightMode": {
-        "saved": "Soft tint on saved words",
+        "saved": "Subtle underlines on saved words",
         "smart": "Smart unfamiliar hints",
         "clean": "Clean paper"
       },
       "wordHighlightModeHint": {
-        "saved": "Mark words you are learning with a light warm background tint instead of underlines.",
-        "smart": "Also lightly mark words predicted to be above your reading level.",
+        "saved": "Mark words you are learning with soft gapped ochre underlines that fade as you master them.",
+        "smart": "Ochre lines mark saved words, plus subtle slate dots for words predicted above your level.",
         "clean": "No word markings in the body text — read like a printed book."
       },
       "reviewGoal": {

@@ -17,7 +17,7 @@ const PAY_TYPES: Record<CnChannel, string> = { alipay: 'alipay', wechat: 'wxpay'
 export type CnPriceTable = Record<GrantPlan, Record<CnMonths, number>>;
 
 export const DEFAULT_CN_PRICES: CnPriceTable = {
-  cloud: { 1: 1500, 12: 14400 },
+  cloud: { 1: 1299, 12: 12900 },
   plus: { 1: 2900, 12: 27800 },
   max: { 1: 4900, 12: 47000 },
 };

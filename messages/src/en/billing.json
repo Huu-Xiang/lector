@@ -34,7 +34,7 @@
     "intro": "Start free. Upgrade when you want detailed AI explanations and larger allowances. Cancel at any time.",
     "notes": "Sales tax or VAT is added at checkout where it applies. Payments are handled by Paddle, our reseller. Buyers in mainland China pay in RMB and can use Alipay.",
     "cardPending": "Card, PayPal and Apple Pay payments are in development. For now we accept Alipay and WeChat Pay only.",
-    "metaDescription": "Readfox plans: start free with 1,000 AI word lookups a month. Plus, Pro and Max give more lookups, detailed AI explanations and a bigger library. Pay by card, PayPal or Alipay."
+    "metaDescription": "Readfox plans: start free with 1,000 AI word lookups a month. Pro gives more lookups, detailed AI explanations and a bigger library. Pay by card, PayPal or Alipay."
   },
   "checkoutPage": {
     "opening": "Opening secure checkout",
@@ -42,13 +42,13 @@
     "back": "Back to plans"
   },
   "planLimits": {
-    "upgradePlus": "Upgrade to Plus",
+    "upgradePlus": "Upgrade to Pro",
     "seePlans": "See plans",
     "addKey": "Add API key",
     "notNow": "Not now",
     "upgradeLine": {
-      "cloud": "Plus lifts this limit.",
-      "plus": "Pro lifts this limit.",
+      "cloud": "Pro lifts this limit.",
+      "plus": "Pro+ lifts this limit.",
       "max": "Max lifts this limit.",
       "byok": "Adding your own API key lifts this limit."
     },
@@ -99,7 +99,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus gives you {glosses, number} AI word lookups and {detailed, number} detailed answers each month. Free books and saved words stay as they are.",
+      "plus": "Pro gives you {glosses, number} AI word lookups and {detailed, number} detailed answers each month. Free books and saved words stay as they are.",
       "freeReset": "Or keep reading free: the allowance starts again next month."
     }
   }

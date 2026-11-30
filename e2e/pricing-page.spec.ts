@@ -4,7 +4,10 @@ test.describe('pricing page', () => {
   test('the server HTML already holds the plan cards', async ({ request }) => {
     const html = await (await request.get('/pricing')).text();
     expect(html).toContain('data-testid="pricing-tiers"');
-    expect(html).toContain('data-testid="pricing-tier-max"');
+    expect(html).toContain('data-testid="pricing-tier-free"');
+    expect(html).toContain('data-testid="pricing-tier-cloud"');
+    expect(html).not.toContain('data-testid="pricing-tier-plus"');
+    expect(html).not.toContain('data-testid="pricing-tier-max"');
   });
 
   test('yearly is the default and the switch changes the period', async ({ page }) => {
@@ -12,7 +15,8 @@ test.describe('pricing page', () => {
     await expect(page.getByTestId('pricing-cycle-year')).toHaveAttribute('aria-pressed', 'true');
     await page.getByTestId('pricing-cycle-month').click();
     await expect(page.getByTestId('pricing-cycle-month')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('pricing-tier-cloud')).toBeVisible();
+    await expect(page.getByTestId('pricing-tier-cloud')).toContainText('Pro');
+    await expect(page.locator('[data-testid^="pricing-tier-"]')).toHaveCount(2);
   });
 
   test('terms and refund policy describe card subscriptions', async ({ page }) => {

@@ -22,6 +22,7 @@ import {
 import RedeemCode from './RedeemCode';
 import { useIsNativeApp } from '@/lib/native-app';
 import { Select } from '@/components/ui/select';
+import { PUBLIC_PAID_TIERS } from '@/lib/plan-prices';
 
 type Translator = ReturnType<typeof useTranslations>;
 
@@ -89,9 +90,10 @@ export default function CloudPlanSettings() {
   const changes = (billing?.checkout.prices ?? [])
     .filter(
       (price) =>
-        !currentSubscription ||
-        price.plan !== currentSubscription.plan ||
-        price.cycle !== currentSubscription.cycle,
+        (PUBLIC_PAID_TIERS.includes(price.plan) || price.plan === currentSubscription?.plan) &&
+        (!currentSubscription ||
+          price.plan !== currentSubscription.plan ||
+          price.cycle !== currentSubscription.cycle),
     )
     .sort((a, b) => {
       if (currentSubscription) {

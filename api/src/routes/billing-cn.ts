@@ -22,7 +22,7 @@ import {
   type XiaodouConfig,
 } from '../lib/xiaodou';
 
-const PLAN_LABEL: Record<GrantPlan, string> = { cloud: 'Plus', plus: 'Pro', max: 'Max' };
+const PLAN_LABEL: Record<GrantPlan, string> = { cloud: 'Pro', plus: 'Pro+', max: 'Max' };
 
 interface CnOrderRow {
   outTradeNo: string;

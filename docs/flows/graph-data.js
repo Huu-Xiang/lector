@@ -450,7 +450,7 @@
   N("flow:subscribe", "flow", "Subscribe", {
     domain: "billing",
     md: "billing.md#subscribe",
-    summary: "BillingGuard locks a guest of the paywall. /subscribe starts a Paddle checkout.",
+    summary: "BillingGuard gates access; /subscribe offers Free and Pro and starts checkout.",
     steps: [
       "file:billing-guard",
       "fn:fetchBillingStatus",

@@ -587,7 +587,7 @@ describe('sweepLifecycleEmails: plan ending', () => {
     expect((await sweepLifecycleEmails(deps(database, inbox))).sent).toBe(1);
     expect(inbox).toHaveLength(1);
     expect(inbox[0].meta?.alias).toBe(LIFECYCLE_TEMPLATES.planEnding);
-    expect(inbox[0].subject).toBe('Your Plus plan ends on 27 August 2026');
+    expect(inbox[0].subject).toBe('Your Pro plan ends on 27 August 2026');
     expect(inbox[0].text).toContain('https://app.lector.dev/subscribe');
     expect(inbox[0].text).not.toContain('cloud');
     expect(inbox[0].headers?.['List-Unsubscribe']).toBeDefined();
@@ -597,7 +597,7 @@ describe('sweepLifecycleEmails: plan ending', () => {
     expect(inbox).toHaveLength(1);
   });
 
-  test('says Pro for plus and Max for max', async () => {
+  test('says Pro+ for plus and Max for max', async () => {
     const database = createSchema();
     const inbox: EmailMessage[] = [];
     const a = insertUser(database, { id: 'u-pro', email: 'pro@example.com' });
@@ -607,7 +607,7 @@ describe('sweepLifecycleEmails: plan ending', () => {
     await sweepLifecycleEmails(deps(database, inbox));
     expect(inbox.map((m) => m.subject).sort()).toEqual([
       expect.stringContaining('Your Max plan'),
-      expect.stringContaining('Your Pro plan'),
+      expect.stringContaining('Your Pro+ plan'),
     ]);
   });
 

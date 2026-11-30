@@ -40,6 +40,7 @@ sequenceDiagram
 
 ### Branches
 
+- The storefront offers Free and Pro (`cloud`). Existing `plus` and `max` subscribers keep their plans and can manage their billing.
 - Selfhost never bills. BillingGuard passes through.
 - When the rollout flag is on, Free plan can enter the app. Checkout is still available.
 - A failed status probe does not lock the UI. The API still returns 402 on gated calls.

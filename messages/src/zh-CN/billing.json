@@ -34,7 +34,7 @@
     "intro": "先免费用。想要详细的 AI 解释和更多额度时再升级。随时可以取消。",
     "notes": "适用的销售税或增值税会在付款时另外加上。付款由我们的经销商 Paddle 处理。中国大陆的买家用人民币付款，可以使用支付宝。",
     "cardPending": "银行卡、PayPal 和 Apple Pay 支付正在开发中，目前只支持支付宝和微信支付。",
-    "metaDescription": "Readfox 套餐：免费版每月 1,000 次 AI 查词。Plus、Pro 和 Max 提供更多查词次数、详细的 AI 讲解和更大的书库。支持银行卡、PayPal 和支付宝。"
+    "metaDescription": "Readfox 套餐：免费版每月 1,000 次 AI 查词。Pro 提供更多查词次数、详细的 AI 讲解和更大的书库。支持银行卡、PayPal 和支付宝。"
   },
   "checkoutPage": {
     "opening": "正在打开安全付款页面",
@@ -42,13 +42,13 @@
     "back": "返回套餐页"
   },
   "planLimits": {
-    "upgradePlus": "升级到 Plus",
+    "upgradePlus": "升级到 Pro",
     "seePlans": "查看套餐",
     "addKey": "添加 API 密钥",
     "notNow": "以后再说",
     "upgradeLine": {
-      "cloud": "升级到 Plus 可以提高这个上限。",
-      "plus": "升级到 Pro 可以提高这个上限。",
+      "cloud": "升级到 Pro 可以提高这个上限。",
+      "plus": "升级到 Pro+ 可以提高这个上限。",
       "max": "升级到 Max 可以提高这个上限。",
       "byok": "添加你自己的 API 密钥可以解除这个上限。"
     },
@@ -99,7 +99,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus 每月有 {glosses, number} 次 AI 查词和 {detailed, number} 次详细讲解。你的免费书和生词都会保留。",
+      "plus": "Pro 每月有 {glosses, number} 次 AI 查词和 {detailed, number} 次详细讲解。你的免费书和生词都会保留。",
       "freeReset": "也可以继续免费读，额度下个月会重新开始。"
     }
   }

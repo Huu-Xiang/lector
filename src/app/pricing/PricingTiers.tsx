@@ -8,7 +8,7 @@ import { getEntitlements } from '@/lib/data-layer';
 import { useLectorMode } from '@/lib/use-env';
 import { planName } from '@/lib/plan-names';
 import {
-  PAID_TIERS,
+  PUBLIC_PAID_TIERS,
   TIER_ALLOWANCES,
   annualSavingPercent,
   chinaPrice,
@@ -52,7 +52,7 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
 
   const bestSaving = Math.max(
     0,
-    ...PAID_TIERS.map(
+    ...PUBLIC_PAID_TIERS.map(
       (plan) =>
         annualSavingPercent(
           findPrice(prices, plan, 'month')?.unitPrice,
@@ -79,7 +79,7 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
         t('features.freeLibrary'),
       ],
     },
-    ...PAID_TIERS.map((plan) => {
+    ...PUBLIC_PAID_TIERS.map((plan) => {
       const monthly = findPrice(prices, plan, 'month')?.unitPrice;
       const annual = findPrice(prices, plan, 'year')?.unitPrice;
       const allowance = TIER_ALLOWANCES[plan];
@@ -113,7 +113,7 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
           'phraseWords' in allowance
             ? t('features.phraseWords', { count: allowance.phraseWords })
             : t('features.phraseUnlimited'),
-          plan === 'cloud' ? t('features.moreRoom') : t('features.unlimitedLibrary'),
+          t('features.unlimitedLibrary'),
           t('features.byokPaid'),
         ],
       };
@@ -149,7 +149,7 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
           </button>
         ))}
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="pricing-tiers">
+      <div className="grid gap-3 sm:grid-cols-2" data-testid="pricing-tiers">
         {tiers.map(({ tier, price, secondary, features }) => {
           const isCurrent = current === tier;
           const href =

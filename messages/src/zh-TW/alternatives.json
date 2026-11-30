@@ -3,7 +3,7 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox 產品比較：LingQ、Readlang 等語言閱讀工具替代方案",
-      "metaDescription": "將 Readfox 與 LingQ、Readlang 全面比較：{books} 本免費 CEFR 分級原著、FSRS 間隔複習、語境 AI 查詞，Plus 方案低至 {plusPrice}/月。",
+      "metaDescription": "將 Readfox 與 LingQ、Readlang 全面比較：{books} 本免費 CEFR 分級原著、FSRS 間隔複習、語境 AI 查詞，Pro 方案低至 {plusPrice}/月。",
       "title": "Readfox 與同類產品比較",
       "intro": "從內建分級原著、FSRS 複習、查詞體驗、開源透明與價格等面向，看看 Readfox 與其他外語閱讀學習應用的差異。",
       "cardCta": "查看完整比較",
@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "起步價格",
-        "readfox": "免費方案可用（每月 {freeLookups} 次 AI 查詞）；Plus 低至 {plusPrice}/月"
+        "readfox": "免費方案可用（每月 {freeLookups} 次 AI 查詞）；Pro 低至 {plusPrice}/月"
       },
       "freeLibrary": {
         "label": "內建分級原著",
@@ -56,9 +56,9 @@
     },
     "lingq": {
       "metaTitle": "Readfox vs LingQ：更實惠清爽的 LingQ 開源替代方案",
-      "metaDescription": "比較 Readfox 與 LingQ：內建 {books} 本 A1–C2 分級原著、FSRS 複習、AI 語境查詞、匯入 LingQ CSV 詞庫，Plus 低至 {plusPrice}/月。",
+      "metaDescription": "比較 Readfox 與 LingQ：內建 {books} 本 A1–C2 分級原著、FSRS 複習、AI 語境查詞、匯入 LingQ CSV 詞庫，Pro 低至 {plusPrice}/月。",
       "title": "Readfox：更輕量實惠的 LingQ 替代方案",
-      "summary": "如果你想透過閱讀原著學外語，但覺得 LingQ 訂閱太貴或介面複雜，Readfox 提供更專注的閱讀體驗：內建 {books} 本 A1–C2 分級原著、FSRS 間隔複習、AI 上下文查詞、免費跟讀，並支援直接匯入 LingQ CSV 生詞表，Plus 低至 {plusPrice}/月。",
+      "summary": "如果你想透過閱讀原著學外語，但覺得 LingQ 訂閱太貴或介面複雜，Readfox 提供更專注的閱讀體驗：內建 {books} 本 A1–C2 分級原著、FSRS 間隔複習、AI 上下文查詞、免費跟讀，並支援直接匯入 LingQ CSV 生詞表，Pro 低至 {plusPrice}/月。",
       "rows": {
         "price": "免費方案限制生詞額度；Premium 月付通常約 $12.99/月",
         "freeLibrary": "社群課程與迷你故事豐富，但多數需登入且有額度限制",
@@ -75,7 +75,7 @@
       "migrationStep2": "前往 Readfox 設定 → 匯入已知詞彙並上傳該 CSV。",
       "migrationStep3": "所有已知詞與熟悉度會立即套用到你開啟的每本書。",
       "readfoxWins": {
-        "w1": "價格親民：免費版每月附 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深入講解，Plus 低至 {plusPrice}/月。",
+        "w1": "價格親民：免費版每月附 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深入講解，Pro 低至 {plusPrice}/月。",
         "w2": "閱讀介面清爽，內建 {books} 本 A1–C2 分級原著、FSRS 複習與全書語境搜尋。",
         "w3": "無廣告追蹤、AGPL 開源透明，並支援一鍵匯入 LingQ CSV 詞庫。"
       },
@@ -97,9 +97,9 @@
     },
     "readlang": {
       "metaTitle": "Readfox vs Readlang：內建分級原著與 FSRS 複習的 Readlang 替代方案",
-      "metaDescription": "比較 Readfox 與 Readlang：內建 {books} 本 A1–C2 免費原著、FSRS 複習、AI 語境解釋與免費跟讀，Plus 低至 {plusPrice}/月。",
+      "metaDescription": "比較 Readfox 與 Readlang：內建 {books} 本 A1–C2 免費原著、FSRS 複習、AI 語境解釋與免費跟讀，Pro 低至 {plusPrice}/月。",
       "title": "Readfox：內建分級書庫的 Readlang 替代方案",
-      "summary": "Readfox 與 Readlang 都是為認真閱讀外語打造的獨立工具。Readfox 在點詞閱讀之外，進一步提供 {books} 本 A1–C2 分級原著、伺服器端 FSRS 間隔複習、全書語境搜尋與免費瀏覽器跟讀，免費起步、Plus 低至 {plusPrice}/月。",
+      "summary": "Readfox 與 Readlang 都是為認真閱讀外語打造的獨立工具。Readfox 在點詞閱讀之外，進一步提供 {books} 本 A1–C2 分級原著、伺服器端 FSRS 間隔複習、全書語境搜尋與免費瀏覽器跟讀，免費起步、Pro 低至 {plusPrice}/月。",
       "rows": {
         "price": "免費方案有每日片語翻譯上限；Premium 約 $5/月（$48/年）",
         "freeLibrary": "以社群分享文章為主，缺少系統化的 A1–C2 經典原著書庫",
@@ -113,7 +113,7 @@
       "readfoxWins": {
         "w1": "開箱即讀 {books} 本 A1–C2 分級原著，附多語書名簡介並可免註冊試讀第一章。",
         "w2": "採用現代 FSRS 複習演算法搭配真實例句，並提供全書庫語境搜尋。",
-        "w3": "AGPL 開源、原生支援 6 種介面語言，Plus 低至 {plusPrice}/月。"
+        "w3": "AGPL 開源、原生支援 6 種介面語言，Pro 低至 {plusPrice}/月。"
       },
       "competitorWins": {
         "w1": "Readlang 瀏覽器擴充功能可直接在任何外語新聞網站上原地翻譯。",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "Readfox 免費方案與 Readlang 相比如何？",
-        "freeA": "Readfox 免費方案可不限次數閱讀 {books} 本免費原著、無限查離線詞典，每月含 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深度解析，Plus 低至 {plusPrice}/月。",
+        "freeA": "Readfox 免費方案可不限次數閱讀 {books} 本免費原著、無限查離線詞典，每月含 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深度解析，Pro 低至 {plusPrice}/月。",
         "booksQ": "使用 Readfox 需要安裝瀏覽器外掛嗎？",
         "booksA": "不需要。直接在電腦或手機瀏覽器就能讀 {books} 本內建原著，也可貼上網址或上傳 EPUB。",
         "reviewQ": "兩者的單字複習有什麼差別？",

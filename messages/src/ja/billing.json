@@ -34,7 +34,7 @@
     "intro": "まずは無料で始めましょう。詳細な AI 解説や多めの利用枠が必要になったらアップグレードしてください。いつでも解約できます。",
     "notes": "該当する場合、売上税または VAT はお支払い時に加算されます。お支払いは再販業者の Paddle が処理します。中国本土のお客様は人民元で支払い、Alipay を利用できます。",
     "cardPending": "カード、PayPal、Apple Pay のお支払いは開発中です。現在は Alipay と WeChat Pay のみ利用できます。",
-    "metaDescription": "Readfox のプラン：月 1,000 回の AI 単語検索つきの無料プランから始められます。Plus、Pro、Max では検索回数、詳細な AI 解説、ライブラリの容量が増えます。カード、PayPal、Alipay でお支払いいただけます。"
+    "metaDescription": "Readfox のプラン：月 1,000 回の AI 単語検索つきの無料プランから始められます。Pro では検索回数、詳細な AI 解説、ライブラリの容量が増えます。カード、PayPal、Alipay でお支払いいただけます。"
   },
   "checkoutPage": {
     "opening": "安全なお支払い画面を開いています",
@@ -42,13 +42,13 @@
     "back": "プランに戻る"
   },
   "planLimits": {
-    "upgradePlus": "Plus にアップグレード",
+    "upgradePlus": "Pro にアップグレード",
     "seePlans": "プランを見る",
     "addKey": "API キーを追加",
     "notNow": "今はしない",
     "upgradeLine": {
-      "cloud": "Plus ならこの上限が引き上げられます。",
-      "plus": "Pro ならこの上限が引き上げられます。",
+      "cloud": "Pro ならこの上限が引き上げられます。",
+      "plus": "Pro+ ならこの上限が引き上げられます。",
       "max": "Max ならこの上限が引き上げられます。",
       "byok": "自分の API キーを追加すると、この上限がなくなります。"
     },
@@ -99,7 +99,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus では毎月 {glosses, number} 回の AI 単語検索と {detailed, number} 回の詳細な回答を利用できます。無料の本と保存した単語はそのまま残ります。",
+      "plus": "Pro では毎月 {glosses, number} 回の AI 単語検索と {detailed, number} 回の詳細な回答を利用できます。無料の本と保存した単語はそのまま残ります。",
       "freeReset": "無料のまま読み続けることもできます。利用枠は来月また始まります。"
     }
   }

@@ -49,13 +49,13 @@
       "displayMenu": "Reading display & audio",
       "wordMarking": "Word marking",
       "markingMode": {
-        "saved": "Soft tint on saved",
+        "saved": "Saved-word underlines",
         "smart": "Smart unfamiliar hints",
         "clean": "Clean paper"
       },
       "markingModeHint": {
-        "saved": "Light warm tint for words you are learning; no heavy underlines.",
-        "smart": "Gently underline words predicted above your reading level.",
+        "saved": "Soft gapped ochre underlines mark words you are learning and fade as familiarity grows.",
+        "smart": "Ochre lines mark saved words; subtle slate dots hint at unfamiliar words.",
         "clean": "Plain book text with no word markings."
       },
       "audioSection": "Pronunciation",

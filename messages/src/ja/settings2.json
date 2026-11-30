@@ -3,8 +3,8 @@
     "plan": {
       "labels": {
         "free": "Free",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "無制限"
       },
@@ -72,7 +72,7 @@
       "reverted": "Readfox のマネージド AI 利用枠に戻しました",
       "heading": "自分の AI キーを使う",
       "active": "有効",
-      "introFree": "Free には、毎月少しの AI 利用枠が含まれます。Plus 以上では、自分の OpenRouter または Anthropic のキーも使えます。",
+      "introFree": "Free には、毎月少しの AI 利用枠が含まれます。Pro 以上では、自分の OpenRouter または Anthropic のキーも使えます。",
       "introPaid": "マネージド AI 利用枠の代わりに、自分の OpenRouter または Anthropic のアカウントを、翻訳、解説、日記の添削、チャットに使えます。",
       "introTail": "キーは暗号化して保存され、二度と表示されません。",
       "compareCloud": "Readfox に AI を任せたい場合は、<link>プランを比較</link>してください。",
@@ -94,7 +94,7 @@
       "protectedStorage": "保存された API キーを暗号化する鍵は、データベースとは別に、当社のサーバーで保管されます。API キーは書き込み専用です。Readfox がブラウザに送り返したり、書き出しに含めたり、詳細をログに記録したりすることはありません。",
       "protectedOpenSource": "Readfox はオープンソースなので、認証情報がどのように暗号化、保存され、リクエスト時に選ばれるかを確認できます。<link>実装を確認する</link>",
       "loading": "読み込み中…",
-      "paidOnly": "自分の AI キーを使えるのは Plus 以上です。<link>プランを見る</link>"
+      "paidOnly": "自分の AI キーを使えるのは Pro 以上です。<link>プランを見る</link>"
     },
     "llm": {
       "fetchStatusFailed": "LLM の状態を取得できませんでした",
@@ -290,7 +290,7 @@
     },
     "invite": {
       "title": "友だちを招待",
-      "intro": "リンクを共有してください。友だちが登録して読書を始めると、お二人とも {days} 日間の Plus カードがもらえます。この方法で最大 {max} 枚のカードを獲得できます。",
+      "intro": "リンクを共有してください。友だちが登録して読書を始めると、お二人とも {days} 日間の Pro カードがもらえます。この方法で最大 {max} 枚のカードを獲得できます。",
       "linkLabel": "あなたの招待リンク",
       "copy": "リンクをコピー",
       "copied": "リンクをコピーしました。",

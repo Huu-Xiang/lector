@@ -119,6 +119,21 @@ beforeEach(() => {
 });
 
 describe('parsePlanLimitOverrides', () => {
+  test('default paid allowances keep legacy plans', () => {
+    const defaults = parsePlanLimitOverrides(undefined);
+    expect(defaults.cloud).toMatchObject({
+      llmRequestsPerMonth: 550,
+      wordGlossesPerMonth: 7500,
+      maxCollections: null,
+      maxLessons: null,
+      journalWordsPerMonth: null,
+      phraseSelectionWords: 30,
+      phraseTranslationsPerDay: null,
+      contextTranslationsPerDay: null,
+    });
+    expect(defaults.plus).toMatchObject({ llmRequestsPerMonth: 800, wordGlossesPerMonth: 10000 });
+    expect(defaults.max).toMatchObject({ llmRequestsPerMonth: 2000, wordGlossesPerMonth: 30000 });
+  });
   test('returns defaults when unset or invalid', () => {
     expect(parsePlanLimitOverrides(undefined, LIMITS)).toEqual(LIMITS);
     expect(parsePlanLimitOverrides('not json', LIMITS)).toEqual(LIMITS);

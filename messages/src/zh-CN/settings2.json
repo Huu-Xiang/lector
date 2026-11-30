@@ -3,8 +3,8 @@
     "plan": {
       "labels": {
         "free": "免费版",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "无限版"
       },
@@ -72,7 +72,7 @@
       "reverted": "已恢复使用 Readfox 托管的 AI 额度",
       "heading": "使用自己的 AI 密钥",
       "active": "已启用",
-      "introFree": "免费版包含少量每月 AI 额度。Plus 及以上套餐还可以使用你自己的 OpenRouter 或 Anthropic 密钥。",
+      "introFree": "免费版包含少量每月 AI 额度。Pro 及以上套餐还可以使用你自己的 OpenRouter 或 Anthropic 密钥。",
       "introPaid": "使用你自己的 OpenRouter 或 Anthropic 账户来进行翻译、讲解、日记批改和对话，而不使用托管的 AI 额度。",
       "introTail": "你的密钥会加密存储，之后不会再显示。",
       "compareCloud": "想让 Readfox 直接提供 AI？<link>比较套餐</link>。",
@@ -94,7 +94,7 @@
       "protectedStorage": "用来加密 API 密钥的密钥与数据库分开保存在我们的服务器上。你的 API 密钥只写不读：Readfox 不会把它发回浏览器、放进导出文件，也不会在日志中记录它的详细信息。",
       "protectedOpenSource": "Readfox 是开源的，你可以自行核实凭据如何被加密、存储，以及在请求时如何被选用。<link>查看实现代码</link>。",
       "loading": "正在加载…",
-      "paidOnly": "Plus 及以上套餐可以使用自己的 AI 密钥。<link>查看套餐</link>。"
+      "paidOnly": "Pro 及以上套餐可以使用自己的 AI 密钥。<link>查看套餐</link>。"
     },
     "llm": {
       "fetchStatusFailed": "无法获取 LLM 状态",
@@ -290,7 +290,7 @@
     },
     "invite": {
       "title": "邀请好友",
-      "intro": "分享你的链接。好友注册并开始阅读后，你们各得一张 {days} 天 Plus 卡。最多可以这样获得 {max} 张卡。",
+      "intro": "分享你的链接。好友注册并开始阅读后，你们各得一张 {days} 天 Pro 卡。最多可以这样获得 {max} 张卡。",
       "linkLabel": "你的邀请链接",
       "copy": "复制链接",
       "copied": "链接已复制。",

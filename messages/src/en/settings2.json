@@ -3,8 +3,8 @@
     "plan": {
       "labels": {
         "free": "Free",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "Unlimited"
       },
@@ -72,7 +72,7 @@
       "reverted": "Reverted to your Readfox managed AI allowance",
       "heading": "Bring your own AI key",
       "active": "Active",
-      "introFree": "Free includes a small monthly AI allowance. Plus and above can also use your own OpenRouter or Anthropic key.",
+      "introFree": "Free includes a small monthly AI allowance. Pro and above can also use your own OpenRouter or Anthropic key.",
       "introPaid": "Use your own OpenRouter or Anthropic account for translations, explanations, journal corrections, and chat instead of the managed AI allowance.",
       "introTail": "Your key is stored encrypted and is never shown again.",
       "compareCloud": "Want Readfox to provide the AI for you? <link>Compare plans</link>.",
@@ -94,7 +94,7 @@
       "protectedStorage": "The key that encrypts stored API keys is kept apart from the database on our server. Your API key is write-only: Readfox never sends it back to the browser, puts it in an export, or logs its details.",
       "protectedOpenSource": "Readfox is open source, so you can verify how credentials are encrypted, stored, and selected at request time. <link>Inspect the implementation</link>.",
       "loading": "Loading…",
-      "paidOnly": "Using your own AI key is part of Plus and above. <link>See plans</link>."
+      "paidOnly": "Using your own AI key is part of Pro and above. <link>See plans</link>."
     },
     "llm": {
       "fetchStatusFailed": "Failed to fetch LLM Status",
@@ -290,7 +290,7 @@
     },
     "invite": {
       "title": "Invite friends",
-      "intro": "Share your link. When a friend signs up and starts reading, you both get a {days}-day Plus card. You can earn up to {max} cards this way.",
+      "intro": "Share your link. When a friend signs up and starts reading, you both get a {days}-day Pro card. You can earn up to {max} cards this way.",
       "linkLabel": "Your invite link",
       "copy": "Copy link",
       "copied": "Link copied.",

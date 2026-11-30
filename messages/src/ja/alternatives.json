@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "開始料金",
-        "readfox": "無料プランあり（月{freeLookups}回のAI辞書）；Plusは月額{plusPrice}〜"
+        "readfox": "無料プランあり（月{freeLookups}回のAI辞書）；Proは月額{plusPrice}〜"
       },
       "freeLibrary": {
         "label": "レベル別収録作品",
@@ -58,7 +58,7 @@
       "metaTitle": "Readfox vs LingQ：手頃でシンプルなオープンソースのLingQ代替ツール",
       "metaDescription": "ReadfoxとLingQを比較：{books}冊のレベル別無料洋書、FSRS復習、AI文脈解説、LingQ CSVインポートに対応し月額{plusPrice}〜。",
       "title": "LingQ の代替としての Readfox",
-      "summary": "Readfoxは、洋書多読で語学を学ぶためのシンプルで手頃なLingQ代替ツールです。CEFR A1〜C2の無料書籍{books}冊、FSRS復習、文脈AI解説、無料TTS読み上げ、LingQ CSVインポートを備え、Plusプランは月額{plusPrice}から始められます。",
+      "summary": "Readfoxは、洋書多読で語学を学ぶためのシンプルで手頃なLingQ代替ツールです。CEFR A1〜C2の無料書籍{books}冊、FSRS復習、文脈AI解説、無料TTS読み上げ、LingQ CSVインポートを備え、Proプランは月額{plusPrice}から始められます。",
       "rows": {
         "price": "無料版は保存語数に制限あり；Premiumは月額約$12.99",
         "freeLibrary": "豊富なコミュニティ教材とミニストーリー（多くはログイン・制限あり）",
@@ -75,7 +75,7 @@
       "migrationStep2": "Readfoxの設定 → 既知語のインポートを開いてCSVをアップロードします。",
       "migrationStep3": "習得度と訳語が、開くすべての本に即座に反映されます。",
       "readfoxWins": {
-        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Plusは月額{plusPrice}〜。",
+        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜。",
         "w2": "読書に集中できるUIと{books}冊のA1〜C2洋書、FSRS復習、ライブラリ横断コンコーダンス検索。",
         "w3": "広告トラッカーなしのAGPLオープンソース設計と、LingQ CSVのワンステップ移行。"
       },
@@ -97,9 +97,9 @@
     },
     "readlang": {
       "metaTitle": "Readfox vs Readlang：レベル別書籍とFSRS復習を備えたReadlang代替",
-      "metaDescription": "ReadfoxとReadlangを比較：{books}冊の無料レベル別書籍、FSRS復習、文脈AI解説、無料TTSに対応しPlusは月額{plusPrice}〜。",
+      "metaDescription": "ReadfoxとReadlangを比較：{books}冊の無料レベル別書籍、FSRS復習、文脈AI解説、無料TTSに対応しProは月額{plusPrice}〜。",
       "title": "Readlang の代替としての Readfox",
-      "summary": "ReadfoxとReadlangはどちらも読書中心の独立系語学ツールです。Readfoxはタップ翻訳に加え、{books}冊のA1〜C2無料書籍、FSRS間隔反復、コンコーダンス検索、ブラウザTTS読み上げを標準搭載し、無料からPlus月額{plusPrice}で利用できます。",
+      "summary": "ReadfoxとReadlangはどちらも読書中心の独立系語学ツールです。Readfoxはタップ翻訳に加え、{books}冊のA1〜C2無料書籍、FSRS間隔反復、コンコーダンス検索、ブラウザTTS読み上げを標準搭載し、無料からPro月額{plusPrice}で利用できます。",
       "rows": {
         "price": "無料版はフレーズ翻訳に日次制限；Premiumは約$5/月（年$48）",
         "freeLibrary": "ユーザー共有記事が中心で、体系的なA1〜C2古典書籍カタログはなし",
@@ -113,7 +113,7 @@
       "readfoxWins": {
         "w1": "登録なしで第1章を試せる{books}冊のA1〜C2レベル別書籍カタログを標準収録。",
         "w2": "実例句を使ったFSRS間隔反復復習と、ライブラリ全体のコンコーダンス検索を搭載。",
-        "w3": "AGPLオープンソースで6言語UIに対応し、Plusも月額{plusPrice}〜と手頃。"
+        "w3": "AGPLオープンソースで6言語UIに対応し、Proも月額{plusPrice}〜と手頃。"
       },
       "competitorWins": {
         "w1": "Readlangのブラウザ拡張機能を使えば、任意の外国語Webページ上でそのまま翻訳できる。",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "無料プランはReadlangと比べてどう違いますか？",
-        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Plusは月額{plusPrice}〜です。",
+        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜です。",
         "booksQ": "ブラウザ拡張機能のインストールは必要ですか？",
         "booksA": "不要です。PCやスマホのブラウザで{books}冊の無料書籍をすぐ読み始められ、記事URLやEPUBの取り込みにも対応しています。",
         "reviewQ": "単語復習機能の違いは何ですか？",

@@ -30,9 +30,7 @@ describe('llms.txt', () => {
     expect(text).toContain('concordance');
     expect(text).toContain('text-to-speech');
     expect(text).toContain('Free ($0): 1,000 AI word lookups');
-    expect(text).toContain('Plus (from $3/month): 5,000 AI word lookups');
-    expect(text).toContain('Pro: 10,000 AI word lookups');
-    expect(text).toContain('Max: 30,000 AI word lookups');
+    expect(text).toContain('Pro (from $3/month): 7,500 AI word lookups');
     expect(text).toContain('companion iOS app');
     expect(text).not.toContain('no app-store download');
     expect(text).toContain('https://readfox.app/vocab-test/fr');

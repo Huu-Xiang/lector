@@ -3,7 +3,7 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox 產品比較：LingQ、Readlang 等語言閱讀工具替代方案",
-      "metaDescription": "將 Readfox 與 LingQ、Readlang 全面比較：{books} 本免費 CEFR 分級原著、FSRS 間隔複習、語境 AI 查詞，Plus 方案低至 {plusPrice}/月。",
+      "metaDescription": "將 Readfox 與 LingQ、Readlang 全面比較：{books} 本免費 CEFR 分級原著、FSRS 間隔複習、語境 AI 查詞，Pro 方案低至 {plusPrice}/月。",
       "title": "Readfox 與同類產品比較",
       "intro": "從內建分級原著、FSRS 複習、查詞體驗、開源透明與價格等面向，看看 Readfox 與其他外語閱讀學習應用的差異。",
       "cardCta": "查看完整比較",
@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "起步價格",
-        "readfox": "免費方案可用（每月 {freeLookups} 次 AI 查詞）；Plus 低至 {plusPrice}/月"
+        "readfox": "免費方案可用（每月 {freeLookups} 次 AI 查詞）；Pro 低至 {plusPrice}/月"
       },
       "freeLibrary": {
         "label": "內建分級原著",
@@ -56,9 +56,9 @@
     },
     "lingq": {
       "metaTitle": "Readfox vs LingQ：更實惠清爽的 LingQ 開源替代方案",
-      "metaDescription": "比較 Readfox 與 LingQ：內建 {books} 本 A1–C2 分級原著、FSRS 複習、AI 語境查詞、匯入 LingQ CSV 詞庫，Plus 低至 {plusPrice}/月。",
+      "metaDescription": "比較 Readfox 與 LingQ：內建 {books} 本 A1–C2 分級原著、FSRS 複習、AI 語境查詞、匯入 LingQ CSV 詞庫，Pro 低至 {plusPrice}/月。",
       "title": "Readfox：更輕量實惠的 LingQ 替代方案",
-      "summary": "如果你想透過閱讀原著學外語，但覺得 LingQ 訂閱太貴或介面複雜，Readfox 提供更專注的閱讀體驗：內建 {books} 本 A1–C2 分級原著、FSRS 間隔複習、AI 上下文查詞、免費跟讀，並支援直接匯入 LingQ CSV 生詞表，Plus 低至 {plusPrice}/月。",
+      "summary": "如果你想透過閱讀原著學外語，但覺得 LingQ 訂閱太貴或介面複雜，Readfox 提供更專注的閱讀體驗：內建 {books} 本 A1–C2 分級原著、FSRS 間隔複習、AI 上下文查詞、免費跟讀，並支援直接匯入 LingQ CSV 生詞表，Pro 低至 {plusPrice}/月。",
       "rows": {
         "price": "免費方案限制生詞額度；Premium 月付通常約 $12.99/月",
         "freeLibrary": "社群課程與迷你故事豐富，但多數需登入且有額度限制",
@@ -75,7 +75,7 @@
       "migrationStep2": "前往 Readfox 設定 → 匯入已知詞彙並上傳該 CSV。",
       "migrationStep3": "所有已知詞與熟悉度會立即套用到你開啟的每本書。",
       "readfoxWins": {
-        "w1": "價格親民：免費版每月附 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深入講解，Plus 低至 {plusPrice}/月。",
+        "w1": "價格親民：免費版每月附 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深入講解，Pro 低至 {plusPrice}/月。",
         "w2": "閱讀介面清爽，內建 {books} 本 A1–C2 分級原著、FSRS 複習與全書語境搜尋。",
         "w3": "無廣告追蹤、AGPL 開源透明，並支援一鍵匯入 LingQ CSV 詞庫。"
       },
@@ -97,9 +97,9 @@
     },
     "readlang": {
       "metaTitle": "Readfox vs Readlang：內建分級原著與 FSRS 複習的 Readlang 替代方案",
-      "metaDescription": "比較 Readfox 與 Readlang：內建 {books} 本 A1–C2 免費原著、FSRS 複習、AI 語境解釋與免費跟讀，Plus 低至 {plusPrice}/月。",
+      "metaDescription": "比較 Readfox 與 Readlang：內建 {books} 本 A1–C2 免費原著、FSRS 複習、AI 語境解釋與免費跟讀，Pro 低至 {plusPrice}/月。",
       "title": "Readfox：內建分級書庫的 Readlang 替代方案",
-      "summary": "Readfox 與 Readlang 都是為認真閱讀外語打造的獨立工具。Readfox 在點詞閱讀之外，進一步提供 {books} 本 A1–C2 分級原著、伺服器端 FSRS 間隔複習、全書語境搜尋與免費瀏覽器跟讀，免費起步、Plus 低至 {plusPrice}/月。",
+      "summary": "Readfox 與 Readlang 都是為認真閱讀外語打造的獨立工具。Readfox 在點詞閱讀之外，進一步提供 {books} 本 A1–C2 分級原著、伺服器端 FSRS 間隔複習、全書語境搜尋與免費瀏覽器跟讀，免費起步、Pro 低至 {plusPrice}/月。",
       "rows": {
         "price": "免費方案有每日片語翻譯上限；Premium 約 $5/月（$48/年）",
         "freeLibrary": "以社群分享文章為主，缺少系統化的 A1–C2 經典原著書庫",
@@ -113,7 +113,7 @@
       "readfoxWins": {
         "w1": "開箱即讀 {books} 本 A1–C2 分級原著，附多語書名簡介並可免註冊試讀第一章。",
         "w2": "採用現代 FSRS 複習演算法搭配真實例句，並提供全書庫語境搜尋。",
-        "w3": "AGPL 開源、原生支援 6 種介面語言，Plus 低至 {plusPrice}/月。"
+        "w3": "AGPL 開源、原生支援 6 種介面語言，Pro 低至 {plusPrice}/月。"
       },
       "competitorWins": {
         "w1": "Readlang 瀏覽器擴充功能可直接在任何外語新聞網站上原地翻譯。",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "Readfox 免費方案與 Readlang 相比如何？",
-        "freeA": "Readfox 免費方案可不限次數閱讀 {books} 本免費原著、無限查離線詞典，每月含 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深度解析，Plus 低至 {plusPrice}/月。",
+        "freeA": "Readfox 免費方案可不限次數閱讀 {books} 本免費原著、無限查離線詞典，每月含 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深度解析，Pro 低至 {plusPrice}/月。",
         "booksQ": "使用 Readfox 需要安裝瀏覽器外掛嗎？",
         "booksA": "不需要。直接在電腦或手機瀏覽器就能讀 {books} 本內建原著，也可貼上網址或上傳 EPUB。",
         "reviewQ": "兩者的單字複習有什麼差別？",
@@ -166,12 +166,12 @@
         "body": "現在可以透過 Paddle 用信用卡等方式訂閱，實際可用的方式以付款頁顯示為準。支付寶和微信支付照常可用。"
       },
       "welcomeCode": {
-        "title": "老用戶也能領：兌換碼 WELCOME123 免費送 15 天 Plus",
-        "body": "開啟設定 → 方案，點「有兌換碼？」，輸入 WELCOME123，就能免費使用 15 天 Plus。12 月 15 日前有效，每個帳號限一次。"
+        "title": "老用戶也能領：兌換碼 WELCOME123 免費送 15 天 Pro",
+        "body": "開啟設定 → 方案，點「有兌換碼？」，輸入 WELCOME123，就能免費使用 15 天 Pro。12 月 15 日前有效，每個帳號限一次。"
       },
       "inviteCodes": {
-        "title": "邀請好友，免費得 Plus",
-        "body": "在設定頁分享你的邀請連結。好友註冊並開始閱讀後，你們各得一張 14 天 Plus 卡，想用時再啟用。"
+        "title": "邀請好友，免費得 Pro",
+        "body": "在設定頁分享你的邀請連結。好友註冊並開始閱讀後，你們各得一張 14 天 Pro 卡，想用時再啟用。"
       },
       "skipGuide": {
         "title": "首課引導現在可以跳過",
@@ -526,8 +526,8 @@
         "clean": "純淨紙書"
       },
       "wordHighlightModeHint": {
-        "saved": "用柔和的暖色背景輕標學習中的生詞，不再使用厚重底線。",
-        "smart": "同時根據你的閱讀等級，用淡虛線輕標可能不認識的難詞。",
+        "saved": "用柔和的淡赭色微短線輕標學習中的生詞，詞間留有斷口，越熟越淡。",
+        "smart": "已存生詞用淡赭短線，同時用灰藍微點輕標預測超綱的生詞。",
         "clean": "正文不做任何生詞標記，像閱讀紙本書一樣清爽。"
       },
       "reviewGoal": {
@@ -684,8 +684,8 @@
     "plan": {
       "labels": {
         "free": "免費版",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "無限版"
       },
@@ -753,7 +753,7 @@
       "reverted": "已恢復使用 Readfox 託管的 AI 額度",
       "heading": "使用自己的 AI 金鑰",
       "active": "已啟用",
-      "introFree": "免費版包含少量每月 AI 額度。Plus 及以上方案還可以使用你自己的 OpenRouter 或 Anthropic 金鑰。",
+      "introFree": "免費版包含少量每月 AI 額度。Pro 及以上方案還可以使用你自己的 OpenRouter 或 Anthropic 金鑰。",
       "introPaid": "使用你自己的 OpenRouter 或 Anthropic 帳號來進行翻譯、講解、日記批改和對話，而不使用託管的 AI 額度。",
       "introTail": "你的金鑰會加密儲存，之後不會再顯示。",
       "compareCloud": "想讓 Readfox 直接提供 AI？<link>比較方案</link>。",
@@ -775,7 +775,7 @@
       "protectedStorage": "用來加密 API 金鑰的金鑰與資料庫分開保存在我們的伺服器上。你的 API 金鑰只寫不讀：Readfox 不會把它傳回瀏覽器、放進匯出檔，也不會在日誌中記錄它的詳細資訊。",
       "protectedOpenSource": "Readfox 是開源的，你可以自行查證憑證如何被加密、儲存，以及在請求時如何被選用。<link>查看實作程式碼</link>。",
       "loading": "正在載入…",
-      "paidOnly": "Plus 及以上方案可以使用自己的 AI 金鑰。<link>查看方案</link>。"
+      "paidOnly": "Pro 及以上方案可以使用自己的 AI 金鑰。<link>查看方案</link>。"
     },
     "llm": {
       "fetchStatusFailed": "無法取得 LLM 狀態",
@@ -971,7 +971,7 @@
     },
     "invite": {
       "title": "邀請好友",
-      "intro": "分享你的連結。好友註冊並開始閱讀後，你們各得一張 {days} 天 Plus 卡。最多可以這樣獲得 {max} 張卡。",
+      "intro": "分享你的連結。好友註冊並開始閱讀後，你們各得一張 {days} 天 Pro 卡。最多可以這樣獲得 {max} 張卡。",
       "linkLabel": "你的邀請連結",
       "copy": "複製連結",
       "copied": "連結已複製。",
@@ -1034,7 +1034,7 @@
     }
   },
   "welcomeOffer": {
-    "body": "新用戶福利：驗證電子郵件，免費領 <b>15 天 Plus</b>，12 月 15 日前有效，不需要兌換碼。",
+    "body": "新用戶福利：驗證電子郵件，免費領 <b>15 天 Pro</b>，12 月 15 日前有效，不需要兌換碼。",
     "signUp": "去註冊"
   },
   "plans": {
@@ -1072,7 +1072,7 @@
     "intro": "先免費使用。想要詳細的 AI 解釋和更多額度時再升級。隨時可以取消。",
     "notes": "適用的銷售稅或加值稅會在付款時另外加上。付款由我們的經銷商 Paddle 處理。中國大陸的買家用人民幣付款，可以使用支付寶。",
     "cardPending": "信用卡、PayPal 和 Apple Pay 支付正在開發中，目前只支援支付寶和微信支付。",
-    "metaDescription": "Readfox 方案：免費版每月 1,000 次 AI 查詞。Plus、Pro 和 Max 提供更多查詞次數、詳細的 AI 講解和更大的書庫。支援信用卡、PayPal 和支付寶。"
+    "metaDescription": "Readfox 方案：免費版每月 1,000 次 AI 查詞。Pro 提供更多查詞次數、詳細的 AI 講解和更大的書庫。支援信用卡、PayPal 和支付寶。"
   },
   "checkoutPage": {
     "opening": "正在開啟安全付款頁面",
@@ -1080,13 +1080,13 @@
     "back": "返回方案頁"
   },
   "planLimits": {
-    "upgradePlus": "升級到 Plus",
+    "upgradePlus": "升級到 Pro",
     "seePlans": "查看方案",
     "addKey": "新增 API 金鑰",
     "notNow": "以後再說",
     "upgradeLine": {
-      "cloud": "升級到 Plus 可以提高這個上限。",
-      "plus": "升級到 Pro 可以提高這個上限。",
+      "cloud": "升級到 Pro 可以提高這個上限。",
+      "plus": "升級到 Pro+ 可以提高這個上限。",
       "max": "升級到 Max 可以提高這個上限。",
       "byok": "新增你自己的 API 金鑰可以解除這個上限。"
     },
@@ -1137,7 +1137,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus 每月有 {glosses, number} 次 AI 查詞和 {detailed, number} 次詳細講解。你的免費書和生詞都會保留。",
+      "plus": "Pro 每月有 {glosses, number} 次 AI 查詞和 {detailed, number} 次詳細講解。你的免費書和生詞都會保留。",
       "freeReset": "也可以繼續免費讀，額度下個月會重新開始。"
     }
   },
@@ -2477,8 +2477,8 @@
         "clean": "純淨紙書"
       },
       "markingModeHint": {
-        "saved": "僅用柔和暖底色標記學習中的生詞，告別密集底線。",
-        "smart": "結合你的閱讀等級，用淡虛線輕標可能不認識的難詞。",
+        "saved": "用淡赭色微短線標出學習中的生詞，詞間留斷口不雜亂，隨熟悉度逐漸變淡。",
+        "smart": "已存生詞用淡赭短線，預測超綱的未存詞用灰藍微點輕標。",
         "clean": "零正文標註，像讀紙本書一樣沉浸閱讀。"
       },
       "audioSection": "查詞發音",

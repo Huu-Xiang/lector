@@ -97,8 +97,8 @@ export default function RedeemCampaigns() {
         <label>
           Plan
           <select className={input} value={form.plan} onChange={(e) => set('plan')(e.target.value)}>
-            <option value="cloud">Plus</option>
-            <option value="plus">Pro</option>
+            <option value="cloud">Pro</option>
+            <option value="plus">Pro+</option>
             <option value="max">Max</option>
           </select>
         </label>

@@ -3,8 +3,8 @@
     "plan": {
       "labels": {
         "free": "Free",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "무제한"
       },
@@ -72,7 +72,7 @@
       "reverted": "Readfox 관리형 AI 허용량으로 되돌렸어요",
       "heading": "내 AI 키 사용",
       "active": "활성",
-      "introFree": "Free에는 소량의 월간 AI 허용량이 포함돼요. Plus 이상에서는 내 OpenRouter 또는 Anthropic 키도 사용할 수 있어요.",
+      "introFree": "Free에는 소량의 월간 AI 허용량이 포함돼요. Pro 이상에서는 내 OpenRouter 또는 Anthropic 키도 사용할 수 있어요.",
       "introPaid": "관리형 AI 허용량 대신 내 OpenRouter 또는 Anthropic 계정으로 번역, 설명, 일기 교정, 채팅을 사용해요.",
       "introTail": "키는 암호화되어 저장되며 다시 표시되지 않아요.",
       "compareCloud": "Readfox가 AI를 제공하길 원하시나요? <link>플랜 비교</link>.",
@@ -94,7 +94,7 @@
       "protectedStorage": "저장된 API 키를 암호화하는 키는 서버에서 데이터베이스와 분리해 보관해요. API 키는 쓰기 전용이에요. Readfox는 키를 브라우저로 다시 보내거나, 내보내기에 넣거나, 세부 정보를 로그에 남기지 않아요.",
       "protectedOpenSource": "Readfox는 오픈소스이므로 자격 증명이 어떻게 암호화, 저장되고 요청 시 선택되는지 직접 확인할 수 있어요. <link>구현 살펴보기</link>.",
       "loading": "불러오는 중…",
-      "paidOnly": "내 AI 키 사용은 Plus 이상에서 이용할 수 있어요. <link>플랜 보기</link>."
+      "paidOnly": "내 AI 키 사용은 Pro 이상에서 이용할 수 있어요. <link>플랜 보기</link>."
     },
     "llm": {
       "fetchStatusFailed": "LLM 상태를 가져오지 못했어요",
@@ -290,7 +290,7 @@
     },
     "invite": {
       "title": "친구 초대",
-      "intro": "내 링크를 공유하세요. 친구가 가입하고 읽기를 시작하면 두 사람 모두 {days}일 Plus 카드를 받아요. 이렇게 최대 {max}장까지 받을 수 있어요.",
+      "intro": "내 링크를 공유하세요. 친구가 가입하고 읽기를 시작하면 두 사람 모두 {days}일 Pro 카드를 받아요. 이렇게 최대 {max}장까지 받을 수 있어요.",
       "linkLabel": "내 초대 링크",
       "copy": "링크 복사",
       "copied": "링크를 복사했어요.",

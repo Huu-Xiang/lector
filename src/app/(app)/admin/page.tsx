@@ -174,15 +174,15 @@ export default function AdminPage() {
       }
       // Not comped → pick a tier by its Readfox name.
       const typed = window
-        .prompt(`Comp ${row.email} a membership — type "plus", "pro" or "max":`, 'pro')
+        .prompt(`Comp ${row.email} a membership — type "pro", "pro+" or "max":`, 'pro')
         ?.trim()
         .toLowerCase();
       if (!typed) return;
-      const answer = ({ plus: 'cloud', pro: 'plus', max: 'max' } as const)[
-        typed as 'plus' | 'pro' | 'max'
+      const answer = ({ pro: 'cloud', 'pro+': 'plus', max: 'max' } as const)[
+        typed as 'pro' | 'pro+' | 'max'
       ];
       if (!answer) {
-        toast.error('Enter "plus", "pro" or "max".');
+        toast.error('Enter "pro", "pro+" or "max".');
         return;
       }
       setBusyId(row.id);
@@ -587,7 +587,7 @@ export default function AdminPage() {
                             ? 'border-border text-muted-foreground hover:bg-accent'
                             : 'border-primary/40 text-primary hover:bg-primary/10'
                         }`}
-                        title="Comp a Cloud/Plus membership (bypasses billing)"
+                        title="Comp a Pro, Pro+ or Max membership (bypasses billing)"
                       >
                         {u.compedPlan ? 'Un-comp' : 'Comp'}
                       </button>

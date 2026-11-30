@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "Starting price",
-        "readfox": "Free tier ({freeLookups} AI lookups/mo); Plus from {plusPrice}/mo"
+        "readfox": "Free tier ({freeLookups} AI lookups/mo); Pro from {plusPrice}/mo"
       },
       "freeLibrary": {
         "label": "Built-in graded books",
@@ -56,7 +56,7 @@
     },
     "lingq": {
       "metaTitle": "Readfox vs LingQ: Affordable Open-Source LingQ Alternative",
-      "metaDescription": "Compare Readfox and LingQ: {books} free CEFR-graded books, FSRS review, contextual AI lookup, LingQ CSV import, and Plus from {plusPrice}/mo.",
+      "metaDescription": "Compare Readfox and LingQ: {books} free CEFR-graded books, FSRS review, contextual AI lookup, LingQ CSV import, and Pro from {plusPrice}/mo.",
       "title": "Readfox as a LingQ alternative",
       "summary": "Readfox is a calmer, lower-cost alternative to LingQ for learning languages by reading real books. It includes {books} CEFR-graded public-domain books, FSRS spaced repetition, contextual AI lookup, free browser follow-along audio, and direct LingQ CSV word import, with paid plans starting at {plusPrice}/month.",
       "rows": {
@@ -75,7 +75,7 @@
       "migrationStep2": "Open Settings → Known words import in Readfox and upload the CSV.",
       "migrationStep3": "Your known words and familiarity levels apply immediately across every book you open.",
       "readfoxWins": {
-        "w1": "Lower cost: free tier includes {freeLookups} AI word lookups and {freeDetailed} detailed explanations monthly, with Plus from {plusPrice}/mo.",
+        "w1": "Lower cost: free tier includes {freeLookups} AI word lookups and {freeDetailed} detailed explanations monthly, with Pro from {plusPrice}/mo.",
         "w2": "Cleaner book-reading interface with {books} curated A1–C2 books, FSRS review, and full-library concordance search.",
         "w3": "Open-source AGPL codebase, no ad trackers, and one-step LingQ CSV import."
       },
@@ -99,7 +99,7 @@
       "metaTitle": "Readfox vs Readlang: Alternative with Graded Books & FSRS Review",
       "metaDescription": "Compare Readfox and Readlang: {books} built-in A1–C2 books, FSRS review, contextual AI explanations, browser TTS, and plans from {plusPrice}/mo.",
       "title": "Readfox as a Readlang alternative",
-      "summary": "Both Readfox and Readlang are indie, reader-first tools for learning languages from real text. Readfox adds {books} built-in CEFR-graded books, server-scheduled FSRS spaced repetition, library concordance search, and browser text-to-speech follow-along, starting free with Plus at {plusPrice}/month.",
+      "summary": "Both Readfox and Readlang are indie, reader-first tools for learning languages from real text. Readfox adds {books} built-in CEFR-graded books, server-scheduled FSRS spaced repetition, library concordance search, and browser text-to-speech follow-along, starting free with Pro at {plusPrice}/month.",
       "rows": {
         "price": "Free tier with daily phrase limits; Premium around $5/mo ($48/yr)",
         "freeLibrary": "Community-shared texts and web articles; no curated A1–C2 classic book catalog",
@@ -113,7 +113,7 @@
       "readfoxWins": {
         "w1": "Ready-to-read catalog of {books} CEFR-graded books with localized titles, blurbs, and zero-signup chapter previews.",
         "w2": "Modern FSRS word review with real example sentences, plus library-wide concordance word search.",
-        "w3": "Open-source AGPL software with localized interfaces in 6 languages and free tier from day one (Plus from {plusPrice}/mo)."
+        "w3": "Open-source AGPL software with localized interfaces in 6 languages and free tier from day one (Pro from {plusPrice}/mo)."
       },
       "competitorWins": {
         "w1": "Readlang's browser Web Reader extension lets you translate any live webpage directly in place.",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "How does Readfox's free plan compare to Readlang's?",
-        "freeA": "Readfox includes unlimited reading of all {books} free-library books, free dictionary lookups, {freeLookups} AI lookups, and {freeDetailed} detailed AI answers per month, with paid Plus plans starting at {plusPrice}/mo.",
+        "freeA": "Readfox includes unlimited reading of all {books} free-library books, free dictionary lookups, {freeLookups} AI lookups, and {freeDetailed} detailed AI answers per month, with paid Pro plans starting at {plusPrice}/mo.",
         "booksQ": "Does Readfox require a browser extension?",
         "booksA": "No. You can start reading any of the {books} built-in graded books immediately in your browser or phone, or paste a web URL / upload an EPUB into your library.",
         "reviewQ": "How is vocabulary review different?",
@@ -166,12 +166,12 @@
         "body": "You can now subscribe by card and the other methods shown at checkout, through Paddle. Alipay and WeChat Pay still work."
       },
       "welcomeCode": {
-        "title": "For existing accounts: 15 days of Plus free with WELCOME123",
-        "body": "Open Settings → Plan, choose \"Have a code?\" and enter WELCOME123. You get 15 days of Plus, free. Valid until 15 December, once per account."
+        "title": "For existing accounts: 15 days of Pro free with WELCOME123",
+        "body": "Open Settings → Plan, choose \"Have a code?\" and enter WELCOME123. You get 15 days of Pro, free. Valid until 15 December, once per account."
       },
       "inviteCodes": {
-        "title": "Invite friends, get free Plus",
-        "body": "Share your invite link from Settings. When a friend signs up and starts reading, you both get a 14-day Plus card to activate whenever you like."
+        "title": "Invite friends, get free Pro",
+        "body": "Share your invite link from Settings. When a friend signs up and starts reading, you both get a 14-day Pro card to activate whenever you like."
       },
       "skipGuide": {
         "title": "You can skip the first-lesson guide",
@@ -521,13 +521,13 @@
       "wordHighlightLabel": "Word marking in reader",
       "wordHighlightHint": "Choose how vocabulary is marked while reading.",
       "wordHighlightMode": {
-        "saved": "Soft tint on saved words",
+        "saved": "Subtle underlines on saved words",
         "smart": "Smart unfamiliar hints",
         "clean": "Clean paper"
       },
       "wordHighlightModeHint": {
-        "saved": "Mark words you are learning with a light warm background tint instead of underlines.",
-        "smart": "Also lightly mark words predicted to be above your reading level.",
+        "saved": "Mark words you are learning with soft gapped ochre underlines that fade as you master them.",
+        "smart": "Ochre lines mark saved words, plus subtle slate dots for words predicted above your level.",
         "clean": "No word markings in the body text — read like a printed book."
       },
       "reviewGoal": {
@@ -684,8 +684,8 @@
     "plan": {
       "labels": {
         "free": "Free",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "Unlimited"
       },
@@ -753,7 +753,7 @@
       "reverted": "Reverted to your Readfox managed AI allowance",
       "heading": "Bring your own AI key",
       "active": "Active",
-      "introFree": "Free includes a small monthly AI allowance. Plus and above can also use your own OpenRouter or Anthropic key.",
+      "introFree": "Free includes a small monthly AI allowance. Pro and above can also use your own OpenRouter or Anthropic key.",
       "introPaid": "Use your own OpenRouter or Anthropic account for translations, explanations, journal corrections, and chat instead of the managed AI allowance.",
       "introTail": "Your key is stored encrypted and is never shown again.",
       "compareCloud": "Want Readfox to provide the AI for you? <link>Compare plans</link>.",
@@ -775,7 +775,7 @@
       "protectedStorage": "The key that encrypts stored API keys is kept apart from the database on our server. Your API key is write-only: Readfox never sends it back to the browser, puts it in an export, or logs its details.",
       "protectedOpenSource": "Readfox is open source, so you can verify how credentials are encrypted, stored, and selected at request time. <link>Inspect the implementation</link>.",
       "loading": "Loading…",
-      "paidOnly": "Using your own AI key is part of Plus and above. <link>See plans</link>."
+      "paidOnly": "Using your own AI key is part of Pro and above. <link>See plans</link>."
     },
     "llm": {
       "fetchStatusFailed": "Failed to fetch LLM Status",
@@ -971,7 +971,7 @@
     },
     "invite": {
       "title": "Invite friends",
-      "intro": "Share your link. When a friend signs up and starts reading, you both get a {days}-day Plus card. You can earn up to {max} cards this way.",
+      "intro": "Share your link. When a friend signs up and starts reading, you both get a {days}-day Pro card. You can earn up to {max} cards this way.",
       "linkLabel": "Your invite link",
       "copy": "Copy link",
       "copied": "Link copied.",
@@ -1034,7 +1034,7 @@
     }
   },
   "welcomeOffer": {
-    "body": "New here? Verify your email and get <b>15 days of Plus free</b>, until 15 December. No code needed.",
+    "body": "New here? Verify your email and get <b>15 days of Pro free</b>, until 15 December. No code needed.",
     "signUp": "Sign up"
   },
   "plans": {
@@ -1072,7 +1072,7 @@
     "intro": "Start free. Upgrade when you want detailed AI explanations and larger allowances. Cancel at any time.",
     "notes": "Sales tax or VAT is added at checkout where it applies. Payments are handled by Paddle, our reseller. Buyers in mainland China pay in RMB and can use Alipay.",
     "cardPending": "Card, PayPal and Apple Pay payments are in development. For now we accept Alipay and WeChat Pay only.",
-    "metaDescription": "Readfox plans: start free with 1,000 AI word lookups a month. Plus, Pro and Max give more lookups, detailed AI explanations and a bigger library. Pay by card, PayPal or Alipay."
+    "metaDescription": "Readfox plans: start free with 1,000 AI word lookups a month. Pro gives more lookups, detailed AI explanations and a bigger library. Pay by card, PayPal or Alipay."
   },
   "checkoutPage": {
     "opening": "Opening secure checkout",
@@ -1080,13 +1080,13 @@
     "back": "Back to plans"
   },
   "planLimits": {
-    "upgradePlus": "Upgrade to Plus",
+    "upgradePlus": "Upgrade to Pro",
     "seePlans": "See plans",
     "addKey": "Add API key",
     "notNow": "Not now",
     "upgradeLine": {
-      "cloud": "Plus lifts this limit.",
-      "plus": "Pro lifts this limit.",
+      "cloud": "Pro lifts this limit.",
+      "plus": "Pro+ lifts this limit.",
       "max": "Max lifts this limit.",
       "byok": "Adding your own API key lifts this limit."
     },
@@ -1137,7 +1137,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus gives you {glosses, number} AI word lookups and {detailed, number} detailed answers each month. Free books and saved words stay as they are.",
+      "plus": "Pro gives you {glosses, number} AI word lookups and {detailed, number} detailed answers each month. Free books and saved words stay as they are.",
       "freeReset": "Or keep reading free: the allowance starts again next month."
     }
   },
@@ -2472,13 +2472,13 @@
       "displayMenu": "Reading display & audio",
       "wordMarking": "Word marking",
       "markingMode": {
-        "saved": "Soft tint on saved",
+        "saved": "Saved-word underlines",
         "smart": "Smart unfamiliar hints",
         "clean": "Clean paper"
       },
       "markingModeHint": {
-        "saved": "Light warm tint for words you are learning; no heavy underlines.",
-        "smart": "Gently underline words predicted above your reading level.",
+        "saved": "Soft gapped ochre underlines mark words you are learning and fade as familiarity grows.",
+        "smart": "Ochre lines mark saved words; subtle slate dots hint at unfamiliar words.",
         "clean": "Plain book text with no word markings."
       },
       "audioSection": "Pronunciation",

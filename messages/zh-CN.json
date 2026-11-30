@@ -3,7 +3,7 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox 产品对比：LingQ、Readlang 等语言阅读工具替代方案",
-      "metaDescription": "将 Readfox 与 LingQ、Readlang 全面对比：{books} 本免费 CEFR 分级原著、FSRS 间隔复习、语境 AI 查词，Plus 方案低至 {plusPrice}/月。",
+      "metaDescription": "将 Readfox 与 LingQ、Readlang 全面对比：{books} 本免费 CEFR 分级原著、FSRS 间隔复习、语境 AI 查词，Pro 方案低至 {plusPrice}/月。",
       "title": "Readfox 与同类产品对比",
       "intro": "从内置分级原著、FSRS 复习、查词体验、开源透明与价格等维度，看看 Readfox 与其他外语阅读学习应用的差异。",
       "cardCta": "查看完整对比",
@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "起步价格",
-        "readfox": "免费版可用（每月 {freeLookups} 次 AI 查词）；Plus 低至 {plusPrice}/月"
+        "readfox": "免费版可用（每月 {freeLookups} 次 AI 查词）；Pro 低至 {plusPrice}/月"
       },
       "freeLibrary": {
         "label": "内置分级原著",
@@ -56,9 +56,9 @@
     },
     "lingq": {
       "metaTitle": "Readfox vs LingQ：更便宜、界面清爽的 LingQ 开源平替",
-      "metaDescription": "对比 Readfox 与 LingQ：内置 {books} 本 A1–C2 分级原著、FSRS 复习、AI 语境查词、一键导入 LingQ 生词表，Plus 低至 {plusPrice}/月。",
+      "metaDescription": "对比 Readfox 与 LingQ：内置 {books} 本 A1–C2 分级原著、FSRS 复习、AI 语境查词、一键导入 LingQ 生词表，Pro 低至 {plusPrice}/月。",
       "title": "Readfox：更轻量实惠的 LingQ 平替",
-      "summary": "如果你想用读原著的方式学外语，但觉得 LingQ 订阅太贵或界面杂乱，Readfox 提供了更专注的阅读体验：内置 {books} 本 A1–C2 分级原著、FSRS 间隔复习、AI 上下文查词、免费跟读，还支持直接导入你的 LingQ 生词表，Plus 低至 {plusPrice}/月。",
+      "summary": "如果你想用读原著的方式学外语，但觉得 LingQ 订阅太贵或界面杂乱，Readfox 提供了更专注的阅读体验：内置 {books} 本 A1–C2 分级原著、FSRS 间隔复习、AI 上下文查词、免费跟读，还支持直接导入你的 LingQ 生词表，Pro 低至 {plusPrice}/月。",
       "rows": {
         "price": "免费版限制生词槽位；Premium 月付通常约 $12.99/月",
         "freeLibrary": "社区课程与迷你故事很丰富，但大多需要登录并受限",
@@ -75,7 +75,7 @@
       "migrationStep2": "打开 Readfox 设置 → 导入已知词汇，上传该 CSV 文件。",
       "migrationStep3": "已掌握词汇和熟悉程度会立刻同步到你打开的每一本书里。",
       "readfoxWins": {
-        "w1": "价格友好得多：免费版每月自带 {freeLookups} 次 AI 查词和 {freeDetailed} 次深度讲解，Plus 低至 {plusPrice}/月。",
+        "w1": "价格友好得多：免费版每月自带 {freeLookups} 次 AI 查词和 {freeDetailed} 次深度讲解，Pro 低至 {plusPrice}/月。",
         "w2": "阅读界面更专注，自带 {books} 本带中文书名与简介的 A1–C2 原著、FSRS 复习与全书语境检索。",
         "w3": "无广告追踪、开源透明，且支持一键导入 LingQ CSV 词库。"
       },
@@ -97,9 +97,9 @@
     },
     "readlang": {
       "metaTitle": "Readfox vs Readlang：自带分级原著与 FSRS 复习的 Readlang 平替",
-      "metaDescription": "对比 Readfox 与 Readlang：内置 {books} 本 A1–C2 免费原著、FSRS 记忆曲线、AI 上下文讲解与免费跟读，Plus 低至 {plusPrice}/月。",
+      "metaDescription": "对比 Readfox 与 Readlang：内置 {books} 本 A1–C2 免费原著、FSRS 记忆曲线、AI 上下文讲解与免费跟读，Pro 低至 {plusPrice}/月。",
       "title": "Readfox：自带分级书库的 Readlang 平替",
-      "summary": "Readfox 和 Readlang 都是面向认真外语读者的独立阅读工具。Readfox 在点词阅读之外，额外内置 {books} 本 A1–C2 分级原著、服务器端 FSRS 间隔复习、全书语境检索和免费浏览器跟读，免费起步、Plus 低至 {plusPrice}/月。",
+      "summary": "Readfox 和 Readlang 都是面向认真外语读者的独立阅读工具。Readfox 在点词阅读之外，额外内置 {books} 本 A1–C2 分级原著、服务器端 FSRS 间隔复习、全书语境检索和免费浏览器跟读，免费起步、Pro 低至 {plusPrice}/月。",
       "rows": {
         "price": "免费版有每日短语翻译次数限制；Premium 约 $5/月（$48/年）",
         "freeLibrary": "以用户分享的文章为主，没有成体系的 A1–C2 经典原著书库",
@@ -113,7 +113,7 @@
       "readfoxWins": {
         "w1": "开箱即读 {books} 本 A1–C2 分级原著，自带多语言书名与简介，免注册可试读第一章。",
         "w2": "采用新一代 FSRS 算法配真实例句复习，并提供全书库语境搜词（Concordance）。",
-        "w3": "AGPL 开源、原生支持简中/繁中/日/韩/俄/英 6 种界面语言，Plus 低至 {plusPrice}/月。"
+        "w3": "AGPL 开源、原生支持简中/繁中/日/韩/俄/英 6 种界面语言，Pro 低至 {plusPrice}/月。"
       },
       "competitorWins": {
         "w1": "Readlang 的浏览器扩展可以直接在任意外文新闻网页上原地划词翻译。",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "Readfox 免费版和 Readlang 比怎么样？",
-        "freeA": "Readfox 免费版可不限次数阅读 {books} 本免费书、免费查离线词典，每月送 {freeLookups} 次 AI 查词和 {freeDetailed} 次深度解析；付费 Plus 低至 {plusPrice}/月。",
+        "freeA": "Readfox 免费版可不限次数阅读 {books} 本免费书、免费查离线词典，每月送 {freeLookups} 次 AI 查词和 {freeDetailed} 次深度解析；付费 Pro 低至 {plusPrice}/月。",
         "booksQ": "用 Readfox 需要装浏览器插件吗？",
         "booksA": "不需要。打开网页或手机浏览器就能直接读 {books} 本分级原著，也可以粘贴文章网址或上传 EPUB。",
         "reviewQ": "两者的单词复习有什么不同？",
@@ -166,12 +166,12 @@
         "body": "现在可以通过 Paddle 用银行卡等方式订阅，具体方式以付款页显示为准。支付宝和微信支付照常可用。"
       },
       "welcomeCode": {
-        "title": "老用户也能领：兑换码 WELCOME123 免费送 15 天 Plus",
-        "body": "打开设置 → 套餐，点“有兑换码？”，输入 WELCOME123，就能免费用 15 天 Plus。12 月 15 日前有效，每个账号一次。"
+        "title": "老用户也能领：兑换码 WELCOME123 免费送 15 天 Pro",
+        "body": "打开设置 → 套餐，点“有兑换码？”，输入 WELCOME123，就能免费用 15 天 Pro。12 月 15 日前有效，每个账号一次。"
       },
       "inviteCodes": {
-        "title": "邀请好友，免费得 Plus",
-        "body": "在设置页分享你的邀请链接。好友注册并开始阅读后，你们各得一张 14 天 Plus 卡，想用时再激活。"
+        "title": "邀请好友，免费得 Pro",
+        "body": "在设置页分享你的邀请链接。好友注册并开始阅读后，你们各得一张 14 天 Pro 卡，想用时再激活。"
       },
       "skipGuide": {
         "title": "首课引导现在可以跳过",
@@ -526,8 +526,8 @@
         "clean": "纯净纸书"
       },
       "wordHighlightModeHint": {
-        "saved": "用柔和的暖色背景轻标学习中的生词，不再使用厚重下划线。",
-        "smart": "同时根据你的阅读等级，用淡虚线轻标可能不认识的难词。",
+        "saved": "用柔和的淡赭色微短线轻标学习中的生词，词间留有断口，越熟越淡。",
+        "smart": "已存生词用淡赭短线，同时用灰蓝微点轻标预测超纲的生词。",
         "clean": "正文不做任何生词标记，像阅读纸质书一样清爽。"
       },
       "reviewGoal": {
@@ -684,8 +684,8 @@
     "plan": {
       "labels": {
         "free": "免费版",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "无限版"
       },
@@ -753,7 +753,7 @@
       "reverted": "已恢复使用 Readfox 托管的 AI 额度",
       "heading": "使用自己的 AI 密钥",
       "active": "已启用",
-      "introFree": "免费版包含少量每月 AI 额度。Plus 及以上套餐还可以使用你自己的 OpenRouter 或 Anthropic 密钥。",
+      "introFree": "免费版包含少量每月 AI 额度。Pro 及以上套餐还可以使用你自己的 OpenRouter 或 Anthropic 密钥。",
       "introPaid": "使用你自己的 OpenRouter 或 Anthropic 账户来进行翻译、讲解、日记批改和对话，而不使用托管的 AI 额度。",
       "introTail": "你的密钥会加密存储，之后不会再显示。",
       "compareCloud": "想让 Readfox 直接提供 AI？<link>比较套餐</link>。",
@@ -775,7 +775,7 @@
       "protectedStorage": "用来加密 API 密钥的密钥与数据库分开保存在我们的服务器上。你的 API 密钥只写不读：Readfox 不会把它发回浏览器、放进导出文件，也不会在日志中记录它的详细信息。",
       "protectedOpenSource": "Readfox 是开源的，你可以自行核实凭据如何被加密、存储，以及在请求时如何被选用。<link>查看实现代码</link>。",
       "loading": "正在加载…",
-      "paidOnly": "Plus 及以上套餐可以使用自己的 AI 密钥。<link>查看套餐</link>。"
+      "paidOnly": "Pro 及以上套餐可以使用自己的 AI 密钥。<link>查看套餐</link>。"
     },
     "llm": {
       "fetchStatusFailed": "无法获取 LLM 状态",
@@ -971,7 +971,7 @@
     },
     "invite": {
       "title": "邀请好友",
-      "intro": "分享你的链接。好友注册并开始阅读后，你们各得一张 {days} 天 Plus 卡。最多可以这样获得 {max} 张卡。",
+      "intro": "分享你的链接。好友注册并开始阅读后，你们各得一张 {days} 天 Pro 卡。最多可以这样获得 {max} 张卡。",
       "linkLabel": "你的邀请链接",
       "copy": "复制链接",
       "copied": "链接已复制。",
@@ -1034,7 +1034,7 @@
     }
   },
   "welcomeOffer": {
-    "body": "新用户福利：验证邮箱，免费领 <b>15 天 Plus</b>，12 月 15 日前有效，无需兑换码。",
+    "body": "新用户福利：验证邮箱，免费领 <b>15 天 Pro</b>，12 月 15 日前有效，无需兑换码。",
     "signUp": "去注册"
   },
   "plans": {
@@ -1072,7 +1072,7 @@
     "intro": "先免费用。想要详细的 AI 解释和更多额度时再升级。随时可以取消。",
     "notes": "适用的销售税或增值税会在付款时另外加上。付款由我们的经销商 Paddle 处理。中国大陆的买家用人民币付款，可以使用支付宝。",
     "cardPending": "银行卡、PayPal 和 Apple Pay 支付正在开发中，目前只支持支付宝和微信支付。",
-    "metaDescription": "Readfox 套餐：免费版每月 1,000 次 AI 查词。Plus、Pro 和 Max 提供更多查词次数、详细的 AI 讲解和更大的书库。支持银行卡、PayPal 和支付宝。"
+    "metaDescription": "Readfox 套餐：免费版每月 1,000 次 AI 查词。Pro 提供更多查词次数、详细的 AI 讲解和更大的书库。支持银行卡、PayPal 和支付宝。"
   },
   "checkoutPage": {
     "opening": "正在打开安全付款页面",
@@ -1080,13 +1080,13 @@
     "back": "返回套餐页"
   },
   "planLimits": {
-    "upgradePlus": "升级到 Plus",
+    "upgradePlus": "升级到 Pro",
     "seePlans": "查看套餐",
     "addKey": "添加 API 密钥",
     "notNow": "以后再说",
     "upgradeLine": {
-      "cloud": "升级到 Plus 可以提高这个上限。",
-      "plus": "升级到 Pro 可以提高这个上限。",
+      "cloud": "升级到 Pro 可以提高这个上限。",
+      "plus": "升级到 Pro+ 可以提高这个上限。",
       "max": "升级到 Max 可以提高这个上限。",
       "byok": "添加你自己的 API 密钥可以解除这个上限。"
     },
@@ -1137,7 +1137,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus 每月有 {glosses, number} 次 AI 查词和 {detailed, number} 次详细讲解。你的免费书和生词都会保留。",
+      "plus": "Pro 每月有 {glosses, number} 次 AI 查词和 {detailed, number} 次详细讲解。你的免费书和生词都会保留。",
       "freeReset": "也可以继续免费读，额度下个月会重新开始。"
     }
   },
@@ -2477,8 +2477,8 @@
         "clean": "纯净纸书"
       },
       "markingModeHint": {
-        "saved": "仅用柔和暖底色标记学习中的生词，告别密集下划线。",
-        "smart": "结合你的阅读等级，用淡虚线轻标可能不认识的难词。",
+        "saved": "用淡赭色微短线标出学习中的生词，词间留断口不杂乱，随熟悉度逐渐变淡。",
+        "smart": "已存生词用淡赭短线，预测超纲的未存词用灰蓝微点轻标。",
         "clean": "零正文标注，像读纸质书一样沉浸阅读。"
       },
       "audioSection": "查词发音",

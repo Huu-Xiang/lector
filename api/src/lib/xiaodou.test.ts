@@ -55,6 +55,13 @@ describe('易支付 signature', () => {
 });
 
 describe('money and config', () => {
+  test('default prices retain legacy tiers', () => {
+    expect(DEFAULT_CN_PRICES).toEqual({
+      cloud: { 1: 1299, 12: 12900 },
+      plus: { 1: 2900, 12: 27800 },
+      max: { 1: 4900, 12: 47000 },
+    });
+  });
   test('converts between fen and yuan', () => {
     expect(fenToYuan(1500)).toBe('15.00');
     expect(fenToYuan(14400)).toBe('144.00');

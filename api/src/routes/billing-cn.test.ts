@@ -130,10 +130,10 @@ describe('payment notice', () => {
   test('a signed TRADE_SUCCESS grants the period once', async () => {
     const app = makeCnBillingRoutes(CFG, fakeClient().client, engineOn('free'), () => false);
     const { body } = await checkout(app, 'cloud', 1);
-    const first = await app.request(notice(body.outTradeNo, '15.00'));
+    const first = await app.request(notice(body.outTradeNo, '12.99'));
     expect(first.status).toBe(200);
     expect(await first.text()).toBe('success');
-    expect(await (await app.request(notice(body.outTradeNo, '15.00'))).text()).toBe('success');
+    expect(await (await app.request(notice(body.outTradeNo, '12.99'))).text()).toBe('success');
     expect(activeGrant('local')?.plan).toBe('cloud');
     expect(
       db.prepare("SELECT COUNT(*) AS n FROM plan_grants WHERE userId = 'local'").get(),
@@ -180,7 +180,7 @@ describe('order polling', () => {
 describe('refund requests', () => {
   async function paidOrder(app: ReturnType<typeof makeCnBillingRoutes>) {
     const { body } = await checkout(app);
-    await app.request(notice(body.outTradeNo, '15.00'));
+    await app.request(notice(body.outTradeNo, '12.99'));
     return body.outTradeNo;
   }
   const get = (app: ReturnType<typeof makeCnBillingRoutes>) => app.request('/refund');
@@ -207,7 +207,7 @@ describe('refund requests', () => {
     expect(decideRefund(pending[0].id, true)).toBe(false);
     expect(await (await get(app)).json()).toMatchObject({ block: 'already_refunded' });
 
-    expect(await (await app.request(notice(outTradeNo, '15.00'))).text()).toBe('success');
+    expect(await (await app.request(notice(outTradeNo, '12.99'))).text()).toBe('success');
     expect(await (await app.request(`/orders/${outTradeNo}`)).json()).toMatchObject({
       status: 'REFUNDED',
     });

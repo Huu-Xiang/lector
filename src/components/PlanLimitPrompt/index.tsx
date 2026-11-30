@@ -46,7 +46,9 @@ export default function PlanLimitPrompt() {
     const text = (payload: PlanLimitPayload) => {
       const named = NAMED_METRICS.has(payload.metric);
       const values = { limit: payload.limit, used: payload.used };
-      const upgrade = payload.upgrade && !isNativeApp() ? t(`upgradeLine.${payload.upgrade}`) : '';
+      const offeredUpgrade =
+        payload.upgrade === 'plus' || payload.upgrade === 'max' ? null : payload.upgrade;
+      const upgrade = offeredUpgrade && !isNativeApp() ? t(`upgradeLine.${offeredUpgrade}`) : '';
       return {
         title: named ? t(`metrics.${payload.metric}.title`) : t('generic.title'),
         body: `${named ? t(`metrics.${payload.metric}.body`, values) : t('generic.body')} ${upgrade}`.trim(),
@@ -60,7 +62,9 @@ export default function PlanLimitPrompt() {
         return;
       }
       const { title, body } = text(payload);
-      const action = planLimitAction(payload.upgrade, payload.metric, isNativeApp());
+      const offeredUpgrade =
+        payload.upgrade === 'plus' || payload.upgrade === 'max' ? null : payload.upgrade;
+      const action = planLimitAction(offeredUpgrade, payload.metric, isNativeApp());
       toast.warning(title, {
         description: body,
         action: action

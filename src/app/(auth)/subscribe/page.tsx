@@ -36,7 +36,7 @@ import {
 } from '@/lib/data-layer';
 import { useCardPaymentsPending } from '@/lib/use-env';
 import {
-  PAID_TIERS,
+  PUBLIC_PAID_TIERS,
   TIER_ALLOWANCES,
   annualSavingPercent,
   chinaPrice,
@@ -354,8 +354,10 @@ export default function SubscribePage() {
     phase === 'cnPaid';
   const showFree = status?.freeTierEnabled === true && !status.suspended;
   const paidTiers: PaidTier[] = requestedPlan
-    ? [...PAID_TIERS].sort((a, b) => Number(b === requestedPlan) - Number(a === requestedPlan))
-    : [...PAID_TIERS];
+    ? [...PUBLIC_PAID_TIERS].sort(
+        (a, b) => Number(b === requestedPlan) - Number(a === requestedPlan),
+      )
+    : [...PUBLIC_PAID_TIERS];
   const shownPrice = (plan: PaidTier, cycle: 'month' | 'year') => {
     const money = findPrice(prices, plan, cycle)?.unitPrice;
     return money ? formatMoney(money, locale) : null;
@@ -632,7 +634,7 @@ export default function SubscribePage() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         {showFree && phase !== 'loading' && !busy && (
           <div
             className="rounded-xl border border-border bg-card p-4"
@@ -701,7 +703,7 @@ export default function SubscribePage() {
               'phraseWords' in allowance
                 ? tp('features.phraseWords', { count: allowance.phraseWords })
                 : tp('features.phraseUnlimited'),
-              plan === 'cloud' ? tp('features.moreRoom') : tp('features.unlimitedLibrary'),
+              tp('features.unlimitedLibrary'),
               tp('features.byokPaid'),
             ];
             // Annual is the default action when both cycles exist.

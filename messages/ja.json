@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "開始料金",
-        "readfox": "無料プランあり（月{freeLookups}回のAI辞書）；Plusは月額{plusPrice}〜"
+        "readfox": "無料プランあり（月{freeLookups}回のAI辞書）；Proは月額{plusPrice}〜"
       },
       "freeLibrary": {
         "label": "レベル別収録作品",
@@ -58,7 +58,7 @@
       "metaTitle": "Readfox vs LingQ：手頃でシンプルなオープンソースのLingQ代替ツール",
       "metaDescription": "ReadfoxとLingQを比較：{books}冊のレベル別無料洋書、FSRS復習、AI文脈解説、LingQ CSVインポートに対応し月額{plusPrice}〜。",
       "title": "LingQ の代替としての Readfox",
-      "summary": "Readfoxは、洋書多読で語学を学ぶためのシンプルで手頃なLingQ代替ツールです。CEFR A1〜C2の無料書籍{books}冊、FSRS復習、文脈AI解説、無料TTS読み上げ、LingQ CSVインポートを備え、Plusプランは月額{plusPrice}から始められます。",
+      "summary": "Readfoxは、洋書多読で語学を学ぶためのシンプルで手頃なLingQ代替ツールです。CEFR A1〜C2の無料書籍{books}冊、FSRS復習、文脈AI解説、無料TTS読み上げ、LingQ CSVインポートを備え、Proプランは月額{plusPrice}から始められます。",
       "rows": {
         "price": "無料版は保存語数に制限あり；Premiumは月額約$12.99",
         "freeLibrary": "豊富なコミュニティ教材とミニストーリー（多くはログイン・制限あり）",
@@ -75,7 +75,7 @@
       "migrationStep2": "Readfoxの設定 → 既知語のインポートを開いてCSVをアップロードします。",
       "migrationStep3": "習得度と訳語が、開くすべての本に即座に反映されます。",
       "readfoxWins": {
-        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Plusは月額{plusPrice}〜。",
+        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜。",
         "w2": "読書に集中できるUIと{books}冊のA1〜C2洋書、FSRS復習、ライブラリ横断コンコーダンス検索。",
         "w3": "広告トラッカーなしのAGPLオープンソース設計と、LingQ CSVのワンステップ移行。"
       },
@@ -97,9 +97,9 @@
     },
     "readlang": {
       "metaTitle": "Readfox vs Readlang：レベル別書籍とFSRS復習を備えたReadlang代替",
-      "metaDescription": "ReadfoxとReadlangを比較：{books}冊の無料レベル別書籍、FSRS復習、文脈AI解説、無料TTSに対応しPlusは月額{plusPrice}〜。",
+      "metaDescription": "ReadfoxとReadlangを比較：{books}冊の無料レベル別書籍、FSRS復習、文脈AI解説、無料TTSに対応しProは月額{plusPrice}〜。",
       "title": "Readlang の代替としての Readfox",
-      "summary": "ReadfoxとReadlangはどちらも読書中心の独立系語学ツールです。Readfoxはタップ翻訳に加え、{books}冊のA1〜C2無料書籍、FSRS間隔反復、コンコーダンス検索、ブラウザTTS読み上げを標準搭載し、無料からPlus月額{plusPrice}で利用できます。",
+      "summary": "ReadfoxとReadlangはどちらも読書中心の独立系語学ツールです。Readfoxはタップ翻訳に加え、{books}冊のA1〜C2無料書籍、FSRS間隔反復、コンコーダンス検索、ブラウザTTS読み上げを標準搭載し、無料からPro月額{plusPrice}で利用できます。",
       "rows": {
         "price": "無料版はフレーズ翻訳に日次制限；Premiumは約$5/月（年$48）",
         "freeLibrary": "ユーザー共有記事が中心で、体系的なA1〜C2古典書籍カタログはなし",
@@ -113,7 +113,7 @@
       "readfoxWins": {
         "w1": "登録なしで第1章を試せる{books}冊のA1〜C2レベル別書籍カタログを標準収録。",
         "w2": "実例句を使ったFSRS間隔反復復習と、ライブラリ全体のコンコーダンス検索を搭載。",
-        "w3": "AGPLオープンソースで6言語UIに対応し、Plusも月額{plusPrice}〜と手頃。"
+        "w3": "AGPLオープンソースで6言語UIに対応し、Proも月額{plusPrice}〜と手頃。"
       },
       "competitorWins": {
         "w1": "Readlangのブラウザ拡張機能を使えば、任意の外国語Webページ上でそのまま翻訳できる。",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "無料プランはReadlangと比べてどう違いますか？",
-        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Plusは月額{plusPrice}〜です。",
+        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜です。",
         "booksQ": "ブラウザ拡張機能のインストールは必要ですか？",
         "booksA": "不要です。PCやスマホのブラウザで{books}冊の無料書籍をすぐ読み始められ、記事URLやEPUBの取り込みにも対応しています。",
         "reviewQ": "単語復習機能の違いは何ですか？",
@@ -166,12 +166,12 @@
         "body": "Paddle を通じて、カードなど決済画面に表示される方法で購読できるようになりました。Alipay と WeChat Pay も引き続きご利用いただけます。"
       },
       "welcomeCode": {
-        "title": "既存アカウント対象：WELCOME123 で Plus を 15 日間無料",
-        "body": "設定 → プランを開き、「コードをお持ちですか？」を選んで WELCOME123 を入力してください。Plus を 15 日間無料で使えます。12 月 15 日まで有効で、1 アカウントにつき 1 回です。"
+        "title": "既存アカウント対象：WELCOME123 で Pro を 15 日間無料",
+        "body": "設定 → プランを開き、「コードをお持ちですか？」を選んで WELCOME123 を入力してください。Pro を 15 日間無料で使えます。12 月 15 日まで有効で、1 アカウントにつき 1 回です。"
       },
       "inviteCodes": {
-        "title": "友だちを招待して Plus を無料で",
-        "body": "設定から招待リンクを共有してください。友だちが登録して読書を始めると、お二人とも 14 日間の Plus カードがもらえます。好きなときに有効化できます。"
+        "title": "友だちを招待して Pro を無料で",
+        "body": "設定から招待リンクを共有してください。友だちが登録して読書を始めると、お二人とも 14 日間の Pro カードがもらえます。好きなときに有効化できます。"
       },
       "skipGuide": {
         "title": "最初のレッスンのガイドをスキップできます",
@@ -521,13 +521,13 @@
       "wordHighlightLabel": "リーダー本文の単語マーク",
       "wordHighlightHint": "読書中に本文の単語をどのように表示するか選びます。",
       "wordHighlightMode": {
-        "saved": "保存した単語を淡く表示",
+        "saved": "保存単語の淡い下線",
         "smart": "知らない単語を予測",
         "clean": "マークなし（紙の本）"
       },
       "wordHighlightModeHint": {
-        "saved": "下線の代わりに、学習中の単語だけを淡い背景色で示します。",
-        "smart": "読書レベルより難しいと予測される単語にも、さりげない点線を付けます。",
+        "saved": "学習中の単語に間隔のある淡い黄土色の短線を付け、定着すると消えます。",
+        "smart": "保存単語の黄土色短線に加え、レベル以上の予測単語に控えめな点線を付けます。",
         "clean": "本文に単語マークを付けず、紙の本のように読めます。"
       },
       "reviewGoal": {
@@ -684,8 +684,8 @@
     "plan": {
       "labels": {
         "free": "Free",
-        "cloud": "Plus",
-        "plus": "Pro",
+        "cloud": "Pro",
+        "plus": "Pro+",
         "max": "Max",
         "unlimited": "無制限"
       },
@@ -753,7 +753,7 @@
       "reverted": "Readfox のマネージド AI 利用枠に戻しました",
       "heading": "自分の AI キーを使う",
       "active": "有効",
-      "introFree": "Free には、毎月少しの AI 利用枠が含まれます。Plus 以上では、自分の OpenRouter または Anthropic のキーも使えます。",
+      "introFree": "Free には、毎月少しの AI 利用枠が含まれます。Pro 以上では、自分の OpenRouter または Anthropic のキーも使えます。",
       "introPaid": "マネージド AI 利用枠の代わりに、自分の OpenRouter または Anthropic のアカウントを、翻訳、解説、日記の添削、チャットに使えます。",
       "introTail": "キーは暗号化して保存され、二度と表示されません。",
       "compareCloud": "Readfox に AI を任せたい場合は、<link>プランを比較</link>してください。",
@@ -775,7 +775,7 @@
       "protectedStorage": "保存された API キーを暗号化する鍵は、データベースとは別に、当社のサーバーで保管されます。API キーは書き込み専用です。Readfox がブラウザに送り返したり、書き出しに含めたり、詳細をログに記録したりすることはありません。",
       "protectedOpenSource": "Readfox はオープンソースなので、認証情報がどのように暗号化、保存され、リクエスト時に選ばれるかを確認できます。<link>実装を確認する</link>",
       "loading": "読み込み中…",
-      "paidOnly": "自分の AI キーを使えるのは Plus 以上です。<link>プランを見る</link>"
+      "paidOnly": "自分の AI キーを使えるのは Pro 以上です。<link>プランを見る</link>"
     },
     "llm": {
       "fetchStatusFailed": "LLM の状態を取得できませんでした",
@@ -971,7 +971,7 @@
     },
     "invite": {
       "title": "友だちを招待",
-      "intro": "リンクを共有してください。友だちが登録して読書を始めると、お二人とも {days} 日間の Plus カードがもらえます。この方法で最大 {max} 枚のカードを獲得できます。",
+      "intro": "リンクを共有してください。友だちが登録して読書を始めると、お二人とも {days} 日間の Pro カードがもらえます。この方法で最大 {max} 枚のカードを獲得できます。",
       "linkLabel": "あなたの招待リンク",
       "copy": "リンクをコピー",
       "copied": "リンクをコピーしました。",
@@ -1034,7 +1034,7 @@
     }
   },
   "welcomeOffer": {
-    "body": "初めての方は、メール認証をするだけで <b>Plus を 15 日間無料</b>で使えます。12 月 15 日まで。コードは不要です。",
+    "body": "初めての方は、メール認証をするだけで <b>Pro を 15 日間無料</b>で使えます。12 月 15 日まで。コードは不要です。",
     "signUp": "登録"
   },
   "plans": {
@@ -1072,7 +1072,7 @@
     "intro": "まずは無料で始めましょう。詳細な AI 解説や多めの利用枠が必要になったらアップグレードしてください。いつでも解約できます。",
     "notes": "該当する場合、売上税または VAT はお支払い時に加算されます。お支払いは再販業者の Paddle が処理します。中国本土のお客様は人民元で支払い、Alipay を利用できます。",
     "cardPending": "カード、PayPal、Apple Pay のお支払いは開発中です。現在は Alipay と WeChat Pay のみ利用できます。",
-    "metaDescription": "Readfox のプラン：月 1,000 回の AI 単語検索つきの無料プランから始められます。Plus、Pro、Max では検索回数、詳細な AI 解説、ライブラリの容量が増えます。カード、PayPal、Alipay でお支払いいただけます。"
+    "metaDescription": "Readfox のプラン：月 1,000 回の AI 単語検索つきの無料プランから始められます。Pro では検索回数、詳細な AI 解説、ライブラリの容量が増えます。カード、PayPal、Alipay でお支払いいただけます。"
   },
   "checkoutPage": {
     "opening": "安全なお支払い画面を開いています",
@@ -1080,13 +1080,13 @@
     "back": "プランに戻る"
   },
   "planLimits": {
-    "upgradePlus": "Plus にアップグレード",
+    "upgradePlus": "Pro にアップグレード",
     "seePlans": "プランを見る",
     "addKey": "API キーを追加",
     "notNow": "今はしない",
     "upgradeLine": {
-      "cloud": "Plus ならこの上限が引き上げられます。",
-      "plus": "Pro ならこの上限が引き上げられます。",
+      "cloud": "Pro ならこの上限が引き上げられます。",
+      "plus": "Pro+ ならこの上限が引き上げられます。",
       "max": "Max ならこの上限が引き上げられます。",
       "byok": "自分の API キーを追加すると、この上限がなくなります。"
     },
@@ -1137,7 +1137,7 @@
       }
     },
     "dialog": {
-      "plus": "Plus では毎月 {glosses, number} 回の AI 単語検索と {detailed, number} 回の詳細な回答を利用できます。無料の本と保存した単語はそのまま残ります。",
+      "plus": "Pro では毎月 {glosses, number} 回の AI 単語検索と {detailed, number} 回の詳細な回答を利用できます。無料の本と保存した単語はそのまま残ります。",
       "freeReset": "無料のまま読み続けることもできます。利用枠は来月また始まります。"
     }
   },
@@ -2472,13 +2472,13 @@
       "displayMenu": "表示と発音の設定",
       "wordMarking": "本文の単語マーク",
       "markingMode": {
-        "saved": "保存した単語を淡く表示",
+        "saved": "保存単語の淡い下線",
         "smart": "知らない単語を予測",
         "clean": "マークなし（紙の本）"
       },
       "markingModeHint": {
-        "saved": "学習中の単語だけを淡い背景色で示し、下線をなくします。",
-        "smart": "読書レベルを超える単語に、さりげない点線を付けます。",
+        "saved": "学習中の単語に淡い黄土色の短い下線を付け、定着につれて薄くなります。",
+        "smart": "保存単語は黄土色の短線、予測される難しい単語は控えめな点線で示します。",
         "clean": "本文にマークを付けず、紙の本のように読めます。"
       },
       "audioSection": "発音",

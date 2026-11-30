@@ -5,7 +5,7 @@ import { LegalShell } from '@/components/LegalLinks/shell';
 import PublicLink from '@/components/PublicLink';
 import { fetchPlanPricesOnServer } from '@/lib/plan-prices.server';
 import { planName } from '@/lib/plan-names';
-import type { PlanPrice } from '@/lib/plan-prices';
+import { PUBLIC_PAID_TIERS, type PlanPrice } from '@/lib/plan-prices';
 import { SITE_ORIGIN } from '@/lib/public-books';
 import WelcomeOfferNote from '@/components/WelcomeOfferNote';
 import NativeAppRedirect from '@/components/NativeAppRedirect';
@@ -48,7 +48,7 @@ function buildPricingOffers(prices: PlanPrice[] | null, canonicalUrl: string) {
     },
   ];
   for (const item of prices ?? []) {
-    if (!item.unitPrice) continue;
+    if (!item.unitPrice || !PUBLIC_PAID_TIERS.includes(item.plan)) continue;
     const cents = Number(item.unitPrice.amount);
     if (!Number.isFinite(cents)) continue;
     const value = cents / 100;

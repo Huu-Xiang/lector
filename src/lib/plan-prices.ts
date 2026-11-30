@@ -15,7 +15,7 @@ export interface PlanPrice extends BillingPrice {
 export type PaidTier = BillingPrice['plan'];
 
 /** Display order of the paid tiers. */
-export const PAID_TIERS: readonly PaidTier[] = ['cloud', 'plus', 'max'];
+export const PUBLIC_PAID_TIERS: readonly PaidTier[] = ['cloud'];
 
 /**
  * Monthly allowances shown on the pricing surfaces. Mirrors DEFAULT_PLAN_LIMITS
@@ -23,7 +23,7 @@ export const PAID_TIERS: readonly PaidTier[] = ['cloud', 'plus', 'max'];
  */
 export const TIER_ALLOWANCES = {
   free: { glosses: 1000, detailed: 50, phraseWords: 30 },
-  cloud: { glosses: 5000, detailed: 300, phraseWords: 30 },
+  cloud: { glosses: 7500, detailed: 550, phraseWords: 30 },
   plus: { glosses: 10000, detailed: 800, phraseWords: 30 },
   max: { glosses: 30000, detailed: 2000 },
 } as const;
