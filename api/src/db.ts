@@ -1,3 +1,4 @@
+import { migrateNativeSessions } from './lib/native-sessions';
 import { Database } from 'bun:sqlite';
 import path from 'path';
 import fs from 'fs';
@@ -66,6 +67,7 @@ function getDb(): Database {
   _db.exec('PRAGMA busy_timeout = 5000');
 
   migrateImageAssets(_db);
+  migrateNativeSessions(_db);
   _db.exec(`
     CREATE TABLE IF NOT EXISTS collections (
       id TEXT PRIMARY KEY,

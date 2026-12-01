@@ -1,3 +1,4 @@
+import { isLocalNative } from '../native-session';
 const COVER_CACHE = 'readfox-static-v2';
 
 export async function warmLanguageCovers(
@@ -6,6 +7,7 @@ export async function warmLanguageCovers(
   signal?: AbortSignal,
 ): Promise<void> {
   if (
+    isLocalNative() ||
     typeof window === 'undefined' ||
     typeof caches === 'undefined' ||
     signal?.aborted ||
@@ -54,7 +56,8 @@ export async function warmLanguageCovers(
 }
 
 export async function readCachedCover(source: string): Promise<Blob | null> {
-  if (typeof window === 'undefined' || typeof caches === 'undefined') return null;
+  if (isLocalNative() || typeof window === 'undefined' || typeof caches === 'undefined')
+    return null;
   try {
     const url = new URL(source, window.location.origin);
     if (url.origin !== window.location.origin || !url.pathname.startsWith('/library-covers/'))

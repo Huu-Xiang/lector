@@ -1,5 +1,8 @@
 'use client';
 
+import NativeAccountEntry from '@/components/NativeAccountEntry';
+import { isLocalNative } from '@/lib/native-session';
+
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
@@ -20,13 +23,14 @@ import { useLectorMode } from '@/lib/use-env';
  */
 const CONFIRM_PHRASE = 'DELETE';
 
-export default function DeleteAccount() {
+export default function DeleteAccount({ callbackURL }: { callbackURL?: string } = {}) {
   const mode = useLectorMode();
   if (mode !== 'cloud') return null;
-  return <DeleteAccountCard />;
+  if (isLocalNative()) return <NativeAccountEntry intent="delete" />;
+  return <DeleteAccountCard callbackURL={callbackURL} />;
 }
 
-function DeleteAccountCard() {
+function DeleteAccountCard({ callbackURL }: { callbackURL?: string }) {
   const t = useTranslations('settings.deleteAccount');
   const [open, setOpen] = useState(false);
   const [phrase, setPhrase] = useState('');
@@ -39,7 +43,9 @@ function DeleteAccountCard() {
     if (submitting || !confirmed) return;
     setSubmitting(true);
     const { error } = await authClient.deleteUser({
-      callbackURL: `${window.location.origin}/login?deleted=1`,
+      callbackURL: callbackURL
+        ? new URL(callbackURL, window.location.origin).href
+        : `${window.location.origin}/login?deleted=1`,
     });
     setSubmitting(false);
     if (error) {

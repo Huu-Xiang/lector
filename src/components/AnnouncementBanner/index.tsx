@@ -1,9 +1,10 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { X } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { authClient } from '@/lib/auth-client';
 import { useAnnouncements } from '@/lib/use-announcements';
 import { useLectorMode } from '@/lib/use-env';
 
@@ -14,7 +15,7 @@ export default function AnnouncementBanner() {
 }
 
 function CloudAnnouncementBanner() {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   if (!session) return null;
   return <Banner signedUpAt={new Date(session.user.createdAt).getTime()} />;
 }

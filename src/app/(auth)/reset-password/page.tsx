@@ -1,5 +1,8 @@
 'use client';
 
+import NativeAccountEntry from '@/components/NativeAccountEntry';
+import { isLocalNative } from '@/lib/native-session';
+
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -22,6 +25,7 @@ import { authHref, sanitizeAuthReturnPath } from '@/lib/auth-return';
  *     with the token; better-auth appends ?error=… on an invalid/expired one)
  */
 export default function ResetPasswordPage() {
+  if (isLocalNative()) return <NativeAccountEntry intent="reset" />;
   // useSearchParams needs a Suspense boundary for prerendering.
   return (
     <Suspense fallback={null}>

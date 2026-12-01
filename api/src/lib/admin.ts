@@ -1,3 +1,4 @@
+import { nativeProofEndpoint } from './native-sessions';
 /**
  * Admin gating (#221) — the operator-only surface for running the service.
  *
@@ -143,6 +144,7 @@ export function makeAccountStatusMiddleware(opts: AccountStatusOptions) {
     if (!opts.enabled) return next();
 
     const path = c.req.path;
+    if (nativeProofEndpoint(c.req.method, c.req.path)) return next();
     if (path.startsWith('/api/auth/')) return next();
     if (path === '/api/billing' || path.startsWith('/api/billing/')) return next();
     if (path === '/api/email/unsubscribe') return next();

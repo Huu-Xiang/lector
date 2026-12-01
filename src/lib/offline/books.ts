@@ -1,3 +1,6 @@
+import { bundledCover, privateAssetPath, imageBlob } from '../native-assets';
+import { isLocalNative } from '../native-session';
+import { readNativeImage, writeNativeImage, removeNativeImages } from './native-images';
 import { apiBase, apiFetch } from '@/lib/api-base';
 import type { Collection, Lesson, LessonSummary } from '@/types';
 import {
@@ -58,9 +61,12 @@ function assertActive(
     throw abortError();
 }
 
-function assetAddress(source: string): { url: string; apiPath?: string } | null {
+export function assetAddress(source: string): { url: string; apiPath?: string } | null {
   const origin = typeof location === 'undefined' ? 'http://localhost:3456' : location.origin;
   try {
+    const privatePath = privateAssetPath(source);
+    if (privatePath) return { url: new URL(privatePath, apiBase()).href, apiPath: privatePath };
+    if (bundledCover(source)) return { url: new URL(source, 'capacitor://localhost').href };
     const url = new URL(source, origin);
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
     const apiOrigin = new URL(apiBase()).origin;
@@ -220,21 +226,27 @@ export async function downloadBook(
         lessons.push(lesson);
         options.onProgress?.(lessons.length, summaries.length);
       }
-      const addresses = (await imageSources(current, lessons))
-        .map(assetAddress)
-        .filter((value) => value !== null);
-      if (addresses.length && typeof caches === 'undefined')
+      const addresses = (await imageSources(current, lessons)).map((source) => {
+        const address = assetAddress(source);
+        if (!address) throw new Error('Unsupported book image');
+        return address;
+      });
+      if (addresses.length && typeof caches === 'undefined' && !isLocalNative())
         throw new Error('Offline image storage unavailable');
-      const cache = typeof caches === 'undefined' ? null : await caches.open(cacheName);
+      const cache =
+        typeof caches === 'undefined' || isLocalNative() ? null : await caches.open(cacheName);
       for (const address of addresses) {
         check(signal);
         const response = address.apiPath
           ? await apiFetch(address.apiPath, { signal })
-          : await fetch(address.url, { signal, credentials: 'omit' });
+          : await fetch(address.url, { signal, credentials: 'omit', redirect: 'error' });
         check(signal);
         if (!response.ok || response.type === 'opaque')
           throw new Error('Could not download book image');
-        await cache!.put(address.url, response);
+        if (isLocalNative()) {
+          await writeNativeImage(cacheName, address.url, await imageBlob(response));
+        } else await cache!.put(address.url, response);
+        check(signal);
       }
       check(signal);
       const book: DownloadedBook = {
@@ -256,6 +268,7 @@ export async function downloadBook(
       const { mirrorDownloadedLessons } = await import('./sync');
       await mirrorDownloadedLessons(userId, () => check(signal));
       check(signal);
+      if (previous) await removeNativeImages(previous.cacheName);
       if (previous && typeof caches !== 'undefined') await caches.delete(previous.cacheName);
       return book;
     } catch (error) {
@@ -270,6 +283,7 @@ export async function downloadBook(
           await writeOfflineRecord('books', id, previous);
         }
       }
+      await removeNativeImages(cacheName);
       if (typeof caches !== 'undefined') await caches.delete(cacheName);
       if (
         mirroredLessonIds.length &&
@@ -301,6 +315,7 @@ export async function removeDownloadedBook(
   const book = await getDownloadedBook(userId, language, collectionId);
   if (!book) return;
   await deleteOfflineRecord('books', id);
+  await removeNativeImages(book.cacheName);
   if (typeof caches !== 'undefined') await caches.delete(book.cacheName);
   const { removeDownloadedLessons } = await import('./sync');
   await removeDownloadedLessons(
@@ -338,6 +353,10 @@ export async function purgeDownloadedBooks(keepUserId?: string): Promise<void> {
       'books',
       (id, value) => current() && doomed.has(id) && doomed.get(id) === value.cacheName,
     );
+    for (const [id, name] of doomed) {
+      if (!current()) return;
+      if (id) await removeNativeImages(name);
+    }
     if (!current() || typeof caches === 'undefined') return;
     const retained = new Set(
       books.filter(({ value }) => value.userId === keepUserId).map(({ value }) => value.cacheName),
@@ -355,20 +374,24 @@ export async function purgeDownloadedBooks(keepUserId?: string): Promise<void> {
 
 export async function resolveDownloadedAsset(userId: string, source: string): Promise<Blob | null> {
   const address = assetAddress(source);
-  if (!address || typeof caches === 'undefined') return null;
+  if (!address || (typeof caches === 'undefined' && !isLocalNative())) return null;
   const epoch = generation;
   const identityVersion = getOfflineIdentityVersion();
   for (const book of await listBooks(userId)) {
     if (!book.assets.includes(address.url)) continue;
-    const response = await (await caches.open(book.cacheName)).match(address.url);
+    const nativeBlob = isLocalNative() ? await readNativeImage(book.cacheName, address.url) : null;
+    const response =
+      !isLocalNative() && typeof caches !== 'undefined'
+        ? await (await caches.open(book.cacheName)).match(address.url)
+        : null;
     if (
       getOfflineUser() !== userId ||
       generation !== epoch ||
       identityVersion !== getOfflineIdentityVersion()
     )
       return null;
-    if (response) {
-      const blob = await response.blob();
+    if (response || nativeBlob) {
+      const blob = nativeBlob ?? (await response!.blob());
       return getOfflineUser() === userId &&
         generation === epoch &&
         identityVersion === getOfflineIdentityVersion()

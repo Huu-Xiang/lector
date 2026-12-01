@@ -1,3 +1,5 @@
+import nativeMedia from './native-media';
+import nativeSession from './native-session';
 import type { Hono } from 'hono';
 
 import collections from './collections';
@@ -75,6 +77,8 @@ export type RouteMount = {
  * see a route that `index.ts` registers directly, so register routes here.
  */
 export const routeMounts: readonly RouteMount[] = [
+  { prefix: '/api/native-session', app: nativeSession },
+  { prefix: '/api/native-media', app: nativeMedia },
   { prefix: '/api/collections', app: collections },
   { prefix: '/api/assets', app: assets },
   { prefix: '/api/groups', app: groups },

@@ -30,8 +30,8 @@ export function createVocabTestReportsApp(deps: VocabTestReportDeps) {
   app.use('*', async (c, next) => {
     c.header('Cache-Control', 'private, no-store');
     if (!deps.authRequired) return c.json({ error: 'Reports require Readfox accounts' }, 404);
-    if (c.req.header('Authorization') || c.get('tokenId')) {
-      return c.json({ error: 'Reports require a browser session' }, 403);
+    if ((c.req.header('Authorization') && c.get('authKind') !== 'native') || c.get('tokenId')) {
+      return c.json({ error: 'Reports require an account session' }, 403);
     }
     let userId: string;
     try {

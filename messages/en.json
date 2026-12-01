@@ -349,6 +349,10 @@
       "errEmailDisposable": "Temporary email addresses can't be used. Please use your usual email.",
       "errTwoFactor": "This account has two-step verification on. Sign in with your email and password.",
       "errFailed": "Sign-in failed. Please try again."
+    },
+    "native": {
+      "continue": "Continue in your browser",
+      "description": "Sign in and manage your account in the system browser. An internet connection is required."
     }
   },
   "setup": {
@@ -1427,9 +1431,12 @@
     },
     "discover": {
       "title": "Discover",
-      "daily": "Daily reading",
+      "daily": "Daily articles",
       "books": "Free books",
-      "empty": "Find your next book in Discover"
+      "empty": "Find your next book in Discover",
+      "articleSearch": "Search articles or sources",
+      "noMatches": "No matching content.",
+      "clearFilters": "Clear filters"
     }
   },
   "readingLevel": {

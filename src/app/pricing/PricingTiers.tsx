@@ -1,9 +1,10 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { authClient } from '@/lib/auth-client';
 import { getEntitlements } from '@/lib/data-layer';
 import { useLectorMode } from '@/lib/use-env';
 import { planName } from '@/lib/plan-names';
@@ -25,7 +26,7 @@ type Cycle = 'year' | 'month';
 
 /** Cloud only: reads the plan after a session exists, so a signed-out visitor sends no 401 call. */
 function CloudPlanProbe({ onPlan }: { onPlan: (plan: string | null) => void }) {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   const userId = session?.user.id;
   useEffect(() => {
     if (userId) getEntitlements().then((ent) => onPlan(ent?.plan ?? null));

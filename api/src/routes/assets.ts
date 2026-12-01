@@ -20,8 +20,24 @@ export function makeAssetsRoutes(getUserId = getCurrentUserId): Hono {
     }
     c.header('Content-Type', row.mimeType);
     c.header('X-Content-Type-Options', 'nosniff');
-    c.header('Cache-Control', 'private, max-age=300');
-    c.header('Vary', 'Cookie, Authorization');
+    c.header(
+      'Cache-Control',
+      c.get('authKind') === 'native' ? 'private, no-store' : 'private, max-age=300',
+    );
+    c.header(
+      'Vary',
+      [
+        ...new Set([
+          ...(c.res.headers.get('Vary') ?? '')
+            .split(',')
+            .map((v) => v.trim())
+            .filter(Boolean),
+          'Origin',
+          'Cookie',
+          'Authorization',
+        ]),
+      ].join(', '),
+    );
     if (row.mimeType === 'image/svg+xml')
       c.header('Content-Security-Policy', "sandbox; default-src 'none'; style-src 'unsafe-inline'");
     return c.body(new Uint8Array(data));

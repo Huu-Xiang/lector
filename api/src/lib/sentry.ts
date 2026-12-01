@@ -1,3 +1,4 @@
+import { redactNativeSecrets } from './native-redaction';
 import * as Sentry from '@sentry/bun';
 
 // Sentry for the Hono API *and* the in-process classify-worker (both live in this
@@ -35,8 +36,10 @@ if (dsn) {
     beforeSendTransaction(event) {
       const name = event.transaction ?? '';
       if (name === 'GET /health' || name.startsWith('OPTIONS ')) return null;
-      return event;
+      return redactNativeSecrets(event);
     },
+    beforeSend: (event) => redactNativeSecrets(event),
+    beforeBreadcrumb: (breadcrumb) => redactNativeSecrets(breadcrumb),
     debug: process.env.SENTRY_DEBUG === '1',
     // Don't attach request bodies / user IPs by default.
     sendDefaultPii: false,

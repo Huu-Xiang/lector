@@ -1,11 +1,12 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client';
 import { authHref, vocabReportResumeFromSearch, vocabReportReturnPath } from '@/lib/auth-return';
 import { signOutAndForget } from '@/lib/sign-out';
 import { saveVocabReport } from '@/lib/vocab-report-client';
@@ -47,7 +48,7 @@ export default function ReportResume() {
 
 function ResumeDraft({ attemptId }: { attemptId: string }) {
   const t = useTranslations('vocabTest.report');
-  const { data: session, isPending, error: sessionError } = authClient.useSession();
+  const { data: session, isPending, error: sessionError } = useAccountSession();
   const [draft, setDraft] = useState<ReturnType<typeof getVocabReportDraft> | undefined>(undefined);
   const [saved, setSaved] = useState<{ report: VocabReport; userId: string } | null>(null);
   const [busy, setBusy] = useState(false);

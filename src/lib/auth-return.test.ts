@@ -153,3 +153,15 @@ describe('Readfox Beta login continuation', () => {
     expect(sanitizeAuthReturnPath(`/beta-login?${query}`)).toBeNull();
   });
 });
+
+describe('native hosted auth return intent', () => {
+  it('preserves proof challenge and bounded intent across email and MFA pages', () => {
+    const path = `/app-auth/complete?challenge=${'a'.repeat(64)}&transport=device-v1&intent=mfa`;
+    expect(sanitizeAuthReturnPath(path)).toBe(path);
+    expect(authReturnPathFromSearch(authHref('/two-factor', path).split('?')[1])).toBe(path);
+    expect(sanitizeAuthReturnPath(path + '&intent=delete')).toBeNull();
+    expect(sanitizeAuthReturnPath(path.replace('device-v1', 'cookie'))).toBeNull();
+    expect(sanitizeAuthReturnPath(path.replace('intent=mfa', 'intent=admin'))).toBeNull();
+    expect(sanitizeAuthReturnPath('/app-auth/complete?challenge=bad')).toBeNull();
+  });
+});

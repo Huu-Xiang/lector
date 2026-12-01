@@ -1,11 +1,12 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useEffect, useRef, useState } from 'react';
 import type { ClipboardEvent } from 'react';
 import { ImagePlus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client';
 import { apiFetch } from '@/lib/api-base';
 import { useLectorMode } from '@/lib/use-env';
 import { useIsNativePhone } from '@/lib/use-native-phone';
@@ -35,7 +36,7 @@ export default function FeedbackForm() {
   const nativePhone = useIsNativePhone();
   const locale = useLocale();
   const mode = useLectorMode();
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   const email = mode === 'cloud' ? session?.user.email : undefined;
 
   const [text, setText] = useState('');

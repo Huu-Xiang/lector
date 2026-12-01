@@ -1,5 +1,7 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { Suspense, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +11,6 @@ import { ArrowRight } from 'lucide-react';
 import styles from './welcome.module.css';
 import { buttonVariants } from '@/components/ui/button';
 import { authHref, sanitizeAuthReturnPath } from '@/lib/auth-return';
-import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 
 export default function WelcomePage() {
@@ -26,7 +27,7 @@ function Welcome() {
   const router = useRouter();
   const params = useSearchParams();
   const next = sanitizeAuthReturnPath(params.get('next'));
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
 
   useEffect(() => {
     if (session) router.replace(next ?? '/');

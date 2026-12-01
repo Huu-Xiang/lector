@@ -1,7 +1,9 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { usePathname } from 'next/navigation';
-import { authClient, isBareRoute } from '@/lib/auth-client';
+import { isBareRoute } from '@/lib/auth-client';
 import { isSessionChromeRoute } from '@/lib/api-base';
 import { setActiveTenant } from '@/lib/language-cache';
 import { useLectorMode } from '@/lib/use-env';
@@ -19,7 +21,7 @@ export default function SessionOnly({ children }: { children: React.ReactNode })
 }
 
 function CloudSessionOnly({ children }: { children: React.ReactNode }) {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   if (!session) return null;
   setActiveTenant(session.user.id);
   return <>{children}</>;

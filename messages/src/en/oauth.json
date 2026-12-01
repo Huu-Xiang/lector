@@ -10,6 +10,10 @@
       "errEmailDisposable": "Temporary email addresses can't be used. Please use your usual email.",
       "errTwoFactor": "This account has two-step verification on. Sign in with your email and password.",
       "errFailed": "Sign-in failed. Please try again."
+    },
+    "native": {
+      "continue": "Continue in your browser",
+      "description": "Sign in and manage your account in the system browser. An internet connection is required."
     }
   }
 }

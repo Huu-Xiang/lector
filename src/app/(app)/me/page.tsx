@@ -1,5 +1,7 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import Link from 'next/link';
 import {
   ChartBar,
@@ -13,7 +15,6 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import AccountMenu from '@/components/NavHeader/components/AccountMenu';
-import { authClient } from '@/lib/auth-client';
 import { useIsNativeApp } from '@/lib/native-app';
 
 const destinations = [
@@ -59,7 +60,7 @@ export default function MePage() {
   const t = useTranslations('nav');
   const nativeApp = useIsNativeApp();
   const vocabTest = useTranslations('vocabTest');
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   const name = session?.user.name?.trim();
 
   return (

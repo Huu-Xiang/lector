@@ -1,5 +1,7 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
@@ -28,7 +30,6 @@ import {
 } from '@/lib/vocab-test';
 import { readVocabResult, writeVocabResult } from '@/lib/vocab-result';
 import { addSeenWord, readSeenWords } from '@/lib/vocab-seen';
-import { authClient } from '@/lib/auth-client';
 import { trackProductEvent } from '@/lib/product-analytics';
 import { useLectorMode } from '@/lib/use-env';
 import SaveLevel from './SaveLevel';
@@ -191,7 +192,7 @@ export default function VocabTest({
   const russian = answerLanguage === 'ru';
   const targetLanguageName =
     new Intl.DisplayNames([locale], { type: 'language' }).of(targetLanguage) ?? targetLanguage;
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   // Without cloud accounts every visitor is the one local user, whose settings always save.
   const mode = useLectorMode();
   const cloud = mode === 'cloud';

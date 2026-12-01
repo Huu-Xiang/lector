@@ -120,6 +120,18 @@ export function sanitizeAuthReturnPath(value: string | null | undefined): string
   if (url.origin !== SAFE_ORIGIN || url.hash !== '') return null;
 
   const params = url.searchParams;
+  if (url.pathname === '/app-auth/complete') {
+    if (
+      [...params.keys()].some((k) => !['challenge', 'transport', 'intent'].includes(k)) ||
+      [...params.keys()].some((k) => params.getAll(k).length !== 1) ||
+      !/^[a-f0-9]{64}$/.test(params.get('challenge') ?? '') ||
+      params.get('transport') !== 'device-v1' ||
+      !['login', 'register', 'reset', 'oidc', 'mfa', 'delete'].includes(params.get('intent') ?? '')
+    )
+      return null;
+    return url.pathname + '?' + params.toString();
+  }
+
   if (url.pathname === '/beta-login') return readfoxBetaLoginPath(params.toString());
   if (url.pathname === VOCAB_TEST_PATH) {
     const draft = reportDraftId(params);

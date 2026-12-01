@@ -349,6 +349,10 @@
       "errEmailDisposable": "不能使用临时邮箱，请使用你常用的邮箱。",
       "errTwoFactor": "这个账号开启了两步验证，请用邮箱和密码登录。",
       "errFailed": "登录失败，请重试。"
+    },
+    "native": {
+      "continue": "在浏览器中继续",
+      "description": "在系统浏览器中登录和管理账户，需要连接互联网。"
     }
   },
   "setup": {
@@ -1427,9 +1431,12 @@
     },
     "discover": {
       "title": "发现",
-      "daily": "每日推送",
+      "daily": "每日文章",
       "books": "免费书库",
-      "empty": "去发现，找一本想读的书"
+      "empty": "去发现，找一本想读的书",
+      "articleSearch": "搜索文章、来源",
+      "noMatches": "没有匹配的内容",
+      "clearFilters": "清除筛选"
     }
   },
   "readingLevel": {

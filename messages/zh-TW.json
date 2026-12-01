@@ -349,6 +349,10 @@
       "errEmailDisposable": "不能使用臨時信箱，請使用你常用的信箱。",
       "errTwoFactor": "這個帳號開啟了兩步驟驗證，請用電子郵件和密碼登入。",
       "errFailed": "登入失敗，請再試一次。"
+    },
+    "native": {
+      "continue": "在瀏覽器中繼續",
+      "description": "在系統瀏覽器中登入和管理帳戶，需要連接網際網路。"
     }
   },
   "setup": {
@@ -1427,9 +1431,12 @@
     },
     "discover": {
       "title": "發現",
-      "daily": "每日推薦",
+      "daily": "每日文章",
       "books": "免費書庫",
-      "empty": "前往發現，找一本想讀的書"
+      "empty": "前往發現，找一本想讀的書",
+      "articleSearch": "搜尋文章、來源",
+      "noMatches": "沒有符合的內容",
+      "clearFilters": "清除篩選"
     }
   },
   "readingLevel": {

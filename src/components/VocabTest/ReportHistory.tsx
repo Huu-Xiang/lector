@@ -1,11 +1,12 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client';
 import { authHref, VOCAB_REPORT_HISTORY_PATH } from '@/lib/auth-return';
 import { useLectorMode } from '@/lib/use-env';
 import { listVocabReports } from '@/lib/vocab-report-client';
@@ -18,7 +19,7 @@ export default function ReportHistory() {
   const t = useTranslations('vocabTest.report');
   const router = useRouter();
   const mode = useLectorMode();
-  const { data: session, isPending, error } = authClient.useSession();
+  const { data: session, isPending, error } = useAccountSession();
   const user = session?.user;
   const signedOut = mode === 'cloud' && !isPending && !user && (!error || error.status === 401);
 

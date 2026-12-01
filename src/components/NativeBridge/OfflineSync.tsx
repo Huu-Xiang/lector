@@ -1,9 +1,10 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { authClient } from '@/lib/auth-client';
 import { setOfflineUser } from '@/lib/offline/identity';
 import { syncOfflineWords } from '@/lib/offline/sync';
 import { peekPendingShare } from '@/lib/share-import';
@@ -14,7 +15,7 @@ const OFFLINE_LIST = 'capacitor://localhost/offline.html';
 /** Sends words saved offline when the account is known and when the connection returns. */
 export default function OfflineSync() {
   const t = useTranslations('chrome.offline');
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useAccountSession();
   const userId = session?.user?.id ?? null;
   const [offline, setOffline] = useState(() => !navigator.onLine);
 

@@ -1,5 +1,10 @@
 'use client';
 
+import NativeAccountEntry from '@/components/NativeAccountEntry';
+import { isLocalNative } from '@/lib/native-session';
+
+import { useAccountSession } from '@/lib/account-session';
+
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -21,6 +26,7 @@ import { useIsNativeApp } from '@/lib/native-app';
 import { forgetLocalData } from '@/lib/sign-out';
 
 export default function LoginPage() {
+  if (isLocalNative()) return <NativeAccountEntry intent="login" />;
   return (
     <Suspense fallback={null}>
       <LoginForm />
@@ -32,7 +38,7 @@ function LoginForm() {
   const t = useTranslations('auth.login');
   const router = useRouter();
   const params = useSearchParams();
-  const { data: session, isPending, error: sessionError } = authClient.useSession();
+  const { data: session, isPending, error: sessionError } = useAccountSession();
   const inApp = useIsNativeApp();
   const githubEnabled = useGithubLogin();
   useOAuthErrorToast();
