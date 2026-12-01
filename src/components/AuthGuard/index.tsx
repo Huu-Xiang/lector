@@ -1,5 +1,7 @@
 'use client';
 
+import { getAccountSession } from '@/lib/account-session';
+
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -8,7 +10,7 @@ import { fetchBootstrap, peekBootstrap, resetBootstrapCache } from '@/lib/bootst
 import { setActiveTenant, writeLanguageCache } from '@/lib/language-cache';
 import { setOfflineUser } from '@/lib/offline/identity';
 import { useLectorMode } from '@/lib/use-env';
-import { authClient, isAuthRoute } from '@/lib/auth-client';
+import { isAuthRoute } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 
@@ -112,7 +114,7 @@ function CloudSessionGate({ children }: { children: React.ReactNode }) {
       if (!result.ok && result.status === 404) {
         // Rolling-deploy fallback when browser leads an older API without /api/bootstrap.
         try {
-          const session = await authClient.getSession();
+          const session = await getAccountSession();
           if (cancelled) return;
           const uid = session.data?.user?.id;
           if (uid) {

@@ -1,3 +1,4 @@
+import { NATIVE_ORIGIN } from '../lib/native-sessions';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { config } from '../lib/config';
@@ -31,7 +32,8 @@ export function makeProductAnalyticsRoutes(overrides: Partial<ProductAnalyticsRo
   app.post('/public', async (c) => {
     if (!deps.authRequired) return c.body(null, 204);
     const origin = c.req.header('origin');
-    if (!origin || !deps.trustedOrigin(origin)) return c.body(null, 403);
+    if (!origin || (!deps.trustedOrigin(origin) && origin !== NATIVE_ORIGIN))
+      return c.body(null, 403);
     if (c.req.header('content-type')?.split(';')[0] !== 'application/json')
       return c.body(null, 415);
     if (ignoreAnonymousAnalytics(c.req.raw.headers)) return c.body(null, 204);
@@ -47,7 +49,11 @@ export function makeProductAnalyticsRoutes(overrides: Partial<ProductAnalyticsRo
     if (!deps.authRequired) return c.body(null, 204);
     const userId = c.get('userId');
     if (!userId || c.get('tokenId')) return c.body(null, 401);
-    if (!deps.trustedOrigin(c.req.header('origin'))) return c.body(null, 403);
+    if (
+      !deps.trustedOrigin(c.req.header('origin')) &&
+      !(c.get('authKind') === 'native' && c.req.header('origin') === NATIVE_ORIGIN)
+    )
+      return c.body(null, 403);
     if (c.req.header('content-type')?.split(';')[0] !== 'application/json')
       return c.body(null, 415);
     const ip = c.req.header('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';

@@ -1,5 +1,7 @@
 'use client';
 
+import { isLocalNative, authenticateNative } from '@/lib/native-session';
+
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -39,6 +41,18 @@ export default function OidcSignInButton({
   if (!enabled || (inApp && !native && !betaLogin)) return null;
 
   async function start() {
+    if (isLocalNative()) {
+      setBusy(true);
+      setError(false);
+      try {
+        if (await authenticateNative('oidc')) window.location.replace(destination);
+      } catch {
+        setError(true);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     if (native) {
       setBusy(true);
       setError(false);

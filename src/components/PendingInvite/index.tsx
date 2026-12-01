@@ -1,10 +1,11 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { apiFetch } from '@/lib/api-base';
-import { authClient } from '@/lib/auth-client';
 import { invalidateEntitlementsCache } from '@/lib/data-layer';
 import { planName } from '@/lib/plan-names';
 import { PENDING_INVITE_KEY } from '@/lib/pending-invite';
@@ -18,7 +19,7 @@ export default function PendingInvite() {
 }
 
 function CloudPendingInvite() {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   const t = useTranslations('settings.redeem');
   const locale = useLocale();
   const signedIn = !!session;

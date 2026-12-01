@@ -1,3 +1,4 @@
+import { isLocalNative, clearNativeSession } from './native-session';
 import { authClient } from '@/lib/auth-client';
 import { resetBootstrapCache } from './bootstrap';
 import { setOfflineUser } from './offline/identity';
@@ -34,6 +35,12 @@ export async function forgetLocalData(): Promise<void> {
 }
 
 export async function signOutAndForget() {
+  if (isLocalNative()) {
+    const clearing = clearNativeSession();
+    await forgetLocalData();
+    await clearing;
+    return { data: { success: true }, error: null };
+  }
   await forgetLocalData();
   return authClient.signOut();
 }

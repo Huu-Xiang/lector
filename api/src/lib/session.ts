@@ -1,3 +1,4 @@
+import { nativeProofEndpoint } from './native-sessions';
 /**
  * Session middleware (#218): the cloud-mode counterpart to the selfhost
  * passthrough. Runs on every /api/* request BEFORE the PAT middleware
@@ -33,6 +34,8 @@ declare module 'hono' {
     userId: string;
     /** API-token identity + scopes, set by the bearer-token middleware
      *  (auth.ts). Present only on token-authenticated requests. */
+    authKind?: 'native' | 'media';
+    nativeFamilyId?: string;
     tokenId?: string;
     tokenName?: string;
     tokenScopes?: string[];
@@ -42,7 +45,9 @@ declare module 'hono' {
 export function makeSessionMiddleware(authRequired: boolean, engine: () => AuthEngine) {
   return createMiddleware(async (c, next) => {
     if (!authRequired) return next();
+    if (c.get('authKind') === 'media') return next();
 
+    if (nativeProofEndpoint(c.req.method, c.req.path)) return next();
     if (c.req.path.startsWith('/api/auth/')) return next();
 
     // Paddle webhook (#224): server-to-server, so it carries no session or

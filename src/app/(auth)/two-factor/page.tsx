@@ -1,5 +1,8 @@
 'use client';
 
+import NativeAccountEntry from '@/components/NativeAccountEntry';
+import { isLocalNative } from '@/lib/native-session';
+
 import { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -21,6 +24,7 @@ import { authHref, sanitizeAuthReturnPath } from '@/lib/auth-return';
  * visitors back to sign in.
  */
 export default function TwoFactorPage() {
+  if (isLocalNative()) return <NativeAccountEntry intent="login" />;
   return (
     <Suspense fallback={null}>
       <TwoFactorForm />

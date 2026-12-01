@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { apiFetch } from '@/lib/api-base';
+import { isLocalNative } from '@/lib/native-session';
+import { imageBlob, privateAssetPath } from '@/lib/native-assets';
 import { assetUrl } from '@/lib/asset-url';
 import { getOfflineIdentityVersion, getOfflineUser, OFFLINE_IDENTITY_EVENT } from './identity';
 import { resolveDownloadedAsset } from './books';
@@ -19,6 +22,8 @@ export function useOfflineAsset(source?: string): string | undefined {
   );
   useEffect(() => {
     if (!source || !userId) return;
+    const controller = new AbortController();
+    const privatePath = isLocalNative() ? privateAssetPath(source) : null;
     let canceled = false;
     let objectUrl: string | undefined;
     void (
@@ -26,6 +31,16 @@ export function useOfflineAsset(source?: string): string | undefined {
         ? readCachedCover(source).then((cover) => cover ?? resolveDownloadedAsset(userId, source))
         : resolveDownloadedAsset(userId, source)
     )
+      .then(async (blob) => {
+        if (blob && isLocalNative())
+          return imageBlob(new Response(blob, { headers: { 'Content-Type': blob.type } }));
+        return (
+          blob ??
+          (privatePath
+            ? imageBlob(await apiFetch(privatePath, { signal: controller.signal }))
+            : null)
+        );
+      })
       .then((blob) => {
         if (canceled || !blob || typeof URL.createObjectURL !== 'function') return;
         objectUrl = URL.createObjectURL(blob);
@@ -34,12 +49,13 @@ export function useOfflineAsset(source?: string): string | undefined {
       .catch(() => {});
     return () => {
       canceled = true;
+      controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [source, userId, version]);
   return cached && cached.source === source && cached.version === version
     ? cached.url
-    : source
+    : source && !(isLocalNative() && privateAssetPath(source))
       ? assetUrl(source)
       : undefined;
 }

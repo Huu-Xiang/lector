@@ -1,6 +1,10 @@
 import { Sentry } from './lib/sentry';
+import { bodyLimit } from 'hono/body-limit';
+import { makeNativeMediaIdentity, assertNativeMediaBootable } from './lib/native-media';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import { nativeCors } from './lib/native-cors';
+import { nativeProofEndpoint } from './lib/native-sessions';
 import { logger } from 'hono/logger';
 
 import { routeMounts } from './routes/registry';
@@ -39,6 +43,7 @@ import {
 // docker-entrypoint.sh enforces the same rule; this covers bare `bun run`
 // deployments.
 try {
+  assertNativeMediaBootable();
   assertBootableMode(
     deploymentConfig.mode,
     deploymentConfig.cloudGate,
@@ -124,15 +129,38 @@ app.use('*', async (c, next) => {
 // credentials. (The canary/prod shape is same-origin path-split — one
 // hostname, /api/* → :3457 — so this mostly serves cross-origin dev.)
 if (deploymentConfig.authRequired) {
-  app.use('*', cors({ origin: resolveTrustedOrigins(), credentials: true }));
+  app.use('*', nativeCors(resolveTrustedOrigins()));
 } else {
   app.use('*', cors());
 }
 // Bound every ordinary API body before session/auth/route code can buffer or
 // parse it. Restore, EPUB import, and Paddle webhook own stricter/different
 // route-level contracts and are exact-path exemptions in the helper.
+const nativeBodyLimit = bodyLimit({
+  maxSize: 1024,
+  onError: (c) => c.json({ error: 'Invalid authentication request' }, 413),
+});
+app.use('/api/*', (c, next) => {
+  const proof =
+    nativeProofEndpoint(c.req.method, c.req.path) ||
+    (c.req.method === 'POST' &&
+      [
+        '/api/auth/native-auth/finish',
+        '/api/auth/native-auth/redeem',
+        '/api/native-media/ticket',
+      ].includes(c.req.path));
+  return proof ? nativeBodyLimit(c, next) : next();
+});
 app.use('/api/*', defaultRequestBodyLimit);
-app.use('*', logger());
+app.use(
+  '*',
+  logger((message) =>
+    console.log(
+      message.replace(/([?&](?:ticket|code|challenge|state|token)=)[^&\s]*/g, '$1[redacted]'),
+    ),
+  ),
+);
+app.use('/api/*', makeNativeMediaIdentity());
 app.use('/api/*', sessionMiddleware);
 app.use('/api/*', authMiddleware);
 // Account-status gate (#221) — after session/PAT (tenant resolved), before

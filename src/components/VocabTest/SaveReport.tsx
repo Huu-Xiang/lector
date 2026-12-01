@@ -1,10 +1,11 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { authClient } from '@/lib/auth-client';
 import { authHref, vocabReportReturnPath } from '@/lib/auth-return';
 import { saveVocabReport } from '@/lib/vocab-report-client';
 import { stageVocabReportDraft } from '@/lib/vocab-report-draft';
@@ -44,7 +45,7 @@ export default function SaveReport({
   secondary?: boolean;
 }) {
   const t = useTranslations('vocabTest.report');
-  const { data: session, isPending, error: sessionError } = authClient.useSession();
+  const { data: session, isPending, error: sessionError } = useAccountSession();
   const [authReturn, setAuthReturn] = useState<string | null>(null);
   const [saved, setSaved] = useState<{ report: VocabReport; userId: string } | null>(null);
   const [busy, setBusy] = useState(false);

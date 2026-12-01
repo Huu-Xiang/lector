@@ -19,8 +19,15 @@ readfox.app {
             }
             request>headers>Cookie delete
             request>headers>Authorization delete
+            request>headers>X-Readfox-Auth-Code delete
+            request>headers>X-Readfox-Auth-Verifier delete
+            request>headers>X-Readfox-Auth-Challenge delete
             request>uri query {
                 delete token
+                delete ticket
+                delete code
+                delete state
+                delete challenge
             }
         }
     }
@@ -46,13 +53,19 @@ readfox.app {
         request_body {
             max_size 60MB
         }
-        reverse_proxy lector:3457
+        reverse_proxy lector:3457 {
+            header_up X-Real-IP {remote_host}
+        }
     }
     handle /api/* {
-        reverse_proxy lector:3457
+        reverse_proxy lector:3457 {
+            header_up X-Real-IP {remote_host}
+        }
     }
     handle /health {
-        reverse_proxy lector:3457
+        reverse_proxy lector:3457 {
+            header_up X-Real-IP {remote_host}
+        }
     }
     handle {
         reverse_proxy lector:3000

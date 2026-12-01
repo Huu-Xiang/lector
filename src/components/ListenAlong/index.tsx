@@ -14,6 +14,7 @@
 // Tapping any word auto-pauses and opens the translation drawer via the same
 // onWordClick contract MarkdownReader uses, so vocab actions work identically.
 
+import { useNativeMediaSource } from '@/lib/use-native-media-source';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { haptic, useIsNativeApp } from '@/lib/native-app';
@@ -152,6 +153,7 @@ export default function ListenAlong(props: ListenAlongProps) {
   }, [segments, sentences]);
 
   const audioRef = useRef<HTMLAudioElement>(null);
+  const nativeAudio = useNativeMediaSource(audioUrl, audioRef);
   const unitPlayerRef = useRef<UnitPlayer | null>(null);
   const ttsPlayerRef = useRef<BrowserTtsPlayer | null>(null);
   const segmentRefs = useRef<Map<number, HTMLElement>>(new Map());
@@ -893,7 +895,8 @@ export default function ListenAlong(props: ListenAlongProps) {
       {!isTts && (
         <audio
           ref={audioRef}
-          src={audioUrl}
+          src={nativeAudio.src}
+          onLoadedMetadata={nativeAudio.onLoadedMetadata}
           preload="metadata"
           onPlay={() => {
             isPlayingRef.current = true;
@@ -913,7 +916,8 @@ export default function ListenAlong(props: ListenAlongProps) {
             if (trackedPlayback.current) trackAudio('audio_finished', 'success');
             trackedPlayback.current = false;
           }}
-          onError={() => {
+          onError={async () => {
+            if (await nativeAudio.onError()) return;
             isPlayingRef.current = false;
             setIsPlaying(false);
             trackAudio('audio_finished', 'failure');

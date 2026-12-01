@@ -1,3 +1,4 @@
+import { migrateNativeSessions } from './native-sessions';
 /**
  * Better Auth engine (#218): accounts, sessions, email verification, and
  * password reset, run in-process. Its tables (`user`, `session`, `account`,
@@ -202,6 +203,7 @@ export const VERIFICATION_LINK_SECONDS = 3 * 24 * 60 * 60;
 export const SESSION_SECONDS = 90 * 24 * 60 * 60;
 
 export function createAuthEngine(opts: AuthEngineOptions) {
+  migrateNativeSessions(opts.database);
   function verified(user: { id: string; email: string }) {
     recordProductEvent(
       { event: 'signup_verified' },
@@ -221,9 +223,7 @@ export function createAuthEngine(opts: AuthEngineOptions) {
     // user who closes the QR dialog early is never locked out. Email OTP is
     // deliberately not configured — TOTP + backup codes only.
     twoFactor({ issuer: 'Readfox' }),
-    ...(opts.oidc && (opts.betaConsumer || isGoogleIssuer(opts.oidc.issuer))
-      ? [nativeAuthHandoff()]
-      : []),
+    nativeAuthHandoff(opts.database, new URL(opts.baseURL).origin),
   ];
   if (opts.turnstileSecretKey) {
     plugins.push(

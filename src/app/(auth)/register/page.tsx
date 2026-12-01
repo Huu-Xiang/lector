@@ -1,5 +1,10 @@
 'use client';
 
+import NativeAccountEntry from '@/components/NativeAccountEntry';
+import { isLocalNative } from '@/lib/native-session';
+
+import { useAccountSession } from '@/lib/account-session';
+
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -26,6 +31,7 @@ import { useIsNativeApp } from '@/lib/native-app';
 const RESEND_WAIT_MS = 60_000;
 
 export default function RegisterPage() {
+  if (isLocalNative()) return <NativeAccountEntry intent="register" />;
   return (
     <Suspense fallback={null}>
       <RegisterForm />
@@ -37,7 +43,7 @@ function RegisterForm() {
   const t = useTranslations('auth.register');
   const router = useRouter();
   const params = useSearchParams();
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending } = useAccountSession();
   const returnPath = sanitizeAuthReturnPath(params.get('next'));
   const destination = returnPath ?? '/';
   useOAuthErrorToast();

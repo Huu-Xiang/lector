@@ -1,3 +1,11 @@
+import {
+  isLocalShell,
+  isLocalNative,
+  nativeIssuer,
+  nativeFetch,
+  NativeSessionError,
+  nativeGeneration,
+} from './native-session';
 /**
  * Resolves the base URL of the Hono API and wraps `fetch` for it.
  *
@@ -28,6 +36,7 @@ declare global {
   interface Window {
     __ENV__?: {
       API_URL?: string;
+      IOS_LOCAL_BUNDLE?: string;
       /** Sentry DSN for the browser SDK (public by design — the DSN is meant to
        *  ship in client code). Injected at runtime like API_URL so a prebuilt
        *  image can be pointed at a project without a rebuild; read by
@@ -80,6 +89,7 @@ export const LAST_MODE_STORAGE_KEY = 'readfox-last-mode';
  * fails open to 'selfhost' when `/__env.js` is unreachable while offline.
  */
 export function lectorMode(): LectorMode {
+  if (isLocalShell()) return 'cloud';
   if (typeof window === 'undefined') {
     return process.env.LECTOR_MODE === 'cloud' ? 'cloud' : 'selfhost';
   }
@@ -96,6 +106,7 @@ export function lectorMode(): LectorMode {
 }
 
 export function apiBase(): string {
+  if (isLocalShell()) return nativeIssuer();
   const configured = typeof window === 'undefined' ? process.env.API_URL : window.__ENV__?.API_URL;
   return (configured || DEFAULT_API_URL).replace(/\/+$/, '');
 }
@@ -259,12 +270,15 @@ export type ApiFetchInit = RequestInit & {
  */
 export async function apiFetch(path: string, apiInit?: ApiFetchInit): Promise<Response> {
   const { silentPlanLimit, ...init } = apiInit ?? {};
+  const epoch = isLocalNative() ? nativeGeneration() : null;
   if (aiRequestGuard && !(await aiRequestGuard(path, init.method))) {
     return new Response(JSON.stringify({ error: 'ai_notice_declined' }), {
       status: 403,
       headers: { 'Content-Type': 'application/json' },
     });
   }
+  if (epoch !== null && epoch !== nativeGeneration())
+    throw new DOMException('Session changed', 'AbortError');
   const cloud = lectorMode() === 'cloud';
   try {
     // Cloud sessions are cookies (#218/#220). Same-origin (the prod path-split
@@ -273,8 +287,14 @@ export async function apiFetch(path: string, apiInit?: ApiFetchInit): Promise<Re
     // pinned-origin CORS. Selfhost keeps fetch defaults — its wide-open CORS
     // is credential-less by design.
     const credentials = init.credentials ?? (cloud ? 'include' : undefined);
-    const res = await fetch(apiUrl(path), { ...init, credentials });
-    if (cloud && res.status === 401) {
+    const res = isLocalShell()
+      ? await nativeFetch(path, init)
+      : await fetch(apiUrl(path), { ...init, credentials });
+    if (
+      cloud &&
+      res.status === 401 &&
+      (!isLocalNative() || res.headers.get('X-Readfox-Session-Rejected') === '1')
+    ) {
       bounceToLogin();
     }
     // 402 = authenticated but not subscribed (#224) — the billing gate's
@@ -290,7 +310,13 @@ export async function apiFetch(path: string, apiInit?: ApiFetchInit): Promise<Re
       interceptPlanLimit(res);
     }
     return res;
-  } catch {
+  } catch (error) {
+    if (init.signal?.aborted || (error instanceof DOMException && error.name === 'AbortError'))
+      throw error;
+    if (isLocalNative() && error instanceof NativeSessionError && error.terminal) {
+      bounceToLogin();
+      return new Response(JSON.stringify({ error: 'Authentication required' }), { status: 401 });
+    }
     return new Response(
       JSON.stringify({ error: 'The API is currently unavailable. Please try again in a moment.' }),
       { status: 502, headers: { 'Content-Type': 'application/json' } },

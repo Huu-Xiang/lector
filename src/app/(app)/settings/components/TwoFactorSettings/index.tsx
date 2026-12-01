@@ -1,5 +1,10 @@
 'use client';
 
+import NativeAccountEntry from '@/components/NativeAccountEntry';
+import { isLocalNative } from '@/lib/native-session';
+
+import { useAccountSession } from '@/lib/account-session';
+
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
@@ -34,7 +39,7 @@ function secretFromUri(totpURI: string): string {
 export default function TwoFactorSettings() {
   const t = useTranslations('settings.twoFactor');
   const mode = useLectorMode();
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
 
   const [pendingAction, setPendingAction] = useState<PasswordAction | null>(null);
   const [password, setPassword] = useState('');
@@ -45,6 +50,7 @@ export default function TwoFactorSettings() {
   const [verifyCode, setVerifyCode] = useState('');
 
   if (mode !== 'cloud') return null;
+  if (isLocalNative()) return <NativeAccountEntry intent="mfa" />;
 
   const enabled = Boolean(
     (session?.user as { twoFactorEnabled?: boolean } | undefined)?.twoFactorEnabled,

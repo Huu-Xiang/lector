@@ -1,3 +1,5 @@
+import { nativeSessions, type NativeSessions } from './native-sessions';
+import { nativeRouteAllowed } from './native-route-policy';
 import { createMiddleware } from 'hono/factory';
 import { db, ApiTokenRow } from '../db';
 import { config } from './config';
@@ -141,7 +143,10 @@ export function parseStoredScopes(scopesJson: string): string[] | null {
  * pre-accounts pseudo-tenant. Selfhost/external-gate keeps today's behaviour:
  * every token is the implicit local user's.
  */
-export function makePatMiddleware(authRequired: boolean) {
+export function makePatMiddleware(
+  authRequired: boolean,
+  devices: () => NativeSessions = nativeSessions,
+) {
   return createMiddleware(async (c, next) => {
     if (
       authRequired &&
@@ -162,6 +167,22 @@ export function makePatMiddleware(authRequired: boolean) {
     }
 
     const token = authHeader.slice(7);
+    if (token.startsWith('rfn')) {
+      if (!authRequired) return c.json({ error: 'Invalid device credential' }, 401);
+      const result = devices().access(token);
+      if (result.kind !== 'valid') {
+        c.header('Cache-Control', 'no-store');
+        if (result.kind === 'expired') c.header('X-Readfox-Access-Expired', '1');
+        else c.header('X-Readfox-Session-Rejected', '1');
+        return c.json({ error: 'Invalid device credential' }, 401);
+      }
+      if (!nativeRouteAllowed(c.req.method, c.req.path))
+        return c.json({ error: 'Device route forbidden' }, 403);
+      c.set('userId', result.family.userId);
+      c.set('authKind', 'native');
+      c.set('nativeFamilyId', result.family.id);
+      return next();
+    }
     if (!token) {
       return c.json({ error: 'Missing token' }, 401);
     }

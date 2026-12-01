@@ -1,9 +1,10 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import type { ReactNode } from 'react';
 import { LegalShell } from '@/components/LegalLinks/shell';
 import PageHeader from '@/components/PageHeader';
-import { authClient } from '@/lib/auth-client';
 import { useLectorMode } from '@/lib/use-env';
 import { haptic, useIsNativeApp } from '@/lib/native-app';
 import Link from 'next/link';
@@ -58,7 +59,7 @@ export function VocabLanguageTabsVisibility({ children }: { children: ReactNode 
 }
 
 function CloudShell(props: Props) {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   if (!session) return <VisitorShell {...props} />;
 
   return (

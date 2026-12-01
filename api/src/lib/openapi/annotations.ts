@@ -3726,6 +3726,36 @@ const internalOps: Record<string, OperationDoc> = {
 };
 
 export const operations: Record<string, OperationDoc> = {
+  'GET /api/native-session': {
+    summary: 'Current device profile',
+    tag: 'Settings',
+    visibility: 'internal',
+  },
+  'POST /api/native-session/refresh': {
+    summary: 'Rotate device refresh proof',
+    tag: 'Settings',
+    visibility: 'internal',
+  },
+  'POST /api/native-session/revoke': {
+    summary: 'Revoke device family',
+    tag: 'Settings',
+    visibility: 'internal',
+  },
+  'POST /api/native-media/ticket': {
+    summary: 'Create a 60-second lesson audio capability',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'GET /api/native-media/audio': {
+    summary: 'Read authorized lesson audio with Range support',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'HEAD /api/native-media/audio': {
+    summary: 'Inspect authorized lesson audio',
+    tag: 'Library',
+    visibility: 'internal',
+  },
   ...libraryOps,
   ...importOps,
   ...vocabOps,

@@ -79,3 +79,33 @@ describe('product analytics client', () => {
     await Promise.resolve();
   });
 });
+
+it('sends authenticated native events with Bearer credentials and no cookies', async () => {
+  const { fetchMock } = browser();
+  const token = 'rfna_' + 'a'.repeat(64);
+  vi.stubGlobal('window', {
+    location: { protocol: 'capacitor:', hostname: 'localhost', port: '' },
+    __ENV__: { IOS_LOCAL_BUNDLE: '1', API_URL: 'https://readfox.app' },
+    Capacitor: {
+      Plugins: {
+        NativeCredentials: {
+          access: async () => ({
+            issuer: 'https://readfox.app',
+            accessToken: token,
+            accessExpiresAt: Date.now() + 300000,
+          }),
+          authenticate: vi.fn(),
+          clear: vi.fn(),
+        },
+      },
+    },
+  });
+  const { invalidateNativeSession } = await import('./native-session');
+  invalidateNativeSession();
+  trackProductEvent({ event: 'reading_started', lessonId: 'lesson-1' });
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+  const [path, options] = fetchMock.mock.calls[0];
+  expect(path).toBe('https://readfox.app/api/product-analytics');
+  expect(options.credentials).toBe('omit');
+  expect(options.headers.get('Authorization')).toBe('Bearer ' + token);
+});

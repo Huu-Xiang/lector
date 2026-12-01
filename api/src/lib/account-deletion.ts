@@ -65,6 +65,9 @@ export const ERASURE_TABLES = [
   'email_sends',
   'push_devices',
   'notification_prefs',
+  'native_families',
+  'native_access',
+  'native_refresh',
 ] as const;
 
 /**

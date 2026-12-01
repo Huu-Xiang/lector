@@ -349,6 +349,10 @@
       "errEmailDisposable": "임시 이메일 주소는 사용할 수 없어요. 평소 쓰는 이메일을 사용해 주세요.",
       "errTwoFactor": "이 계정은 2단계 인증을 사용해요. 이메일과 비밀번호로 로그인해 주세요.",
       "errFailed": "로그인에 실패했어요. 다시 시도해 주세요."
+    },
+    "native": {
+      "continue": "브라우저에서 계속",
+      "description": "시스템 브라우저에서 로그인하고 계정을 관리합니다. 인터넷 연결이 필요합니다."
     }
   },
   "setup": {
@@ -1427,9 +1431,12 @@
     },
     "discover": {
       "title": "둘러보기",
-      "daily": "매일 읽을거리",
+      "daily": "매일 읽는 글",
       "books": "무료 도서",
-      "empty": "둘러보기에서 읽고 싶은 책 찾기"
+      "empty": "둘러보기에서 읽고 싶은 책 찾기",
+      "articleSearch": "글 또는 출처 검색",
+      "noMatches": "일치하는 콘텐츠가 없습니다.",
+      "clearFilters": "필터 초기화"
     }
   },
   "readingLevel": {

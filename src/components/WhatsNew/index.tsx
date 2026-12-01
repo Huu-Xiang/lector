@@ -1,12 +1,13 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { Megaphone, X } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { authClient } from '@/lib/auth-client';
 import { useAnnouncements } from '@/lib/use-announcements';
 import { useLectorMode } from '@/lib/use-env';
 import { cn } from '@/lib/utils';
@@ -19,7 +20,7 @@ export default function WhatsNew(props: IWhatsNewProps) {
 }
 
 function CloudWhatsNew({ variant, collapsed = false }: IWhatsNewProps) {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   if (!session) return null;
   return (
     <WhatsNewPanel

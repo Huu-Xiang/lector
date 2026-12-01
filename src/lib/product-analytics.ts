@@ -1,3 +1,4 @@
+import { isLocalNative, nativeFetch } from './native-session';
 import { apiUrl, lectorMode } from './api-base';
 import { afterAnalyticsEngagement } from './analytics-engagement';
 
@@ -33,7 +34,9 @@ export function trackProductEvent(
   const key = options.key ?? productEventKey();
   const send = () => {
     try {
-      void fetch(apiUrl(path), {
+      const local = isLocalNative() && !options.anonymous;
+      const sendRequest = local ? nativeFetch : fetch;
+      void sendRequest(local ? path : apiUrl(path), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

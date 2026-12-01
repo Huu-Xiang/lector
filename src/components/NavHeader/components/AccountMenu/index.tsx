@@ -1,10 +1,11 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { maskEmail } from '@/lib/mask-email';
-import { authClient } from '@/lib/auth-client';
 import { signOutAndForget } from '@/lib/sign-out';
 import { updateReviewWidget } from '@/lib/native-app';
 import { useLectorMode } from '@/lib/use-env';
@@ -34,7 +35,7 @@ function CloudAccountMenu({
   compact: boolean;
   showSignOutLabel: boolean;
 }) {
-  const { data: session } = authClient.useSession();
+  const { data: session } = useAccountSession();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const t = useTranslations('chrome.nav');

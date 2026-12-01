@@ -287,6 +287,9 @@ describe('TENANT_TABLES ratchet', () => {
     'reward_cards',
     'push_devices',
     'notification_prefs',
+    'native_families',
+    'native_access',
+    'native_refresh',
   ]);
 
   test('every table with a userId column is covered by adoption', () => {

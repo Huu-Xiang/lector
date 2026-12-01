@@ -155,3 +155,10 @@ The test saves a short-lived draft in the browser before opening sign-in or regi
 Beta starts OAuth on the primary site. A visitor without a primary session completes the usual sign-in and any two-factor challenge. The login continuation passes the signed request back to the primary authorization server. The server checks the signature and issues a short-lived code for the registered Beta callback.
 
 Beta exchanges the code and checks the primary account's verified identity. It creates or finds a local account by the primary account's stable ID. Beta writes its own session and keeps its own study data. Both sites keep separate cookies and databases.
+
+
+## Local native device sessions
+
+M1 adds `device-v1` beside the remote shell's cookie handoff. `NativeCredentials` accepts calls only from the local Capacitor page. It opens hosted email/OIDC/MFA/account flows in the system browser, keeps the proof verifier in Swift, and redeems the final single-use code into Keychain credentials. `useAccountSession` delegates to Better Auth on the web and the native profile service locally. Local API calls omit cookies and attach the five-minute Bearer credential only to the pinned API origin.
+
+The API dispatches native access before PAT lookup, with a separate method/path allowlist. Every request validates the family, parent session, account and suspension before the existing billing gate. Refresh/revoke use exact POST exemptions and validate their own refresh proof. Refresh reuse revokes the family. Logout invalidates the client generation, clears Keychain and purges account data. Private images use authenticated Blob fetches; audio uses a signed 60-second capability with Range support. No static-export or launcher change is part of M1.

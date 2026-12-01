@@ -1,9 +1,10 @@
 'use client';
 
+import { useAccountSession } from '@/lib/account-session';
+
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { authClient } from '@/lib/auth-client';
 import { apiFetch } from '@/lib/api-base';
 import { authHref, readfoxBetaLoginPath } from '@/lib/auth-return';
 
@@ -12,7 +13,7 @@ export default function BetaLogin() {
   const params = useSearchParams();
   const query = params.toString();
   const destination = readfoxBetaLoginPath(query);
-  const { data: session, error, isPending } = authClient.useSession();
+  const { data: session, error, isPending } = useAccountSession();
   const [failed, setFailed] = useState(false);
   const submitted = useRef<string | null>(null);
 

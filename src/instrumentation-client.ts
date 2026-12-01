@@ -1,3 +1,4 @@
+import { redactNativeSecrets } from './lib/native-redaction';
 import * as Sentry from '@sentry/nextjs';
 
 // Front-end (browser) Sentry. Next.js runs this module on the client during early
@@ -48,6 +49,9 @@ function initSentry(): boolean {
     tracePropagationTargets: ['localhost', apiUrl, /^\/api\//],
     debug: process.env.NEXT_PUBLIC_SENTRY_DEBUG === '1',
     sendDefaultPii: false,
+    beforeSend: (event) => redactNativeSecrets(event),
+    beforeSendTransaction: (event) => redactNativeSecrets(event),
+    beforeBreadcrumb: (breadcrumb) => redactNativeSecrets(breadcrumb),
   });
   return true;
 }
