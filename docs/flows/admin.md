@@ -87,6 +87,9 @@ The Trends page lists visits and sign-ups per traffic source. The counts hold no
 - The browser language maps to a fixed group (`LANGS`): 16 languages and `other`.
 - `api/src/lib/source-list.ts` mirrors both lists. The route answers 400 for any value off the list. A parity test keeps the two copies equal.
 - Rows written before the lists grew keep their old values (`zh` or `other`; `other` for sites now named). Nothing is migrated.
+- Trends groups the source counts by search, AI search, social, campaign, direct and other. The sign-up rate divides counts within the selected period; sign-ups and visits do not necessarily refer to the same people. Invites count known, non-excluded invitees at claim time, can overlap other groups, and have no visit count.
+- Trends also groups `quota_hit`, `import_finished` and `content_selected` aggregate events by feature for the selected UTC dates.
+- Trends shows vocab-test events by learning language and core-feature event counts. Completion is finished events divided by started events in the selected range, not a matched cohort.
 
 ## Product analytics
 

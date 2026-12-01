@@ -18,6 +18,7 @@ import { useIsDark } from '@/utils/hooks';
 import { darkChartTheme, lightChartTheme } from '@/components/VocabGrowthChart/theme';
 import { getAdminTrends, type AdminTrendRange, type AdminTrends } from '@/lib/admin-client';
 import StatCard from './StatCard';
+import { fetchPlanPrices, type PlanPrice } from '@/lib/plan-prices';
 
 const RANGES: AdminTrendRange[] = [7, 30, 90];
 
@@ -67,9 +68,14 @@ export default function Trends() {
   const [range, setRange] = useState<AdminTrendRange>(30);
   const [data, setData] = useState<AdminTrends | null>(null);
   const [failed, setFailed] = useState(false);
+  const [prices, setPrices] = useState<PlanPrice[] | null>(null);
   const isDark = useIsDark();
   const theme = isDark ? darkChartTheme : lightChartTheme;
   const [c1, c2, c3] = isDark ? COLORS.dark : COLORS.light;
+
+  useEffect(() => {
+    void fetchPlanPrices().then(setPrices);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -125,6 +131,21 @@ export default function Trends() {
   const langRows = Object.entries(data?.sources.langs ?? {})
     .filter(([, n]) => n.visits > 0 || n.signups > 0)
     .sort(([, a], [, b]) => b.visits - a.visits || b.signups - a.signups);
+  const subscriptions = data?.growth.subscriptions ?? [];
+  let mrr: number | null = prices ? 0 : null;
+  for (const row of subscriptions) {
+    const price = prices?.find((item) => item.plan === row.plan && item.cycle === row.cycle);
+    if (
+      !price?.unitPrice ||
+      price.unitPrice.currencyCode !== 'USD' ||
+      !Number.isFinite(Number(price.unitPrice.amount))
+    ) {
+      mrr = null;
+      break;
+    }
+    if (mrr !== null)
+      mrr += ((Number(price.unitPrice.amount) / 100) * row.count) / (row.cycle === 'year' ? 12 : 1);
+  }
 
   return (
     <section className="mb-8">
@@ -284,6 +305,199 @@ export default function Trends() {
             </ul>
           </ChartCard>
 
+          <div className="mt-3">
+            <ChartCard
+              title="Channel groups"
+              note="First-touch counts; invites overlap other channels and have no visit count"
+            >
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm tabular-nums">
+                  <thead>
+                    <tr className="text-left text-xs text-muted-foreground">
+                      <th>Channel</th>
+                      <th className="text-right">Visits</th>
+                      <th className="text-right">Sign-ups</th>
+                      <th className="text-right">Sign-up rate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.channelGroups.map((row) => (
+                      <tr key={row.group} className="border-t border-border">
+                        <td className="py-1">{row.group}</td>
+                        <td className="text-right">{row.visits ?? '—'}</td>
+                        <td className="text-right">{row.signups}</td>
+                        <td className="text-right">
+                          {row.visits === null ? '—' : percent(row.signups, row.visits)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </ChartCard>
+          </div>
+          <div className="mt-3 grid gap-3 lg:grid-cols-3">
+            {[
+              ['quota_hit', 'Quota hits'],
+              ['import_finished', 'Import channels'],
+              ['content_selected', 'Content sources'],
+            ].map(([event, title]) => (
+              <ChartCard key={event} title={title} note="Aggregate event counts">
+                {data.productBreakdown.filter((row) => row.event === event).length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No events in this range.</p>
+                ) : (
+                  <ul className="space-y-1">
+                    {data.productBreakdown
+                      .filter((row) => row.event === event)
+                      .map((row) => (
+                        <li key={row.feature} className="flex justify-between gap-3 text-sm">
+                          <span>
+                            {row.feature.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ')}
+                          </span>
+                          <span className="tabular-nums">{row.count}</span>
+                        </li>
+                      ))}
+                  </ul>
+                )}
+              </ChartCard>
+            ))}
+          </div>
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">
+            <ChartCard
+              title="Vocab tests by language"
+              note="Event counts in the selected UTC dates"
+            >
+              {data.vocabTests.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No vocab tests in this range.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm tabular-nums">
+                    <thead>
+                      <tr className="text-left text-xs text-muted-foreground">
+                        <th>Language</th>
+                        <th className="text-right">Started</th>
+                        <th className="text-right">Finished</th>
+                        <th className="text-right">Completion</th>
+                        <th className="text-right">Level applied</th>
+                        <th className="text-right">Book opened</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.vocabTests.map((row) => (
+                        <tr key={row.language} className="border-t border-border">
+                          <td className="py-1">{row.language}</td>
+                          <td className="text-right">{row.started}</td>
+                          <td className="text-right">{row.finished}</td>
+                          <td className="text-right">{percent(row.finished, row.started)}</td>
+                          <td className="text-right">{row.levelApplied}</td>
+                          <td className="text-right">{row.bookOpened}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </ChartCard>
+            <ChartCard title="Core feature usage" note="Event counts in the selected UTC dates">
+              <ul className="space-y-1">
+                {data.coreFeatureUsage.map((row) => (
+                  <li key={row.event} className="flex justify-between gap-3 text-sm">
+                    <span>
+                      {(
+                        {
+                          reading_opened: 'Reading opened',
+                          word_lookup: 'Word lookups',
+                          word_saved: 'Words saved',
+                          review_completed: 'Reviews completed',
+                          audio_started: 'Audio started',
+                          import_finished: 'Imports finished',
+                          quiz_started: 'Vocab tests started',
+                        } as Record<string, string>
+                      )[row.event] ?? row.event}
+                    </span>
+                    <span className="tabular-nums">{row.count}</span>
+                  </li>
+                ))}
+              </ul>
+            </ChartCard>
+          </div>
+          <div className="mt-3 grid gap-3 lg:grid-cols-3">
+            <ChartCard
+              title="Invites and redemption"
+              note="All-time, except invite claims in range"
+            >
+              <p className="text-sm">
+                {data.growth.inviteCodes} invite codes · {data.growth.invitesInRange} claims in
+                range · {data.growth.invitesTotal} claims total · {data.growth.inviteGrants} invite
+                grants
+              </p>
+              <p className="mt-2 text-sm">
+                {data.growth.redeemers} redeemers · {data.growth.activeRedeemers} active after
+                redemption · {data.growth.paidRedeemers} later paid (
+                {percent(data.growth.paidRedeemers, data.growth.redeemers)})
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Activity and Paddle payments use retained events, so older conversions may be
+                missing. RMB orders use payment dates.
+              </p>
+            </ChartCard>
+            <ChartCard
+              title="Popular public books"
+              note="Distinct learners with a library collection · all-time"
+            >
+              {data.growth.books.length ? (
+                <ol className="space-y-1">
+                  {data.growth.books.map((book, index) => (
+                    <li
+                      key={`${book.title}-${index}`}
+                      className="flex justify-between gap-2 text-sm"
+                    >
+                      <span>{book.title}</span>
+                      <span>{book.learners}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="text-sm text-muted-foreground">No public books yet.</p>
+              )}
+            </ChartCard>
+            <ChartCard
+              title="Revenue and AI usage"
+              note="Paddle MRR is an estimate at current USD list prices"
+            >
+              <p className="text-sm">
+                Estimated Paddle MRR: {mrr === null ? '—' : `$${mrr.toFixed(2)}`}
+              </p>
+              <p className="text-sm">
+                {subscriptions.map((row) => `${row.plan}/${row.cycle}: ${row.count}`).join(' · ') ||
+                  'No active subscriptions'}
+              </p>
+              <p className="mt-2 text-sm">
+                RMB net: {yuan(data.rmb.fen)} · {data.rmb.refundedOrders} refunds (
+                {percent(data.rmb.refundedOrders, data.rmb.orders + data.rmb.refundedOrders)})
+              </p>
+              <p className="mt-2 text-sm">
+                {data.growth.ai.calls} AI calls ·{' '}
+                {data.growth.ai.activeLearners
+                  ? (data.growth.ai.calls / data.growth.ai.activeLearners).toFixed(2)
+                  : '—'}{' '}
+                calls per active learner
+              </p>
+              <p className="text-sm">
+                Tokens: {data.growth.ai.tokenInput.toLocaleString()} input /{' '}
+                {data.growth.ai.tokenOutput.toLocaleString()} output /{' '}
+                {data.growth.ai.tokenTotal.toLocaleString()} total ·{' '}
+                {percent(data.growth.ai.tokenSamples, data.growth.ai.calls)} sampled
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Sampled-token estimate at illustrative $0.50 per million total tokens:{' '}
+                {data.growth.ai.tokenSamples
+                  ? `$${((data.growth.ai.tokenTotal * 0.5) / 1000000).toFixed(4)}`
+                  : '—'}
+                . Excludes unsampled calls.
+              </p>
+            </ChartCard>
+          </div>
           <div className="mt-3">
             <ChartCard
               title={`Traffic sources (${range}d)`}

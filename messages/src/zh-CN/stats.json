@@ -2,6 +2,10 @@
   "stats": {
     "leaderboard": {
       "title": "每周阅读榜",
+      "gold": "金牌",
+      "silver": "银牌",
+      "bronze": "铜牌",
+      "awardCount": "{count} 枚周奖牌",
       "personalTab": "我的数据",
       "leaderboardTab": "每周阅读榜",
       "expand": "展开",

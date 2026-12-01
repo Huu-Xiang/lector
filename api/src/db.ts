@@ -428,6 +428,16 @@ function getDb(): Database {
       at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_redeem_uses_user ON redeem_uses(userId, campaignId);
+    CREATE TABLE IF NOT EXISTS leaderboard_weekly_awards (
+      weekKey TEXT NOT NULL,
+      userId TEXT NOT NULL,
+      rank INTEGER NOT NULL,
+      minutes INTEGER NOT NULL,
+      rewardDays INTEGER NOT NULL,
+      redeemCode TEXT NOT NULL,
+      createdAt TEXT NOT NULL,
+      PRIMARY KEY (weekKey, userId)
+    );
     CREATE TABLE IF NOT EXISTS signup_redeem_codes (
       userId TEXT PRIMARY KEY,
       code TEXT NOT NULL,

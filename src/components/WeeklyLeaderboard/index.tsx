@@ -141,6 +141,11 @@ export function LeaderboardContent({
                   <span className="w-8 shrink-0 text-xs text-muted-foreground tabular-nums">
                     #{entry.rank}
                   </span>
+                  {entry.medal && (
+                    <span aria-label={t(entry.medal)} title={t(entry.medal)}>
+                      {entry.medal === 'gold' ? '🥇' : entry.medal === 'silver' ? '🥈' : '🥉'}
+                    </span>
+                  )}
                   <span
                     aria-hidden
                     className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold text-muted-foreground"
@@ -149,6 +154,11 @@ export function LeaderboardContent({
                   </span>
                   <span className="min-w-0 flex-1 truncate font-medium">
                     {name}
+                    {(entry.awardCount ?? 0) > 0 && (
+                      <span className="ms-1 text-xs font-normal text-muted-foreground">
+                        {t('awardCount', { count: entry.awardCount ?? 0 })}
+                      </span>
+                    )}
                     {entry.isCurrentUser && (
                       <span className="ms-1 text-xs font-normal">({t('you')})</span>
                     )}

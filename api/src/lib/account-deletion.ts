@@ -63,6 +63,7 @@ export const ERASURE_TABLES = [
   'admin_account_flags',
   'twoFactor',
   'email_sends',
+  'leaderboard_weekly_awards',
   'push_devices',
   'notification_prefs',
   'native_families',

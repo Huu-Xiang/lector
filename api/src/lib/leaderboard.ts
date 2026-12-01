@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { db } from '../db';
+import type { Database } from 'bun:sqlite';
 
 export function anonymousAliasNumber(userId: string): number {
   return (
@@ -11,8 +12,8 @@ export function cleanDisplayName(value: string): string {
   return value.replace(/[\x00-\x1f\x7f]/g, '').trim();
 }
 
-export function readPublicProfile(userId: string) {
-  const rows = db
+export function readPublicProfile(userId: string, database: Database = db) {
+  const rows = database
     .prepare(
       "SELECT key, value FROM settings WHERE userId = ? AND key IN ('customDisplayName', 'leaderboardVisible', 'targetLanguage')",
     )
@@ -54,9 +55,9 @@ export function utcWeek(now = new Date()) {
   };
 }
 
-export function weeklyLeaderboard(userId: string, now = new Date()) {
+export function weeklyRanks(userId: string | null, now = new Date(), database: Database = db) {
   const week = utcWeek(now);
-  const rows = db
+  const rows = database
     .prepare(
       `SELECT userId, language, SUM(minutesRead) AS minutesRead, SUM(wordsRead) AS wordsRead FROM dailyStats WHERE date >= ? AND date <= ? GROUP BY userId, language`,
     )
@@ -90,13 +91,33 @@ export function weeklyLeaderboard(userId: string, now = new Date()) {
     }
     totals.set(row.userId, total);
   }
-  if (!totals.has(userId))
+  if (userId && !totals.has(userId))
     totals.set(userId, { minutesRead: 0, wordsRead: 0, language: '', languageMinutes: 0 });
-  const visible = readPublicProfile(userId).leaderboardVisible;
+  const excludedEmails = new Set(
+    [process.env.LECTOR_ADMIN_EMAILS, process.env.BILLING_EXEMPT_EMAILS]
+      .flatMap((value) => (value ?? '').split(','))
+      .map((value) => value.trim().toLowerCase())
+      .filter(Boolean),
+  );
+  const excludedIds = new Set<string>();
+  if (
+    excludedEmails.size &&
+    database.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='user'").get()
+  ) {
+    for (const user of database.prepare('SELECT id, email FROM user').all() as {
+      id: string;
+      email: string;
+    }[]) {
+      if (excludedEmails.has(user.email.toLowerCase())) excludedIds.add(user.id);
+    }
+  }
   const ranked = [...totals]
-    .map(([id, total]) => ({ id, ...total, profile: readPublicProfile(id) }))
+    .map(([id, total]) => ({ id, ...total, profile: readPublicProfile(id, database) }))
     .filter(
-      (entry) => entry.profile.leaderboardVisible && (entry.minutesRead > 0 || entry.id === userId),
+      (entry) =>
+        !excludedIds.has(entry.id) &&
+        entry.profile.leaderboardVisible &&
+        (entry.minutesRead > 0 || entry.id === userId),
     )
     .sort(
       (a, b) =>
@@ -104,6 +125,19 @@ export function weeklyLeaderboard(userId: string, now = new Date()) {
         b.wordsRead - a.wordsRead ||
         (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
     );
+  return { week, ranked };
+}
+
+export function weeklyLeaderboard(userId: string, now = new Date()) {
+  const { week, ranked } = weeklyRanks(userId, now);
+  const visible = readPublicProfile(userId).leaderboardVisible;
+  const awardCounts = new Map(
+    (
+      db
+        .prepare('SELECT userId, COUNT(*) AS count FROM leaderboard_weekly_awards GROUP BY userId')
+        .all() as { userId: string; count: number }[]
+    ).map((row) => [row.userId, row.count]),
+  );
   const entries = ranked.map((entry, index) => ({
     rank: index + 1,
     minutesRead: entry.minutesRead,
@@ -112,6 +146,9 @@ export function weeklyLeaderboard(userId: string, now = new Date()) {
     displayName: entry.profile.customDisplayName || null,
     isAnonymous: !entry.profile.customDisplayName,
     aliasNumber: entry.profile.aliasNumber,
+    medal:
+      index < 3 && entry.minutesRead > 0 ? (['gold', 'silver', 'bronze'] as const)[index] : null,
+    awardCount: awardCounts.get(entry.id) ?? 0,
   }));
   const index = entries.findIndex((entry) => entry.isCurrentUser);
   const mine = entries[index];

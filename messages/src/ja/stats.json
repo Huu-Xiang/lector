@@ -2,6 +2,10 @@
   "stats": {
     "leaderboard": {
       "title": "週間読書ランキング",
+      "gold": "金メダル",
+      "silver": "銀メダル",
+      "bronze": "銅メダル",
+      "awardCount": "週間メダル {count} 個",
       "personalTab": "自分の統計",
       "leaderboardTab": "週間ランキング",
       "expand": "開く",

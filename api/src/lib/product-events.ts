@@ -114,7 +114,7 @@ const attribution: Rules = {
 };
 const lesson: Rules = { language, lessonId: validProductId };
 const review: Rules = { language, roundId: validProductId, value: number(1000) };
-const quiz: Rules = { language: ['en'] };
+const quiz: Rules = { language };
 const payment: Rules = { feature: ['xiaodou', 'paddle'], step: currencies, value: number(1e12) };
 const reviewAnswer: Rules = {
   language,

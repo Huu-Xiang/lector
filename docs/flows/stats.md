@@ -10,6 +10,8 @@ Web opens on the weekly reading leaderboard. The header lists Weekly leaderboard
 
 The API aggregates `dailyStats` across languages for Monday through Sunday in UTC. `api/src/lib/leaderboard.ts` ranks by reading minutes, then words, then user ID; only public fields leave the server. Participants use a deterministic anonymous fox number until they explicitly save a nickname. Opt-out removes a participant from all lists and totals. A visible current user participates even at zero minutes. The neighboring list clamps to five rows; the top list stops at twenty.
 
+The lifecycle sweep reuses the same date keys and ranking for the completed week. Eligible readers above 15 minutes receive a recap; the top three above 25 minutes receive a single-use gift code. Award counts appear on the leaderboard. These date keys are learner-local daily aggregates, not timestamped UTC reading sessions.
+
 This domain counts activity for the day, streaks, and fluency. Topic domains on the radar are not app domains. See `api/src/lib/domains.ts`.
 
 ## Daily stats

@@ -23,6 +23,9 @@ import { backfillWordCards } from './review/backfill';
 import { reconcileWordCards } from './review/reconcile';
 import { goalStreakSince, readDailyGoal, type DailyGoal } from './daily-goal';
 import { computeStreaks, goalDateSet, type DailyActivityRow } from './streak';
+import { randomUUID } from 'node:crypto';
+import { randomCode } from './redeem';
+import { weeklyRanks, utcWeek } from './leaderboard';
 
 export const LIFECYCLE_TEMPLATES = {
   welcome: 'welcome-on-account-create',
@@ -470,7 +473,13 @@ export async function sweepLifecycleEmails(
     if (!deps.cloud || !deps.hasResendKey || !deps.enabled) return { sent, skipped };
 
     // Each loop fails on its own.
-    for (const loop of [sweepNewAccounts, sweepPlanEnding, sweepStreakRisk, sweepReviewDue]) {
+    for (const loop of [
+      sweepNewAccounts,
+      sweepPlanEnding,
+      sweepStreakRisk,
+      sweepReviewDue,
+      sweepWeeklyRecap,
+    ]) {
       try {
         for (const result of await loop(deps)) {
           if (result === 'sent') sent += 1;
@@ -526,6 +535,166 @@ function isComped(database: Database, userId: string): boolean {
     .prepare('SELECT compedPlan FROM admin_account_flags WHERE userId = ?')
     .get(userId) as { compedPlan: string | null } | undefined;
   return Boolean(row?.compedPlan);
+}
+
+const WEEKLY_COPY: Record<
+  string,
+  {
+    subject: string;
+    summary: (m: number, r: number, p: number) => string;
+    gift: (d: number, c: string) => string;
+    stop: string;
+  }
+> = {
+  en: {
+    subject: 'Your weekly reading recap',
+    summary: (m, r, p) =>
+      `You read ${m} minutes last week, placing #${r} and ahead of ${p}% of readers.`,
+    gift: (d, c) =>
+      `Congratulations on a top-three finish! Your single-use Pro gift code for ${d} days is ${c}. Redeem it yourself or share it with a friend.`,
+    stop: 'Unsubscribe',
+  },
+  'zh-CN': {
+    subject: '你的每周阅读回顾',
+    summary: (m, r, p) => `上周你阅读了 ${m} 分钟，排名第 ${r}，超过 ${p}% 的读者。`,
+    gift: (d, c) =>
+      `恭喜进入前三！你的 ${d} 天 Pro 单次兑换码是 ${c}。你可以自己兑换，也可以送给朋友。`,
+    stop: '退订',
+  },
+  'zh-TW': {
+    subject: '你的每週閱讀回顧',
+    summary: (m, r, p) => `上週你閱讀了 ${m} 分鐘，排名第 ${r}，超過 ${p}% 的讀者。`,
+    gift: (d, c) =>
+      `恭喜進入前三！你的 ${d} 天 Pro 單次兌換碼是 ${c}。你可以自己兌換，也可以送給朋友。`,
+    stop: '取消訂閱',
+  },
+  ja: {
+    subject: '今週の読書まとめ',
+    summary: (m, r, p) =>
+      `先週の読書時間は ${m} 分、順位は ${r} 位で、${p}% の読者を上回りました。`,
+    gift: (d, c) =>
+      `トップ3入りおめでとうございます！${d} 日間の Pro ギフトコードは ${c} です。1回限り、ご自身または友人が利用できます。`,
+    stop: '配信停止',
+  },
+  ko: {
+    subject: '주간 독서 요약',
+    summary: (m, r, p) => `지난주 ${m}분을 읽어 ${r}위를 차지했고 독자의 ${p}%보다 앞섰습니다.`,
+    gift: (d, c) =>
+      `상위 3위에 든 것을 축하합니다! ${d}일 Pro 일회용 선물 코드는 ${c}입니다. 직접 사용하거나 친구에게 선물하세요.`,
+    stop: '수신 거부',
+  },
+  ru: {
+    subject: 'Итоги недели чтения',
+    summary: (m, r, p) =>
+      `На прошлой неделе вы читали ${m} мин., заняли ${r}-е место и опередили ${p}% читателей.`,
+    gift: (d, c) =>
+      `Поздравляем с попаданием в тройку! Одноразовый подарочный код Pro на ${d} дней: ${c}. Используйте его сами или подарите другу.`,
+    stop: 'Отписаться',
+  },
+};
+
+export async function sweepWeeklyRecap(deps: LifecycleDeps): Promise<LifecycleSendResult[]> {
+  if (!deps.cloud || !deps.hasResendKey || !deps.enabled || !userTableExists(deps.database))
+    return [];
+  if (
+    !deps.database
+      .prepare(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='leaderboard_weekly_awards'",
+      )
+      .get()
+  )
+    return [];
+  const now = deps.now();
+  const thisMonday = Date.parse(`${utcWeek(now).weekStart}T00:00:00Z`);
+  const { week, ranked } = weeklyRanks(null, new Date(thisMonday - 1), deps.database);
+  const results: LifecycleSendResult[] = [];
+  for (const [index, entry] of ranked.entries()) {
+    if (entry.minutesRead <= 15) continue;
+    const user = loadUser(deps.database, entry.id);
+    if (
+      !user ||
+      !isVerified(user.emailVerified) ||
+      !user.email ||
+      isSuspendedAccount(deps.database, user.id) ||
+      isUnsubscribed(deps.database, user.email)
+    )
+      continue;
+    const key = `weekly-reading-recap:${week.weekStart}`;
+    const reward = index < 3 && entry.minutesRead > 25;
+    const nowIso = now.toISOString();
+    const paid =
+      reward &&
+      (hasEntitledSubscription(deps.database, user) ||
+        isComped(deps.database, user.id) ||
+        Boolean(
+          deps.database
+            .prepare(
+              "SELECT 1 FROM plan_grants WHERE userId = ? AND plan IN ('cloud','plus','max') AND startsAt <= ? AND endsAt > ? LIMIT 1",
+            )
+            .get(user.id, nowIso, nowIso),
+        ));
+    const outcome = deps.database.transaction(() => {
+      if (!claimSend(deps.database, user.id, key, nowIso)) return null;
+      const existing = deps.database
+        .prepare(
+          'SELECT redeemCode, rewardDays FROM leaderboard_weekly_awards WHERE weekKey = ? AND userId = ?',
+        )
+        .get(week.weekStart, user.id) as { redeemCode: string; rewardDays: number } | null;
+      if (existing) return { code: existing.redeemCode, days: existing.rewardDays };
+      if (!reward) return { code: '', days: 0 };
+      const code = randomCode();
+      const id = randomUUID();
+      const days = paid ? 15 : 6;
+      const expiresAt = new Date(now.getTime() + 90 * 86400000).toISOString();
+      deps.database
+        .prepare(
+          "INSERT INTO redeem_campaigns (id,name,plan,days,perUserLimit,totalLimit,expiresAt,active,createdAt) VALUES (?, ?, 'cloud', ?, 1, 1, ?, 1, ?)",
+        )
+        .run(id, `Weekly leaderboard ${week.weekStart}`, days, expiresAt, nowIso);
+      deps.database
+        .prepare(
+          'INSERT INTO redeem_codes (code,campaignId,maxUses,uses,createdAt) VALUES (?, ?, 1, 0, ?)',
+        )
+        .run(code, id, nowIso);
+      deps.database
+        .prepare(
+          'INSERT INTO leaderboard_weekly_awards (weekKey,userId,rank,minutes,rewardDays,redeemCode,createdAt) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        )
+        .run(week.weekStart, user.id, index + 1, entry.minutesRead, days, code, nowIso);
+      return { code, days };
+    })();
+    if (!outcome) continue;
+    try {
+      const attribution = deps.database
+        .prepare('SELECT uiLanguage FROM product_attribution WHERE userId = ?')
+        .get(user.id) as { uiLanguage: string } | null;
+      const copy = WEEKLY_COPY[attribution?.uiLanguage ?? ''] ?? WEEKLY_COPY.en;
+      const stopUrl = unsubscribeUrl(deps.appUrl, user.email);
+      const paragraphs = [
+        copy.summary(
+          entry.minutesRead,
+          index + 1,
+          Math.floor(((ranked.length - index - 1) / ranked.length) * 100),
+        ),
+        outcome.code ? copy.gift(outcome.days, outcome.code) : '',
+        `${deps.appUrl}/stats`,
+        stopUrl ? `${copy.stop}: ${stopUrl}` : '',
+      ].filter(Boolean);
+      await deps.send({
+        to: user.email,
+        subject: copy.subject,
+        text: paragraphs.join('\n\n'),
+        headers: stopUrl ? listUnsubscribeHeaders(stopUrl) : undefined,
+      });
+      results.push('sent');
+    } catch (err) {
+      releaseSend(deps.database, user.id, key);
+      console.error('[lifecycle-email] weekly recap delivery failed', err);
+      Sentry.captureException(err);
+      results.push('skipped');
+    }
+  }
+  return results;
 }
 
 /** One mail per user whose latest grant ends in the next 72 hours with no Paddle subscription behind it. */

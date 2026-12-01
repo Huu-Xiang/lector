@@ -2,6 +2,10 @@
   "stats": {
     "leaderboard": {
       "title": "주간 독서 순위",
+      "gold": "금메달",
+      "silver": "은메달",
+      "bronze": "동메달",
+      "awardCount": "주간 메달 {count}개",
       "personalTab": "내 통계",
       "leaderboardTab": "주간 순위",
       "expand": "펼치기",

@@ -2,6 +2,10 @@
   "stats": {
     "leaderboard": {
       "title": "Weekly Reading Leaderboard",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "awardCount": "{count} weekly medals",
       "personalTab": "My stats",
       "leaderboardTab": "Weekly leaderboard",
       "expand": "Expand",

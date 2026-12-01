@@ -3,12 +3,13 @@ import { Database } from 'bun:sqlite';
 import { Hono } from 'hono';
 import { db } from '../db';
 import { createAuthEngine, runAuthMigrations, type AuthEngine } from './accounts';
-import { buildAdminTrends } from './admin-trends';
+import { buildAdminTrends, groupSources } from './admin-trends';
 import { setEmailTransport } from './email';
 import { InMemoryExtractionBurstLimiter } from './rate-limit';
 import { makeSourceCountRoutes } from '../routes/source-count';
 import { LANGS, SOURCES, parseSourceCookie } from './source-list';
 import { recordSourceEvent, sourceReport } from './source-counts';
+import { listLibraryBooks } from './library-content';
 
 const NOW = new Date('2026-07-20T12:00:00Z');
 
@@ -25,6 +26,17 @@ beforeEach(() => {
 });
 
 describe('source_counts table', () => {
+  test('every source belongs to one channel and totals are preserved', () => {
+    const groups = groupSources(SOURCES.map((source) => ({ source, visits: 1, signups: 2 })));
+    expect(groups).toEqual([
+      { group: 'SEO', visits: 11, signups: 22 },
+      { group: 'GEO', visits: 8, signups: 16 },
+      { group: 'Social', visits: 21, signups: 42 },
+      { group: 'Campaign', visits: 2, signups: 4 },
+      { group: 'Direct', visits: 1, signups: 2 },
+      { group: 'Other', visits: 1, signups: 2 },
+    ]);
+  });
   test('holds no user id, address, referrer or user agent', () => {
     const columns = (
       db.prepare('PRAGMA table_info(source_counts)').all() as { name: string }[]
@@ -272,5 +284,133 @@ describe('admin totals', () => {
     const month = buildAdminTrends(30, NOW, new Set());
     expect(week.sources.sources).toEqual([{ source: 'claude', visits: 1, signups: 0 }]);
     expect(month.sources.sources).toEqual([{ source: 'claude', visits: 2, signups: 0 }]);
+  });
+
+  test('trends group event counts by feature within the selected UTC dates', () => {
+    db.prepare(
+      "DELETE FROM product_daily WHERE event IN ('quota_hit', 'import_finished', 'content_selected')",
+    ).run();
+    const insert = db.prepare(
+      'INSERT INTO product_daily (date, event, dimensions, count) VALUES (?, ?, ?, ?)',
+    );
+    insert.run('2026-07-14', 'quota_hit', JSON.stringify({ feature: 'llmRequestsPerMonth' }), 2);
+    insert.run('2026-07-20', 'quota_hit', JSON.stringify({ feature: 'llmRequestsPerMonth' }), 3);
+    insert.run('2026-07-13', 'quota_hit', JSON.stringify({ feature: 'llmRequestsPerMonth' }), 100);
+    insert.run('2026-07-20', 'import_finished', JSON.stringify({ feature: 'epub' }), 4);
+    insert.run('2026-07-20', 'content_selected', JSON.stringify({ feature: 'library' }), 5);
+    const report = buildAdminTrends(7, NOW, new Set());
+    expect(report.productBreakdown).toEqual([
+      { event: 'content_selected', feature: 'library', count: 5 },
+      { event: 'import_finished', feature: 'epub', count: 4 },
+      { event: 'quota_hit', feature: 'llmRequestsPerMonth', count: 5 },
+    ]);
+    db.prepare(
+      "DELETE FROM product_daily WHERE event IN ('quota_hit', 'import_finished', 'content_selected')",
+    ).run();
+  });
+
+  test('invite signups count known non-excluded invitees and have no visit denominator', () => {
+    db.prepare(
+      "INSERT INTO user (id, email) VALUES ('channel-invite', 'channel-invite@example.test'), ('channel-exempt', 'channel-exempt@example.test')",
+    ).run();
+    const insert = db.prepare(
+      "INSERT INTO invites (id, inviteeId, inviterId, code, claimedAt) VALUES (?, ?, 'inviter', 'code', ?)",
+    );
+    insert.run('channel-1', 'channel-invite', '2026-07-14T00:00:00.000Z');
+    insert.run('channel-2', 'channel-exempt', '2026-07-20T12:00:00.000Z');
+    const report = buildAdminTrends(7, NOW, new Set(['channel-exempt']));
+    expect(report.channelGroups.find((row) => row.group === 'Invite')).toEqual({
+      group: 'Invite',
+      visits: null,
+      signups: 1,
+    });
+    db.prepare("DELETE FROM invites WHERE id IN ('channel-1', 'channel-2')").run();
+    db.prepare("DELETE FROM user WHERE id IN ('channel-invite', 'channel-exempt')").run();
+  });
+
+  test('growth counts redemption, verified later activity and payments, public books and token coverage', () => {
+    db.exec('SAVEPOINT growth_test');
+    try {
+      db.prepare(
+        "INSERT INTO user (id,email) VALUES ('growth-reader','growth@test.invalid'),('growth-exempt','exempt@test.invalid')",
+      ).run();
+      db.prepare(
+        "INSERT INTO invite_codes (userId,code,createdAt) VALUES ('growth-reader','growth-code','2026-07-14T00:00:00Z')",
+      ).run();
+      db.prepare(
+        "INSERT INTO redeem_uses (id,code,campaignId,userId,at) VALUES ('growth-use','code','campaign','growth-reader','2026-07-14T00:00:00Z')",
+      ).run();
+      db.prepare(
+        "INSERT INTO dailyStats (userId,date,language,minutesRead) VALUES ('growth-reader','2026-07-16','en',2)",
+      ).run();
+      db.prepare(
+        "INSERT INTO cn_orders (outTradeNo,userId,plan,months,amountFen,channel,status,createdAt,paidAt) VALUES ('growth-order','growth-reader','cloud',1,100,'wechat','SUCCEEDED','2026-07-16T00:00:00Z','2026-07-16T00:00:00Z')",
+      ).run();
+      const book = listLibraryBooks('en')[0];
+      db.prepare(
+        "INSERT INTO collections (id,userId,title,createdAt,lastReadAt) VALUES (?,?,'private overridden title',?,?)",
+      ).run(`library-en-${book.slug}`, 'growth-reader', NOW.toISOString(), NOW.toISOString());
+      db.prepare(
+        "INSERT INTO product_daily (date,event,dimensions,count,tokenInput,tokenOutput,tokenTotal,tokenSamples) VALUES ('2026-07-20','ai_attempt','{}',3,20,10,30,1)",
+      ).run();
+      const report = buildAdminTrends(7, NOW, new Set(['growth-exempt']));
+      expect(report.growth).toMatchObject({
+        inviteCodes: 1,
+        redeemers: 1,
+        activeRedeemers: 1,
+        paidRedeemers: 1,
+      });
+      expect(report.growth.books).toContainEqual({ title: book.title, learners: 1 });
+      expect(report.growth.books.some((row) => row.title === 'private overridden title')).toBe(
+        false,
+      );
+      expect(report.growth.ai).toMatchObject({
+        calls: 3,
+        tokenInput: 20,
+        tokenOutput: 10,
+        tokenTotal: 30,
+        tokenSamples: 1,
+        activeLearners: 1,
+      });
+    } finally {
+      db.exec('ROLLBACK TO growth_test; RELEASE growth_test');
+    }
+  });
+
+  test('aggregates vocab tests by language and core usage within the selected range', () => {
+    db.exec('SAVEPOINT vocab_trends_test');
+    try {
+      db.prepare(
+        "DELETE FROM product_daily WHERE event IN ('quiz_started','quiz_finished','quiz_level_applied','quiz_book_opened','reading_opened','word_lookup','word_saved','review_completed','audio_started','import_finished')",
+      ).run();
+      const add = db.prepare(
+        'INSERT INTO product_daily (date,event,dimensions,count) VALUES (?,?,?,?)',
+      );
+      const dims = (language: string, version: string) => JSON.stringify({ language, version });
+      add.run('2026-07-14', 'quiz_started', dims('fr', 'a'), 2);
+      add.run('2026-07-20', 'quiz_started', dims('fr', 'b'), 3);
+      add.run('2026-07-13', 'quiz_started', dims('fr', 'a'), 100);
+      add.run('2026-07-19', 'quiz_finished', dims('fr', 'a'), 4);
+      add.run('2026-07-19', 'quiz_level_applied', dims('fr', 'a'), 2);
+      add.run('2026-07-19', 'quiz_book_opened', dims('fr', 'a'), 1);
+      add.run('2026-07-20', 'quiz_finished', dims('es', 'a'), 1);
+      add.run('2026-07-20', 'reading_opened', dims('fr', 'a'), 7);
+      const report = buildAdminTrends(7, NOW, new Set());
+      expect(report.vocabTests).toEqual([
+        { language: 'fr', started: 5, finished: 4, levelApplied: 2, bookOpened: 1 },
+        { language: 'es', started: 0, finished: 1, levelApplied: 0, bookOpened: 0 },
+      ]);
+      expect(report.coreFeatureUsage).toEqual([
+        { event: 'reading_opened', count: 7 },
+        { event: 'word_lookup', count: 0 },
+        { event: 'word_saved', count: 0 },
+        { event: 'review_completed', count: 0 },
+        { event: 'audio_started', count: 0 },
+        { event: 'import_finished', count: 0 },
+        { event: 'quiz_started', count: 5 },
+      ]);
+    } finally {
+      db.exec('ROLLBACK TO vocab_trends_test; RELEASE vocab_trends_test');
+    }
   });
 });

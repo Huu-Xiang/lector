@@ -18,6 +18,7 @@ import {
   starterLine,
   stopLifecycleEmailWorker,
   sweepLifecycleEmails,
+  sweepWeeklyRecap,
   type LifecycleDeps,
 } from './lifecycle-email';
 import { recordUnsubscribe } from './email-unsubscribe';
@@ -183,6 +184,107 @@ afterEach(() => {
 function withUnsubSecret(): void {
   process.env.EMAIL_UNSUB_SECRET = 'test-unsub-secret';
 }
+
+describe('weekly recap', () => {
+  test('applies thresholds, awards paid and free winners once per week, and allows a later win', async () => {
+    const database = createSchema();
+    database.exec(`
+      CREATE TABLE product_attribution (userId TEXT PRIMARY KEY, uiLanguage TEXT);
+      CREATE TABLE redeem_campaigns (id TEXT PRIMARY KEY, name TEXT, plan TEXT, days INTEGER, perUserLimit INTEGER, totalLimit INTEGER, expiresAt TEXT, active INTEGER, createdAt TEXT);
+      CREATE TABLE redeem_codes (code TEXT PRIMARY KEY, campaignId TEXT, maxUses INTEGER, uses INTEGER, createdAt TEXT);
+      CREATE TABLE leaderboard_weekly_awards (weekKey TEXT, userId TEXT, rank INTEGER, minutes INTEGER, rewardDays INTEGER, redeemCode TEXT, createdAt TEXT, PRIMARY KEY (weekKey,userId));
+    `);
+    for (const [id, minutes] of [
+      ['paid', 40],
+      ['free', 30],
+      ['boundary', 25],
+      ['recap', 16],
+      ['below', 15],
+    ] as const) {
+      insertUser(database, { id, email: `${id}@example.test` });
+      database
+        .prepare('INSERT INTO dailyStats (userId,date,minutesRead) VALUES (?, ?, ?)')
+        .run(id, '2026-08-19', minutes);
+    }
+    database
+      .prepare("INSERT INTO admin_account_flags (userId,compedPlan) VALUES ('paid','cloud')")
+      .run();
+    const inbox: EmailMessage[] = [];
+    const options = deps(database, inbox) as LifecycleDeps;
+    await sweepWeeklyRecap(options);
+    await sweepWeeklyRecap(options);
+    expect(inbox).toHaveLength(4);
+    const awards = database
+      .prepare('SELECT userId,rewardDays FROM leaderboard_weekly_awards ORDER BY rank')
+      .all();
+    expect(awards).toEqual([
+      { userId: 'paid', rewardDays: 15 },
+      { userId: 'free', rewardDays: 6 },
+    ]);
+    expect(
+      database
+        .prepare('SELECT plan,perUserLimit,totalLimit FROM redeem_campaigns ORDER BY days')
+        .all(),
+    ).toEqual([
+      { plan: 'cloud', perUserLimit: 1, totalLimit: 1 },
+      { plan: 'cloud', perUserLimit: 1, totalLimit: 1 },
+    ]);
+    expect(database.prepare('SELECT maxUses,uses FROM redeem_codes').all()).toEqual([
+      { maxUses: 1, uses: 0 },
+      { maxUses: 1, uses: 0 },
+    ]);
+    database
+      .prepare("INSERT INTO dailyStats (userId,date,minutesRead) VALUES ('free','2026-08-26',40)")
+      .run();
+    await sweepWeeklyRecap({ ...options, now: () => new Date('2026-09-01T12:00:00Z') });
+    expect(
+      (
+        database
+          .prepare("SELECT COUNT(*) AS n FROM leaderboard_weekly_awards WHERE userId='free'")
+          .get() as { n: number }
+      ).n,
+    ).toBe(2);
+    database.close();
+  });
+
+  test('obeys eligibility, opt-out, locale and disabled lifecycle settings', async () => {
+    const database = createSchema();
+    database.exec(`
+      CREATE TABLE product_attribution (userId TEXT PRIMARY KEY, uiLanguage TEXT);
+      CREATE TABLE redeem_campaigns (id TEXT PRIMARY KEY, name TEXT, plan TEXT, days INTEGER, perUserLimit INTEGER, totalLimit INTEGER, expiresAt TEXT, active INTEGER, createdAt TEXT);
+      CREATE TABLE redeem_codes (code TEXT PRIMARY KEY, campaignId TEXT, maxUses INTEGER, uses INTEGER, createdAt TEXT);
+      CREATE TABLE leaderboard_weekly_awards (weekKey TEXT, userId TEXT, rank INTEGER, minutes INTEGER, rewardDays INTEGER, redeemCode TEXT, createdAt TEXT, PRIMARY KEY (weekKey,userId));
+    `);
+    for (const id of ['localized', 'hidden', 'suspended', 'unverified', 'unsubscribed']) {
+      insertUser(database, { id, email: `${id}@example.test`, verified: id !== 'unverified' });
+      database
+        .prepare('INSERT INTO dailyStats (userId,date,minutesRead) VALUES (?, ?, 20)')
+        .run(id, '2026-08-19');
+    }
+    database
+      .prepare(
+        "INSERT INTO settings (userId,key,value) VALUES ('hidden','leaderboardVisible','false')",
+      )
+      .run();
+    database
+      .prepare("INSERT INTO admin_account_flags (userId,suspended) VALUES ('suspended',1)")
+      .run();
+    database
+      .prepare("INSERT INTO product_attribution (userId,uiLanguage) VALUES ('localized','zh-CN')")
+      .run();
+    withUnsubSecret();
+    recordUnsubscribe(database, 'unsubscribed@example.test', NOW.toISOString());
+    const inbox: EmailMessage[] = [];
+    const options = deps(database, inbox) as LifecycleDeps;
+    await sweepWeeklyRecap({ ...options, enabled: false });
+    expect(inbox).toHaveLength(0);
+    await sweepWeeklyRecap(options);
+    expect(inbox).toHaveLength(1);
+    expect(inbox[0].subject).toBe('你的每周阅读回顾');
+    expect(inbox[0].headers?.['List-Unsubscribe']).toBeTruthy();
+    database.close();
+  });
+});
 
 describe('sendWelcomeEmail', () => {
   test('sends nothing while the product email switch is off', async () => {
