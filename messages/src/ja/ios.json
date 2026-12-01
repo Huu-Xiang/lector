@@ -1,0 +1,18 @@
+{
+  "nativeBundle": {
+    "offlineReading": "オフライン読書",
+    "readStarter": "最初の章を読む",
+    "recoveryTitle": "ローカルアプリを利用できません",
+    "recoveryBody": "アプリの設定が見つからないか無効です。再インストールするか、もう一度お試しください。",
+    "offlineTitle": "オフラインのレッスン",
+    "offlineEmpty": "この端末にはまだレッスンが保存されていません。",
+    "back": "戻る",
+    "saveWord": "単語を保存",
+    "saved": "保存しました。接続時に同期します。",
+    "needsConnection": "意味の確認には接続が必要です。",
+    "tryOnline": "アプリに戻る",
+    "close": "閉じる",
+    "retry": "再試行",
+    "signInNeedsConnection": "ログインにはインターネット接続が必要です。"
+  }
+}

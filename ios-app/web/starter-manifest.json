@@ -1,0 +1,26 @@
+[
+  {
+    "language": "en",
+    "slug": "a-little-princess",
+    "file": "01.md",
+    "title": "A Little Princess",
+    "author": "Frances Hodgson Burnett",
+    "source": {
+      "name": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/146",
+      "license": "Public domain in the United States"
+    }
+  },
+  {
+    "language": "fr",
+    "slug": "les-petites-filles-modeles",
+    "file": "01.md",
+    "title": "Les Petites Filles modèles",
+    "author": "Comtesse de Ségur",
+    "source": {
+      "name": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/35404",
+      "license": "Public domain in the United States"
+    }
+  }
+]

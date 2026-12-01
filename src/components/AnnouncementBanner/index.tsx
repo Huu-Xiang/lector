@@ -3,7 +3,7 @@
 import { useAccountSession } from '@/lib/account-session';
 
 import { X } from 'lucide-react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { useAnnouncements } from '@/lib/use-announcements';
 import { useLectorMode } from '@/lib/use-env';

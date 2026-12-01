@@ -4,7 +4,7 @@ import { forgetLesson, rememberLesson } from '@/lib/offline/sync';
 import { prefetchNextChapter } from '@/lib/reading-prefetch';
 import { scheduleIdle } from '@/lib/offline/idle';
 import { useEffect, useLayoutEffect, useState, useCallback, use, useMemo, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import PageOutline from '@/components/PageOutline';
 import { useQueryRefresh } from '@/lib/use-query-refresh';

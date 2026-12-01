@@ -88,3 +88,17 @@ describe('apple-app-site-association', () => {
     }
   });
 });
+
+describe('local bundle deep links', () => {
+  it('maps arbitrary IDs only in the local shell and keeps coordinates', () => {
+    expect(resolveAppLink('readfox://read/never-built?segment=3#word', true)).toBe(
+      '/read/view/?segment=3&bookId=never-built#word',
+    );
+    expect(resolveAppLink('https://readfox.app/collection/unseen', true)).toBe(
+      '/collection/view/?id=unseen',
+    );
+    expect(resolveAppLink('readfox://read/never-built')).toBeNull();
+    expect(resolveAppLink('readfox://user@read/unseen', true)).toBeNull();
+    expect(resolveAppLink('readfox://read/%2Fprivate', true)).toBeNull();
+  });
+});

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { ArrowLeft, ChevronLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
 import { haptic } from '@/lib/native-app';

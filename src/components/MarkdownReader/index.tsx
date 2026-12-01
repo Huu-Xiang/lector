@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { haptic, useIsNativeApp } from '@/lib/native-app';
 import { CHAT_TOGGLE_EVENT } from '@/components/ChatWidget/constants';

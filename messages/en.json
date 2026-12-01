@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "Starting price",
-        "readfox": "Free tier ({freeLookups} AI lookups/mo); Pro from {plusPrice}/mo"
+        "readfox": "Free tier ({freeLookups} AI word fallbacks/mo); Pro from {plusPrice}/mo"
       },
       "freeLibrary": {
         "label": "Built-in graded books",
@@ -75,7 +75,7 @@
       "migrationStep2": "Open Settings → Known words import in Readfox and upload the CSV.",
       "migrationStep3": "Your known words and familiarity levels apply immediately across every book you open.",
       "readfoxWins": {
-        "w1": "Lower cost: free tier includes {freeLookups} AI word lookups and {freeDetailed} detailed explanations monthly, with Pro from {plusPrice}/mo.",
+        "w1": "Lower cost: free tier includes {freeLookups} AI word fallbacks and {freeDetailed} detailed explanations monthly, with Pro from {plusPrice}/mo.",
         "w2": "Cleaner book-reading interface with {books} curated A1–C2 books, FSRS review, and full-library concordance search.",
         "w3": "Open-source AGPL codebase, no ad trackers, and one-step LingQ CSV import."
       },
@@ -88,7 +88,7 @@
         "importQ": "Can I import my saved words and statuses from LingQ?",
         "importA": "Yes. Export your LingQ vocabulary as CSV and upload it in Readfox Settings → Known words import. Readfox maps LingQ statuses directly into your vocabulary list.",
         "freeQ": "How much can I use Readfox for free?",
-        "freeA": "Free accounts get unlimited reading of all {books} free-library books, free on-device dictionary lookups, {freeLookups} AI word lookups, and {freeDetailed} detailed phrase explanations each month.",
+        "freeA": "Free accounts get unlimited reading of all {books} free-library books, free on-device dictionary lookups, {freeLookups} AI word fallbacks, and {freeDetailed} detailed phrase explanations each month.",
         "booksQ": "Do I have to upload my own books to start?",
         "booksA": "No. Readfox ships {books} public-domain books graded A1 to C2 across English, French, Spanish, Chinese, and Korean, and you can read the first chapter before signing up.",
         "differencesQ": "What is the biggest difference between Readfox and LingQ?",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "How does Readfox's free plan compare to Readlang's?",
-        "freeA": "Readfox includes unlimited reading of all {books} free-library books, free dictionary lookups, {freeLookups} AI lookups, and {freeDetailed} detailed AI answers per month, with paid Pro plans starting at {plusPrice}/mo.",
+        "freeA": "Readfox includes unlimited reading of all {books} free-library books, free dictionary lookups, {freeLookups} AI word fallbacks, and {freeDetailed} detailed AI answers per month, with paid Pro plans starting at {plusPrice}/mo.",
         "booksQ": "Does Readfox require a browser extension?",
         "booksA": "No. You can start reading any of the {books} built-in graded books immediately in your browser or phone, or paste a web URL / upload an EPUB into your library.",
         "reviewQ": "How is vocabulary review different?",
@@ -1053,10 +1053,11 @@
     "priceAtCheckout": "Price shown at checkout",
     "getStarted": "Start free",
     "features": {
-      "glosses": "{count, number} AI word lookups each month (words the dictionary doesn't have)",
+      "glosses": "Unlimited dictionary lookups + {count, number} AI word fallbacks/month",
+      "glossesUnlimited": "Unlimited word lookups (dictionary + AI fallback)*",
       "freeLibrary": "Up to 10 collections and 200 lessons; free library books do not use up lessons",
       "byok": "Add your own AI key when you want more",
-      "detailed": "{count, number} detailed AI answers each month (phrase translations and word explanations)",
+      "detailed": "{count, number} phrase translations & deep AI explanations/month",
       "phraseWords": "Select up to {count} words for one translation",
       "phraseUnlimited": "Select any length of text for one translation",
       "moreRoom": "Up to 50 collections and 1,000 lessons",
@@ -1074,9 +1075,9 @@
     "metaTitle": "Pricing – Readfox",
     "title": "Pricing",
     "intro": "Start free. Upgrade when you want detailed AI explanations and larger allowances. Cancel at any time.",
-    "notes": "Sales tax or VAT is added at checkout where it applies. Payments are handled by Paddle, our reseller. Buyers in mainland China pay in RMB and can use Alipay.",
+    "notes": "Sales tax or VAT is added at checkout where it applies. Payments are handled by Paddle, our reseller. Buyers in mainland China pay in RMB and can use Alipay. *Unlimited word lookups are for normal personal reading and subject to fair-use anti-abuse limits.",
     "cardPending": "Card, PayPal and Apple Pay payments are in development. For now we accept Alipay and WeChat Pay only.",
-    "metaDescription": "Readfox plans: start free with 1,000 AI word lookups a month. Pro gives more lookups, detailed AI explanations and a bigger library. Pay by card, PayPal or Alipay."
+    "metaDescription": "Readfox plans: Free includes 300 AI word fallbacks a month. Pro offers unlimited word lookups and 1,000 phrase translations and deep AI explanations a month."
   },
   "checkoutPage": {
     "opening": "Opening secure checkout",
@@ -1141,7 +1142,7 @@
       }
     },
     "dialog": {
-      "plus": "Pro gives you {glosses, number} AI word lookups and {detailed, number} detailed answers each month. Free books and saved words stay as they are.",
+      "plus": "Pro gives you unlimited word lookups and {detailed, number} phrase translations & deep AI explanations each month. Free books and saved words stay as they are.",
       "freeReset": "Or keep reading free: the allowance starts again next month."
     }
   },
@@ -1655,6 +1656,22 @@
     "setupHint": "Meet it each day to grow your streak. You can change it later.",
     "settingsLabel": "Daily goal",
     "settingsHint": "A day counts toward your streak when you reach this goal."
+  },
+  "nativeBundle": {
+    "offlineReading": "Offline reading",
+    "readStarter": "Read a first chapter",
+    "recoveryTitle": "Local app unavailable",
+    "recoveryBody": "The local app configuration is missing or invalid. Reinstall the app or try again.",
+    "offlineTitle": "Offline lessons",
+    "offlineEmpty": "No lessons are saved on this phone yet.",
+    "back": "Back",
+    "saveWord": "Save word",
+    "saved": "Saved. It syncs when you are online.",
+    "needsConnection": "Meanings need a connection.",
+    "tryOnline": "Return to app",
+    "close": "Close",
+    "retry": "Try again",
+    "signInNeedsConnection": "Sign-in needs an internet connection."
   },
   "journal": {
     "title": "Journal",

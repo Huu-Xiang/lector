@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';

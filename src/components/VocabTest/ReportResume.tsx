@@ -3,8 +3,9 @@
 import { useAccountSession } from '@/lib/account-session';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useSearchParams } from 'next/navigation';
+
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { authHref, vocabReportResumeFromSearch, vocabReportReturnPath } from '@/lib/auth-return';

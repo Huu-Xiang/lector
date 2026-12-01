@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { prefetchLesson } from '@/lib/reading-prefetch';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';

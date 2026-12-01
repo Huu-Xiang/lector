@@ -4,7 +4,7 @@ import { useIsNativeApp } from '@/lib/native-app';
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { BarChart3, Book, BookOpen, CheckCircle, Compass, Flame } from 'lucide-react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
   getAllDailyStats,

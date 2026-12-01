@@ -3,7 +3,7 @@
 import { getAccountSession } from '@/lib/account-session';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { bounceToLogin } from '@/lib/api-base';
 import { fetchBootstrap, peekBootstrap, resetBootstrapCache } from '@/lib/bootstrap';

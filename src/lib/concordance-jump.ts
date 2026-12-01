@@ -1,3 +1,4 @@
+import { appHref } from './app-routes';
 import {
   foldWord,
   normalizeText,
@@ -27,14 +28,10 @@ const SKIP_TAGS = new Set(['RT', 'RP', 'BUTTON']);
  */
 export function buildConcordanceJumpHref(lessonId: string, segmentIndex?: number): string {
   const base = `/read/${encodeURIComponent(lessonId)}?jump=1`;
-  if (
-    typeof segmentIndex === 'number' &&
-    Number.isInteger(segmentIndex) &&
-    segmentIndex >= 0
-  ) {
-    return `${base}&segment=${segmentIndex}`;
+  if (typeof segmentIndex === 'number' && Number.isInteger(segmentIndex) && segmentIndex >= 0) {
+    return appHref(`${base}&segment=${segmentIndex}`);
   }
-  return base;
+  return appHref(base);
 }
 
 /** Strictly parse a non-negative integer `?segment=` parameter (`^\d+$`). */

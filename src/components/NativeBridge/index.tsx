@@ -1,5 +1,7 @@
 'use client';
 
+import { isLocalNative } from '@/lib/native-session';
+import NativeLinkBridge from './NativeLinkBridge';
 import { useEffect } from 'react';
 import { useLocale } from 'next-intl';
 import {
@@ -11,8 +13,6 @@ import {
   useIsNativeApp,
 } from '@/lib/native-app';
 import { useLectorMode } from '@/lib/use-env';
-import { listenForAppLinks, listenForNotificationTaps } from '@/lib/app-url';
-import { rememberPendingShare } from '@/lib/share-import';
 import { SETTINGS_KEYS } from '@/app/(app)/settings/constants';
 import OfflineSync from './OfflineSync';
 import NativeTabBarSync from './NativeTabBarSync';
@@ -53,7 +53,7 @@ export default function NativeBridge() {
       void setNativeAppearance(chosen === 'light' || chosen === 'dark' ? chosen : 'system');
     };
     syncTheme();
-    void hideSplash();
+    if (!isLocalNative()) void hideSplash();
     const observer = new MutationObserver(syncTheme);
     observer.observe(root, { attributes: true, attributeFilter: ['class'] });
     return () => {
@@ -66,22 +66,10 @@ export default function NativeBridge() {
     void saveNativeLocale(locale);
   }, [locale]);
 
-  useEffect(() => listenForNotificationTaps((path) => window.location.assign(path)), []);
-
-  useEffect(
-    () =>
-      listenForAppLinks((path) => {
-        if (path.startsWith('/share')) {
-          rememberPendingShare(new URL(path, window.location.origin).searchParams.get('url'));
-        }
-        window.location.assign(path);
-      }),
-    [],
-  );
-
   if (!inApp) return null;
   return (
     <>
+      {!isLocalNative() && <NativeLinkBridge />}
       <NativeTabBarSync />
       <NativeRefreshSync />
       <ReviewWidgetSync />

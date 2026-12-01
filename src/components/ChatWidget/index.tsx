@@ -2,7 +2,7 @@
 
 import clsx from 'clsx';
 import { MessageCircle, X, SendHorizonal } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { useActiveLanguage } from '@/utils/hooks';

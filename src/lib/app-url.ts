@@ -1,3 +1,5 @@
+import { localAppHref } from './app-routes';
+import { isLocalNative } from './native-session';
 import { isNativeApp } from './native-app';
 import { resolveAppLink } from './universal-links';
 
@@ -24,13 +26,23 @@ export function listenForAppLinks(open: (path: string) => void): () => void {
   let stopped = false;
   void register(() =>
     addListener('appUrlOpen', (event) => {
-      const path = event.url ? resolveAppLink(event.url) : null;
+      if (stopped) return;
+      const path = event.url ? resolveAppLink(event.url, isLocalNative()) : null;
       if (path) open(path);
     }),
   )
     .then((listener) => {
       if (stopped) void listener.remove?.();
       else handle = listener;
+    })
+    .catch(() => {});
+  const launch = isLocalNative() ? bridge?.Plugins?.NativeCredentials?.takeLaunchURL : undefined;
+  void launch?.()
+    .then((event) => {
+      if (stopped) return;
+      const raw = (event as { url?: string } | null)?.url;
+      const path = raw ? resolveAppLink(raw, isLocalNative()) : null;
+      if (path) open(path);
     })
     .catch(() => {});
   return () => {
@@ -58,7 +70,10 @@ export function listenForNotificationTaps(open: (path: string) => void): () => v
   void register(() =>
     addListener('pushNotificationActionPerformed', (event) => {
       const path = event.notification?.data?.path;
-      if (typeof path === 'string' && NOTIFICATION_PATHS.has(path)) open(path);
+      if (stopped || typeof path !== 'string') return;
+      const mapped =
+        isLocalNative() && /^\/(?:read|collection)\//.test(path) ? localAppHref(path) : null;
+      if (NOTIFICATION_PATHS.has(path) || mapped?.startsWith('/')) open(mapped ?? path);
     }),
   )
     .then((listener) => {

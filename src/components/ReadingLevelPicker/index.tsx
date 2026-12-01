@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { Gauge } from 'lucide-react';
 import { cn } from '@/lib/utils';

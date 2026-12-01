@@ -1,0 +1,18 @@
+{
+  "nativeBundle": {
+    "offlineReading": "Offline reading",
+    "readStarter": "Read a first chapter",
+    "recoveryTitle": "Local app unavailable",
+    "recoveryBody": "The local app configuration is missing or invalid. Reinstall the app or try again.",
+    "offlineTitle": "Offline lessons",
+    "offlineEmpty": "No lessons are saved on this phone yet.",
+    "back": "Back",
+    "saveWord": "Save word",
+    "saved": "Saved. It syncs when you are online.",
+    "needsConnection": "Meanings need a connection.",
+    "tryOnline": "Return to app",
+    "close": "Close",
+    "retry": "Try again",
+    "signInNeedsConnection": "Sign-in needs an internet connection."
+  }
+}

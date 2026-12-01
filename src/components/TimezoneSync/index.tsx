@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { BILLING_ROUTE } from '@/lib/api-base';
 import { isAuthRoute } from '@/lib/auth-client';
 import { syncBrowserTimeZone } from '@/lib/timezone-sync';

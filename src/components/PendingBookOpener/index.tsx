@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { addLibraryBook } from '@/lib/data-layer';
 import { readLanguageCache } from '@/lib/language-cache';
 import { readPendingBook, writePendingBook } from '@/lib/pending-book';

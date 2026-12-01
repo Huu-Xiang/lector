@@ -3,7 +3,7 @@
 import { useAccountSession } from '@/lib/account-session';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Check, ChevronRight, CircleHelp, X } from 'lucide-react';
 import { haptic, useIsNativeApp } from '@/lib/native-app';

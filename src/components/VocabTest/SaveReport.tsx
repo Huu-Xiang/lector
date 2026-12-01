@@ -3,7 +3,7 @@
 import { useAccountSession } from '@/lib/account-session';
 
 import { useRef, useState } from 'react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { authHref, vocabReportReturnPath } from '@/lib/auth-return';

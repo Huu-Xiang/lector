@@ -38,3 +38,17 @@ final class NativeCredentialTests: XCTestCase {
         XCTAssertNil(try reinstalled.read())
     }
 }
+
+extension NativeCredentialTests {
+    func testOldCredentialsDecodeWithoutAnOfflineReceipt() throws {
+        let old = DeviceCredentials(accessToken: "rfna_" + String(repeating: "a", count: 64), refreshToken: "rfnr_" + String(repeating: "b", count: 64), accessExpiresAt: 300000, expiresAt: 3000000)
+        var object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as! [String: Any]
+        object.removeValue(forKey: "userId")
+        let decoded = try JSONDecoder().decode(DeviceCredentials.self, from: JSONSerialization.data(withJSONObject: object))
+        XCTAssertNil(decoded.userId)
+        var verified = decoded
+        verified.userId = "account-a"
+        XCTAssertEqual(try JSONDecoder().decode(DeviceCredentials.self, from: JSONEncoder().encode(verified)).userId, "account-a")
+        XCTAssertNil(verified.publicValue["userId"])
+    }
+}

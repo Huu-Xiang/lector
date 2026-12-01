@@ -14,6 +14,8 @@ import {
   stripPublicLocalePrefix,
 } from '@/lib/public-locale';
 import { LANDING_ROOT_ID } from '@/lib/api-base';
+import { isLocalNative } from '@/lib/native-session';
+import { changeNativeLocale } from './native-locale';
 import { LOCALE_COOKIE, UI_LOCALES } from './locales';
 
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
@@ -38,6 +40,10 @@ export default function UiLanguageSelect({
   const t = useTranslations('uiLanguage');
 
   function change(code: string) {
+    if (isLocalNative()) {
+      changeNativeLocale(code);
+      return;
+    }
     writeLocaleCookie(code);
     const isLocalizedRoute = pathname ? parsePublicLocalePath(pathname) !== null : false;
     const isPublicLanding =

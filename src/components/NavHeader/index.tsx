@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { useIsNativeApp } from '@/lib/native-app';
 import { useTabPreference } from '@/components/NativeBridge/use-tab-preference';
 import { hasOwnHeader, nativeTabs, selectedNativeTab } from '@/components/NativeBridge/tab-bar';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import ThemeToggle from '@/components/ThemeToggle';
 import LanguageSelector from '@/components/LanguageSelector';

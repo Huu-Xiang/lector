@@ -1,8 +1,8 @@
 'use client';
 
 import { Clock, Ellipsis } from 'lucide-react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { prefetchCollection } from '@/lib/reading-prefetch';
 import { useTranslations } from 'next-intl';
 import CollectionArtwork from './CollectionArtwork';

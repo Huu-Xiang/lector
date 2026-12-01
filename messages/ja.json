@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "開始料金",
-        "readfox": "無料プランあり（月{freeLookups}回のAI辞書）；Proは月額{plusPrice}〜"
+        "readfox": "無料プランあり（月{freeLookups}回の辞書にない単語のAI翻訳）；Proは月額{plusPrice}〜"
       },
       "freeLibrary": {
         "label": "レベル別収録作品",
@@ -75,7 +75,7 @@
       "migrationStep2": "Readfoxの設定 → 既知語のインポートを開いてCSVをアップロードします。",
       "migrationStep3": "習得度と訳語が、開くすべての本に即座に反映されます。",
       "readfoxWins": {
-        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜。",
+        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回の辞書にない単語のAI翻訳と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜。",
         "w2": "読書に集中できるUIと{books}冊のA1〜C2洋書、FSRS復習、ライブラリ横断コンコーダンス検索。",
         "w3": "広告トラッカーなしのAGPLオープンソース設計と、LingQ CSVのワンステップ移行。"
       },
@@ -88,7 +88,7 @@
         "importQ": "LingQの単語や習得ステータスをインポートできますか？",
         "importA": "はい。LingQからCSVをエクスポートし、Readfoxの設定 → 既知語のインポートからアップロードするだけで引き継げます。",
         "freeQ": "無料プランではどこまで使えますか？",
-        "freeA": "{books}冊の無料書籍の閲覧と内蔵辞書は無制限で、毎月{freeLookups}回のAI単語翻訳と{freeDetailed}回の詳細解説が使えます。",
+        "freeA": "{books}冊の無料書籍の閲覧と内蔵辞書は無制限で、毎月{freeLookups}回の辞書にない単語のAI翻訳と{freeDetailed}回の詳細解説が使えます。",
         "booksQ": "自分で電子書籍を用意する必要がありますか？",
         "booksA": "いいえ。英語・フランス語・スペイン語・中国語・韓国語の計{books}冊のレベル別作品が収録されており、登録なしで第1章を試せます。",
         "differencesQ": "ReadfoxとLingQの最大の違いは何ですか？",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "無料プランはReadlangと比べてどう違いますか？",
-        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜です。",
+        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回の辞書にない単語のAI翻訳と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜です。",
         "booksQ": "ブラウザ拡張機能のインストールは必要ですか？",
         "booksA": "不要です。PCやスマホのブラウザで{books}冊の無料書籍をすぐ読み始められ、記事URLやEPUBの取り込みにも対応しています。",
         "reviewQ": "単語復習機能の違いは何ですか？",
@@ -1053,10 +1053,11 @@
     "priceAtCheckout": "価格はお支払い時に表示されます",
     "getStarted": "無料で始める",
     "features": {
-      "glosses": "毎月 {count, number} 回の AI 単語検索（辞書にない単語用）",
+      "glosses": "内蔵辞書は無制限 + 辞書にない単語の AI 翻訳は月 {count, number} 回",
+      "glossesUnlimited": "単語検索は無制限（辞書 + AI 翻訳）*",
       "freeLibrary": "コレクション 10 件、レッスン 200 件まで。無料ライブラリの本はレッスン数に含まれません",
       "byok": "もっと使いたいときは自分の AI キーを追加できます",
-      "detailed": "毎月 {count, number} 回の詳細な AI 回答（フレーズの翻訳と単語の解説）",
+      "detailed": "フレーズ翻訳と詳しい AI 解説が月 {count, number} 回",
       "phraseWords": "1 回の翻訳で最大 {count} 語まで選択できます",
       "phraseUnlimited": "1 回の翻訳で好きな長さのテキストを選択できます",
       "moreRoom": "コレクション 50 件、レッスン 1,000 件まで",
@@ -1074,9 +1075,9 @@
     "metaTitle": "料金 – Readfox",
     "title": "料金",
     "intro": "まずは無料で始めましょう。詳細な AI 解説や多めの利用枠が必要になったらアップグレードしてください。いつでも解約できます。",
-    "notes": "該当する場合、売上税または VAT はお支払い時に加算されます。お支払いは再販業者の Paddle が処理します。中国本土のお客様は人民元で支払い、Alipay を利用できます。",
+    "notes": "該当する場合、売上税または VAT はお支払い時に加算されます。お支払いは再販業者の Paddle が処理します。中国本土のお客様は人民元で支払い、Alipay を利用できます。 *無制限の単語検索は個人の通常の読書・学習向けです。不正利用を防ぐための制限が適用されます。",
     "cardPending": "カード、PayPal、Apple Pay のお支払いは開発中です。現在は Alipay と WeChat Pay のみ利用できます。",
-    "metaDescription": "Readfox のプラン：月 1,000 回の AI 単語検索つきの無料プランから始められます。Pro では検索回数、詳細な AI 解説、ライブラリの容量が増えます。カード、PayPal、Alipay でお支払いいただけます。"
+    "metaDescription": "Readfox の無料プランは辞書にない単語の AI 翻訳が月 300 回。Pro は単語検索が無制限で、フレーズ翻訳と詳しい AI 解説が月 1,000 回。"
   },
   "checkoutPage": {
     "opening": "安全なお支払い画面を開いています",
@@ -1141,7 +1142,7 @@
       }
     },
     "dialog": {
-      "plus": "Pro では毎月 {glosses, number} 回の AI 単語検索と {detailed, number} 回の詳細な回答を利用できます。無料の本と保存した単語はそのまま残ります。",
+      "plus": "Pro は単語検索が無制限で、フレーズ翻訳と詳しい AI 解説を月 {detailed, number} 回使えます。無料の本と保存した単語はそのまま残ります。",
       "freeReset": "無料のまま読み続けることもできます。利用枠は来月また始まります。"
     }
   },
@@ -1655,6 +1656,22 @@
     "setupHint": "毎日達成すると連続日数が伸びます。あとで変更できます。",
     "settingsLabel": "毎日の目標",
     "settingsHint": "この目標を達成した日が連続日数に数えられます。"
+  },
+  "nativeBundle": {
+    "offlineReading": "オフライン読書",
+    "readStarter": "最初の章を読む",
+    "recoveryTitle": "ローカルアプリを利用できません",
+    "recoveryBody": "アプリの設定が見つからないか無効です。再インストールするか、もう一度お試しください。",
+    "offlineTitle": "オフラインのレッスン",
+    "offlineEmpty": "この端末にはまだレッスンが保存されていません。",
+    "back": "戻る",
+    "saveWord": "単語を保存",
+    "saved": "保存しました。接続時に同期します。",
+    "needsConnection": "意味の確認には接続が必要です。",
+    "tryOnline": "アプリに戻る",
+    "close": "閉じる",
+    "retry": "再試行",
+    "signInNeedsConnection": "ログインにはインターネット接続が必要です。"
   },
   "journal": {
     "title": "日記",

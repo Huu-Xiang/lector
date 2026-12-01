@@ -63,3 +63,11 @@ describe('signOutAndForget', () => {
     expect(signOut).toHaveBeenCalledTimes(1);
   });
 });
+
+it('quarantines the native v1 file during reauthentication, then clears it on explicit sign-out', async () => {
+  const { forgetLocalData } = await import('./sign-out');
+  await forgetLocalData({ preserveOfflineFiles: true });
+  expect(clearOfflineData).not.toHaveBeenCalled();
+  await forgetLocalData();
+  expect(clearOfflineData).toHaveBeenCalledOnce();
+});

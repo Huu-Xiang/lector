@@ -6,6 +6,20 @@
   var state = { version: 1, lessons: [], queue: [] };
   var current = null;
   var picked = null;
+  var local =
+    window.location.protocol === 'capacitor:' &&
+    window.__ENV__ &&
+    window.__ENV__.IOS_LOCAL_BUNDLE === '1';
+  var identity = null;
+  async function localIdentity() {
+    if (!local) return null;
+    try {
+      var receipt = await plugins.NativeCredentials.identity();
+      return receipt && receipt.issuer === window.__ENV__.API_URL ? receipt.userId : null;
+    } catch {
+      return null;
+    }
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -15,7 +29,7 @@
     try {
       var res = await plugins.Filesystem.readFile(FILE);
       state = Logic.parseState(res.data);
-    } catch (e) {
+    } catch {
       state = Logic.parseState(null);
     }
   }
@@ -36,18 +50,21 @@
     $('title').textContent = strings.offlineTitle;
     $('home').textContent = strings.tryOnline;
     $('home').onclick = function () {
-      window.location.replace('index.html');
+      window.location.replace(local ? '/' : 'index.html');
     };
     var view = $('view');
     view.textContent = '';
-    if (!state.lessons.length) {
+    var visible = state.lessons.filter(function (lesson) {
+      return lesson && (!local || (identity && lesson.userId === identity));
+    });
+    if (!visible.length) {
       var empty = document.createElement('p');
       empty.className = 'note';
       empty.textContent = strings.offlineEmpty;
       view.appendChild(empty);
       return;
     }
-    state.lessons.forEach(function (lesson) {
+    visible.forEach(function (lesson) {
       var row = document.createElement('button');
       row.className = 'row';
       row.type = 'button';
@@ -110,6 +127,8 @@
   };
   $('saveBtn').onclick = async function () {
     if (!picked || !current) return;
+    if (local && (!identity || (await localIdentity()) !== identity || current.userId !== identity))
+      return;
     state.queue.push(
       Logic.newQueuedWord({
         userId: current.userId,
@@ -132,20 +151,27 @@
     try {
       var stored = await plugins.Preferences.get({ key: 'readfox.locale' });
       locale = Logic.pickLocale(stored && stored.value, navigator.language);
-    } catch (e) {
+    } catch {
       locale = Logic.pickLocale(null, navigator.language);
     }
+    if (local) {
+      var supported = Object.keys(window.READFOX_STRINGS);
+      if (stored && supported.indexOf(stored.value) !== -1) locale = stored.value;
+      else if (/^(ja|ko|ru)(-|$)/i.test(navigator.language))
+        locale = navigator.language.split('-')[0].toLowerCase();
+    }
     strings = window.READFOX_STRINGS[locale] || strings;
+    identity = await localIdentity();
     await load();
     var id = new URLSearchParams(window.location.search).get('lesson');
     var found = state.lessons.filter(function (l) {
-      return l.id === id;
+      return l && l.id === id && (!local || (identity && l.userId === identity));
     })[0];
     if (found) showLesson(found);
     else showList();
     try {
       await plugins.SplashScreen.hide();
-    } catch (e) {
+    } catch {
       /* no splash on the web */
     }
   }

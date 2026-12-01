@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAppPathname as usePathname, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { isBareRoute } from '@/lib/auth-client';
 import { refreshActiveQueries } from '@/lib/data-layer';
 import { endNativeRefreshing, onNativeRefresh, setNativeRefreshEnabled } from '@/lib/native-app';

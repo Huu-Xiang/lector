@@ -1,0 +1,18 @@
+{
+  "nativeBundle": {
+    "offlineReading": "오프라인 읽기",
+    "readStarter": "첫 장 읽기",
+    "recoveryTitle": "로컬 앱을 사용할 수 없습니다",
+    "recoveryBody": "앱 설정이 없거나 올바르지 않습니다. 앱을 다시 설치하거나 다시 시도하세요.",
+    "offlineTitle": "오프라인 수업",
+    "offlineEmpty": "이 기기에 저장된 수업이 아직 없습니다.",
+    "back": "뒤로",
+    "saveWord": "단어 저장",
+    "saved": "저장했습니다. 연결되면 동기화됩니다.",
+    "needsConnection": "뜻을 보려면 인터넷 연결이 필요합니다.",
+    "tryOnline": "앱으로 돌아가기",
+    "close": "닫기",
+    "retry": "다시 시도",
+    "signInNeedsConnection": "로그인하려면 인터넷 연결이 필요합니다."
+  }
+}

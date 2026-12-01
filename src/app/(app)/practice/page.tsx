@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useIsNativeApp } from '@/lib/native-app';
 import { useIsNativePhone } from '@/lib/use-native-phone';

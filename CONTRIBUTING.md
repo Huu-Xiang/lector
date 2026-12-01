@@ -6,11 +6,11 @@ Thank you for a patch or a bug report.
 
 Every issue gets one priority label. The labels are the backlog.
 
-| Label | Meaning | Size of the set |
-| --- | --- | --- |
-| **P1** Do now | Outage, data loss, or a broken install. Drop other work. | Near zero. |
+| Label          | Meaning                                                                    | Size of the set               |
+| -------------- | -------------------------------------------------------------------------- | ----------------------------- |
+| **P1** Do now  | Outage, data loss, or a broken install. Drop other work.                   | Near zero.                    |
 | **P2** Do soon | This cycle. A bug that users hit, or a small feature that unblocks a pack. | A handful. Not a parking lot. |
-| **P3** Backlog | Wanted. No date. Epics live here until they shrink. | Most issues. |
+| **P3** Backlog | Wanted. No date. Epics live here until they shrink.                        | Most issues.                  |
 
 Bugs default to P2. Features default to P3. A language pack, a new study mode, or a multi-week refactor is P3 until someone schedules it.
 
@@ -97,3 +97,7 @@ Do not pass multiline Markdown with `--body`.
 ## License
 
 A contribution is under the same AGPLv3 licence as the rest of the tree. See [LICENSE](LICENSE).
+
+## Local iOS export
+
+Run `npm run build:ios` before `cd ios-app && npx cap copy ios`. The export uses an isolated Next project and writes `ios-app/www`. Run `npm run build -- --webpack` to verify the Web standalone build. See [the iOS guide](ios-app/README.md) for asset inputs and device acceptance checks.

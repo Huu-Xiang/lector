@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { MessageCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useLectorMode } from '@/lib/use-env';

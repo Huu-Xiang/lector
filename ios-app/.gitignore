@@ -1,1 +1,6 @@
 node_modules/
+.build/
+www/
+.www-*/
+test-results/
+playwright-report/

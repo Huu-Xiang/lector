@@ -13,8 +13,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import { LessonSummary } from '@/types';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { AppLink as Link, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { prefetchLesson } from '@/lib/reading-prefetch';
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';

@@ -1,14 +1,17 @@
 import Foundation
+import UIKit
 import Security
 import CryptoKit
 import Capacitor
 import AuthenticationServices
+import os.signpost
 
 struct DeviceCredentials: Codable {
     let accessToken: String
     let refreshToken: String
     let accessExpiresAt: Double
     let expiresAt: Double
+    var userId: String? = nil
 
     var valid: Bool {
         accessToken.range(of: "^rfna_[a-f0-9]{64}$", options: .regularExpression) != nil &&
@@ -101,8 +104,14 @@ final class NativeCredentialPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentica
     let jsName = "NativeCredentials"
     let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "authenticate", returnType: CAPPluginReturnPromise),
                          CAPPluginMethod(name: "access", returnType: CAPPluginReturnPromise),
-                         CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise)]
+                         CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
+                         CAPPluginMethod(name: "identity", returnType: CAPPluginReturnPromise),
+                         CAPPluginMethod(name: "verifyIdentity", returnType: CAPPluginReturnPromise),
+                         CAPPluginMethod(name: "ready", returnType: CAPPluginReturnPromise),
+                         CAPPluginMethod(name: "takeLaunchURL", returnType: CAPPluginReturnPromise)]
     private var authentication: ASWebAuthenticationSession?
+    private var readyCall: CAPPluginCall?
+    private var readyFrame: CADisplayLink?
     private var refresh: Task<DeviceCredentials, Error>?
     private var epoch = 0
     private var store: NativeCredentialStore?
@@ -132,15 +141,15 @@ final class NativeCredentialPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentica
         let required = (error as? CredentialFailure) == .required
         call.reject(required ? "Sign-in required" : "Authentication unavailable", required ? "authentication_required" : "authentication_unavailable")
     }
-    private func request(_ path: String, headers: [String: String] = [:], body: [String: String] = [:]) async throws -> Data {
+    private func request(_ path: String, headers: [String: String] = [:], body: [String: String] = [:], method: String = "POST") async throws -> Data {
         guard let issuer, let url = URL(string: issuer + path) else { throw CredentialFailure.unavailable }
         var request = URLRequest(url: url)
-        request.httpMethod = "POST"
+        request.httpMethod = method
         request.setValue("capacitor://localhost", forHTTPHeaderField: "Origin")
         request.setValue("device-v1", forHTTPHeaderField: "x-readfox-auth-transport")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
-        request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        if method == "POST" { request.httpBody = try JSONSerialization.data(withJSONObject: body) }
         let (data, response): (Data, URLResponse) = try await withCheckedThrowingContinuation { continuation in
             transport.dataTask(with: request) { data, response, error in
                 if let error {
@@ -172,7 +181,8 @@ final class NativeCredentialPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentica
                             let task = Task { @MainActor () throws -> DeviceCredentials in
                                 do {
                                     let data = try await self.request("/api/native-session/refresh", body: ["refreshToken": stored.refreshToken])
-                                    let rotated = try JSONDecoder().decode(DeviceCredentials.self, from: data)
+                                    var rotated = try JSONDecoder().decode(DeviceCredentials.self, from: data)
+                                    rotated.userId = stored.userId
                                     guard epoch == self.epoch else { throw CredentialFailure.required }
                                     try self.vault().write(rotated)
                                     return rotated
@@ -194,6 +204,69 @@ final class NativeCredentialPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentica
             }
         }
     }
+    @objc func identity(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.trusted() else { self.fail(call, CredentialFailure.unavailable); return }
+            do {
+                guard let value = try self.vault().read(),
+                      value.expiresAt > Date().timeIntervalSince1970 * 1000 else { call.resolve(); return }
+                var receipt: [String: Any] = ["hasCredentials": true, "issuer": self.issuer!]
+                if let userId = value.userId, !userId.isEmpty { receipt["userId"] = userId }
+                call.resolve(receipt)
+            } catch { self.fail(call, error) }
+        }
+    }
+    @objc func verifyIdentity(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.trusted() else { self.fail(call, CredentialFailure.unavailable); return }
+            let epoch = self.epoch
+            Task { @MainActor in
+                do {
+                    guard var value = try self.vault().read() else { throw CredentialFailure.required }
+                    let data = try await self.request("/api/native-session", headers: ["Authorization": "Bearer \(value.accessToken)"], method: "GET")
+                    let profile = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+                    guard let user = profile?["user"] as? [String: Any],
+                          let userId = user["id"] as? String, !userId.isEmpty,
+                          epoch == self.epoch, self.trusted(),
+                          let current = try self.vault().read(), current.refreshToken == value.refreshToken
+                    else { throw CredentialFailure.unavailable }
+                    value.userId = userId
+                    try self.vault().write(value)
+                    call.resolve()
+                } catch { self.fail(call, error) }
+            }
+        }
+    }
+    @objc func takeLaunchURL(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.trusted() else { self.fail(call, CredentialFailure.unavailable); return }
+            ReadfoxLaunch.acceptsInitialURL = false
+            let url = ReadfoxLaunch.initialURL
+            ReadfoxLaunch.initialURL = nil
+            call.resolve(url.map { ["url": $0] } ?? [:])
+        }
+    }
+    @objc func ready(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.trusted() else { self.fail(call, CredentialFailure.unavailable); return }
+            os_signpost(.event, log: ReadfoxLaunch.log, name: "StartupHydrated")
+            self.bridge?.webView?.evaluateJavaScript("document.querySelector('[data-testid=native-welcome], [data-startup-usable], [data-testid=native-account-entry]') !== null") { result, _ in
+                guard result as? Bool == true else { call.resolve(); return }
+                guard self.readyCall == nil else { call.resolve(); return }
+                self.readyCall = call
+                let frame = CADisplayLink(target: self, selector: #selector(self.startupFrame(_:)))
+                self.readyFrame = frame
+                frame.add(to: .main, forMode: .common)
+            }
+        }
+    }
+    @objc private func startupFrame(_ frame: CADisplayLink) {
+        frame.invalidate()
+        readyFrame = nil
+        os_signpost(.event, log: ReadfoxLaunch.log, name: "UsableFrame")
+        readyCall?.resolve()
+        readyCall = nil
+    }
     @objc func authenticate(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard self.trusted(), self.authentication == nil,
@@ -203,6 +276,7 @@ final class NativeCredentialPlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentica
             guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { self.fail(call,CredentialFailure.unavailable); return }
             let verifier = bytes.map { String(format: "%02x",$0) }.joined()
             let challenge = SHA256.hash(data: Data(verifier.utf8)).map { String(format: "%02x",$0) }.joined()
+            if var old = try? self.vault().read() { old.userId = nil; try? self.vault().write(old) }
             self.epoch += 1
             self.refresh?.cancel()
             self.refresh = nil
