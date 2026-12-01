@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "Starting price",
-        "readfox": "Free tier ({freeLookups} AI lookups/mo); Pro from {plusPrice}/mo"
+        "readfox": "Free tier ({freeLookups} AI word fallbacks/mo); Pro from {plusPrice}/mo"
       },
       "freeLibrary": {
         "label": "Built-in graded books",
@@ -75,7 +75,7 @@
       "migrationStep2": "Open Settings → Known words import in Readfox and upload the CSV.",
       "migrationStep3": "Your known words and familiarity levels apply immediately across every book you open.",
       "readfoxWins": {
-        "w1": "Lower cost: free tier includes {freeLookups} AI word lookups and {freeDetailed} detailed explanations monthly, with Pro from {plusPrice}/mo.",
+        "w1": "Lower cost: free tier includes {freeLookups} AI word fallbacks and {freeDetailed} detailed explanations monthly, with Pro from {plusPrice}/mo.",
         "w2": "Cleaner book-reading interface with {books} curated A1–C2 books, FSRS review, and full-library concordance search.",
         "w3": "Open-source AGPL codebase, no ad trackers, and one-step LingQ CSV import."
       },
@@ -88,7 +88,7 @@
         "importQ": "Can I import my saved words and statuses from LingQ?",
         "importA": "Yes. Export your LingQ vocabulary as CSV and upload it in Readfox Settings → Known words import. Readfox maps LingQ statuses directly into your vocabulary list.",
         "freeQ": "How much can I use Readfox for free?",
-        "freeA": "Free accounts get unlimited reading of all {books} free-library books, free on-device dictionary lookups, {freeLookups} AI word lookups, and {freeDetailed} detailed phrase explanations each month.",
+        "freeA": "Free accounts get unlimited reading of all {books} free-library books, free on-device dictionary lookups, {freeLookups} AI word fallbacks, and {freeDetailed} detailed phrase explanations each month.",
         "booksQ": "Do I have to upload my own books to start?",
         "booksA": "No. Readfox ships {books} public-domain books graded A1 to C2 across English, French, Spanish, Chinese, and Korean, and you can read the first chapter before signing up.",
         "differencesQ": "What is the biggest difference between Readfox and LingQ?",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "How does Readfox's free plan compare to Readlang's?",
-        "freeA": "Readfox includes unlimited reading of all {books} free-library books, free dictionary lookups, {freeLookups} AI lookups, and {freeDetailed} detailed AI answers per month, with paid Pro plans starting at {plusPrice}/mo.",
+        "freeA": "Readfox includes unlimited reading of all {books} free-library books, free dictionary lookups, {freeLookups} AI word fallbacks, and {freeDetailed} detailed AI answers per month, with paid Pro plans starting at {plusPrice}/mo.",
         "booksQ": "Does Readfox require a browser extension?",
         "booksA": "No. You can start reading any of the {books} built-in graded books immediately in your browser or phone, or paste a web URL / upload an EPUB into your library.",
         "reviewQ": "How is vocabulary review different?",

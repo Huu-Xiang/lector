@@ -11,10 +11,11 @@
     "priceAtCheckout": "價格在付款頁顯示",
     "getStarted": "免費開始",
     "features": {
-      "glosses": "每月 {count, number} 次 AI 查詞（詞典裡沒有的詞）",
+      "glosses": "內建詞典無限查詞 + 每月 {count, number} 次生僻詞 AI 補譯",
+      "glossesUnlimited": "點選單字不限次數（詞典 + AI 補譯）*",
       "freeLibrary": "最多 10 個合集、200 篇課文；免費書庫的書不占課文數",
       "byok": "想用更多時，可以新增自己的 AI 金鑰",
-      "detailed": "每月 {count, number} 次詳細的 AI 回答（劃詞翻譯和單字詳解）",
+      "detailed": "每月 {count, number} 次片語翻譯與深度 AI 講解",
       "phraseWords": "一次最多選 {count} 個詞翻譯",
       "phraseUnlimited": "一次翻譯的文字長度不限",
       "moreRoom": "最多 50 個合集、1,000 篇課文",
@@ -32,9 +33,9 @@
     "metaTitle": "價格 – Readfox",
     "title": "價格",
     "intro": "先免費使用。想要詳細的 AI 解釋和更多額度時再升級。隨時可以取消。",
-    "notes": "適用的銷售稅或加值稅會在付款時另外加上。付款由我們的經銷商 Paddle 處理。中國大陸的買家用人民幣付款，可以使用支付寶。",
+    "notes": "適用的銷售稅或加值稅會在付款時另外加上。付款由我們的經銷商 Paddle 處理。中國大陸的買家用人民幣付款，可以使用支付寶。 *無限點選單字適用於個人正常閱讀學習，並受合理使用防濫用限制。",
     "cardPending": "信用卡、PayPal 和 Apple Pay 支付正在開發中，目前只支援支付寶和微信支付。",
-    "metaDescription": "Readfox 方案：免費版每月 1,000 次 AI 查詞。Pro 提供更多查詞次數、詳細的 AI 講解和更大的書庫。支援信用卡、PayPal 和支付寶。"
+    "metaDescription": "Readfox 方案：免費版每月 300 次生僻詞 AI 補譯；Pro 無限查詞，每月 1,000 次片語翻譯與深度 AI 講解。"
   },
   "checkoutPage": {
     "opening": "正在開啟安全付款頁面",
@@ -99,7 +100,7 @@
       }
     },
     "dialog": {
-      "plus": "Pro 每月有 {glosses, number} 次 AI 查詞和 {detailed, number} 次詳細講解。你的免費書和生詞都會保留。",
+      "plus": "Pro 點選單字不限次數，每月包含 {detailed, number} 次片語翻譯與深度 AI 講解。你的免費書和生詞都會保留。",
       "freeReset": "也可以繼續免費讀，額度下個月會重新開始。"
     }
   }

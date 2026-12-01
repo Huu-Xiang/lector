@@ -566,7 +566,12 @@ export default function SubscribePage() {
             </p>
           )}
           <ul className="space-y-1 text-muted-foreground">
-            <li>✓ {tp('features.glosses', { count: TIER_ALLOWANCES[paidPlan].glosses })}</li>
+            <li>
+              ✓{' '}
+              {TIER_ALLOWANCES[paidPlan].glosses === null
+                ? tp('features.glossesUnlimited')
+                : tp('features.glosses', { count: TIER_ALLOWANCES[paidPlan].glosses })}
+            </li>
             <li>✓ {tp('features.detailed', { count: TIER_ALLOWANCES[paidPlan].detailed })}</li>
           </ul>
           <Button
@@ -698,7 +703,9 @@ export default function SubscribePage() {
             );
             const allowance = TIER_ALLOWANCES[plan];
             const features = [
-              tp('features.glosses', { count: allowance.glosses }),
+              allowance.glosses === null
+                ? tp('features.glossesUnlimited')
+                : tp('features.glosses', { count: allowance.glosses }),
               tp('features.detailed', { count: allowance.detailed }),
               'phraseWords' in allowance
                 ? tp('features.phraseWords', { count: allowance.phraseWords })

@@ -119,11 +119,24 @@ beforeEach(() => {
 });
 
 describe('parsePlanLimitOverrides', () => {
+  test('default quotas and unlimited Pro reservations', () => {
+    const defaults = parsePlanLimitOverrides(undefined);
+    expect(defaults.free.wordGlossesPerMonth).toBe(300);
+    expect(defaults.cloud.wordGlossesPerMonth).toBeNull();
+    expect(defaults.cloud.llmRequestsPerMonth).toBe(1000);
+    seedSubscription('ent-unlimited', 'active', CLOUD_PRICE);
+    const engine = makeEntitlements(makeDeps({ planLimits: defaults }));
+    engine.recordUsage('ent-unlimited', 'wordGlossesPerMonth', 100000);
+    expect(engine.resolveEntitlements('ent-unlimited').plan).toBe('cloud');
+    expect(engine.checkLimit('ent-unlimited', 'wordGlossesPerMonth').allowed).toBe(true);
+    expect(engine.reserve('ent-unlimited', 'wordGlossesPerMonth').allowed).toBe(true);
+  });
+
   test('default paid allowances keep legacy plans', () => {
     const defaults = parsePlanLimitOverrides(undefined);
     expect(defaults.cloud).toMatchObject({
-      llmRequestsPerMonth: 550,
-      wordGlossesPerMonth: 7500,
+      llmRequestsPerMonth: 1000,
+      wordGlossesPerMonth: null,
       maxCollections: null,
       maxLessons: null,
       journalWordsPerMonth: null,

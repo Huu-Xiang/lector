@@ -60,6 +60,8 @@ Routes call the entitlements engine before a metered write. The client only read
 | API | `api/src/routes/billing.ts` | `GET /entitlements` |
 | Engine | `api/src/lib/entitlements.ts` | `entitlements` |
 
+Free allows 300 AI word fallbacks per month. Pro allows unlimited word lookups and 1,000 detailed AI requests per month; configured limits and burst protection still apply.
+
 A 429 `{ error: 'plan_limit' }` is a soft cap. It is not a 402 lockout.
 
 Selfhost and exempt emails resolve to the `unlimited` plan.

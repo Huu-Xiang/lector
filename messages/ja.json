@@ -1432,12 +1432,9 @@
     },
     "discover": {
       "title": "見つける",
-      "daily": "毎日の記事",
+      "daily": "毎日の読み物",
       "books": "無料の本",
-      "empty": "見つけるで次の本を探す",
-      "articleSearch": "記事・配信元を検索",
-      "noMatches": "一致するコンテンツがありません。",
-      "clearFilters": "絞り込みを解除"
+      "empty": "見つけるで次の本を探す"
     }
   },
   "readingLevel": {

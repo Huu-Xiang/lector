@@ -237,7 +237,7 @@ export default function CloudPlanSettings() {
           ) : (
             <p className="text-xs">
               {t('managedAllowance', {
-                glosses: limitLabel(entitlements.limits.wordGlossesPerMonth, '1,000'),
+                glosses: limitLabel(entitlements.limits.wordGlossesPerMonth, '300'),
                 detailed: limitLabel(entitlements.limits.llmRequestsPerMonth, '50'),
               })}
             </p>

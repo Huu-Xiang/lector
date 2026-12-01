@@ -133,8 +133,12 @@ test.describe.serial('Free cloud learning loop', () => {
 
     const free = page.getByTestId('subscribe-tier-free');
     await expect(free).toBeVisible();
-    await expect(free.getByText(/1,000 AI word lookups each month/i)).toBeVisible();
-    await expect(free.getByText(/50 detailed AI answers each month/i)).toBeVisible();
+    await expect(
+      free.getByText(/Unlimited dictionary lookups \+ 300 AI word fallbacks\/month/i),
+    ).toBeVisible();
+    await expect(
+      free.getByText(/50 phrase translations & deep AI explanations\/month/i),
+    ).toBeVisible();
     await expect(free.getByText(/Up to 10 collections/i)).toBeVisible();
     await expect(free.getByText(/Export your learner data/i)).toBeVisible();
 

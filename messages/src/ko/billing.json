@@ -11,10 +11,11 @@
     "priceAtCheckout": "가격은 결제 화면에서 확인할 수 있어요",
     "getStarted": "무료로 시작",
     "features": {
-      "glosses": "매달 AI 단어 검색 {count, number}회 (사전에 없는 단어)",
+      "glosses": "내장 사전 검색 무제한 + 사전에 없는 단어 AI 번역 월 {count, number}회",
+      "glossesUnlimited": "단어 검색 무제한 (사전 + AI 번역)*",
       "freeLibrary": "컬렉션 최대 10개, 레슨 최대 200개. 무료 서재 도서는 레슨 수에 포함되지 않아요",
       "byok": "더 필요하면 내 AI 키를 추가하세요",
-      "detailed": "매달 상세 AI 답변 {count, number}회 (구절 번역과 단어 설명)",
+      "detailed": "구절 번역과 상세 AI 설명 월 {count, number}회",
       "phraseWords": "한 번의 번역에 최대 {count}단어까지 선택할 수 있어요",
       "phraseUnlimited": "한 번의 번역에 길이 제한 없이 선택할 수 있어요",
       "moreRoom": "컬렉션 최대 50개, 레슨 최대 1,000개",
@@ -32,9 +33,9 @@
     "metaTitle": "요금 – Readfox",
     "title": "요금",
     "intro": "무료로 시작하세요. 상세한 AI 설명과 더 넉넉한 사용량이 필요할 때 업그레이드하세요. 언제든 해지할 수 있어요.",
-    "notes": "해당하는 경우 판매세 또는 VAT가 결제 시 추가돼요. 결제는 재판매업체인 Paddle이 처리해요. 중국 본토 구매자는 RMB로 결제하며 Alipay를 사용할 수 있어요.",
+    "notes": "해당하는 경우 판매세 또는 VAT가 결제 시 추가돼요. 결제는 재판매업체인 Paddle이 처리해요. 중국 본토 구매자는 RMB로 결제하며 Alipay를 사용할 수 있어요. *무제한 단어 검색은 개인의 일반적인 읽기와 학습을 위한 것으로, 공정 사용 및 악용 방지 제한이 적용돼요.",
     "cardPending": "카드, PayPal, Apple Pay 결제는 개발 중이에요. 지금은 Alipay와 WeChat Pay만 지원해요.",
-    "metaDescription": "Readfox 플랜: 매달 AI 단어 검색 1,000회로 무료 시작. Pro는 더 많은 검색 횟수, 상세한 AI 설명, 더 큰 서재를 제공해요. 카드, PayPal, Alipay로 결제하세요."
+    "metaDescription": "Readfox 무료 플랜은 사전에 없는 단어의 AI 번역을 월 300회 제공해요. Pro는 단어 검색 무제한과 구절 번역 및 상세 AI 설명 월 1,000회를 제공해요."
   },
   "checkoutPage": {
     "opening": "보안 결제 화면을 여는 중",
@@ -99,7 +100,7 @@
       }
     },
     "dialog": {
-      "plus": "Pro에서는 매달 AI 단어 검색 {glosses, number}회와 상세 답변 {detailed, number}회를 이용할 수 있어요. 무료 도서와 저장한 단어는 그대로 유지돼요.",
+      "plus": "Pro에서는 단어 검색이 무제한이고 구절 번역과 상세 AI 설명을 매달 {detailed, number}회 이용할 수 있어요. 무료 도서와 저장한 단어는 그대로 유지돼요.",
       "freeReset": "또는 무료로 계속 읽으세요. 사용량은 다음 달에 다시 시작돼요."
     }
   }

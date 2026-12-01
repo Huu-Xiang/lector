@@ -11,10 +11,11 @@
     "priceAtCheckout": "价格在付款页显示",
     "getStarted": "免费开始",
     "features": {
-      "glosses": "每月 {count, number} 次 AI 查词（词典里没有的词）",
+      "glosses": "内置词典无限查词 + 每月 {count, number} 次生僻词 AI 补译",
+      "glossesUnlimited": "点单词不限次数（词典 + AI 兜底）*",
       "freeLibrary": "最多 10 个合集、200 篇课文；免费书库的书不占课文数",
       "byok": "想用更多时，可以添加自己的 AI 密钥",
-      "detailed": "每月 {count, number} 次详细的 AI 回答（划词翻译和单词详解）",
+      "detailed": "每月 {count, number} 次短语翻译与深度 AI 精讲",
       "phraseWords": "一次最多选 {count} 个词翻译",
       "phraseUnlimited": "一次翻译的文字长度不限",
       "moreRoom": "最多 50 个合集、1,000 篇课文",
@@ -32,9 +33,9 @@
     "metaTitle": "价格 – Readfox",
     "title": "价格",
     "intro": "先免费用。想要详细的 AI 解释和更多额度时再升级。随时可以取消。",
-    "notes": "适用的销售税或增值税会在付款时另外加上。付款由我们的经销商 Paddle 处理。中国大陆的买家用人民币付款，可以使用支付宝。",
+    "notes": "适用的销售税或增值税会在付款时另外加上。付款由我们的经销商 Paddle 处理。中国大陆的买家用人民币付款，可以使用支付宝。 *点单词不限次适用于个人正常阅读学习，受合理使用（Fair Use）防刷保护。",
     "cardPending": "银行卡、PayPal 和 Apple Pay 支付正在开发中，目前只支持支付宝和微信支付。",
-    "metaDescription": "Readfox 套餐：免费版每月 1,000 次 AI 查词。Pro 提供更多查词次数、详细的 AI 讲解和更大的书库。支持银行卡、PayPal 和支付宝。"
+    "metaDescription": "Readfox 套餐：免费版每月 300 次生僻词 AI 补译；Pro 点单词不限次数，每月 1,000 次短语翻译与深度 AI 精讲。"
   },
   "checkoutPage": {
     "opening": "正在打开安全付款页面",
@@ -99,7 +100,7 @@
       }
     },
     "dialog": {
-      "plus": "Pro 每月有 {glosses, number} 次 AI 查词和 {detailed, number} 次详细讲解。你的免费书和生词都会保留。",
+      "plus": "Pro 点单词不限次数，每月包含 {detailed, number} 次短语翻译与深度 AI 精讲。你的免费书和生词都会保留。",
       "freeReset": "也可以继续免费读，额度下个月会重新开始。"
     }
   }

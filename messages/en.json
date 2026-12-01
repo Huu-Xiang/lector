@@ -1432,12 +1432,9 @@
     },
     "discover": {
       "title": "Discover",
-      "daily": "Daily articles",
+      "daily": "Daily reading",
       "books": "Free books",
-      "empty": "Find your next book in Discover",
-      "articleSearch": "Search articles or sources",
-      "noMatches": "No matching content.",
-      "clearFilters": "Clear filters"
+      "empty": "Find your next book in Discover"
     }
   },
   "readingLevel": {

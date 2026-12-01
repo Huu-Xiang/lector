@@ -29,8 +29,12 @@ describe('llms.txt', () => {
     expect(text).toContain('LingQ');
     expect(text).toContain('concordance');
     expect(text).toContain('text-to-speech');
-    expect(text).toContain('Free ($0): 1,000 AI word lookups');
-    expect(text).toContain('Pro (from $3/month): 7,500 AI word lookups');
+    expect(text).toContain(
+      'Free ($0): unlimited dictionary lookups, 300 AI word fallbacks and 50 phrase translations',
+    );
+    expect(text).toContain(
+      'Pro (from $3/month): unlimited word lookups (dictionary and AI fallback, subject to fair use) and 1,000 phrase translations',
+    );
     expect(text).toContain('companion iOS app');
     expect(text).not.toContain('no app-store download');
     expect(text).toContain('https://readfox.app/vocab-test/fr');
