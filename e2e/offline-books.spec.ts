@@ -1,6 +1,97 @@
 import { test, expect } from '@playwright/test';
 import { apiUrl } from './api';
 
+test('automatically downloads an import across client navigation and clears the cover bar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let collectionId: string | undefined;
+  await page.route('**/api/lessons/*', async (route) => {
+    if (route.request().method() === 'GET') await gate;
+    await route.continue();
+  });
+  try {
+    await page.goto('/');
+    await page.getByTestId('library-import').click();
+    await page.getByRole('button', { name: 'Paste Text', exact: true }).click();
+    await page.locator('#paste-title').fill('Queued offline article');
+    await page
+      .locator('#paste-content')
+      .fill('Text that stays available after leaving the library.');
+    await page.getByRole('button', { name: 'Save to Library' }).click();
+    const card = page.getByTestId('collection-card').filter({ hasText: 'Queued offline article' });
+    const bar = card.getByTestId('book-download-progress');
+    await expect(bar).toBeVisible();
+    await expect(bar).toHaveAttribute('aria-valuenow', '0');
+    await expect(bar).toHaveCSS('height', '2.5px');
+    await page.screenshot({ path: 'tmp/offline-queue-desktop.png' });
+    const response = await page.request.get(apiUrl('/api/collections?language=af'));
+    collectionId = ((await response.json()) as { id: string; title: string }[]).find(
+      (item) => item.title === 'Queued offline article',
+    )!.id;
+    await page
+      .locator(`[data-testid="collection-details"][href="/collection/${collectionId}"]`)
+      .click();
+    await expect(page.getByTestId('book-download')).toContainText('Downloading');
+    await expect(page.getByTestId('book-download')).toBeDisabled();
+    await page.locator('a[href="/"]').first().click();
+    await expect(bar).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({ path: 'tmp/offline-queue-mobile.png' });
+    release();
+    await expect(bar).toHaveAttribute('aria-valuenow', '100');
+    await expect(bar).toHaveCount(0);
+    await page
+      .locator(`[data-testid="collection-details"][href="/collection/${collectionId}"]`)
+      .click();
+    await expect(page.getByTestId('book-download')).toHaveText('Downloaded · Remove cache');
+    await page.getByTestId('book-download').click();
+    await expect(page.getByTestId('book-download')).toHaveText('Download offline');
+  } finally {
+    release();
+    if (collectionId) await page.request.delete(apiUrl(`/api/collections/${collectionId}`));
+  }
+});
+
+test('Data Saver skips automatic imports and manual download remains available', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      value: { saveData: true },
+      configurable: true,
+    });
+  });
+  await page.goto('/');
+  await page.getByTestId('library-import').click();
+  await page.getByRole('button', { name: 'Paste Text', exact: true }).click();
+  await page.locator('#paste-title').fill('Data Saver article');
+  await page
+    .locator('#paste-content')
+    .fill('This article should need an explicit offline download.');
+  await page.getByRole('button', { name: 'Save to Library' }).click();
+  const card = page.getByTestId('collection-card').filter({ hasText: 'Data Saver article' });
+  await expect(card).toBeVisible();
+  await expect(card.getByTestId('book-download-progress')).toHaveCount(0);
+  const response = await page.request.get(apiUrl('/api/collections?language=af'));
+  const id = ((await response.json()) as { id: string; title: string }[]).find(
+    (item) => item.title === 'Data Saver article',
+  )!.id;
+  try {
+    await page.locator(`[data-testid="collection-details"][href="/collection/${id}"]`).click();
+    const control = page.getByTestId('book-download');
+    await expect(control).toHaveText('Download offline');
+    await control.click();
+    await expect(control).toHaveText('Downloaded · Remove cache');
+  } finally {
+    await page.request.delete(apiUrl(`/api/collections/${id}`));
+  }
+});
+
 for (const width of [390, 1280]) {
   test(`downloads all chapters, reads cached images and removes the book at width ${width}`, async ({
     page,

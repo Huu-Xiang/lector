@@ -576,6 +576,7 @@
   N("file:beta-login-page", "file", "Readfox beta login continuation", { path: "src/app/(auth)/beta-login/BetaLogin.tsx", domain: "auth" });
   N("file:login-page", "file", "Login page", { path: "src/app/(auth)/login/page.tsx", domain: "auth" });
   N("file:offline-books", "file", "Offline book downloads", { path: "src/lib/offline/books.ts", domain: "library", summary: "Atomic user and language scoped book manifests, private asset caches, launcher v1 mirroring and account purge." });
+  N("file:download-queue", "file", "Global book download queue", { path: "src/lib/offline/download-queue.ts", domain: "library", summary: "Sequential automatic downloads, reactive cover progress, detail control and identity reset." });
   N("file:query-cache", "file", "query-cache.ts", { path: "src/lib/query-cache.ts", domain: "library" });
   N("file:query-cache-store", "file", "query-cache-store.ts", { path: "src/lib/query-cache-store.ts", domain: "library" });
   N("file:tab-preloader", "file", "TabPreloader", { path: "src/components/TabPreloader/index.tsx", domain: "library" });
@@ -972,6 +973,8 @@
   edge("flow:phrase-selection", "flow:save-vocab", "then");
   edge("flow:journal-draft", "flow:journal-submit", "then");
 
+  edge("flow:import", "file:download-queue", "then");
+  edge("file:download-queue", "file:offline-books", "calls");
   // ── Load library item ─────────────────────────────────────────────────────
 
   edge("flow:load-library-item", "fn:home-loadData", "starts");

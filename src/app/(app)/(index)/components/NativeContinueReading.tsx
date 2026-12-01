@@ -50,7 +50,7 @@ export default function NativeContinueReading({ collection }: { collection: Coll
       }}
       className="mb-4 flex min-h-[76px] items-center gap-3 rounded-2xl border border-border/60 bg-card p-3 sm:hidden"
     >
-      <div className="aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-md" aria-hidden>
+      <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden rounded-md" aria-hidden>
         <CollectionArtwork
           collection={collection}
           title={title}

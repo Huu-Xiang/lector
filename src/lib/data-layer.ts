@@ -17,7 +17,8 @@ import { apiFetch, apiUrl } from './api-base';
 import { VOCAB_SAVED_EVENT } from '@/constants/storage';
 import { activeTenantId, readLanguageCache } from './language-cache';
 import { ONBOARDING_QUERY_SCOPE } from './onboarding';
-import { getOfflineIdentityVersion } from './offline/identity';
+import { getOfflineIdentityVersion, getOfflineUser } from './offline/identity';
+import { autoEnqueueBookDownload } from './offline/download-queue';
 import {
   readDownloadedCollection,
   readDownloadedLesson,
@@ -157,6 +158,7 @@ function invalidateLessons(): void {
 
 /** Pass `fresh` where a stale value would mislead, e.g. a transcription poll. */
 export interface ReadOptions {
+  language?: string;
   fresh?: boolean;
   signal?: AbortSignal;
 }
@@ -178,7 +180,7 @@ async function seedDownload<T>(
     value !== null &&
     !options?.signal?.aborted &&
     key.tenant === activeTenantId() &&
-    key.language === getActiveLanguage() &&
+    key.language === (options?.language ?? getActiveLanguage()) &&
     identity === getOfflineIdentityVersion()
   ) {
     primeQuery(key, value);
@@ -286,13 +288,13 @@ export async function getCollection(
   options?: ReadOptions,
 ): Promise<Collection | undefined> {
   const tenant = activeTenantId();
-  const language = getActiveLanguage();
+  const language = options?.language ?? getActiveLanguage();
   const identity = getOfflineIdentityVersion();
   const key = activeLanguageQueryKey(COLLECTIONS_QUERY_SCOPE, ['one', id], language);
   await seedDownload(key, () => readDownloadedCollection(tenant!, language, id), options);
   if (
     tenant !== activeTenantId() ||
-    language !== getActiveLanguage() ||
+    (options?.language === undefined && language !== getActiveLanguage()) ||
     identity !== getOfflineIdentityVersion()
   )
     throw new DOMException('Account or language changed', 'AbortError');
@@ -435,13 +437,13 @@ export async function getLessonsForCollection(
   options?: ReadOptions,
 ): Promise<LessonSummary[]> {
   const tenant = activeTenantId();
-  const language = getActiveLanguage();
+  const language = options?.language ?? getActiveLanguage();
   const identity = getOfflineIdentityVersion();
   const key = activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['list', collectionId], language);
   await seedDownload(key, () => readDownloadedLessons(tenant!, language, collectionId), options);
   if (
     tenant !== activeTenantId() ||
-    language !== getActiveLanguage() ||
+    (options?.language === undefined && language !== getActiveLanguage()) ||
     identity !== getOfflineIdentityVersion()
   )
     throw new DOMException('Account or language changed', 'AbortError');
@@ -476,13 +478,13 @@ export function peekLessonsForCollection(collectionId: string): LessonSummary[] 
 
 export async function getLesson(id: string, options?: ReadOptions): Promise<Lesson | undefined> {
   const tenant = activeTenantId();
-  const language = getActiveLanguage();
+  const language = options?.language ?? getActiveLanguage();
   const identity = getOfflineIdentityVersion();
   const key = activeLanguageQueryKey(LESSONS_QUERY_SCOPE, ['lesson', id], language);
   await seedDownload(key, () => readDownloadedLesson(tenant!, language, id), options);
   if (
     tenant !== activeTenantId() ||
-    language !== getActiveLanguage() ||
+    (options?.language === undefined && language !== getActiveLanguage()) ||
     identity !== getOfflineIdentityVersion()
   )
     throw new DOMException('Account or language changed', 'AbortError');
@@ -528,7 +530,7 @@ export async function getLesson(id: string, options?: ReadOptions): Promise<Less
       error.name === 'AbortError' &&
       tenant === activeTenantId()
     ) {
-      return getLesson(id, { fresh: true });
+      return getLesson(id, { ...options, fresh: true });
     }
     throw error;
   }
@@ -672,6 +674,12 @@ export async function updateLessonProgress(
   return res.ok;
 }
 
+function importedBookDownloader(language: string) {
+  const userId = getOfflineUser();
+  const version = getOfflineIdentityVersion();
+  return (id: string) => autoEnqueueBookDownload({ id, language }, userId, version);
+}
+
 export async function importEpub(
   file: File,
   groupId?: string | null,
@@ -681,9 +689,11 @@ export async function importEpub(
   author: string;
   lessonCount: number;
 }> {
+  const language = getActiveLanguage();
+  const autoDownload = importedBookDownloader(language);
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('language', getActiveLanguage());
+  formData.append('language', language);
   if (groupId) formData.append('groupId', groupId);
   const res = await apiFetch('/api/import/epub', {
     method: 'POST',
@@ -697,6 +707,7 @@ export async function importEpub(
   invalidateCollections();
   invalidateLessons();
   invalidateReadingStats();
+  autoDownload(imported.collectionId);
   return imported;
 }
 
@@ -756,6 +767,7 @@ export async function createStandaloneLesson(data: {
   textContent: string;
   groupId?: string | null;
 }): Promise<{ collectionId: string; lessonId: string }> {
+  const autoDownload = importedBookDownloader(getActiveLanguage());
   // Create a collection with a single lesson
   const collectionId = await createCollection({
     title: data.title,
@@ -779,6 +791,7 @@ export async function createStandaloneLesson(data: {
   const { id: lessonId } = await res.json();
   invalidateCollections();
   invalidateReadingStats();
+  autoDownload(collectionId);
   return { collectionId, lessonId };
 }
 
@@ -2191,6 +2204,7 @@ export function peekLibraryCatalog(language: string): LibraryBook[] | undefined 
 }
 
 export async function addLibraryBook(language: string, slug: string): Promise<string> {
+  const autoDownload = importedBookDownloader(language);
   const res = await apiFetch('/api/library/add', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -2198,7 +2212,9 @@ export async function addLibraryBook(language: string, slug: string): Promise<st
   });
   await requireOk(res, 'Could not add the book');
   invalidateCollections();
-  return ((await res.json()) as { collectionId: string }).collectionId;
+  const { collectionId } = (await res.json()) as { collectionId: string };
+  autoDownload(collectionId);
+  return collectionId;
 }
 
 export interface ReadingFeedArticle {
@@ -2262,6 +2278,7 @@ export async function describeReadingFeedArticles(
 }
 
 export async function addReadingFeedArticle(id: string): Promise<string> {
+  const autoDownload = importedBookDownloader(getActiveLanguage());
   const res = await apiFetch('/api/reading-feed/add', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -2269,5 +2286,7 @@ export async function addReadingFeedArticle(id: string): Promise<string> {
   });
   await requireOk(res, 'Could not add the article');
   invalidateCollections();
-  return ((await res.json()) as { collectionId: string }).collectionId;
+  const { collectionId } = (await res.json()) as { collectionId: string };
+  autoDownload(collectionId);
+  return collectionId;
 }

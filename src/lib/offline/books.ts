@@ -170,7 +170,7 @@ export async function downloadedOfflineLessons(userId: string): Promise<OfflineL
 }
 
 export async function downloadBook(
-  collection: Collection,
+  collection: Pick<Collection, 'id' | 'language'>,
   options: DownloadBookOptions = {},
 ): Promise<DownloadedBook> {
   const userId = getOfflineUser();
@@ -197,7 +197,7 @@ export async function downloadBook(
     let previous: DownloadedBook | undefined;
     try {
       check(signal);
-      const fresh = { fresh: true, signal };
+      const fresh = { fresh: true, signal, language };
       const current = await loaders.getCollection(collection.id, fresh);
       check(signal);
       if (!current || (current.language && current.language !== language))
