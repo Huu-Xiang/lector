@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "profile": {
+      "title": "个人资料",
+      "email": "邮箱",
+      "name": "昵称",
+      "anonymousAlias": "阅读狐 #{number}",
+      "hint": "昵称会显示在个人资料和每周阅读榜中。留空则使用你的匿名阅读狐别名。",
+      "save": "保存",
+      "saving": "保存中…",
+      "saved": "已保存",
+      "loadFailed": "无法加载个人资料。",
+      "saveFailed": "无法保存昵称。",
+      "retry": "重试",
+      "loading": "正在加载个人资料…",
+      "tooLong": "请使用不超过 32 个字符。"
+    }
+  }
+}

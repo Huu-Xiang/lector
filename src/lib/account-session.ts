@@ -6,6 +6,7 @@ import {
   isLocalNative,
   nativeAccountSnapshot,
   subscribeNativeAccount,
+  refreshNativeAccountSession,
 } from './native-session';
 const server = { data: null, isPending: true, error: null };
 function useNativeAccountSession() {
@@ -21,3 +22,11 @@ export function useAccountSession() {
 }
 export const getAccountSession = () =>
   isLocalNative() ? getNativeAccountSession() : authClient.getSession();
+
+export async function refreshAccountSession(): Promise<void> {
+  if (isLocalNative()) {
+    await refreshNativeAccountSession();
+  } else {
+    await authClient.$store.atoms.session.get().refetch({ query: { disableCookieCache: true } });
+  }
+}

@@ -33,6 +33,7 @@ import InterfaceLanguage from './components/InterfaceLanguage';
 import MonolingualSettings from './components/MonolingualSettings';
 import VersionInfo from './components/VersionInfo';
 import DeleteAccount from './components/DeleteAccount';
+import ProfileNameSettings from './components/ProfileNameSettings';
 import PageHeader from '@/components/PageHeader';
 import CompactDisclosure from '@/components/CompactDisclosure';
 import BYOKSettings from './components/BYOKSettings';
@@ -52,6 +53,7 @@ export default function SettingsPage() {
   const cloud = lectorMode() === 'cloud';
   const accountSettings = (
     <>
+      <ProfileNameSettings />
       {cloud && <CloudPlanSettings />}
       {cloud && <CnRefund />}
       {cloud && <InviteCard />}
@@ -118,8 +120,9 @@ export default function SettingsPage() {
             title={t('groups.account')}
             icon={UserRound}
             iconClassName="bg-amber-500/12 text-amber-600 dark:text-amber-400 sm:dark:text-primary"
-            anchors="plan"
+            anchors="plan profile-name"
           >
+            <ProfileNameSettings />
             {cloud && <CloudPlanSettings />}
             {cloud && <CnRefund />}
             {cloud && <InviteCard />}

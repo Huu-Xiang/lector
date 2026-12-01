@@ -5,6 +5,7 @@ import {
   nativeFetch,
   nativeAccountSnapshot,
   getNativeAccountSession,
+  refreshNativeAccountSession,
 } from './native-session';
 const token = 'rfna_' + 'a'.repeat(64);
 const access = vi.fn();
@@ -28,6 +29,57 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe('local API transport', () => {
+  it('fetches a fresh profile after an older in-flight profile settles', async () => {
+    const profile = {
+      user: {
+        id: 'a',
+        name: 'Old name',
+        email: 'a@example.test',
+        emailVerified: true,
+        createdAt: '2026-01-01',
+      },
+      session: { id: 'family', userId: 'a' },
+    };
+    let deliver!: (response: Response) => void;
+    const fetch = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise<Response>((resolve) => {
+            deliver = resolve;
+          }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ ...profile, user: { ...profile.user, name: 'New name' } }),
+      );
+    vi.stubGlobal('fetch', fetch);
+    const oldRequest = getNativeAccountSession();
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    const freshRequest = refreshNativeAccountSession();
+    deliver(Response.json(profile));
+    await Promise.all([oldRequest, freshRequest]);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(nativeAccountSnapshot().data?.user.name).toBe('New name');
+  });
+
+  it('does not refresh an old account after logout during profile refresh', async () => {
+    let deliver!: (response: Response) => void;
+    const fetch = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          deliver = resolve;
+        }),
+    );
+    vi.stubGlobal('fetch', fetch);
+    const oldRequest = getNativeAccountSession();
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    const refresh = refreshNativeAccountSession();
+    invalidateNativeSession();
+    deliver(Response.json({ user: { id: 'a' }, session: { id: 'family' } }));
+    await Promise.all([oldRequest, refresh]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(nativeAccountSnapshot().data).toBeNull();
+  });
   it('deduplicates access readiness and omits cookies, redirects and caller authorization', async () => {
     await Promise.all([nativeAccess(), nativeAccess()]);
     expect(access).toHaveBeenCalledTimes(1);

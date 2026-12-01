@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "leaderboard": {
+      "title": "週間読書ランキング",
+      "personalTab": "自分の統計",
+      "leaderboardTab": "週間ランキング",
+      "expand": "開く",
+      "collapse": "閉じる",
+      "rank": "{rank}位",
+      "participants": "全{count}人",
+      "topPercent": "上位{percent}%",
+      "minutesRead": "今週の読書時間：{minutes}分",
+      "nextRank": "あと{minutes}分読むと{rank}位を超えます",
+      "resets": "毎週月曜にリセット（UTC）",
+      "changeName": "設定で表示名を変更",
+      "hide": "自分の順位を非表示",
+      "hidden": "週間ランキングは非表示です",
+      "enable": "週間ランキングを有効にする",
+      "reenable": "再び有効にする",
+      "anonymousAlias": "読書キツネ #{number}",
+      "you": "あなた",
+      "top20": "上位20人を見る",
+      "neighbors": "近くの読者のみ",
+      "weeklyMinutes": "{minutes}分",
+      "loading": "週間ランキングを読み込み中…",
+      "loadFailed": "週間ランキングを読み込めませんでした。",
+      "saveFailed": "ランキングの表示設定を更新できませんでした。",
+      "retry": "再試行",
+      "spotlight": "近くの順位の読者",
+      "leaders": "今週の上位の読者",
+      "privacy": "表示名を設定するまでは、匿名のキツネ名が表示されます。"
+    }
+  }
+}

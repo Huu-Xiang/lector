@@ -36,6 +36,9 @@ export const MAX_SETTING_VALUE_BYTES = 64 * 1024;
  * so a key that can only ever hold a few bytes must say so.
  */
 const SETTING_VALUE_BYTE_LIMITS: Record<string, number> = {
+  // JSON can escape each code point as six bytes, plus two surrounding quotes.
+  customDisplayName: 32 * 6 + 2,
+  leaderboardVisible: 5,
   // A list of registry codes with no repeats, so the whole registry is the most
   // it can hold.
   enabledLanguages: Buffer.byteLength(JSON.stringify(Object.keys(LANGUAGES)), 'utf8'),
@@ -63,6 +66,8 @@ export const URL_SETTING_KEYS = new Set(['openaiUrl', 'ankiConnectUrl', 'apfelUr
 
 export const KNOWN_SETTING_KEYS = new Set([
   // Core
+  'customDisplayName',
+  'leaderboardVisible',
   'targetLanguage',
   'enabledLanguages',
   'nativeLanguage',
@@ -133,6 +138,10 @@ export function validateSettingWrite(key: string, value: unknown): string | null
   if (Buffer.byteLength(serialized, 'utf8') > byteLimit) {
     return `${key} exceeds the ${byteLimit}-byte setting limit`;
   }
+  if (key === 'leaderboardVisible' && typeof value !== 'boolean')
+    return 'leaderboardVisible must be true or false';
+  if (key === 'customDisplayName' && (typeof value !== 'string' || Array.from(value).length > 32))
+    return 'customDisplayName must be a string of at most 32 characters';
   if (key === 'targetLanguage' && (typeof value !== 'string' || !isValidLanguageCode(value))) {
     return 'targetLanguage must be a supported language';
   }

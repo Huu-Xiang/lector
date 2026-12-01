@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('privacy.metaTitle'), alternates };
 }
 
-const LAST_UPDATED = new Date(Date.UTC(2026, 10, 13));
+const LAST_UPDATED = new Date(Date.UTC(2026, 11, 1));
 const STORE_ITEMS = [
   'account',
   'betaSignIn',
@@ -19,6 +19,7 @@ const STORE_ITEMS = [
   'learning',
   'vocabTestReports',
   'readingStats',
+  'weeklyLeaderboard',
   'autoSave',
   'timezone',
   'reviewHistory',

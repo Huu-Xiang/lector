@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "profile": {
+      "title": "個人資料",
+      "email": "電子郵件",
+      "name": "暱稱",
+      "anonymousAlias": "閱讀狐 #{number}",
+      "hint": "暱稱會顯示在個人資料和每週閱讀榜中。留空則使用你的匿名閱讀狐別名。",
+      "save": "儲存",
+      "saving": "儲存中…",
+      "saved": "已儲存",
+      "loadFailed": "無法載入個人資料。",
+      "saveFailed": "無法儲存暱稱。",
+      "retry": "重試",
+      "loading": "正在載入個人資料…",
+      "tooLong": "請使用不超過 32 個字元。"
+    }
+  }
+}

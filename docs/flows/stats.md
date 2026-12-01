@@ -2,7 +2,13 @@
 
 Native iPhone shows a count milestone for a sparse vocabulary history. The ratio bar uses Known plus Learning as its denominator; Total also includes saved new words. Wider screens retain the growth chart.
 
-On iPhone, four totals and the tracked vocabulary trend appear first. Open Activity, Areas of Fluency, or Details for the other charts. Only one group stays open at a time. Its summary and help text sit below the group title in smaller type. The vocabulary test has separate results.
+On iPhone, a collapsed weekly reading leaderboard appears first, followed by four totals and the tracked vocabulary trend. Open Activity, Areas of Fluency, or Details for the other charts. Only one group stays open at a time. Its summary and help text sit below the group title in smaller type. The vocabulary test has separate results.
+
+## Weekly reading leaderboard
+
+The web header switches between personal statistics and the leaderboard without changing sidebar navigation. `src/components/WeeklyLeaderboard` uses `src/lib/leaderboard.ts` to load `GET /api/stats/leaderboard` independently of the personal statistics requests. The iOS card keeps rank visible while its list is collapsed.
+
+The API aggregates `dailyStats` across languages for Monday through Sunday in UTC. `api/src/lib/leaderboard.ts` ranks by reading minutes, then words, then user ID; only public fields leave the server. Participants use a deterministic anonymous fox number until they explicitly save a nickname. Opt-out removes a participant from all lists and totals. A visible current user participates even at zero minutes. The neighboring list clamps to five rows; the top list stops at twenty.
 
 This domain counts activity for the day, streaks, and fluency. Topic domains on the radar are not app domains. See `api/src/lib/domains.ts`.
 

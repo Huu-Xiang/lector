@@ -10242,6 +10242,264 @@
         "x-token-scope": "stats:read"
       }
     },
+    "/api/stats/leaderboard": {
+      "get": {
+        "operationId": "getApiStatsLeaderboard",
+        "summary": "Weekly anonymous reading leaderboard",
+        "tags": [
+          "Statistics"
+        ],
+        "responses": {
+          "200": {
+            "description": "UTC week, participant counts, personal rank, neighbors and top twenty readers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "weekStart",
+                    "weekEnd",
+                    "resetsAt",
+                    "visible",
+                    "totalParticipants",
+                    "me",
+                    "neighbors",
+                    "top"
+                  ],
+                  "properties": {
+                    "weekStart": {
+                      "type": "string",
+                      "description": "Calendar date, `YYYY-MM-DD`."
+                    },
+                    "weekEnd": {
+                      "type": "string",
+                      "description": "Calendar date, `YYYY-MM-DD`."
+                    },
+                    "resetsAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    },
+                    "totalParticipants": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "neighbors": {
+                      "type": "array",
+                      "maxItems": 5,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "rank",
+                          "minutesRead",
+                          "language",
+                          "isCurrentUser",
+                          "displayName",
+                          "isAnonymous",
+                          "aliasNumber"
+                        ],
+                        "properties": {
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "minutesRead": {
+                            "type": "integer"
+                          },
+                          "language": {
+                            "type": "string"
+                          },
+                          "isCurrentUser": {
+                            "type": "boolean"
+                          },
+                          "displayName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isAnonymous": {
+                            "type": "boolean"
+                          },
+                          "aliasNumber": {
+                            "type": "integer",
+                            "minimum": 1000,
+                            "maximum": 9999
+                          }
+                        }
+                      }
+                    },
+                    "top": {
+                      "type": "array",
+                      "maxItems": 20,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "rank",
+                          "minutesRead",
+                          "language",
+                          "isCurrentUser",
+                          "displayName",
+                          "isAnonymous",
+                          "aliasNumber"
+                        ],
+                        "properties": {
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "minutesRead": {
+                            "type": "integer"
+                          },
+                          "language": {
+                            "type": "string"
+                          },
+                          "isCurrentUser": {
+                            "type": "boolean"
+                          },
+                          "displayName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isAnonymous": {
+                            "type": "boolean"
+                          },
+                          "aliasNumber": {
+                            "type": "integer",
+                            "minimum": 1000,
+                            "maximum": 9999
+                          }
+                        }
+                      }
+                    },
+                    "me": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "rank",
+                            "minutesRead",
+                            "language",
+                            "isCurrentUser",
+                            "displayName",
+                            "isAnonymous",
+                            "aliasNumber"
+                          ],
+                          "properties": {
+                            "rank": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "minutesRead": {
+                              "type": "integer"
+                            },
+                            "language": {
+                              "type": "string"
+                            },
+                            "isCurrentUser": {
+                              "type": "boolean"
+                            },
+                            "displayName": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isAnonymous": {
+                              "type": "boolean"
+                            },
+                            "aliasNumber": {
+                              "type": "integer",
+                              "minimum": 1000,
+                              "maximum": 9999
+                            },
+                            "totalParticipants": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "topPercent": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
+                            "nextRank": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "minutesToNextRank": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credential is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token does not carry the scope this endpoint needs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A plan limit or a rate limit stopped the call.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanLimitError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The API failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PersonalAccessToken": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "x-token-scope": "stats:read"
+      }
+    },
     "/api/stats/reading": {
       "get": {
         "operationId": "getApiStatsReading",

@@ -111,7 +111,7 @@
     md: "onboarding.md",
   });
   N("domain:stats", "domain", "Stats", {
-    summary: "Daily counts, streaks, and the fluency radar. Topic domains live in domains.ts.",
+    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard across languages. Web switches views in the header; iOS shows rank first.",
     md: "stats.md",
   });
   N("domain:auth", "domain", "Auth", {
@@ -119,7 +119,7 @@
     md: "auth.md",
   });
   N("domain:settings", "domain", "Settings", {
-    summary: "User keys, LLM provider, tokens, and account delete.",
+    summary: "User keys, profile nickname, leaderboard visibility, LLM provider, tokens, and account delete. Profile saves refresh web and native sessions.",
     md: "settings.md",
   });
   N("domain:data", "domain", "Data", {

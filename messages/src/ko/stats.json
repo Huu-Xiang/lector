@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "leaderboard": {
+      "title": "주간 독서 순위",
+      "personalTab": "내 통계",
+      "leaderboardTab": "주간 순위",
+      "expand": "펼치기",
+      "collapse": "접기",
+      "rank": "{rank}위",
+      "participants": "전체 {count}명",
+      "topPercent": "상위 {percent}%",
+      "minutesRead": "이번 주 {minutes}분 읽음",
+      "nextRank": "{minutes}분 더 읽으면 {rank}위를 넘어요",
+      "resets": "매주 월요일 초기화 (UTC)",
+      "changeName": "설정에서 표시 이름 변경",
+      "hide": "내 순위 숨기기",
+      "hidden": "주간 독서 순위가 숨겨졌습니다",
+      "enable": "주간 독서 순위 켜기",
+      "reenable": "다시 켜기",
+      "anonymousAlias": "독서 여우 #{number}",
+      "you": "나",
+      "top20": "상위 20명 보기",
+      "neighbors": "내 주변만 보기",
+      "weeklyMinutes": "{minutes}분",
+      "loading": "주간 독서 순위 불러오는 중…",
+      "loadFailed": "주간 독서 순위를 불러오지 못했습니다.",
+      "saveFailed": "순위 공개 설정을 변경하지 못했습니다.",
+      "retry": "다시 시도",
+      "spotlight": "내 주변 독자",
+      "leaders": "이번 주 상위 독자",
+      "privacy": "표시 이름을 정하기 전에는 익명 여우 별명이 표시됩니다."
+    }
+  }
+}

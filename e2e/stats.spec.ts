@@ -148,9 +148,16 @@ test.describe('iPhone statistics', () => {
     userAgent: 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile/15E148 ReadfoxApp/1',
   });
 
-  test('shows totals and the trend first, with topic details on demand', async ({ page }) => {
+  test('shows weekly rank before totals and the trend, with topic details on demand', async ({
+    page,
+  }) => {
     await page.goto('/stats');
-    await expect(page.getByTestId('stats-top-cards')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('leaderboard-rank')).toBeInViewport();
+    await expect(page.getByTestId('stats-top-cards')).toBeVisible();
+    const leaderboard = await page.getByTestId('weekly-leaderboard').boundingBox();
+    const totals = await page.getByTestId('stats-top-cards').boundingBox();
+    expect(leaderboard!.y + leaderboard!.height).toBeLessThanOrEqual(totals!.y);
+    await page.getByTestId('compact-vocab-growth').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('compact-vocab-growth')).toBeInViewport();
     await expect(page.getByTestId('domain-fluency-radar')).toBeHidden();
 
