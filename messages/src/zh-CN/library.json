@@ -173,7 +173,12 @@
         "download": "下载离线",
         "downloading": "正在下载 {done}/{total}…",
         "downloaded": "已下载 · 移除缓存",
-        "failed": "无法更新离线书籍，请重试。"
+        "failed": "无法更新离线书籍，请重试。",
+        "audioDownload": "下载本书听书音频",
+        "audioDownloading": "音频下载 {done}/{total}…",
+        "audioRemove": "听书缓存 · 清除",
+        "audioFailed": "无法下载听书音频，请检查网络和语音额度。",
+        "audioCancel": "取消"
       }
     },
     "view": {

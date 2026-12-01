@@ -1,3 +1,4 @@
+import { purgeTtsAudio } from './tts-audio';
 import { bundledCover, privateAssetPath, imageBlob } from '../native-assets';
 import { isLocalNative } from '../native-session';
 import { readNativeImage, writeNativeImage, removeNativeImages } from './native-images';
@@ -339,6 +340,8 @@ export async function purgeDownloadedBooks(keepUserId?: string): Promise<void> {
     const pending = [...downloads.values()];
     pending.forEach(({ controller }) => controller.abort());
     await Promise.allSettled(pending.map(({ promise }) => promise));
+    if (!current()) return;
+    await purgeTtsAudio(keepUserId);
     if (!current()) return;
     const cacheNames = typeof caches === 'undefined' ? [] : await caches.keys();
     if (!current()) return;

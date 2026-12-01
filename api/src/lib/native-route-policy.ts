@@ -121,6 +121,7 @@ const routes: readonly [string, string][] = [
   ['POST', '/api/translate/localize'],
   ['POST', '/api/translate/prefetch'],
   ['POST', '/api/tts'],
+  ['GET', '/api/tts/status'],
   ['GET', '/api/vocab'],
   ['POST', '/api/vocab'],
   ['GET', '/api/vocab-test-reports'],

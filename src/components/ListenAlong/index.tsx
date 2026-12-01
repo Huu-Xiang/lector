@@ -14,6 +14,10 @@
 // Tapping any word auto-pauses and opens the translation drawer via the same
 // onWordClick contract MarkdownReader uses, so vocab actions work identically.
 
+import { Button } from '@/components/ui/button';
+import { createNeuralTtsPlayer } from './neural-tts-player';
+import { serverTtsConfigured, type VoiceGender } from '@/lib/offline/tts-audio';
+import { getSettingCached, setSetting } from '@/lib/data-layer';
 import { useNativeMediaSource } from '@/lib/use-native-media-source';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -155,6 +159,10 @@ export default function ListenAlong(props: ListenAlongProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const nativeAudio = useNativeMediaSource(audioUrl, audioRef);
   const unitPlayerRef = useRef<UnitPlayer | null>(null);
+  const [neuralConfigured, setNeuralConfigured] = useState(false);
+  const [voiceGender, setVoiceGender] = useState<VoiceGender>('female');
+  const genderChanged = useRef(false);
+  const voiceGenderRef = useRef<VoiceGender>('female');
   const ttsPlayerRef = useRef<BrowserTtsPlayer | null>(null);
   const segmentRefs = useRef<Map<number, HTMLElement>>(new Map());
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -177,6 +185,31 @@ export default function ListenAlong(props: ListenAlongProps) {
   const [voiceProbe, setVoiceProbe] = useState<{ lang: string; hasVoice: boolean } | null>(null);
   const [ttsError, setTtsError] = useState<BrowserTtsErrorCode | null>(null);
   const trackedPlayback = useRef(false);
+
+  useEffect(() => {
+    if (!isTts) return;
+    let live = true;
+    void Promise.all([
+      serverTtsConfigured(),
+      getSettingCached<string>('ttsVoiceGender').catch(() => undefined),
+    ]).then(([configured, gender]) => {
+      if (!live) return;
+      if (!genderChanged.current && gender === 'male') {
+        voiceGenderRef.current = 'male';
+        setVoiceGender('male');
+      }
+      if (configured || navigator.onLine === false) {
+        ttsPlayerRef.current?.dispose();
+        ttsPlayerRef.current = null;
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+        setNeuralConfigured(true);
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [isTts]);
 
   const durationMs = useMemo(() => {
     if (isTts || !segments) return 0;
@@ -215,10 +248,18 @@ export default function ListenAlong(props: ListenAlongProps) {
 
   const getTtsPlayer = useCallback((): BrowserTtsPlayer => {
     if (!ttsPlayerRef.current) {
-      ttsPlayerRef.current = createBrowserTtsPlayer({ pack });
+      const fallback = createBrowserTtsPlayer({ pack });
+      ttsPlayerRef.current = neuralConfigured
+        ? createNeuralTtsPlayer({
+            language: pack.code,
+            voiceGender: voiceGenderRef.current,
+            fallback,
+            getSentenceAt: (index) => rows[index]?.text,
+          })
+        : fallback;
     }
     return ttsPlayerRef.current;
-  }, [pack]);
+  }, [pack, neuralConfigured, rows]);
 
   useEffect(() => () => unitPlayerRef.current?.dispose(), []);
 
@@ -227,6 +268,7 @@ export default function ListenAlong(props: ListenAlongProps) {
     return () => {
       ttsPlayerRef.current?.dispose();
       ttsPlayerRef.current = null;
+      isPlayingRef.current = false;
     };
   }, [isTts, pack]);
 
@@ -607,11 +649,11 @@ export default function ListenAlong(props: ListenAlongProps) {
     if (!isTts) return null;
     if (ttsError === 'stalled') return t('speechStalled');
     if (ttsError !== null) return t('speechError');
-    if (voiceProbe?.lang === pack.code && !voiceProbe.hasVoice) {
+    if (!neuralConfigured && voiceProbe?.lang === pack.code && !voiceProbe.hasVoice) {
       return t('noVoiceAvailable', { language: languageName });
     }
     return null;
-  }, [isTts, languageName, pack.code, t, ttsError, voiceProbe]);
+  }, [isTts, languageName, neuralConfigured, pack.code, t, ttsError, voiceProbe]);
 
   const transportButton =
     'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40';
@@ -752,7 +794,7 @@ export default function ListenAlong(props: ListenAlongProps) {
           )}
 
           {/* Mode toggle + progress */}
-          <div className="flex items-center justify-between gap-2 py-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-1">
             <div
               className={
                 inApp
@@ -778,6 +820,28 @@ export default function ListenAlong(props: ListenAlongProps) {
                 </button>
               ))}
             </div>
+            {isTts && neuralConfigured && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 shrink-0 text-primary"
+                data-testid="listen-voice-gender"
+                aria-label={`${t('voiceGender')}: ${t(voiceGender === 'female' ? 'femaleVoice' : 'maleVoice')}`}
+                onClick={() => {
+                  genderChanged.current = true;
+                  const next = voiceGenderRef.current === 'female' ? 'male' : 'female';
+                  voiceGenderRef.current = next;
+                  setVoiceGender(next);
+                  void setSetting('ttsVoiceGender', next).catch(() => {});
+                  ttsPlayerRef.current?.dispose();
+                  ttsPlayerRef.current = null;
+                  if (isPlayingRef.current)
+                    speakSentenceAt(sentenceIdxRef.current, rateRef.current, true);
+                }}
+              >
+                {t(voiceGender === 'female' ? 'femaleVoice' : 'maleVoice')}
+              </Button>
+            )}
             <div
               className="text-xs text-muted-foreground tabular-nums"
               data-testid="listen-progress"

@@ -285,8 +285,11 @@
       "repeatSentence": "文をくり返す",
       "nextSentence": "次の文",
       "noVoiceAvailable": "この端末には{language}のブラウザ音声が見つかりません。再生するにはシステム設定で音声をインストールしてください。",
-      "speechError": "ブラウザ音声を再生できませんでした。再生を押してもう一度お試しください。",
-      "speechStalled": "ブラウザ音声が予期せず停止しました。再生を押して再開してください。"
+      "speechError": "音声を再生できませんでした。再生を押してもう一度お試しください。",
+      "speechStalled": "ブラウザ音声が予期せず停止しました。再生を押して再開してください。",
+      "voiceGender": "音声の性別",
+      "femaleVoice": "女性",
+      "maleVoice": "男性"
     }
   }
 }

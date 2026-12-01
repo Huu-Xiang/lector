@@ -39,6 +39,7 @@ const SETTING_VALUE_BYTE_LIMITS: Record<string, number> = {
   // JSON can escape each code point as six bytes, plus two surrounding quotes.
   customDisplayName: 32 * 6 + 2,
   leaderboardVisible: 5,
+  ttsVoiceGender: 10,
   // A list of registry codes with no repeats, so the whole registry is the most
   // it can hold.
   enabledLanguages: Buffer.byteLength(JSON.stringify(Object.keys(LANGUAGES)), 'utf8'),
@@ -72,6 +73,7 @@ export const KNOWN_SETTING_KEYS = new Set([
   'enabledLanguages',
   'nativeLanguage',
   'timezone',
+  'ttsVoiceGender',
   // CEFR level per target language, e.g. { "en": "B1" }: picks the free books shown first.
   'readingLevels',
   // Opt-in topics for the reading feed (setup), e.g. ["news","travel"].
@@ -138,6 +140,8 @@ export function validateSettingWrite(key: string, value: unknown): string | null
   if (Buffer.byteLength(serialized, 'utf8') > byteLimit) {
     return `${key} exceeds the ${byteLimit}-byte setting limit`;
   }
+  if (key === 'ttsVoiceGender' && value !== 'female' && value !== 'male')
+    return "ttsVoiceGender must be 'female' or 'male'";
   if (key === 'leaderboardVisible' && typeof value !== 'boolean')
     return 'leaderboardVisible must be true or false';
   if (key === 'customDisplayName' && (typeof value !== 'string' || Array.from(value).length > 32))

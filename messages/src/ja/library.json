@@ -173,7 +173,12 @@
         "download": "オフライン用にダウンロード",
         "downloading": "ダウンロード中 {done}/{total}…",
         "downloaded": "ダウンロード済み · キャッシュを削除",
-        "failed": "オフラインの本を更新できませんでした。もう一度お試しください。"
+        "failed": "オフラインの本を更新できませんでした。もう一度お試しください。",
+        "audioDownload": "本の音声をダウンロード",
+        "audioDownloading": "音声 {done}/{total}…",
+        "audioRemove": "音声キャッシュを削除",
+        "audioFailed": "本の音声をダウンロードできません。接続と音声の利用枠を確認してください。",
+        "audioCancel": "キャンセル"
       }
     },
     "view": {

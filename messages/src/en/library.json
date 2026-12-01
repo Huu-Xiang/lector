@@ -173,7 +173,12 @@
         "download": "Download offline",
         "downloading": "Downloading {done}/{total}…",
         "downloaded": "Downloaded · Remove cache",
-        "failed": "Could not update the offline book. Please try again."
+        "failed": "Could not update the offline book. Please try again.",
+        "audioDownload": "Download book audio",
+        "audioDownloading": "Audio {done}/{total}…",
+        "audioRemove": "Audio cache · Remove",
+        "audioFailed": "Could not download book audio. Check your connection and speech allowance.",
+        "audioCancel": "Cancel"
       }
     },
     "view": {

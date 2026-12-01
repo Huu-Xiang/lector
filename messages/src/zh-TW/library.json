@@ -173,7 +173,12 @@
         "download": "下載離線",
         "downloading": "正在下載 {done}/{total}…",
         "downloaded": "已下載 · 移除快取",
-        "failed": "無法更新離線書籍，請重試。"
+        "failed": "無法更新離線書籍，請重試。",
+        "audioDownload": "下載本書聽書音訊",
+        "audioDownloading": "音訊下載 {done}/{total}…",
+        "audioRemove": "聽書快取 · 清除",
+        "audioFailed": "無法下載聽書音訊，請檢查網路和語音額度。",
+        "audioCancel": "取消"
       }
     },
     "view": {

@@ -250,6 +250,8 @@ export function apiUrl(path: string): string {
 export type ApiFetchInit = RequestInit & {
   /** Background writes the user did not ask for: a 429 plan_limit shows no upsell prompt. */
   silentPlanLimit?: boolean;
+  /** Optional services with a local fallback can handle a 402 without leaving the page. */
+  silentSubscriptionRequired?: boolean;
 };
 
 /**
@@ -269,7 +271,7 @@ export type ApiFetchInit = RequestInit & {
  * bounce to /login (hard navigation, so all in-flight state resets).
  */
 export async function apiFetch(path: string, apiInit?: ApiFetchInit): Promise<Response> {
-  const { silentPlanLimit, ...init } = apiInit ?? {};
+  const { silentPlanLimit, silentSubscriptionRequired, ...init } = apiInit ?? {};
   const epoch = isLocalNative() ? nativeGeneration() : null;
   if (aiRequestGuard && !(await aiRequestGuard(path, init.method))) {
     return new Response(JSON.stringify({ error: 'ai_notice_declined' }), {
@@ -299,7 +301,7 @@ export async function apiFetch(path: string, apiInit?: ApiFetchInit): Promise<Re
     }
     // 402 = authenticated but not subscribed (#224) — the billing gate's
     // signal. Same hard-navigation reasoning as the 401 bounce.
-    if (cloud && res.status === 402) {
+    if (cloud && res.status === 402 && !silentSubscriptionRequired) {
       bounceToSubscribe();
     }
     // 429 plan_limit (#222) = subscribed but over a plan allowance — a soft

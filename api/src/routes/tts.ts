@@ -59,26 +59,35 @@ function normalizeOpenAiTtsBaseUrl(raw: string): string | null {
   return `${url.origin}${pathname}`;
 }
 
-function resolveOpenAiVoice(lang: string, env: NodeJS.ProcessEnv = process.env): string {
-  const fallbackVoice = (env.TTS_VOICE ?? '').trim() || DEFAULT_OPENAI_TTS_VOICE;
-  const rawVoices = (env.TTS_VOICES ?? '').trim();
-  if (!rawVoices) return fallbackVoice;
+export function resolveOpenAiVoice(
+  lang: string,
+  env: NodeJS.ProcessEnv = process.env,
+  voiceGender: 'female' | 'male' = 'female',
+): string {
+  const configured = (env.TTS_VOICE ?? '').trim();
+  const customGateway =
+    Boolean(env.TTS_URL?.trim()) &&
+    normalizeOpenAiTtsBaseUrl(env.TTS_URL!.trim()) !== DEFAULT_OPENAI_TTS_URL;
+  const fallback =
+    configured === 'auto' || (!configured && customGateway)
+      ? `${lang}:${voiceGender}`
+      : configured || DEFAULT_OPENAI_TTS_VOICE;
   try {
-    const parsed: unknown = JSON.parse(rawVoices);
-    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-      console.warn('[tts] TTS_VOICES must be a JSON object — falling back to default voice.');
-      return fallbackVoice;
+    const voices: unknown = JSON.parse(env.TTS_VOICES || '{}');
+    if (!voices || typeof voices !== 'object' || Array.isArray(voices)) return fallback;
+    const map = voices as Record<string, unknown>;
+    const valid = (key: string) =>
+      Object.hasOwn(map, key) && typeof map[key] === 'string' && (map[key] as string).trim();
+    const gendered = valid(`${lang}:${voiceGender}`);
+    if (gendered) return gendered;
+    if (voiceGender === 'female' || (!valid(`${lang}:female`) && !valid(`${lang}:male`))) {
+      const legacy = valid(lang);
+      if (legacy) return legacy;
     }
-    if (Object.hasOwn(parsed, lang)) {
-      const mapped = (parsed as Record<string, unknown>)[lang];
-      if (typeof mapped === 'string' && mapped.trim().length > 0) {
-        return mapped.trim();
-      }
-    }
-  } catch (err) {
-    console.warn('[tts] Invalid TTS_VOICES JSON — falling back to default voice:', err);
+  } catch {
+    console.warn('[tts] Invalid TTS_VOICES JSON');
   }
-  return fallbackVoice;
+  return fallback;
 }
 
 function isAllowedAudioContentType(contentType: string | null): boolean {
@@ -173,6 +182,15 @@ async function synthesizeWithEspeak(text: string, voice: string, rate: number): 
 
 const app = new Hono();
 
+app.get('/status', (c) => {
+  const configured = isServerTtsConfigured();
+  return c.json({
+    configured,
+    provider: parseTtsProvider(process.env.TTS_PROVIDER) ?? 'none',
+    supportsGender: configured,
+  });
+});
+
 // POST /api/tts — synthesize speech, returned as base64. Dispatches on the
 // language pack's pronunciation capability (#307 §3.2): Google Cloud TTS for
 // the national-language packs, self-hosted eSpeak NG for Esperanto, and an
@@ -190,7 +208,8 @@ app.post(
     let reservation: UsageReservation | null = null;
     let earned = false;
     try {
-      const { text, rate = 0.9, language } = await c.req.json();
+      const { text, rate = 0.9, language, voiceGender: requestedGender } = await c.req.json();
+      const voiceGender = requestedGender === 'male' ? 'male' : 'female';
 
       if (!text || typeof text !== 'string') {
         return c.json({ error: 'Text is required' }, 400);
@@ -251,7 +270,7 @@ app.post(
 
         const apiKey = (process.env.TTS_API_KEY ?? '').trim() || undefined;
         const model = (process.env.TTS_MODEL ?? '').trim() || DEFAULT_OPENAI_TTS_MODEL;
-        const voice = resolveOpenAiVoice(lang, process.env);
+        const voice = resolveOpenAiVoice(lang, process.env, voiceGender);
 
         // Cache first: checked before the missing-config gate (keyless cache
         // replay) and before usage metering.
@@ -342,9 +361,8 @@ app.post(
         });
       }
 
-      // Google path. A pack that lists 'google' must carry the voice fields.
-      if (!langConfig.ttsCode || !langConfig.ttsVoice) {
-        console.error(`Language "${lang}" declares Google TTS but has no ttsCode/ttsVoice`);
+      if (!langConfig.ttsCode) {
+        console.error(`Language "${lang}" declares Google TTS but has no ttsCode`);
         return c.json({ error: 'TTS voice not configured for this language', fallback: true }, 503);
       }
 
@@ -356,7 +374,10 @@ app.post(
       // re-reads and cross-user vocab overlap stop billing.
       const cacheKey = ttsCacheKey({
         language: lang,
-        voice: `${langConfig.ttsCode}:${langConfig.ttsVoice}`,
+        voice:
+          voiceGender === 'female'
+            ? `${langConfig.ttsCode}:${langConfig.ttsVoice}`
+            : `${langConfig.ttsCode}:MALE`,
         rate: speakingRate,
         text,
       });
@@ -387,7 +408,9 @@ app.post(
         input: { text },
         voice: {
           languageCode: langConfig.ttsCode,
-          name: langConfig.ttsVoice,
+          ...(voiceGender === 'female' && langConfig.ttsVoice
+            ? { name: langConfig.ttsVoice }
+            : { ssmlGender: voiceGender === 'male' ? ('MALE' as const) : ('FEMALE' as const) }),
         },
         audioConfig: {
           audioEncoding: 'MP3',
