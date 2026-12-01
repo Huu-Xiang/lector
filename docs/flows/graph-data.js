@@ -111,7 +111,7 @@
     md: "onboarding.md",
   });
   N("domain:stats", "domain", "Stats", {
-    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard across languages. Web switches views in the header; iOS shows rank first.",
+    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard across languages. Web defaults to the leaderboard, with Weekly leaderboard before My stats in the header; iOS shows rank first.",
     md: "stats.md",
   });
   N("domain:auth", "domain", "Auth", {

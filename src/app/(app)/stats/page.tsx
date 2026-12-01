@@ -205,7 +205,7 @@ export default function StatsPage() {
   const t = useTranslations('stats');
   const nativeApp = useIsNativeApp();
   const format = useFormatter();
-  const [view, setView] = useState<'personal' | 'leaderboard'>('personal');
+  const [view, setView] = useState<'leaderboard' | 'personal'>('leaderboard');
   const [stats, setStats] = useState<StatsData | null>(rememberedStats);
   const [loading, setLoading] = useState(() => stats === null);
   useTabScroll(!loading);
@@ -319,19 +319,6 @@ export default function StatsPage() {
               <Button
                 size="sm"
                 variant="ghost"
-                aria-pressed={view === 'personal'}
-                onClick={() => setView('personal')}
-                className={
-                  view === 'personal'
-                    ? 'bg-card text-foreground shadow-sm'
-                    : 'text-muted-foreground'
-                }
-              >
-                {t('leaderboard.personalTab')}
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
                 aria-pressed={view === 'leaderboard'}
                 onClick={() => setView('leaderboard')}
                 className={
@@ -341,6 +328,19 @@ export default function StatsPage() {
                 }
               >
                 {t('leaderboard.leaderboardTab')}
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-pressed={view === 'personal'}
+                onClick={() => setView('personal')}
+                className={
+                  view === 'personal'
+                    ? 'bg-card text-foreground shadow-sm'
+                    : 'text-muted-foreground'
+                }
+              >
+                {t('leaderboard.personalTab')}
               </Button>
             </div>
           )}

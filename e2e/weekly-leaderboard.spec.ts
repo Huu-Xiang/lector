@@ -5,6 +5,30 @@ test.afterEach(async ({ request }) => {
   await request.patch(apiUrl('/api/profile'), { data: { name: '', leaderboardVisible: true } });
 });
 
+test('web opens the leaderboard first and switches between both views', async ({ page }) => {
+  await page.goto('/stats');
+  const switcher = page.getByRole('group', { name: 'Statistics', exact: true });
+  const leaderboardTab = switcher.getByRole('button', { name: 'Weekly leaderboard', exact: true });
+  const personalTab = switcher.getByRole('button', { name: 'My stats', exact: true });
+  await expect(switcher.getByRole('button')).toHaveText(['Weekly leaderboard', 'My stats']);
+  await expect(leaderboardTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(personalTab).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('weekly-leaderboard')).toBeVisible();
+  await expect(page.getByTestId('weekly-leaderboard').locator('ol')).toBeVisible();
+  await expect(page.getByTestId('stats-top-cards')).toHaveCount(0);
+
+  await personalTab.click();
+  await expect(personalTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(leaderboardTab).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('stats-top-cards')).toBeVisible();
+  await expect(page.getByTestId('weekly-leaderboard')).toHaveCount(0);
+
+  await leaderboardTab.click();
+  await expect(leaderboardTab).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('weekly-leaderboard')).toBeVisible();
+  await expect(page.getByTestId('stats-top-cards')).toHaveCount(0);
+});
+
 test('saves a nickname, ranks it, hides it, and clears back to the anonymous alias', async ({
   page,
 }) => {
@@ -19,7 +43,6 @@ test('saves a nickname, ranks it, hides it, and clears back to the anonymous ali
   await expect(input).toHaveValue('Reading Fox');
 
   await page.goto('/stats');
-  await page.getByRole('button', { name: 'Weekly leaderboard', exact: true }).click();
   const board = page.getByTestId('weekly-leaderboard');
   await expect(board.getByTestId('leaderboard-rank')).toBeVisible();
   await expect(board.locator('li[aria-current="true"]')).toContainText('Reading Fox');
@@ -34,7 +57,6 @@ test('saves a nickname, ranks it, hides it, and clears back to the anonymous ali
   await profile.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(profile.getByRole('status')).toHaveText('Saved');
   await page.goto('/stats');
-  await page.getByRole('button', { name: 'Weekly leaderboard', exact: true }).click();
   await expect(board.locator('li[aria-current="true"]')).toContainText(alias!);
 });
 
@@ -46,7 +68,6 @@ test('load and save failures provide recovery without replacing personal stats',
     failed ? route.fulfill({ status: 503, json: { error: 'unavailable' } }) : route.continue(),
   );
   await page.goto('/stats');
-  await page.getByRole('button', { name: 'Weekly leaderboard', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('Could not load the weekly leaderboard.');
   failed = false;
   await page.getByRole('button', { name: 'Try again', exact: true }).click();

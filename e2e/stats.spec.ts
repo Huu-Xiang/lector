@@ -8,6 +8,7 @@ test.describe('Stats Page', () => {
 
   test('should not display the removed Time Reading and Books Read cards', async ({ page }) => {
     await page.goto('/stats');
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
     await page.waitForLoadState('networkidle');
 
     const main = page.locator('main');
@@ -20,6 +21,7 @@ test.describe('Stats Page', () => {
 
   test('should place Learning (L1-L4) adjacent to Words Known in the top row', async ({ page }) => {
     await page.goto('/stats');
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
     await page.waitForLoadState('networkidle');
 
     const topCards = page.locator('[data-testid="stats-top-cards"]');
@@ -56,6 +58,7 @@ test.describe('Stats Page', () => {
     expect(seedRes.ok()).toBeTruthy();
 
     await page.goto('/stats');
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
     await page.waitForLoadState('networkidle');
 
     const badgeKnown = page.locator('[data-testid="fluency-known-count"]');
@@ -98,6 +101,7 @@ test.describe('Stats Page', () => {
     });
 
     await page.goto('/stats', { waitUntil: 'commit' });
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
 
     // Skeleton is shown while stats are still loading.
     const skeleton = page.locator('[data-testid="stats-skeleton"]');
@@ -112,6 +116,7 @@ test.describe('Stats Page', () => {
 
   test('shows an estimated Words Read card in the top row', async ({ page }) => {
     await page.goto('/stats');
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
     await page.waitForLoadState('networkidle');
 
     const topCards = page.locator('[data-testid="stats-top-cards"]');
@@ -124,6 +129,7 @@ test.describe('Stats Page', () => {
 
   test('vocab growth range selector defaults to 1y and toggles', async ({ page }) => {
     await page.goto('/stats');
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
     await page.waitForLoadState('networkidle');
 
     const selector = page.locator('[data-testid="stats-range-selector"]');
