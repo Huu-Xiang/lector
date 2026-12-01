@@ -3,6 +3,14 @@ const OFFLINE_USER_STORAGE_KEY = 'readfox-offline-user';
 
 let current: string | null = null;
 let version = 0;
+const listeners = new Set<() => void>();
+
+export function subscribeOfflineIdentity(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
 
 export function getOfflineIdentityVersion(): number {
   return version;
@@ -14,6 +22,7 @@ export function setOfflineUser(userId: string | null): void {
   const changed = current !== userId;
   if (changed) version++;
   current = userId;
+  if (changed) listeners.forEach((listener) => listener());
   if (changed && typeof window !== 'undefined' && window.dispatchEvent) {
     queueMicrotask(() => window.dispatchEvent(new Event(OFFLINE_IDENTITY_EVENT)));
   }

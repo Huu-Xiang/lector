@@ -2427,3 +2427,15 @@ html.dark .discover-page {
     display: none;
   }
 }
+
+@keyframes book-download-finish {
+  0%,
+  76.92% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}

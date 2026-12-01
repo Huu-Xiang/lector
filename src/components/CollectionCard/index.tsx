@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import CollectionArtwork from './CollectionArtwork';
 import type { Collection } from '@/lib/data-layer';
 import { useCollectionDisplay } from '@/lib/library-titles';
+import { useBookDownload } from '@/lib/offline/use-book-download';
 import { useLibraryView } from '@/lib/library-view';
 import { useShowDescriptions } from '@/lib/show-descriptions';
 
@@ -26,6 +27,9 @@ export default function CollectionCard({ collection, minimal = false }: Collecti
   const { title, original, description } = useCollectionDisplay(collection);
   const [showDescriptions] = useShowDescriptions();
   const [view] = useLibraryView();
+  const { state: download } = useBookDownload(collection);
+  const downloading =
+    download.status === 'queued' || download.status === 'downloading' || download.justFinished;
   const progressPercent = Math.round(collection.avgProgress || 0);
   const article = Boolean(collection.onlyLessonId);
   const detailsHref = `/collection/${collection.id}`;
@@ -120,7 +124,7 @@ export default function CollectionCard({ collection, minimal = false }: Collecti
       >
         <div className="library-cover-art relative aspect-[3/4] w-full overflow-hidden bg-muted max-sm:rounded-lg max-sm:shadow-sm max-sm:ring-1 max-sm:ring-border/60">
           <CollectionArtwork collection={collection} title={title} original={original} />
-          {progressPercent > 0 && (
+          {!downloading && progressPercent > 0 && (
             <div className="absolute inset-x-0 bottom-0 h-1 bg-black/20">
               <div className="h-full bg-primary" style={{ width: `${progressPercent}%` }} />
             </div>

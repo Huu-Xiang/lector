@@ -14,7 +14,8 @@
 
   // "open": go to the site. "offline": cached lessons exist. "error": show retry.
   function nextStep(health, cachedLessonCount) {
-    if (health && health.ok) return 'open';
+    if (health && (health.connected === true || (health.connected !== false && health.ok)))
+      return 'open';
     return cachedLessonCount > 0 ? 'offline' : 'error';
   }
 

@@ -46,8 +46,15 @@
   }
 
   async function start() {
-    var health = await checkHealth();
-    var cached = health.ok ? 0 : await countCachedLessons();
+    var connected = null;
+    try {
+      var network = await plugins.Network.getStatus();
+      connected = network.connected;
+    } catch {
+      connected = null;
+    }
+    var health = typeof connected === 'boolean' ? { connected: connected } : await checkHealth();
+    var cached = Logic.nextStep(health, 0) === 'open' ? 0 : await countCachedLessons();
     var step = Logic.nextStep(health, cached);
     if (step === 'open') {
       window.location.replace(Logic.SITE + '/');
