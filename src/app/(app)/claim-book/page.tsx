@@ -1,8 +1,9 @@
 'use client';
 
 import { Suspense, useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useSearchParams } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';

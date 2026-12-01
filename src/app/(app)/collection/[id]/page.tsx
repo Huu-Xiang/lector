@@ -3,9 +3,9 @@
 import { lessonHeading } from '@/lib/lesson-heading';
 import { useCollectionDisplay } from '@/lib/library-titles';
 import { useEffect, useMemo, useState, use } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { ArrowLeft, ChevronRight, Ellipsis, Pencil, Plus, Trash2 } from 'lucide-react';
 import LessonFormModal from '@/components/LessonFormModal';
 import PageOutline from '@/components/PageOutline';

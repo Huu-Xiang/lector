@@ -2,7 +2,7 @@
 
 import { useAccountSession } from '@/lib/account-session';
 
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import {
   ChartBar,
   Clipboard,

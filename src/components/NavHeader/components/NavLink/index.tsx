@@ -1,7 +1,7 @@
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import clsx from 'clsx';
 import { useMemo } from 'react';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import OnboardingTip from '@/components/OnboardingTip';
 import { iconMap } from '../../constants';
 import { reviewBadgeText } from '@/lib/review-badge';

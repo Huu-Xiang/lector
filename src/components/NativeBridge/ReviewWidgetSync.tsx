@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { getReviewCounts } from '@/lib/data-layer';
 import { updateReviewWidget } from '@/lib/native-app';
 

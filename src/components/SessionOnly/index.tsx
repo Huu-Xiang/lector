@@ -2,7 +2,7 @@
 
 import { useAccountSession } from '@/lib/account-session';
 
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { isBareRoute } from '@/lib/auth-client';
 import { isSessionChromeRoute } from '@/lib/api-base';
 import { setActiveTenant } from '@/lib/language-cache';

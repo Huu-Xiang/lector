@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 
 // A page loaded straight from another site (or a new tab) has no page of ours behind it.

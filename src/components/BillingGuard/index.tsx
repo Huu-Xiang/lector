@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { bounceToSubscribe, BILLING_ROUTE } from '@/lib/api-base';
 import { fetchBootstrap, peekBootstrap } from '@/lib/bootstrap';

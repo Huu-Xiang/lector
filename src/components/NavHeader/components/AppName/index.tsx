@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import Image from 'next/image';
 import type { IAppNameProps } from './types';
 

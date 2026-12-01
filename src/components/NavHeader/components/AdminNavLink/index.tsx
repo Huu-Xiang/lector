@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { useLectorMode } from '@/lib/use-env';

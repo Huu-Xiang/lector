@@ -3,7 +3,7 @@
 import { useAccountSession } from '@/lib/account-session';
 
 import { Megaphone, X } from 'lucide-react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { buttonVariants } from '@/components/ui/button';

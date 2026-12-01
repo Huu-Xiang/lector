@@ -1654,6 +1654,22 @@
     "settingsLabel": "每日目標",
     "settingsHint": "達成這個目標的那天才計入連續天數。"
   },
+  "nativeBundle": {
+    "offlineReading": "離線閱讀",
+    "readStarter": "閱讀第一章",
+    "recoveryTitle": "本機應用程式暫時無法使用",
+    "recoveryBody": "本機應用程式設定遺失或無效。請重新安裝應用程式或再試一次。",
+    "offlineTitle": "離線課程",
+    "offlineEmpty": "此手機尚未儲存課程。",
+    "back": "返回",
+    "saveWord": "儲存單字",
+    "saved": "已儲存，連線後會同步。",
+    "needsConnection": "查詢詞義需要連線。",
+    "tryOnline": "返回應用程式",
+    "close": "關閉",
+    "retry": "再試一次",
+    "signInNeedsConnection": "登入需要網路連線。"
+  },
   "journal": {
     "title": "日記",
     "newEntry": "新日記",

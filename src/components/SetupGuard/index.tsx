@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAppPathname as usePathname, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { claimBookFromSearch } from '@/lib/auth-return';

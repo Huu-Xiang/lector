@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAppPathname as usePathname, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { activeTenantId } from '@/lib/language-cache';
 import { markVisited, preloadTabs } from '@/lib/tab-preload';
 import LibraryWarmer from './LibraryWarmer';

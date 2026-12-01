@@ -462,7 +462,7 @@
   N("flow:entitlements", "flow", "Entitlements", {
     domain: "billing",
     md: "billing.md#entitlements",
-    summary: "Routes call the entitlements engine. The client only reads GET /api/billing/entitlements.",
+    summary: "Routes enforce plan limits: Free has 300 AI word fallbacks; Pro has unlimited word lookups and 1,000 detailed AI requests per month. The client reads entitlements.",
     steps: ["fn:getEntitlements", "route:billing-entitlements", "file:entitlements", "table:usage_counters"],
   });
   N("flow:plan-change", "flow", "Change plan", {
@@ -570,6 +570,10 @@
   N("file:youtube-import", "file", "YouTubeImportModal", { path: "src/components/YouTubeImportModal/index.tsx", domain: "library" });
   N("file:paste-import", "file", "PasteImportModal", { path: "src/components/PasteImportModal/index.tsx", domain: "library" });
   N("file:definition-links", "file", "definition-links.ts", { path: "src/lib/definition-links.ts", domain: "translation" });
+  N("file:ios-client-root", "file", "Local iOS startup", { path: "ios-app/web/ClientRoot.tsx", domain: "auth", summary: "Static local welcome and public starter entry render before online bootstrap. Keychain identity scopes offline presentation; live screens retain auth and billing guards." });
+  N("file:app-navigation", "file", "App navigation", { path: "src/lib/app-navigation.tsx", domain: "auth", summary: "Web keeps semantic Next routes. Local reader and collection IDs map to finite query routes, with canonical paths for native chrome." });
+  edge("domain:auth", "file:ios-client-root", "contains");
+  edge("file:ios-client-root", "file:app-navigation", "uses");
   N("file:layout", "file", "Root layout", { path: "src/app/layout.tsx", domain: "auth", summary: "Mounts the app chrome and root-scoped hosted CJK font variables. iPad defaults to Library, Discover, Statistics, Practice, and Me, with native Liquid Glass tabs in regular iPadOS 26 windows." });
   N("file:auth-guard", "file", "AuthGuard", { path: "src/components/AuthGuard/index.tsx", domain: "auth" });
   N("file:billing-guard", "file", "BillingGuard", { path: "src/components/BillingGuard/index.tsx", domain: "billing" });

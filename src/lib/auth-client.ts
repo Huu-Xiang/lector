@@ -11,9 +11,10 @@
 import { createAuthClient } from 'better-auth/react';
 import { genericOAuthClient, twoFactorClient } from 'better-auth/client/plugins';
 import { apiBase } from './api-base';
+import { isLocalShell } from './native-session';
 
 export const authClient = createAuthClient({
-  baseURL: apiBase(),
+  baseURL: isLocalShell() ? 'https://readfox.app' : apiBase(),
   fetchOptions: {
     credentials: 'include',
   },

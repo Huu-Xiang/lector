@@ -7,7 +7,7 @@ import { LegalShell } from '@/components/LegalLinks/shell';
 import PageHeader from '@/components/PageHeader';
 import { useLectorMode } from '@/lib/use-env';
 import { haptic, useIsNativeApp } from '@/lib/native-app';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { ChevronLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 

@@ -1,4 +1,5 @@
 'use client';
+import { hardNavigate } from '@/lib/app-routes';
 
 import { useAccountSession } from '@/lib/account-session';
 
@@ -24,8 +25,8 @@ export default function OfflineSync() {
     setOfflineUser(userId);
     if (!userId) return;
     // A link shared while signed out waits here until sign-in is done.
-    if (peekPendingShare() && window.location.pathname !== '/share') {
-      window.location.assign('/share');
+    if (peekPendingShare() && window.location.pathname.replace(/\/$/, '') !== '/share') {
+      hardNavigate('/share');
       return;
     }
     const flush = async () => {

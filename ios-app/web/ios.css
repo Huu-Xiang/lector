@@ -1,0 +1,7 @@
+@import '../../src/app/globals.css';
+@source '../../src';
+@source './';
+html[data-native-app] {
+  --font-ui: -apple-system, system-ui, sans-serif;
+  --font-prose: 'Readfox Reader', var(--font-cjk), Georgia, 'Songti SC', serif;
+}

@@ -17,7 +17,9 @@ async function purgeServiceWorkerRuntimeCaches(): Promise<void> {
   }
 }
 
-export async function forgetLocalData(): Promise<void> {
+export async function forgetLocalData(
+  options: { preserveOfflineFiles?: boolean } = {},
+): Promise<void> {
   const queriesPurged = wipePersistedQueries();
   resetActiveTenant();
   resetBootstrapCache();
@@ -25,8 +27,8 @@ export async function forgetLocalData(): Promise<void> {
   try {
     await Promise.allSettled([
       queriesPurged,
-      purgeDownloadedBooks(),
-      clearOfflineData(),
+      options.preserveOfflineFiles ? Promise.resolve() : purgeDownloadedBooks(),
+      options.preserveOfflineFiles ? Promise.resolve() : clearOfflineData(),
       purgeServiceWorkerRuntimeCaches(),
     ]);
   } catch {

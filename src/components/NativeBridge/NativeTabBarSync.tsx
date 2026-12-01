@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useEffectEvent, useMemo, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAppPathname as usePathname, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { isBareRoute } from '@/lib/auth-client';
 import {

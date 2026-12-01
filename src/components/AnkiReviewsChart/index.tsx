@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Sparkles } from 'lucide-react';
 import {

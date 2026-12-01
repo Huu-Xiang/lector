@@ -3,8 +3,8 @@
 import { useAccountSession } from '@/lib/account-session';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { authHref, VOCAB_REPORT_HISTORY_PATH } from '@/lib/auth-return';

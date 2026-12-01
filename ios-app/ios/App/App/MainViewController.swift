@@ -2,10 +2,12 @@ import UIKit
 import WebKit
 import Capacitor
 import AuthenticationServices
+import os.signpost
 
 /// The storyboard's root view controller. Registers the app's own plugins and turns on the edge swipe back.
 class MainViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
+        os_signpost(.event, log: ReadfoxLaunch.log, name: "BridgeReady")
         bridge?.registerPluginInstance(NativeTabBarPlugin())
         bridge?.registerPluginInstance(ReviewWidgetPlugin())
         bridge?.registerPluginInstance(NativeMediaControlsPlugin())

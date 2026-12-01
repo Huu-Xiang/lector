@@ -184,3 +184,20 @@ describe('launcher cold start', () => {
     expect(app.replace).toHaveBeenCalledWith('offline.html');
   });
 });
+
+describe('local bundle v1 compatibility', () => {
+  it('keeps queue IDs, account fields and version during parsing', () => {
+    const fixture = {
+      version: 1,
+      lessons: [{ id: 'a', userId: 'account-a', text: 'Book' }],
+      queue: [{ userId: 'account-a', vocabId: 'original-upsert-id', lessonId: 'a' }],
+    };
+    expect(logic.parseState(JSON.stringify(fixture))).toEqual(fixture);
+  });
+  it('scopes the local reader using native identity and returns home locally', () => {
+    const reader = readFileSync(new URL('../launcher/offline-reader.js', import.meta.url), 'utf8');
+    expect(reader).toContain('plugins.NativeCredentials.identity()');
+    expect(reader).toContain('lesson.userId === identity');
+    expect(reader).toContain("local ? '/' : 'index.html'");
+  });
+});

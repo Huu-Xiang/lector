@@ -2,7 +2,7 @@
 
 import { isNativeApp, useIsNativeApp } from '@/lib/native-app';
 import { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import VocabList from '@/components/VocabList';
 import {

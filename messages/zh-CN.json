@@ -1654,6 +1654,22 @@
     "settingsLabel": "每日目标",
     "settingsHint": "完成这个目标的那天才计入连胜。"
   },
+  "nativeBundle": {
+    "offlineReading": "离线阅读",
+    "readStarter": "阅读第一章",
+    "recoveryTitle": "本地应用暂不可用",
+    "recoveryBody": "本地应用配置缺失或无效。请重新安装应用或重试。",
+    "offlineTitle": "离线课程",
+    "offlineEmpty": "此手机尚未保存课程。",
+    "back": "返回",
+    "saveWord": "保存单词",
+    "saved": "已保存，联网后会同步。",
+    "needsConnection": "查询词义需要联网。",
+    "tryOnline": "返回应用",
+    "close": "关闭",
+    "retry": "重试",
+    "signInNeedsConnection": "登录需要网络连接。"
+  },
   "journal": {
     "title": "日记",
     "newEntry": "新日记",

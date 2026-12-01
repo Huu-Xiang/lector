@@ -1,8 +1,8 @@
 'use client';
 
 import type { ComponentProps } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { localizePublicPath, publicLocalePrefixFromPath } from '@/lib/public-locale';
 
 export function ClientPublicLink({

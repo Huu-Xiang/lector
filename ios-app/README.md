@@ -1,6 +1,6 @@
 # Readfox iPhone app
 
-The shell, build, archive, and TestFlight steps are added with the shell unit. This file already holds the Beta App Review fields.
+The default shell uses the local static interface at `capacitor://localhost`. Its API origin is `https://readfox.app`. The legacy remote shell remains an explicit build option.
 
 ## Beta App Review fields
 
@@ -22,21 +22,30 @@ Notes for the reviewer:
 Needs Xcode 26 or later (Apple's upload rule since April 2026), Node, and CocoaPods (`brew install cocoapods`). The shell uses Capacitor 7. Run CocoaPods with a UTF-8 locale (`LANG=en_US.UTF-8`); without it `pod install` stops with an encoding error.
 
 ```bash
+npm run build:ios
 cd ios-app
-npm install
+npm ci
 npx cap sync ios
 npx cap open ios
 ```
 
-The shell opens a small bundled page (`launcher/`). It checks `https://readfox.app/health`, then loads the site. The user agent carries `ReadfoxApp/1`, which the web code reads (`src/lib/native-app.ts`). Links to other hosts open in Safari.
+`npm run build:ios` creates an isolated Next project in `.build/`. It validates the export before replacing `www/`. A failed build keeps the previous bundle. The Web build stays standalone. Neither build writes to the other build's output.
 
-TestFlight loads the UI deployed at `readfox.app`. A simulator pointed at a local or test server shows that server's UI. Verify web fixes against the production deployment and launcher fixes against the archive selected for upload.
+The local export contains six interface locales, all library covers, licensed font subsets, English/Russian and French/Spanish vocabulary banks, and the first chapters of _A Little Princess_ and _Les Petites Filles modèles_. The two public samples are read-only and do not write to account queues. `web/starter-manifest.json` records their sources. `web/fonts/sources.json` records font inputs, embedded copyright notices, and selected code points. To regenerate fonts from a clean Web build, use Python with FontTools and Brotli: `python3 scripts/build-ios-fonts.py .next/static/media` from the repository root.
 
-Signing, the app icon, the launch screen, and the TestFlight upload are added with the release unit.
+Collection and reader IDs use `/collection/view/?id=…` and `/read/view/?bookId=…`. Local links, router calls, prefetch, and native entries share the URL codec. Query state and word fragments survive navigation. Vocabulary language uses `/vocab-test/?language=en` (also `fr` and `es`). Public books, legal pages, and hosted account callbacks stay on HTTPS.
+
+The first screen does not wait for the API. A native Keychain receipt can reveal only that account's saved lessons; it cannot authorize API calls or queue sync. The first local release can require sign-in again. Missing remote cookies do not erase `offline.json` v1. Explicit logout and account deletion still clear local data. Old origin-bound book caches stay separate and may need a new download.
+
+Native `AppDidLaunch`, `BridgeReady`, `StartupHydrated`, and `UsableFrame` signposts support launch diagnostics. The local surface owns splash dismissal after its controls mount. The ten-second native splash auto-hide is a recovery bound, not normal dwell. The next-display-frame signal is diagnostic; OS launch-to-interactive needs a shared native/XCTest trace including time before `AppDidLaunch`. Run the plan's 30 process-cold samples per state on both simulator and physical iPhone. The <500 ms p95 and <=35,000,000-byte distribution IPA gates require those measurements and a signed archive; raw bundle bytes do not prove either gate.
+
+For the old remote shell, run `LECTOR_IOS_LEGACY_SHELL=1 npx cap copy ios`. It copies `launcher/` and restores the explicit hosted navigation permission. Normal local builds do not run `launcher.js`, set `server.url`, or redirect to the website. `ReadfoxApp/1`, `ReadfoxOS/…`, native plugin registrations, share/widget entries, and service-worker exclusion remain in use.
+
+Run `npx playwright test -c ios-app/playwright.static.config.ts` from the repository root after building. This checks the static HTTP harness. Capacitor MIME/RSC serving, native authentication, plugins, and launch timing still need simulator/device checks. Confirm the M1 server contract is deployed before distributing a local binary. Archive/upload and TestFlight distribution require owner approval.
 
 ## Offline reading
 
-The web app keeps the five lessons you opened last in `offline.json` (the app's Data folder, through the Filesystem plugin). If the health check fails and lessons are cached, the launcher opens `offline.html`: a plain reader where a tap saves a word. Saved words wait in the same file and are sent when the account is signed in and the phone is online. Reaching the sign-in page signed out clears the file. The file format is shared by `src/lib/offline/store.ts` and `launcher/logic.js`; `tests/launcher.test.ts` checks that they agree.
+The web app keeps the five lessons you opened last in `offline.json` (the app's Data folder, through the Filesystem plugin). The local welcome lists cached lessons after native identity restore and opens `offline.html`: a plain reader where a tap saves a word. Saved words wait in the same file and are sent when the account is signed in and the phone is online. Explicit logout or account deletion clears the file. Reauthentication keeps it quarantined until the same account signs in. The file format is shared by `src/lib/offline/store.ts` and `launcher/logic.js`; `tests/launcher.test.ts` checks that they agree.
 
 ## Release setup (needs the paid Apple Developer account)
 

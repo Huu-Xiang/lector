@@ -194,7 +194,7 @@ export async function authenticateNative(intent: NativeAuthIntent): Promise<bool
   invalidateNativeSession();
   const epoch = generation;
   try {
-    await import('./sign-out').then((m) => m.forgetLocalData());
+    await import('./sign-out').then((m) => m.forgetLocalData({ preserveOfflineFiles: true }));
     if (epoch !== generation) return false;
     const result = (await plugin.authenticate({ intent })) as {
       authenticated?: boolean;
@@ -203,10 +203,12 @@ export async function authenticateNative(intent: NativeAuthIntent): Promise<bool
     if (epoch !== generation) return false;
     if (result?.deleted) {
       invalidateNativeSession();
+      await import('./sign-out').then((m) => m.forgetLocalData());
       window.location.replace('/welcome');
       return false;
     }
     await getNativeAccountSession();
+    if (state.data) await plugin.verifyIdentity?.().catch(() => {});
     return Boolean(result?.authenticated && state.data);
   } finally {
     authenticating = false;

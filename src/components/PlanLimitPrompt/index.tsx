@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { buttonVariants } from '@/components/ui/button';

@@ -18,6 +18,7 @@ export const SHELL_AND_PUBLIC_NAMESPACES = [
   'legal',
   'legalPages',
   'nav',
+  'nativeBundle',
   'plans',
   'pricing',
   'publicBooks',

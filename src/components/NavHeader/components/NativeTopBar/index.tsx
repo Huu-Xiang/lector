@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import {
   BookOpen,
   ChartBar,
@@ -13,7 +13,7 @@ import {
   Settings,
   UserRound,
 } from 'lucide-react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useAppPathname as usePathname, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import LanguageSelector from '@/components/LanguageSelector';
 import WhatsNew from '@/components/WhatsNew';

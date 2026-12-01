@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { AppLink as Link } from '@/lib/app-navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
