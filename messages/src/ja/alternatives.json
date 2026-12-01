@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "開始料金",
-        "readfox": "無料プランあり（月{freeLookups}回のAI辞書）；Proは月額{plusPrice}〜"
+        "readfox": "無料プランあり（月{freeLookups}回の辞書にない単語のAI翻訳）；Proは月額{plusPrice}〜"
       },
       "freeLibrary": {
         "label": "レベル別収録作品",
@@ -75,7 +75,7 @@
       "migrationStep2": "Readfoxの設定 → 既知語のインポートを開いてCSVをアップロードします。",
       "migrationStep3": "習得度と訳語が、開くすべての本に即座に反映されます。",
       "readfoxWins": {
-        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜。",
+        "w1": "圧倒的なコスパ：無料プランに月{freeLookups}回の辞書にない単語のAI翻訳と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜。",
         "w2": "読書に集中できるUIと{books}冊のA1〜C2洋書、FSRS復習、ライブラリ横断コンコーダンス検索。",
         "w3": "広告トラッカーなしのAGPLオープンソース設計と、LingQ CSVのワンステップ移行。"
       },
@@ -88,7 +88,7 @@
         "importQ": "LingQの単語や習得ステータスをインポートできますか？",
         "importA": "はい。LingQからCSVをエクスポートし、Readfoxの設定 → 既知語のインポートからアップロードするだけで引き継げます。",
         "freeQ": "無料プランではどこまで使えますか？",
-        "freeA": "{books}冊の無料書籍の閲覧と内蔵辞書は無制限で、毎月{freeLookups}回のAI単語翻訳と{freeDetailed}回の詳細解説が使えます。",
+        "freeA": "{books}冊の無料書籍の閲覧と内蔵辞書は無制限で、毎月{freeLookups}回の辞書にない単語のAI翻訳と{freeDetailed}回の詳細解説が使えます。",
         "booksQ": "自分で電子書籍を用意する必要がありますか？",
         "booksA": "いいえ。英語・フランス語・スペイン語・中国語・韓国語の計{books}冊のレベル別作品が収録されており、登録なしで第1章を試せます。",
         "differencesQ": "ReadfoxとLingQの最大の違いは何ですか？",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "無料プランはReadlangと比べてどう違いますか？",
-        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回のAI辞書と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜です。",
+        "freeA": "Readfoxは{books}冊の無料書籍と内蔵辞書が無制限、さらに毎月{freeLookups}回の辞書にない単語のAI翻訳と{freeDetailed}回の詳細解説が含まれ、Proは月額{plusPrice}〜です。",
         "booksQ": "ブラウザ拡張機能のインストールは必要ですか？",
         "booksA": "不要です。PCやスマホのブラウザで{books}冊の無料書籍をすぐ読み始められ、記事URLやEPUBの取り込みにも対応しています。",
         "reviewQ": "単語復習機能の違いは何ですか？",

@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "起步價格",
-        "readfox": "免費方案可用（每月 {freeLookups} 次 AI 查詞）；Pro 低至 {plusPrice}/月"
+        "readfox": "免費方案可用（每月 {freeLookups} 次生僻詞 AI 補譯）；Pro 低至 {plusPrice}/月"
       },
       "freeLibrary": {
         "label": "內建分級原著",
@@ -75,7 +75,7 @@
       "migrationStep2": "前往 Readfox 設定 → 匯入已知詞彙並上傳該 CSV。",
       "migrationStep3": "所有已知詞與熟悉度會立即套用到你開啟的每本書。",
       "readfoxWins": {
-        "w1": "價格親民：免費版每月附 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深入講解，Pro 低至 {plusPrice}/月。",
+        "w1": "價格親民：免費版每月附 {freeLookups} 次生僻詞 AI 補譯與 {freeDetailed} 次深入講解，Pro 低至 {plusPrice}/月。",
         "w2": "閱讀介面清爽，內建 {books} 本 A1–C2 分級原著、FSRS 複習與全書語境搜尋。",
         "w3": "無廣告追蹤、AGPL 開源透明，並支援一鍵匯入 LingQ CSV 詞庫。"
       },
@@ -88,7 +88,7 @@
         "importQ": "可以把 LingQ 的生詞和掌握狀態匯入 Readfox 嗎？",
         "importA": "可以。在 LingQ 匯出 CSV 後，於 Readfox 設定 → 匯入已知詞彙上傳即可自動對應譯文與熟悉度。",
         "freeQ": "Readfox 免費方案可以使用多少功能？",
-        "freeA": "免費帳號可無限閱讀全部 {books} 本免費原著、無限查本機詞典，每月含 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深度解析。",
+        "freeA": "免費帳號可無限閱讀全部 {books} 本免費原著、無限查本機詞典，每月含 {freeLookups} 次生僻詞 AI 補譯與 {freeDetailed} 次深度解析。",
         "booksQ": "需要自己準備電子書上傳嗎？",
         "booksA": "不用。Readfox 內建 {books} 本涵蓋英、法、西、中、韓的 A1–C2 公版原著，免註冊即可試讀第一章。",
         "differencesQ": "Readfox 和 LingQ 最大的差別是什麼？",
@@ -122,7 +122,7 @@
       },
       "faq": {
         "freeQ": "Readfox 免費方案與 Readlang 相比如何？",
-        "freeA": "Readfox 免費方案可不限次數閱讀 {books} 本免費原著、無限查離線詞典，每月含 {freeLookups} 次 AI 查詞與 {freeDetailed} 次深度解析，Pro 低至 {plusPrice}/月。",
+        "freeA": "Readfox 免費方案可不限次數閱讀 {books} 本免費原著、無限查離線詞典，每月含 {freeLookups} 次生僻詞 AI 補譯與 {freeDetailed} 次深度解析，Pro 低至 {plusPrice}/月。",
         "booksQ": "使用 Readfox 需要安裝瀏覽器外掛嗎？",
         "booksA": "不需要。直接在電腦或手機瀏覽器就能讀 {books} 本內建原著，也可貼上網址或上傳 EPUB。",
         "reviewQ": "兩者的單字複習有什麼差別？",

@@ -94,7 +94,7 @@ export default function PlanLimitPrompt() {
             </DialogDescription>
             {!inApp && (
               <p className="text-sm text-foreground">
-                {t('dialog.plus', { glosses: plus.glosses, detailed: plus.detailed })}
+                {t('dialog.plus', { detailed: plus.detailed })}
               </p>
             )}
             <p className="text-sm text-muted-foreground">{t('dialog.freeReset')}</p>

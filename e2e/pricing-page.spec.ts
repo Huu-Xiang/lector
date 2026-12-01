@@ -15,7 +15,15 @@ test.describe('pricing page', () => {
     await expect(page.getByTestId('pricing-cycle-year')).toHaveAttribute('aria-pressed', 'true');
     await page.getByTestId('pricing-cycle-month').click();
     await expect(page.getByTestId('pricing-cycle-month')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('pricing-tier-cloud')).toContainText('Pro');
+    await expect(page.getByTestId('pricing-tier-free')).toContainText(
+      '300 AI word fallbacks/month',
+    );
+    await expect(page.getByTestId('pricing-tier-free')).toContainText('50 phrase translations');
+    await expect(page.getByTestId('pricing-tier-cloud')).toContainText(
+      'Unlimited word lookups (dictionary + AI fallback)*',
+    );
+    await expect(page.getByTestId('pricing-tier-cloud')).toContainText('1,000 phrase translations');
+    await expect(page.getByText(/subject to fair-use anti-abuse limits/)).toBeVisible();
     await expect(page.locator('[data-testid^="pricing-tier-"]')).toHaveCount(2);
   });
 

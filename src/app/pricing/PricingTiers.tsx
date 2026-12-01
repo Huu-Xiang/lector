@@ -109,7 +109,9 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
               cnMonth ? t('chinaPrice', { price: formatMoney(cnMonth, locale) }) : null,
             ],
         features: [
-          t('features.glosses', { count: allowance.glosses }),
+          allowance.glosses === null
+            ? t('features.glossesUnlimited')
+            : t('features.glosses', { count: allowance.glosses }),
           t('features.detailed', { count: allowance.detailed }),
           'phraseWords' in allowance
             ? t('features.phraseWords', { count: allowance.phraseWords })

@@ -22,8 +22,8 @@ export const PUBLIC_PAID_TIERS: readonly PaidTier[] = ['cloud'];
  * in api/src/lib/entitlements.ts; change both together.
  */
 export const TIER_ALLOWANCES = {
-  free: { glosses: 1000, detailed: 50, phraseWords: 30 },
-  cloud: { glosses: 7500, detailed: 550, phraseWords: 30 },
+  free: { glosses: 300, detailed: 50, phraseWords: 30 },
+  cloud: { glosses: null, detailed: 1000, phraseWords: 30 },
   plus: { glosses: 10000, detailed: 800, phraseWords: 30 },
   max: { glosses: 30000, detailed: 2000 },
 } as const;
