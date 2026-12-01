@@ -1,5 +1,8 @@
 import { db } from '../db';
 import { sourceReport, type SourceReport } from './source-counts';
+import { billingConfig } from './billing';
+import { LANGUAGES, type LanguageCode } from './languages';
+import { listLibraryBooks } from './library-content';
 
 export const TREND_RANGES = [7, 30, 90] as const;
 export type TrendRange = (typeof TREND_RANGES)[number];
@@ -43,6 +46,66 @@ export interface AdminTrends {
   rmb: { orders: number; fen: number; refundedOrders: number; refundedFen: number };
   /** Anonymous traffic-source totals for from..to; operator accounts cannot be left out. */
   sources: SourceReport;
+  channelGroups: Array<{ group: string; visits: number | null; signups: number }>;
+  productBreakdown: Array<{ event: string; feature: string; count: number }>;
+  vocabTests: Array<{
+    language: string;
+    started: number;
+    finished: number;
+    levelApplied: number;
+    bookOpened: number;
+  }>;
+  coreFeatureUsage: Array<{ event: string; count: number }>;
+  growth: {
+    inviteCodes: number;
+    invitesInRange: number;
+    invitesTotal: number;
+    inviteGrants: number;
+    redeemers: number;
+    activeRedeemers: number;
+    paidRedeemers: number;
+    books: Array<{ title: string; learners: number }>;
+    subscriptions: Array<{ plan: string; cycle: string; count: number }>;
+    ai: {
+      calls: number;
+      tokenInput: number;
+      tokenOutput: number;
+      tokenTotal: number;
+      tokenSamples: number;
+      activeLearners: number;
+    };
+  };
+}
+
+const CHANNELS: Record<string, string> = Object.fromEntries([
+  ...'google bing baidu duckduckgo yandex sogou so360 yahoo naver ecosia brave'
+    .split(' ')
+    .map((s) => [s, 'SEO']),
+  ...'chatgpt perplexity claude gemini copilot deepseek kimi doubao'
+    .split(' ')
+    .map((s) => [s, 'GEO']),
+  ...'xiaohongshu zhihu weibo douban bilibili v2ex appinn sspai juejin wechat reddit x facebook instagram linkedin youtube github hackernews producthunt telegram discord'
+    .split(' ')
+    .map((s) => [s, 'Social']),
+  ['campaign', 'Campaign'],
+  ['email', 'Campaign'],
+  ['direct', 'Direct'],
+  ['other', 'Other'],
+]);
+
+export function groupSources(sources: SourceReport['sources']) {
+  const groups = ['SEO', 'GEO', 'Social', 'Campaign', 'Direct', 'Other'].map((group) => ({
+    group,
+    visits: 0,
+    signups: 0,
+  }));
+  for (const source of sources) {
+    const row = groups.find((item) => item.group === CHANNELS[source.source]);
+    if (!row) throw new Error(`Unknown source: ${source.source}`);
+    row.visits += source.visits;
+    row.signups += source.signups;
+  }
+  return groups;
 }
 
 const DAY_MS = 86_400_000;
@@ -298,6 +361,167 @@ export function buildAdminTrends(
     }
   }
 
+  const sources = sourceReport(from, to);
+  const channelGroups: AdminTrends['channelGroups'] = groupSources(sources.sources);
+  const invited = db
+    .prepare(
+      `SELECT inviteeId FROM invites
+    WHERE claimedAt >= ? AND claimedAt < ? AND inviteeId IS NOT NULL`,
+    )
+    .all(`${from}T00:00:00.000Z`, `${addDays(to, 1)}T00:00:00.000Z`) as { inviteeId: string }[];
+  channelGroups.splice(4, 0, {
+    group: 'Invite',
+    visits: null,
+    signups: invited.filter((row) => knownUsers.has(row.inviteeId)).length,
+  });
+  const productBreakdown = db
+    .prepare(
+      `SELECT event, json_extract(dimensions, '$.feature') AS feature,
+      SUM(count) AS count FROM product_daily
+    WHERE date >= ? AND date <= ? AND event IN ('quota_hit', 'import_finished', 'content_selected')
+      AND json_extract(dimensions, '$.feature') IS NOT NULL
+    GROUP BY event, feature ORDER BY event, count DESC, feature`,
+    )
+    .all(from, to) as AdminTrends['productBreakdown'];
+  const quizRows = db
+    .prepare(
+      `SELECT json_extract(dimensions, '$.language') AS language, event, SUM(count) AS count
+    FROM product_daily WHERE date BETWEEN ? AND ? AND event IN ('quiz_started','quiz_finished','quiz_level_applied','quiz_book_opened')
+    AND json_extract(dimensions, '$.language') IS NOT NULL GROUP BY language,event`,
+    )
+    .all(from, to) as Array<{ language: string; event: string; count: number }>;
+  const quizByLanguage = new Map<string, AdminTrends['vocabTests'][number]>();
+  const quizFields = {
+    quiz_started: 'started',
+    quiz_finished: 'finished',
+    quiz_level_applied: 'levelApplied',
+    quiz_book_opened: 'bookOpened',
+  } as const;
+  for (const row of quizRows) {
+    if (!Object.hasOwn(LANGUAGES, row.language) || !Object.hasOwn(quizFields, row.event)) continue;
+    const item = quizByLanguage.get(row.language) ?? {
+      language: row.language,
+      started: 0,
+      finished: 0,
+      levelApplied: 0,
+      bookOpened: 0,
+    };
+    item[quizFields[row.event as keyof typeof quizFields]] += row.count;
+    quizByLanguage.set(row.language, item);
+  }
+  const vocabTests = [...quizByLanguage.values()].sort(
+    (a, b) => b.started - a.started || a.language.localeCompare(b.language),
+  );
+  const featureEvents = [
+    'reading_opened',
+    'word_lookup',
+    'word_saved',
+    'review_completed',
+    'audio_started',
+    'import_finished',
+    'quiz_started',
+  ];
+  const featureRows = db
+    .prepare(
+      `SELECT event, SUM(count) AS count FROM product_daily WHERE date BETWEEN ? AND ? AND event IN (${featureEvents.map(() => '?').join(',')}) GROUP BY event`,
+    )
+    .all(from, to, ...featureEvents) as Array<{ event: string; count: number }>;
+  const featureCounts = new Map(featureRows.map((row) => [row.event, row.count]));
+  const coreFeatureUsage = featureEvents.map((event) => ({
+    event,
+    count: featureCounts.get(event) ?? 0,
+  }));
+  const allInvites = db.prepare('SELECT inviteeId, inviterId, claimedAt FROM invites').all() as {
+    inviteeId: string | null;
+    inviterId: string;
+    claimedAt: string;
+  }[];
+  const eligibleInvites = allInvites.filter(
+    (row) => row.inviteeId && knownUsers.has(row.inviteeId) && counted(row.inviterId),
+  );
+  const inviteCodes = (
+    db.prepare('SELECT userId FROM invite_codes').all() as { userId: string }[]
+  ).filter((row) => knownUsers.has(row.userId)).length;
+  const inviteGrants = (
+    db.prepare("SELECT userId FROM plan_grants WHERE source = 'invite'").all() as {
+      userId: string;
+    }[]
+  ).filter((row) => knownUsers.has(row.userId)).length;
+  const redeems = (
+    db.prepare('SELECT userId, MIN(at) AS at FROM redeem_uses GROUP BY userId').all() as {
+      userId: string;
+      at: string;
+    }[]
+  ).filter((row) => knownUsers.has(row.userId));
+  const activeAfter = db.prepare(
+    "SELECT 1 FROM product_events WHERE userId = ? AND occurredAt > ? AND event IN ('reading_time','word_lookup','review_answer','practice_answer') LIMIT 1",
+  );
+  const dailyAfter = db.prepare(
+    'SELECT 1 FROM dailyStats WHERE userId = ? AND date > ? AND (minutesRead > 0 OR dictionaryLookups > 0 OR clozePracticed > 0 OR ankiReviews > 0) LIMIT 1',
+  );
+  const paidAfter = db.prepare(
+    "SELECT 1 FROM cn_orders WHERE userId = ? AND status IN ('SUCCEEDED','PAID') AND paidAt > ? UNION ALL SELECT 1 FROM product_events WHERE userId = ? AND event = 'payment_succeeded' AND json_extract(dimensions, '$.feature') = 'paddle' AND occurredAt > ? LIMIT 1",
+  );
+  const bookNames = new Map<string, string>();
+  for (const language of Object.keys(LANGUAGES) as LanguageCode[])
+    for (const book of listLibraryBooks(language))
+      bookNames.set(`library-${language}-${book.slug}`, book.title);
+  const bookUsers = new Map<string, Set<string>>();
+  for (const row of db.prepare('SELECT id,userId FROM collections').all() as {
+    id: string;
+    userId: string;
+  }[]) {
+    if (!knownUsers.has(row.userId) || !bookNames.has(row.id)) continue;
+    const readers = bookUsers.get(row.id) ?? new Set<string>();
+    readers.add(row.userId);
+    bookUsers.set(row.id, readers);
+  }
+  const books = [...bookUsers]
+    .map(([id, readers]) => ({ title: bookNames.get(id)!, learners: readers.size }))
+    .sort((a, b) => b.learners - a.learners || a.title.localeCompare(b.title))
+    .slice(0, 10);
+  const subscriptionMap = new Map<string, { plan: string; cycle: string; count: number }>();
+  for (const row of db
+    .prepare(
+      "SELECT userId,priceId FROM billing_subscriptions WHERE status IN ('active','past_due')",
+    )
+    .all() as { userId: string | null; priceId: string | null }[]) {
+    if (!row.userId || !knownUsers.has(row.userId)) continue;
+    const price = billingConfig.prices.find((item) => item.id === row.priceId);
+    const plan = price?.plan ?? 'unknown';
+    const cycle = price?.cycle ?? 'unknown';
+    const key = `${plan}:${cycle}`;
+    const entry = subscriptionMap.get(key) ?? { plan, cycle, count: 0 };
+    entry.count++;
+    subscriptionMap.set(key, entry);
+  }
+  const ai = db
+    .prepare(
+      "SELECT COALESCE(SUM(count),0) AS calls, COALESCE(SUM(tokenInput),0) AS tokenInput, COALESCE(SUM(tokenOutput),0) AS tokenOutput, COALESCE(SUM(tokenTotal),0) AS tokenTotal, COALESCE(SUM(tokenSamples),0) AS tokenSamples FROM product_daily WHERE event='ai_attempt' AND date BETWEEN ? AND ?",
+    )
+    .get(from, to) as Omit<AdminTrends['growth']['ai'], 'activeLearners'>;
+  const activeLearners = [...activeDays.values()].filter((dates) =>
+    [...dates].some((date) => date >= from && date <= to),
+  ).length;
+  const growth: AdminTrends['growth'] = {
+    inviteCodes,
+    invitesInRange: eligibleInvites.filter(
+      (row) => row.claimedAt.slice(0, 10) >= from && row.claimedAt.slice(0, 10) <= to,
+    ).length,
+    invitesTotal: eligibleInvites.length,
+    inviteGrants,
+    redeemers: redeems.length,
+    activeRedeemers: redeems.filter(
+      (row) =>
+        activeAfter.get(row.userId, row.at) ||
+        dailyAfter.get(row.userId, addDays(row.at.slice(0, 10), 1)),
+    ).length,
+    paidRedeemers: redeems.filter((row) => paidAfter.get(row.userId, row.at, row.userId, row.at))
+      .length,
+    books,
+    subscriptions: [...subscriptionMap.values()],
+    ai: { ...ai, activeLearners },
+  };
   return {
     range,
     from,
@@ -307,6 +531,11 @@ export function buildAdminTrends(
     funnel,
     retention,
     rmb,
-    sources: sourceReport(from, to),
+    sources,
+    channelGroups,
+    productBreakdown,
+    vocabTests,
+    coreFeatureUsage,
+    growth,
   };
 }

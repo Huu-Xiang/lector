@@ -171,6 +171,18 @@ test.describe.serial('admin dashboard (#221)', () => {
     expect(main!.x + main!.width).toBeLessThanOrEqual(1000);
   });
 
+  test('trends show channel groups and empty event breakdowns', async ({ browser }) => {
+    const page = await signIn(browser, ADMIN_EMAIL);
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { name: 'Channel groups' })).toBeVisible();
+    await expect(page.getByRole('row', { name: /Invite/ })).toContainText('—');
+    await expect(page.getByRole('heading', { name: 'Quota hits' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Import channels' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Content sources' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Vocab tests by language' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Core feature usage' })).toBeVisible();
+  });
+
   test('password-reset drives the real Better Auth flow and is audit-logged', async ({
     browser,
   }) => {

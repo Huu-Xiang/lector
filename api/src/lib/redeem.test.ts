@@ -11,6 +11,8 @@ import {
   rememberSignupCode,
 } from './redeem';
 import { WELCOME_CODE } from './welcome-offer';
+import { defaultLifecycleDeps, sweepWeeklyRecap } from './lifecycle-email';
+import type { EmailMessage } from './email';
 
 const NOW = new Date('2026-10-15T00:00:00Z');
 
@@ -70,6 +72,60 @@ beforeEach(() => {
 });
 
 describe('redeem codes', () => {
+  test('weekly reward survives a failed send, then redeems once through the real flow', async () => {
+    db.exec('SAVEPOINT weekly_redeem_test');
+    try {
+      db.exec(
+        `CREATE TABLE IF NOT EXISTS user (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT, emailVerified INTEGER, createdAt TEXT)`,
+      );
+      db.prepare(
+        "INSERT INTO user (id,email,name,emailVerified,createdAt) VALUES ('rd-weekly','rd-weekly@example.test','Reader',1,'2026-01-01T00:00:00Z')",
+      ).run();
+      db.prepare(
+        "INSERT INTO dailyStats (userId,date,language,minutesRead) VALUES ('rd-weekly','2026-10-06','en',1000000)",
+      ).run();
+      const inbox: EmailMessage[] = [];
+      let attempts = 0;
+      const deps = {
+        ...defaultLifecycleDeps(),
+        database: db,
+        cloud: true,
+        hasResendKey: true,
+        enabled: true,
+        now: () => NOW,
+        send: async (message: EmailMessage) => {
+          attempts++;
+          if (attempts === 1) throw new Error('transient');
+          inbox.push(message);
+        },
+      };
+      await sweepWeeklyRecap(deps);
+      const award = db
+        .prepare(
+          "SELECT redeemCode,rewardDays FROM leaderboard_weekly_awards WHERE userId='rd-weekly'",
+        )
+        .get() as { redeemCode: string; rewardDays: number };
+      expect(award.rewardDays).toBe(6);
+      await sweepWeeklyRecap(deps);
+      await sweepWeeklyRecap(deps);
+      expect(inbox).toHaveLength(1);
+      expect(inbox[0].text).toContain(award.redeemCode);
+      expect(
+        db
+          .prepare("SELECT COUNT(*) AS n FROM leaderboard_weekly_awards WHERE userId='rd-weekly'")
+          .get(),
+      ).toEqual({ n: 1 });
+      const first = redeem('rd-recipient', award.redeemCode);
+      expect(first).toMatchObject({
+        ok: true,
+        stored: false,
+        grant: { plan: 'cloud', endsAt: '2026-10-21T00:00:00.000Z' },
+      });
+      expect(redeem('rd-other', award.redeemCode)).toEqual({ ok: false, error: 'used_up' });
+    } finally {
+      db.exec('ROLLBACK TO weekly_redeem_test; RELEASE weekly_redeem_test');
+    }
+  });
   test('a shared code grants its tier for its days, once per person', () => {
     const { codes } = campaign();
     const first = redeem('rd-a', codes[0].toLowerCase());

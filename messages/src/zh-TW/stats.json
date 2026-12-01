@@ -2,6 +2,10 @@
   "stats": {
     "leaderboard": {
       "title": "每週閱讀榜",
+      "gold": "金牌",
+      "silver": "銀牌",
+      "bronze": "銅牌",
+      "awardCount": "{count} 枚週獎牌",
       "personalTab": "我的數據",
       "leaderboardTab": "每週閱讀榜",
       "expand": "展開",

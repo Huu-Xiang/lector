@@ -22,6 +22,8 @@ The iOS tabs are Library, Discover, Statistics, and Me. You can add Practice or 
 Statistics includes a weekly reading leaderboard, with an anonymous fox alias by
 default. Set a display name in Settings → Account, or hide your ranking on the
 Stats page. The week resets every Monday at 00:00 UTC.
+Readers who pass the weekly threshold can receive an email recap. Eligible top
+three readers receive a single-use Pro gift code.
 
 The Readfox iOS app can bundle its interface, six display languages, book covers,
 and two public first chapters for offline launch. Account data and AI still need

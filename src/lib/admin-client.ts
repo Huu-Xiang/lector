@@ -359,6 +359,35 @@ export interface AdminTrends {
     sources: { source: string; visits: number; signups: number }[];
     langs: Record<string, { visits: number; signups: number }>;
   };
+  channelGroups: Array<{ group: string; visits: number | null; signups: number }>;
+  productBreakdown: Array<{ event: string; feature: string; count: number }>;
+  vocabTests: Array<{
+    language: string;
+    started: number;
+    finished: number;
+    levelApplied: number;
+    bookOpened: number;
+  }>;
+  coreFeatureUsage: Array<{ event: string; count: number }>;
+  growth: {
+    inviteCodes: number;
+    invitesInRange: number;
+    invitesTotal: number;
+    inviteGrants: number;
+    redeemers: number;
+    activeRedeemers: number;
+    paidRedeemers: number;
+    books: Array<{ title: string; learners: number }>;
+    subscriptions: Array<{ plan: string; cycle: string; count: number }>;
+    ai: {
+      calls: number;
+      tokenInput: number;
+      tokenOutput: number;
+      tokenTotal: number;
+      tokenSamples: number;
+      activeLearners: number;
+    };
+  };
 }
 
 export async function getAdminTrends(days: AdminTrendRange): Promise<AdminTrends> {

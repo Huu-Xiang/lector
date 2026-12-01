@@ -8,7 +8,7 @@ import {
   recordProductEvent,
   recordProductSignup,
 } from './product-analytics';
-import { parseProductEvent } from './product-events';
+import { parseProductEvent, validateProductEvent } from './product-events';
 import { importProductSearchReport } from './product-search-report';
 
 const joined = new Date('2026-11-01T08:00:00Z');
@@ -28,6 +28,29 @@ beforeEach(() => {
 });
 
 describe('product analytics', () => {
+  test('accepts supported vocab-test languages and rejects unknown languages', () => {
+    for (const language of ['en', 'fr', 'es']) {
+      for (const event of ['quiz_started', 'quiz_level_applied', 'quiz_book_opened']) {
+        expect(parseProductEvent({ event, language }, true)).toEqual({ event, language });
+      }
+      for (const event of ['quiz_progress', 'quiz_finished']) {
+        expect(parseProductEvent({ event, language, value: 8 }, true)).toEqual({
+          event,
+          language,
+          value: 8,
+        });
+      }
+      expect(validateProductEvent({ event: 'report_saved', language })).toEqual({
+        event: 'report_saved',
+        language,
+      });
+      expect(validateProductEvent({ event: 'report_delivery', language, outcome: 'sent' })).toEqual(
+        { event: 'report_delivery', language, outcome: 'sent' },
+      );
+    }
+    expect(parseProductEvent({ event: 'quiz_started', language: 'unknown' }, true)).toBeNull();
+    expect(validateProductEvent({ event: 'report_saved', language: 'unknown' })).toBeNull();
+  });
   test('allows only known fields and enum values', () => {
     expect(
       parseProductEvent({ event: 'page_view', feature: 'book', browserLanguage: 'en' }, true),

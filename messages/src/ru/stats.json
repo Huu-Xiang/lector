@@ -2,6 +2,10 @@
   "stats": {
     "leaderboard": {
       "title": "Недельный рейтинг чтения",
+      "gold": "Золото",
+      "silver": "Серебро",
+      "bronze": "Бронза",
+      "awardCount": "Недельных медалей: {count}",
       "personalTab": "Моя статистика",
       "leaderboardTab": "Недельный рейтинг",
       "expand": "Развернуть",

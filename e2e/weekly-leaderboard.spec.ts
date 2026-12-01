@@ -29,6 +29,44 @@ test('web opens the leaderboard first and switches between both views', async ({
   await expect(page.getByTestId('stats-top-cards')).toHaveCount(0);
 });
 
+test('shows a current medal and previous award count', async ({ page }) => {
+  const entry = {
+    rank: 1,
+    minutesRead: 42,
+    language: 'en',
+    isCurrentUser: true,
+    displayName: null,
+    isAnonymous: true,
+    aliasNumber: 1234,
+    medal: 'gold',
+    awardCount: 2,
+  };
+  await page.route('**/api/stats/leaderboard', (route) =>
+    route.fulfill({
+      json: {
+        weekStart: '2026-11-30',
+        weekEnd: '2026-12-06',
+        resetsAt: '2026-12-07T00:00:00Z',
+        visible: true,
+        totalParticipants: 1,
+        me: {
+          ...entry,
+          totalParticipants: 1,
+          topPercent: 100,
+          nextRank: null,
+          minutesToNextRank: 0,
+        },
+        neighbors: [entry],
+        top: [entry],
+      },
+    }),
+  );
+  await page.goto('/stats');
+  const board = page.getByTestId('weekly-leaderboard');
+  await expect(board.getByLabel('Gold')).toBeVisible();
+  await expect(board.getByText('2 weekly medals')).toBeVisible();
+});
+
 test('saves a nickname, ranks it, hides it, and clears back to the anonymous alias', async ({
   page,
 }) => {

@@ -111,7 +111,7 @@
     md: "onboarding.md",
   });
   N("domain:stats", "domain", "Stats", {
-    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard across languages. Web defaults to the leaderboard, with Weekly leaderboard before My stats in the header; iOS shows rank first.",
+    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard with award counts and recap emails. Web defaults to the leaderboard; iOS shows rank first.",
     md: "stats.md",
   });
   N("domain:auth", "domain", "Auth", {
@@ -487,7 +487,7 @@
     domain: "admin",
     md: "admin.md#admin-trends",
     summary: "Daily signups, active learners, lookups, Free AI translations, RMB revenue, funnel and retention.",
-    steps: ["file:admin-trends-ui", "fn:getAdminTrends", "route:admin-trends", "file:admin-trends-lib"],
+    steps: ["file:admin-trends-ui", "fn:getAdminTrends", "route:admin-trends", "file:admin-trends-lib", "file:product-analytics-store"],
   });
   N("flow:product-analytics", "flow", "Product analytics", {
     domain: "admin",
@@ -606,7 +606,7 @@
   N("file:admin-client", "file", "admin-client.ts", { path: "src/lib/admin-client.ts", domain: "admin" });
   N("file:admin-ai-timing-ui", "file", "AiTiming.tsx", { path: "src/app/admin/AiTiming.tsx", domain: "admin" });
   N("file:ai-timing", "file", "ai-timing.ts", { path: "api/src/lib/ai-timing.ts", domain: "admin" });
-  N("file:admin-trends-ui", "file", "Trends.tsx", { path: "src/app/admin/Trends.tsx", domain: "admin" });
+  N("file:admin-trends-ui", "file", "Trends.tsx", { path: "src/app/(app)/admin/Trends.tsx", domain: "admin" });
   N("file:admin-trends-lib", "file", "admin-trends.ts", { path: "api/src/lib/admin-trends.ts", domain: "admin" });
   N("file:route-product-analytics", "file", "Product analytics intake", { path: "api/src/routes/product-analytics.ts", domain: "admin" });
   N("file:product-analytics-store", "file", "Product analytics store", { path: "api/src/lib/product-analytics.ts", domain: "admin" });
@@ -1591,6 +1591,7 @@
   edge("route:admin-trends", "file:route-admin", "in");
   edge("route:admin-trends", "fn:requireAdmin", "calls");
   edge("route:admin-trends", "file:admin-trends-lib", "calls");
+  edge("file:product-analytics-store", "file:admin-trends-lib", "then");
   edge("fn:requireAdmin", "file:admin-lib", "in");
   edge("flow:admin-support", "file:admin-page", "starts");
   edge("file:admin-page", "fn:suspendUser", "calls");

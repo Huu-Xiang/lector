@@ -19,6 +19,8 @@ export interface LeaderboardEntry {
   displayName: string | null;
   isAnonymous: boolean;
   aliasNumber: number;
+  medal?: 'gold' | 'silver' | 'bronze' | null;
+  awardCount?: number;
 }
 
 export interface LeaderboardMe extends Omit<LeaderboardEntry, 'isCurrentUser'> {

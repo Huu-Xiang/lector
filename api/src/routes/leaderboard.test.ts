@@ -116,4 +116,33 @@ describe('weekly leaderboard', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ visible: true, totalParticipants: 1 });
   });
+  test('shows current medals and prior award counts without exposing user IDs or codes', () => {
+    db.prepare("DELETE FROM leaderboard_weekly_awards WHERE userId = 'medal-reader'").run();
+    add('medal-reader', 30);
+    db.prepare(
+      "INSERT INTO leaderboard_weekly_awards (weekKey,userId,rank,minutes,rewardDays,redeemCode,createdAt) VALUES ('2026-11-23','medal-reader',1,30,6,'SECRET','2026-11-30T00:00:00Z')",
+    ).run();
+    const result = weeklyLeaderboard('medal-reader', now);
+    expect(result.me).toMatchObject({ medal: 'gold', awardCount: 1 });
+    expect(JSON.stringify(result)).not.toContain('SECRET');
+    expect(JSON.stringify(result)).not.toContain('medal-reader');
+    db.prepare("DELETE FROM leaderboard_weekly_awards WHERE userId = 'medal-reader'").run();
+  });
+  test('excludes configured operator accounts from public rankings', () => {
+    db.exec('CREATE TABLE IF NOT EXISTS user (id TEXT PRIMARY KEY, email TEXT NOT NULL)');
+    db.prepare(
+      "INSERT INTO user (id,email) VALUES ('ranking-operator','ranking-operator@example.test')",
+    ).run();
+    const previous = process.env.LECTOR_ADMIN_EMAILS;
+    process.env.LECTOR_ADMIN_EMAILS = 'ranking-operator@example.test';
+    try {
+      add('ranking-operator', 100);
+      add('reader', 30);
+      expect(weeklyLeaderboard('reader', now).me?.rank).toBe(1);
+    } finally {
+      if (previous === undefined) delete process.env.LECTOR_ADMIN_EMAILS;
+      else process.env.LECTOR_ADMIN_EMAILS = previous;
+      db.prepare("DELETE FROM user WHERE id = 'ranking-operator'").run();
+    }
+  });
 });
