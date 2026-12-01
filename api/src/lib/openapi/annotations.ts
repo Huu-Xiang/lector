@@ -2297,6 +2297,23 @@ const languageHelpOps: Record<string, OperationDoc> = {
       },
     },
   },
+  'GET /api/tts/status': {
+    summary: 'Get server speech availability',
+    tag: 'Language help',
+    responses: {
+      '200': {
+        description: 'Server voice configuration.',
+        schema: {
+          type: 'object',
+          properties: {
+            configured: { type: 'boolean' },
+            provider: { type: 'string', enum: ['google', 'openai', 'none'] },
+            supportsGender: { type: 'boolean' },
+          },
+        },
+      },
+    },
+  },
   'POST /api/tts': {
     summary: 'Synthesize speech',
     description:
@@ -2307,6 +2324,7 @@ const languageHelpOps: Record<string, OperationDoc> = {
       schema: {
         type: 'object',
         properties: {
+          voiceGender: { type: 'string', enum: ['female', 'male'], default: 'female' },
           text: { type: 'string', description: 'At most 5,000 bytes.' },
           rate: { type: 'number', description: 'Speaking rate. The default is 0.9.' },
           language: { type: 'string' },

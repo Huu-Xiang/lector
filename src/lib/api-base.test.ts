@@ -216,3 +216,19 @@ describe('apiFetch', () => {
     });
   });
 });
+
+it.each([true, false])(
+  'handles subscription navigation with silentSubscriptionRequired=%s',
+  async (silentSubscriptionRequired) => {
+    setWindowEnvVars({ LECTOR_MODE: 'cloud' });
+    const replace = vi.fn();
+    Object.assign(window, { location: { pathname: '/read/chapter', replace } });
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(Response.json({ error: 'subscription_required' }, { status: 402 }));
+    const response = await apiFetch('/api/tts', { method: 'POST', silentSubscriptionRequired });
+    expect(response.status).toBe(402);
+    expect(replace).toHaveBeenCalledTimes(silentSubscriptionRequired ? 0 : 1);
+    expect(fetchMock.mock.calls[0][1]).not.toHaveProperty('silentSubscriptionRequired');
+  },
+);

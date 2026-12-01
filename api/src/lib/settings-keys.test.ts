@@ -119,3 +119,10 @@ describe('wordHighlightMode setting', () => {
     expect(validateSettingWrite('wordHighlightMode', null)).not.toBeNull();
   });
 });
+
+test('voice gender is a bounded enum', () => {
+  expect(validateSettingWrite('ttsVoiceGender', 'female')).toBeNull();
+  expect(validateSettingWrite('ttsVoiceGender', 'male')).toBeNull();
+  expect(validateSettingWrite('ttsVoiceGender', 'other')).not.toBeNull();
+  expect(validateSettingWrite('ttsVoiceGender', null)).not.toBeNull();
+});

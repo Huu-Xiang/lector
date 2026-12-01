@@ -97,3 +97,9 @@ Cues live on `lessons.segments` JSON, not `transcript_segments`. Listen-along do
 Tests: `e2e/youtube-transcript.spec.ts`.
 
 ListenAlong preserves numbered Markdown headings and merges consecutive duplicate heading variants. Native playback uses a centered transport dock and toolbar chat.
+
+Text ListenAlong checks authenticated `GET /api/tts/status` and uses `neural-tts-player.ts` with browser speech fallback. `ttsVoiceGender` selects female or male; explicit server voice mappings take precedence. `src/lib/offline/tts-audio.ts` caches normalized sentences per account, language and gender at 1×. Local playback sets `playbackRate` and prefetches two sentences. Quota, unavailable service and offline misses use browser speech; `noAudio` never does.
+
+The collection download control downloads sentence audio sequentially, records partial or complete progress, and supports cancellation, retry and clearing. Shared sentences remain while another book references them. Sign-out purges the audio cache with other downloaded book data. Blocked storage falls back to session memory.
+
+Tests: `src/lib/offline/tts-audio.test.ts`, `src/components/ListenAlong/neural-tts-player.test.ts`, `e2e/neural-listen.spec.ts`.

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { db } from '../db';
 import { getLanguageConfig } from '../lib/languages';
 import { resetTtsCache } from '../lib/tts-cache';
-import app, { isServerTtsConfigured } from './tts';
+import app, { isServerTtsConfigured, resolveOpenAiVoice } from './tts';
 
 const originalFetch = globalThis.fetch;
 const TTS_ENV_KEYS = [
@@ -634,13 +634,18 @@ describe('OpenAI-compatible TTS provider (TTS_PROVIDER=openai)', () => {
     oversized[2] = 0x33;
 
     const badResponses: Array<() => Response> = [
-      () => new Response('<html><body>error</body></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+      () =>
+        new Response('<html><body>error</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html' },
+        }),
       () =>
         new Response(new Uint8Array([0x52, 0x49, 0x46, 0x46, 0x00, 0x00]), {
           status: 200,
           headers: { 'Content-Type': 'audio/mpeg' },
         }),
-      () => new Response(new Uint8Array(0), { status: 200, headers: { 'Content-Type': 'audio/mpeg' } }),
+      () =>
+        new Response(new Uint8Array(0), { status: 200, headers: { 'Content-Type': 'audio/mpeg' } }),
       () => new Response(oversized, { status: 200, headers: { 'Content-Type': 'audio/mpeg' } }),
     ];
 
@@ -707,9 +712,9 @@ describe('isServerTtsConfigured', () => {
       true,
     );
     expect(isServerTtsConfigured({})).toBe(false);
-    expect(isServerTtsConfigured({ TTS_PROVIDER: 'openai', TTS_URL: 'http://kokoro:8880/kokoro' })).toBe(
-      true,
-    );
+    expect(
+      isServerTtsConfigured({ TTS_PROVIDER: 'openai', TTS_URL: 'http://kokoro:8880/kokoro' }),
+    ).toBe(true);
     expect(isServerTtsConfigured({ TTS_PROVIDER: 'openai', TTS_API_KEY: 'sk-test' })).toBe(true);
     expect(isServerTtsConfigured({ TTS_PROVIDER: 'openai' })).toBe(false);
     expect(
@@ -732,4 +737,83 @@ describe('isServerTtsConfigured', () => {
       }),
     ).toBe(false);
   });
+});
+
+describe('voice gender and availability', () => {
+  test('status reports configured, unconfigured and invalid providers', async () => {
+    expect(await (await app.request('/status')).json()).toEqual({
+      configured: true,
+      provider: 'google',
+      supportsGender: true,
+    });
+    delete process.env.GOOGLE_CLOUD_API_KEY;
+    expect(await (await app.request('/status')).json()).toEqual({
+      configured: false,
+      provider: 'google',
+      supportsGender: false,
+    });
+    process.env.TTS_PROVIDER = 'invalid';
+    expect(await (await app.request('/status')).json()).toEqual({
+      configured: false,
+      provider: 'none',
+      supportsGender: false,
+    });
+  });
+  test('auto gateway voices isolate gender caches and invalid gender defaults to female', async () => {
+    process.env.TTS_PROVIDER = 'openai';
+    process.env.TTS_URL = 'http://gateway:8000';
+    const voices: string[] = [];
+    globalThis.fetch = (async (_input: unknown, init?: RequestInit) => {
+      voices.push(JSON.parse(String(init?.body)).voice);
+      return mp3Response(ID3_MP3, 'audio/mpeg');
+    }) as typeof fetch;
+    for (const voiceGender of ['female', 'male', 'invalid', undefined]) {
+      const response = await app.request('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: 'Hello gender.', language: 'en', voiceGender, rate: 1 }),
+      });
+      expect(response.status).toBe(200);
+    }
+    expect(voices).toEqual(['en:female', 'en:male']);
+  });
+  test('google keeps female cache compatibility and chooses male separately', async () => {
+    const voices: unknown[] = [];
+    globalThis.fetch = (async (_input: unknown, init?: RequestInit) => {
+      voices.push(JSON.parse(String(init?.body)).voice);
+      return Response.json({ audioContent: 'aGVsbG8=' });
+    }) as typeof fetch;
+    for (const voiceGender of [undefined, 'female', 'male']) {
+      expect(
+        (
+          await app.request('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: 'Google gender.', language: 'en', voiceGender }),
+          })
+        ).status,
+      ).toBe(200);
+    }
+    expect(voices).toEqual([
+      { languageCode: getLanguageConfig('en').ttsCode, name: getLanguageConfig('en').ttsVoice },
+      { languageCode: getLanguageConfig('en').ttsCode, ssmlGender: 'MALE' },
+    ]);
+  });
+});
+
+test('gendered voice mappings take precedence, legacy and explicit defaults remain valid', () => {
+  const env = {
+    TTS_VOICE: 'auto',
+    TTS_VOICES: JSON.stringify({ en: 'legacy', 'en:female': 'woman', 'en:male': 'man' }),
+  };
+  expect(resolveOpenAiVoice('en', env, 'female')).toBe('woman');
+  expect(resolveOpenAiVoice('en', env, 'male')).toBe('man');
+  expect(
+    resolveOpenAiVoice('en', { ...env, TTS_VOICES: '{"en":"legacy","en:female":"woman"}' }, 'male'),
+  ).toBe('en:male');
+  expect(resolveOpenAiVoice('en', { ...env, TTS_VOICES: '{"en":"legacy"}' }, 'male')).toBe(
+    'legacy',
+  );
+  expect(resolveOpenAiVoice('en', { TTS_API_KEY: 'test' })).toBe('alloy');
+  expect(resolveOpenAiVoice('en', { TTS_VOICE: 'fixed' }, 'male')).toBe('fixed');
 });

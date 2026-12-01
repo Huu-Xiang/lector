@@ -11924,6 +11924,14 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "voiceGender": {
+                    "type": "string",
+                    "enum": [
+                      "female",
+                      "male"
+                    ],
+                    "default": "female"
+                  },
                   "text": {
                     "type": "string",
                     "description": "At most 5,000 bytes."
@@ -12049,6 +12057,92 @@
                       "type": "boolean"
                     }
                   }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PersonalAccessToken": []
+          },
+          {
+            "SessionCookie": []
+          }
+        ],
+        "x-token-scope": "vocab:read"
+      }
+    },
+    "/api/tts/status": {
+      "get": {
+        "operationId": "getApiTtsStatus",
+        "summary": "Get server speech availability",
+        "tags": [
+          "Language help"
+        ],
+        "responses": {
+          "200": {
+            "description": "Server voice configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "configured": {
+                      "type": "boolean"
+                    },
+                    "provider": {
+                      "type": "string",
+                      "enum": [
+                        "google",
+                        "openai",
+                        "none"
+                      ]
+                    },
+                    "supportsGender": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credential is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token does not carry the scope this endpoint needs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A plan limit or a rate limit stopped the call.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanLimitError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The API failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
