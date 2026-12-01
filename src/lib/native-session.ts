@@ -185,6 +185,13 @@ export function getNativeAccountSession(): Promise<NativeAccountState> {
   profilePending = request;
   return request;
 }
+
+export async function refreshNativeAccountSession(): Promise<NativeAccountState> {
+  const epoch = generation;
+  if (profilePending) await profilePending;
+  if (epoch !== generation) return state;
+  return getNativeAccountSession();
+}
 export type NativeAuthIntent = 'login' | 'register' | 'reset' | 'oidc' | 'mfa' | 'delete';
 let authenticating = false;
 export async function authenticateNative(intent: NativeAuthIntent): Promise<boolean> {

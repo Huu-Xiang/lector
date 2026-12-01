@@ -2520,7 +2520,76 @@ const journalOps: Record<string, OperationDoc> = {
   },
 };
 
+const leaderboardEntrySchema: JsonSchema = {
+  type: 'object',
+  required: [
+    'rank',
+    'minutesRead',
+    'language',
+    'isCurrentUser',
+    'displayName',
+    'isAnonymous',
+    'aliasNumber',
+  ],
+  properties: {
+    rank: { type: 'integer', minimum: 1 },
+    minutesRead: { type: 'integer' },
+    language: { type: 'string' },
+    isCurrentUser: { type: 'boolean' },
+    displayName: { type: ['string', 'null'] },
+    isAnonymous: { type: 'boolean' },
+    aliasNumber: { type: 'integer', minimum: 1000, maximum: 9999 },
+  },
+};
+
 const statsOps: Record<string, OperationDoc> = {
+  'GET /api/stats/leaderboard': {
+    summary: 'Weekly anonymous reading leaderboard',
+    tag: 'Statistics',
+    responses: {
+      '200': {
+        description:
+          'UTC week, participant counts, personal rank, neighbors and top twenty readers.',
+        schema: {
+          type: 'object',
+          required: [
+            'weekStart',
+            'weekEnd',
+            'resetsAt',
+            'visible',
+            'totalParticipants',
+            'me',
+            'neighbors',
+            'top',
+          ],
+          properties: {
+            weekStart: ISO_DATE,
+            weekEnd: ISO_DATE,
+            resetsAt: { type: 'string', format: 'date-time' },
+            visible: { type: 'boolean' },
+            totalParticipants: { type: 'integer', minimum: 0 },
+            neighbors: { type: 'array', maxItems: 5, items: leaderboardEntrySchema },
+            top: { type: 'array', maxItems: 20, items: leaderboardEntrySchema },
+            me: {
+              anyOf: [
+                { type: 'null' },
+                {
+                  ...leaderboardEntrySchema,
+                  properties: {
+                    ...(leaderboardEntrySchema.properties as Record<string, unknown>),
+                    totalParticipants: { type: 'integer', minimum: 1 },
+                    topPercent: { type: 'integer', minimum: 1, maximum: 100 },
+                    nextRank: { type: ['integer', 'null'] },
+                    minutesToNextRank: { type: 'integer', minimum: 0 },
+                  },
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   'GET /api/stats': {
     summary: 'List daily statistics',
     description: 'One row per day, oldest first. Give a date range, or a number of days.',
@@ -3726,6 +3795,16 @@ const internalOps: Record<string, OperationDoc> = {
 };
 
 export const operations: Record<string, OperationDoc> = {
+  'GET /api/profile': {
+    summary: 'Get current account profile',
+    tag: 'Settings',
+    visibility: 'internal',
+  },
+  'PATCH /api/profile': {
+    summary: 'Update public display name and leaderboard visibility',
+    tag: 'Settings',
+    visibility: 'internal',
+  },
   'GET /api/native-session': {
     summary: 'Current device profile',
     tag: 'Settings',

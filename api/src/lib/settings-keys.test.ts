@@ -1,5 +1,32 @@
 import { describe, expect, test } from 'bun:test';
-import { validateSettingWrite } from './settings-keys';
+import { settingValueByteLimit, validateSettingWrite } from './settings-keys';
+
+describe('profile setting byte ceilings', () => {
+  test('bounds all 32-code-point names including JSON escapes and lone surrogates', () => {
+    expect(settingValueByteLimit('customDisplayName')).toBe(194);
+    for (const value of [
+      '',
+      'a'.repeat(32),
+      '🦊'.repeat(32),
+      '\u0000'.repeat(32),
+      '\ud800'.repeat(32),
+    ]) {
+      expect(Buffer.byteLength(JSON.stringify(value), 'utf8')).toBeLessThanOrEqual(194);
+      expect(validateSettingWrite('customDisplayName', value)).toBeNull();
+    }
+    expect(Buffer.byteLength(JSON.stringify('\u0000'.repeat(32)), 'utf8')).toBe(194);
+    expect(validateSettingWrite('customDisplayName', '🦊'.repeat(33))).not.toBeNull();
+  });
+
+  test('bounds both leaderboard visibility values by the longer false literal', () => {
+    expect(settingValueByteLimit('leaderboardVisible')).toBe(5);
+    for (const value of [true, false]) {
+      expect(Buffer.byteLength(JSON.stringify(value), 'utf8')).toBeLessThanOrEqual(5);
+      expect(validateSettingWrite('leaderboardVisible', value)).toBeNull();
+    }
+    expect(validateSettingWrite('leaderboardVisible', 'false')).not.toBeNull();
+  });
+});
 
 describe('nativeLanguage setting', () => {
   test('accepts a listed language and rejects anything else', () => {

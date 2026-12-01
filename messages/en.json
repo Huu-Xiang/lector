@@ -482,6 +482,21 @@
       "off": "Off",
       "failed": "Could not update target-language explanations"
     },
+    "profile": {
+      "title": "Profile",
+      "email": "Email",
+      "name": "Display name",
+      "anonymousAlias": "Reader Fox #{number}",
+      "hint": "Appears on your profile and the Weekly Reading Leaderboard. Leave blank to use your anonymous fox alias.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "loadFailed": "Could not load your profile.",
+      "saveFailed": "Could not save your display name.",
+      "retry": "Try again",
+      "loading": "Loading profile…",
+      "tooLong": "Use at most 32 characters."
+    },
     "languageRoles": {
       "app": "App language",
       "definition": "Definition language",
@@ -1860,6 +1875,36 @@
         "learning": "learning",
         "total": "total"
       }
+    },
+    "leaderboard": {
+      "title": "Weekly Reading Leaderboard",
+      "personalTab": "My stats",
+      "leaderboardTab": "Weekly leaderboard",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "rank": "Rank {rank}",
+      "participants": "{count} participants",
+      "topPercent": "Top {percent}%",
+      "minutesRead": "{minutes} minutes read this week",
+      "nextRank": "Read {minutes} more minutes to pass rank {rank}",
+      "resets": "Resets every Monday (UTC)",
+      "changeName": "Change your display name in Settings",
+      "hide": "Hide my ranking",
+      "hidden": "Weekly leaderboard hidden",
+      "enable": "Enable weekly leaderboard",
+      "reenable": "Enable again",
+      "anonymousAlias": "Reader Fox #{number}",
+      "you": "You",
+      "top20": "View top 20",
+      "neighbors": "Only nearby readers",
+      "weeklyMinutes": "{minutes} min",
+      "loading": "Loading weekly leaderboard…",
+      "loadFailed": "Could not load the weekly leaderboard.",
+      "saveFailed": "Could not update leaderboard visibility.",
+      "retry": "Try again",
+      "spotlight": "Readers near you",
+      "leaders": "This week’s top readers",
+      "privacy": "Your anonymous fox alias is shown until you choose a display name."
     }
   },
   "chat": {
@@ -1985,7 +2030,8 @@
           "welcomeClaim": "When you receive the welcome offer, we keep a one-way hash of your email address and a one-way hash of its domain. We keep them also after you delete your account. They cannot be turned back into your address. We use them to give the offer once per mailbox, and a few times per private domain.",
           "sharedWords": "A shared cache of single-word translations, dictionary meanings translated into a learner's language, translations of public example sentences (free-library books and Tatoeba), and AI-written example sentences for a word (the language pair, the word or public sentence, and its translation), reused for every account. It holds no account information and none of your sentences.",
           "appData": "This device keeps recently shown pages, such as your library, word lists and stats, and the five lessons you opened last. The iPhone app also keeps words you saved offline until they sync. Signing out removes all of this from the device. Deleting your account does the same when you next reach the sign-in page.",
-          "pushReminder": "In the iPhone app, if you turn on the daily review reminder, we keep your phone's push token, your interface language and the reminder time. We use them only to send one notification a day that shows how many cards are due. Apple delivers it. Turning the reminder off removes the token. Deleting your account removes both."
+          "pushReminder": "In the iPhone app, if you turn on the daily review reminder, we keep your phone's push token, your interface language and the reminder time. We use them only to send one notification a day that shows how many cards are due. Apple delivers it. Turning the reminder off removes the token. Deleting your account removes both.",
+          "weeklyLeaderboard": "The weekly reading leaderboard is visible to signed-in readers and enabled by default. It shows a stable anonymous fox alias unless you explicitly set a display name. Other signed-in readers can see that alias or chosen display name, your weekly reading minutes, rank and primary learning language. Your email address and OAuth account name are never shown on the leaderboard. You can hide your ranking on the Stats page."
         }
       },
       "others": {

@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "leaderboard": {
+      "title": "每周阅读榜",
+      "personalTab": "我的数据",
+      "leaderboardTab": "每周阅读榜",
+      "expand": "展开",
+      "collapse": "收起",
+      "rank": "第 {rank} 名",
+      "participants": "共 {count} 人",
+      "topPercent": "前 {percent}%",
+      "minutesRead": "本周已读 {minutes} 分钟",
+      "nextRank": "再读 {minutes} 分钟超过第 {rank} 名",
+      "resets": "每周一重置（UTC）",
+      "changeName": "去设置改昵称",
+      "hide": "隐藏排名",
+      "hidden": "每周阅读榜已隐藏",
+      "enable": "开启每周阅读榜",
+      "reenable": "重新开启",
+      "anonymousAlias": "阅读狐 #{number}",
+      "you": "你",
+      "top20": "查看前 20 名",
+      "neighbors": "只看身边",
+      "weeklyMinutes": "{minutes} 分钟",
+      "loading": "正在加载每周阅读榜…",
+      "loadFailed": "无法加载每周阅读榜。",
+      "saveFailed": "无法更新阅读榜显示设置。",
+      "retry": "重试",
+      "spotlight": "你身边的读者",
+      "leaders": "本周阅读前列",
+      "privacy": "设置昵称之前，将显示你的匿名阅读狐别名。"
+    }
+  }
+}

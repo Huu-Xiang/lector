@@ -25,6 +25,8 @@ The settings page writes one key at a time.
 
 The `settings` table stores JSON values. Secret keys return a redaction sentinel on read.
 
+The Account section starts with `ProfileNameSettings`. `GET /api/profile` reads the signed-in account's email and public nickname; `PATCH /api/profile` saves a nickname and/or leaderboard visibility. A non-empty nickname also updates Better Auth's user name. Clearing it restores the anonymous leaderboard alias and preserves the account name. `src/lib/leaderboard.ts` refreshes the subscribed web or native session after a name save; the native refresh waits for older profile reads and respects logout.
+
 ### Branches
 
 - Theme and timezone write the same table.

@@ -19,6 +19,10 @@ On phones, Library shows a continue-reading card and a three-column cover grid.
 Discover has daily reading and a free book catalog with search and category filters.
 The iOS tabs are Library, Discover, Statistics, and Me. You can add Practice or Journal.
 
+Statistics includes a weekly reading leaderboard, with an anonymous fox alias by
+default. Set a display name in Settings → Account, or hide your ranking on the
+Stats page. The week resets every Monday at 00:00 UTC.
+
 The Readfox iOS app can bundle its interface, six display languages, book covers,
 and two public first chapters for offline launch. Account data and AI still need
 the Readfox API. See [iOS build instructions](ios-app/README.md).

@@ -20,6 +20,7 @@ import vocab from './vocab';
 import cloze from './cloze';
 import review from './review';
 import stats from './stats';
+import profile from './profile';
 import settings from './settings';
 import starter from './starter';
 import library from './library';
@@ -97,6 +98,7 @@ export const routeMounts: readonly RouteMount[] = [
   { prefix: '/api/vocab-test-reports', app: vocabTestReports },
   { prefix: '/api/cloze', app: cloze },
   { prefix: '/api/review', app: review },
+  { prefix: '/api/profile', app: profile },
   { prefix: '/api/stats', app: stats },
   { prefix: '/api/settings', app: settings },
   { prefix: '/api/starter', app: starter },

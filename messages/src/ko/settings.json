@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "profile": {
+      "title": "프로필",
+      "email": "이메일",
+      "name": "표시 이름",
+      "anonymousAlias": "독서 여우 #{number}",
+      "hint": "프로필과 주간 독서 순위에 표시됩니다. 비워 두면 익명 여우 별명이 사용됩니다.",
+      "save": "저장",
+      "saving": "저장 중…",
+      "saved": "저장됨",
+      "loadFailed": "프로필을 불러오지 못했습니다.",
+      "saveFailed": "표시 이름을 저장하지 못했습니다.",
+      "retry": "다시 시도",
+      "loading": "프로필 불러오는 중…",
+      "tooLong": "32자 이하로 입력하세요."
+    }
+  }
+}

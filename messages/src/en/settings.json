@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "profile": {
+      "title": "Profile",
+      "email": "Email",
+      "name": "Display name",
+      "anonymousAlias": "Reader Fox #{number}",
+      "hint": "Appears on your profile and the Weekly Reading Leaderboard. Leave blank to use your anonymous fox alias.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "loadFailed": "Could not load your profile.",
+      "saveFailed": "Could not save your display name.",
+      "retry": "Try again",
+      "loading": "Loading profile…",
+      "tooLong": "Use at most 32 characters."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "leaderboard": {
+      "title": "Weekly Reading Leaderboard",
+      "personalTab": "My stats",
+      "leaderboardTab": "Weekly leaderboard",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "rank": "Rank {rank}",
+      "participants": "{count} participants",
+      "topPercent": "Top {percent}%",
+      "minutesRead": "{minutes} minutes read this week",
+      "nextRank": "Read {minutes} more minutes to pass rank {rank}",
+      "resets": "Resets every Monday (UTC)",
+      "changeName": "Change your display name in Settings",
+      "hide": "Hide my ranking",
+      "hidden": "Weekly leaderboard hidden",
+      "enable": "Enable weekly leaderboard",
+      "reenable": "Enable again",
+      "anonymousAlias": "Reader Fox #{number}",
+      "you": "You",
+      "top20": "View top 20",
+      "neighbors": "Only nearby readers",
+      "weeklyMinutes": "{minutes} min",
+      "loading": "Loading weekly leaderboard…",
+      "loadFailed": "Could not load the weekly leaderboard.",
+      "saveFailed": "Could not update leaderboard visibility.",
+      "retry": "Try again",
+      "spotlight": "Readers near you",
+      "leaders": "This week’s top readers",
+      "privacy": "Your anonymous fox alias is shown until you choose a display name."
+    }
+  }
+}

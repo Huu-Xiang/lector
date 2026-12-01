@@ -1,3 +1,4 @@
+import { weeklyLeaderboard } from '../lib/leaderboard';
 import { Hono } from 'hono';
 import { db, DailyStatsRow } from '../db';
 import { resolveLanguage } from '../lib/active-language';
@@ -13,6 +14,11 @@ import { planLimitResponse } from '../lib/entitlements';
 import { validateSafeInteger } from '../lib/persisted-input';
 
 const app = new Hono();
+
+app.get('/leaderboard', (c) => {
+  c.header('Cache-Control', 'no-store');
+  return c.json(weeklyLeaderboard(getCurrentUserId(c)));
+});
 
 // GET /api/stats
 app.get('/', (c) => {
