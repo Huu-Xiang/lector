@@ -94,53 +94,48 @@ export default function WordCell({
         interactive
           ? 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--clay)_12%,transparent)]'
           : ''
-      } ${reading && readingOverhangs ? 'relative' : ''} ${
-        isHighlighted
-          ? 'underline decoration-[var(--clay)] decoration-2 underline-offset-[5px]'
-          : colorClass
-      }`}
+      } ${isHighlighted ? 'reader-word-selected' : colorClass}`}
       // The weight is a reader setting. Surfaces outside the reader publish no
       // custom property and use the fallback, which matches DEFAULT_PROSE_STYLE.
       style={{
         fontWeight: 'var(--reader-font-weight, 500)',
-        ...(isHighlighted
-          ? { backgroundColor: 'color-mix(in srgb, var(--clay) 22%, transparent)' }
-          : {}),
       }}
     >
-      {reading ? (
-        <ruby>
-          {text}
-          {/* No <rp> fallback: every browser lector supports renders ruby, and
-              the extra nodes would double the text every DOM read has to skip. */}
-          {/* Two layouts, and which one is right depends on the script. See
-              `annotationOverhang`.
+      <span className="reader-word-ink">
+        {reading ? (
+          <ruby className={readingOverhangs ? 'reader-word-ruby-overhang' : undefined}>
+            {text}
+            {/* No <rp> fallback: every browser lector supports renders ruby, and
+                the extra nodes would double the text every DOM read has to skip. */}
+            {/* Two layouts, and which one is right depends on the script. See
+                `annotationOverhang`.
 
-              Out of flow (ja): ruby layout widens the BASE to fit the
-              annotation, so 勉強 drew as 勉 強 while its neighbours stayed
-              tight. Kana is no wider than its kanji, so taking it out of flow
-              costs nothing and keeps every word its own width.
+                Out of flow (ja): ruby layout widens the BASE to fit the
+                annotation, so 勉強 drew as 勉 強 while its neighbours stayed
+                tight. Kana is no wider than its kanji, so taking it out of flow
+                costs nothing and keeps every word its own width.
 
-              In flow (zh): pinyin IS wider than its hanzi. chángcháng needs more
-              room than 常常 has, so out of flow it collided with the word
-              beside it. Letting the browser widen the base is correct here.
+                In flow (zh): pinyin IS wider than its hanzi. chángcháng needs more
+                room than 常常 has, so out of flow it collided with the word
+                beside it. Letting the browser widen the base is correct here.
 
-              0.58em, not the browser default of 0.5: a tone mark or a small
-              kana needs the extra pixel at body size. `select-none` is what
-              keeps the reading out of a copied selection. */}
-          <rt
-            className={`text-[0.58em] leading-none font-normal tracking-tight opacity-75 select-none ${
-              readingOverhangs
-                ? 'absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap'
-                : ''
-            }`}
-          >
-            {reading}
-          </rt>
-        </ruby>
-      ) : (
-        text
-      )}
+                0.58em, not the browser default of 0.5: a tone mark or a small
+                kana needs the extra pixel at body size. `select-none` is what
+                keeps the reading out of a copied selection. */}
+            <rt
+              className={`text-[0.58em] leading-none font-normal tracking-tight opacity-75 select-none ${
+                readingOverhangs
+                  ? 'absolute bottom-full left-1/2 -translate-x-1/2 whitespace-nowrap'
+                  : ''
+              }`}
+            >
+              {reading}
+            </rt>
+          </ruby>
+        ) : (
+          text
+        )}
+      </span>
     </span>
   );
 }

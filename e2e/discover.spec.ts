@@ -18,7 +18,7 @@ test.afterEach(async ({ page }) => {
   await page.request.delete(apiUrl('/api/settings/nativeLanguage'));
 });
 
-test('mobile Library opens Discover and claims a searched book in one tap', async ({ page }) => {
+test('mobile Library opens Discover and adds a book from its details', async ({ page }) => {
   await page.request.delete(apiUrl('/api/collections/library-en-walden'));
   await page.route('**/api/reading-feed?*', (route) => route.fulfill({ json: { articles: [] } }));
   await page.goto('/');
@@ -34,12 +34,15 @@ test('mobile Library opens Discover and claims a searched book in one tap', asyn
     .click();
   await expect(page).toHaveURL('/discover');
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.getByTestId('reading-feed-empty')).toBeVisible();
+  await expect(page.locator('main h1')).toHaveCount(0);
   await page.getByTestId('free-books-search').fill('Thoreau');
   await expect(page.getByTestId('free-book-walden')).toBeVisible();
+  await page.getByTestId('free-book-walden').getByRole('button').click();
   await page.getByTestId('free-book-add-walden').click();
   await expect(page.getByTestId('free-book-add-walden')).toHaveText('Added');
   await expect(page.getByTestId('free-book-add-walden')).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('free-book-walden').getByRole('button')).toBeFocused();
   await page.getByTestId('free-books-search').fill('zzzz-no-such-book');
   await expect(page.getByTestId('free-books-no-match')).toBeVisible();
   await page.getByTestId('free-books-search').fill('');
@@ -78,8 +81,9 @@ test('Discover reports feed and catalog failures', async ({ page }) => {
     route.fulfill({ status: 503, json: { error: 'Unavailable' } }),
   );
   await page.goto('/discover');
-  await expect(page.getByTestId('reading-feed-list')).toContainText('Could not');
   await expect(page.getByTestId('free-books-list')).toContainText('Could not');
+  await page.getByTestId('discover-tab-articles').click();
+  await expect(page.getByTestId('reading-feed-list')).toContainText('Could not');
 });
 
 test('a failed book claim remains available for retry', async ({ page }) => {
@@ -93,6 +97,7 @@ test('a failed book claim remains available for retry', async ({ page }) => {
   });
   await page.goto('/discover');
   await page.getByTestId('free-books-search').fill('Thoreau');
+  await page.getByTestId('free-book-walden').getByRole('button').click();
   const add = page.getByTestId('free-book-add-walden');
   const failed = page.waitForResponse(
     (response) => response.url().endsWith('/api/library/add') && response.status() === 503,
@@ -118,4 +123,139 @@ test('desktop keeps Library actions and can open the inline catalog', async ({ p
   await page.locator('aside').getByRole('link', { name: 'Discover', exact: true }).click();
   await expect(page.getByTestId('free-books-search')).toBeVisible();
   await page.screenshot({ path: 'tmp/discover-desktop.png', fullPage: true });
+});
+
+test('compact covers fit four books and filters intersect', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/discover');
+  const cards = page.locator('[data-testid^="free-book-"]').filter({ has: page.locator('button') });
+  await expect(cards.nth(3)).toBeVisible();
+  const cover = cards.first().locator('button > span').first();
+  const size = (await cover.boundingBox())!;
+  expect(size.width).toBeCloseTo(140, 0);
+  expect(size.width / size.height).toBeCloseTo(3 / 4, 2);
+  const fourth = (await cards.nth(3).boundingBox())!;
+  const nav = (await page.locator('.native-bottom-nav').boundingBox())!;
+  expect(fourth.y + fourth.height).toBeLessThan(nav.y);
+  await page.getByTestId('free-books-search').fill('Thoreau');
+  await page.getByTestId('discover-level').selectOption('A1');
+  await expect(page.getByTestId('free-books-no-match')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  await expect(page.getByTestId('free-book-walden')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('all articles deduplicate topics, filter descriptions and open attributed details', async ({
+  page,
+}) => {
+  const make = (id: string, title: string, publishedAt: string, level = 'B1') => ({
+    id,
+    title,
+    publishedAt,
+    level,
+    source: 'Global Voices',
+    author: 'Writer',
+    url: 'https://example.org/article',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://example.org/license',
+    wordCount: 400,
+  });
+  const latest = make('latest', 'A new story', '2026-12-01T10:00:00Z');
+  const older = make('older', 'An old story', '2026-11-30T10:00:00Z', 'A1');
+  await page.route('**/api/reading-feed?*', (route) =>
+    route.fulfill({
+      json: {
+        articles:
+          new URL(route.request().url()).searchParams.get('interest') === 'news'
+            ? [older, latest]
+            : [latest],
+      },
+    }),
+  );
+  await page.route('**/api/reading-feed/describe', (route) =>
+    route.fulfill({
+      json: {
+        descriptions: { latest: { title: 'Une histoire', summary: 'A translated summary' } },
+      },
+    }),
+  );
+  await page.route('**/api/reading-feed/add', (route) =>
+    route.fulfill({ json: { collectionId: 'article-test' } }),
+  );
+  await page.goto('/discover');
+  await page.getByTestId('discover-tab-articles').click();
+  const articles = page.locator('[data-testid^="reading-feed-article-"]');
+  await expect(articles).toHaveCount(2);
+  await expect(articles.first()).toHaveAttribute('data-testid', 'reading-feed-article-latest');
+  await expect(articles.first()).toContainText('Une histoire');
+  await expect(articles.first().locator('img')).toHaveCount(0);
+  await page.getByTestId('free-books-search').fill(' translated ');
+  await expect(articles).toHaveCount(1);
+  await page.getByTestId('discover-level').selectOption('A1');
+  await expect(page.getByTestId('reading-feed-empty')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  await page.getByTestId('discover-topic-travel').click();
+  await expect(articles).toHaveCount(1);
+  await articles.first().getByRole('button').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('link', { name: 'Global Voices' })).toHaveAttribute(
+    'href',
+    'https://example.org/article',
+  );
+  await expect(dialog.getByRole('link', { name: 'CC BY 3.0' })).toHaveAttribute(
+    'href',
+    'https://example.org/license',
+  );
+  await page.getByTestId('reading-feed-add-latest').click();
+  await expect(page.getByTestId('reading-feed-add-latest')).toHaveText('Added');
+  await page.keyboard.press('Escape');
+  await expect(articles.first().getByRole('button')).toBeFocused();
+  await page.screenshot({ path: 'tmp/discover-articles-mobile.png', fullPage: true });
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await page.screenshot({ path: 'tmp/discover-articles-dark.png', fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.screenshot({ path: 'tmp/discover-articles-desktop.png', fullPage: true });
+});
+
+test('partial topic failure is visible alongside successful articles and can be retried', async ({
+  page,
+}) => {
+  let fail = true;
+  await page.route('**/api/reading-feed?*', (route) => {
+    if (fail && new URL(route.request().url()).searchParams.get('interest') === 'science')
+      return route.fulfill({ status: 503, json: { error: 'Unavailable' } });
+    return route.fulfill({
+      json: {
+        articles: [
+          {
+            id: 'one',
+            title: 'Available story',
+            source: 'Wikivoyage',
+            author: null,
+            level: 'A2',
+            wordCount: 200,
+            publishedAt: '2026-12-01',
+            url: 'https://example.org',
+            license: 'CC BY-SA',
+            licenseUrl: 'https://example.org/license',
+          },
+        ],
+      },
+    });
+  });
+  await page.goto('/discover');
+  await page.getByTestId('discover-tab-articles').click();
+  await expect(page.getByRole('alert')).toContainText('Could not');
+  await expect(page.getByTestId('reading-feed-article-one')).toBeVisible();
+  fail = false;
+  await page.getByRole('button', { name: 'Try again', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('unsupported languages keep the books view without daily articles', async ({ page }) => {
+  await page.request.put(apiUrl('/api/settings/targetLanguage'), { data: { value: 'af' } });
+  await page.addInitScript(() => localStorage.setItem('lector-target-language', 'af'));
+  await page.goto('/discover');
+  await expect(page.getByTestId('discover-tab-books')).toBeVisible();
+  await expect(page.getByTestId('discover-tab-articles')).toHaveCount(0);
 });

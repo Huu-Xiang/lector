@@ -1452,9 +1452,12 @@
     },
     "discover": {
       "title": "Discover",
-      "daily": "Daily reading",
+      "daily": "Daily articles",
       "books": "Free books",
-      "empty": "Find your next book in Discover"
+      "empty": "Find your next book in Discover",
+      "articleSearch": "Search articles or sources",
+      "noMatches": "No matching content.",
+      "clearFilters": "Clear filters"
     }
   },
   "readingLevel": {

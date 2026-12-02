@@ -75,9 +75,9 @@ test('Discover shows free books inline and Reader Display keeps native menu role
     await page.reload();
     await page.goto('/discover');
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    const tabs = page.getByTestId('free-books-tabs');
+    const tabs = page.locator('main nav').first();
     await expect(tabs).toBeVisible();
-    await expect(tabs.getByRole('button')).toHaveCount(3);
+    await expect(tabs.getByRole('button')).toHaveCount(2);
     for (const tab of await tabs.getByRole('button').all()) {
       await expect(tab).toBeVisible();
       expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);

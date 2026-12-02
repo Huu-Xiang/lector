@@ -1452,9 +1452,12 @@
     },
     "discover": {
       "title": "둘러보기",
-      "daily": "매일 읽을거리",
+      "daily": "매일 읽는 글",
       "books": "무료 도서",
-      "empty": "둘러보기에서 읽고 싶은 책 찾기"
+      "empty": "둘러보기에서 읽고 싶은 책 찾기",
+      "articleSearch": "글 또는 출처 검색",
+      "noMatches": "일치하는 콘텐츠가 없습니다.",
+      "clearFilters": "필터 초기화"
     }
   },
   "readingLevel": {

@@ -124,6 +124,32 @@ const redeem = (
     },
     body: '{}',
   });
+test('device-v1 finish rejects with 403 when READFOX_NATIVE_AUTH is unset while cookie handoff still works', async () => {
+  const prev = process.env.READFOX_NATIVE_AUTH;
+  delete process.env.READFOX_NATIVE_AUTH;
+  try {
+    const challenge = createHash('sha256').update(randomBytes(32).toString('hex')).digest('hex');
+    const deviceFinish = await app.request(issuer + '/api/auth/native-auth/finish', {
+      method: 'POST',
+      headers: {
+        Origin: issuer,
+        Cookie: cookie,
+        'Content-Type': 'application/json',
+        'x-readfox-auth-challenge': challenge,
+        'x-readfox-auth-transport': 'device-v1',
+      },
+      body: '{}',
+    });
+    expect(deviceFinish.status).toBe(403);
+
+    const cookieFinish = await handoff('cookie');
+    expect(cookieFinish.code).toMatch(/^[a-f0-9]{64}$/);
+  } finally {
+    if (prev === undefined) delete process.env.READFOX_NATIVE_AUTH;
+    else process.env.READFOX_NATIVE_AUTH = prev;
+  }
+});
+
 test('email-only native handoff is proof-bound, single use and has no session cookie or browser token', async () => {
   const legacy = await handoff('cookie');
   const cookieResponse = await redeem(legacy.code, legacy.verifier, issuer, 'cookie');

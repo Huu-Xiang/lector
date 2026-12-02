@@ -10,7 +10,7 @@ The free-book picker keeps its title and tabs at their full height while the lis
 
 On phones, Library has a compact language/search/import toolbar, one continue-reading card, and a three-column cover grid across groups. An empty Library links to `/discover`. Desktop Library keeps group management, recommendations, and the free-book dialog.
 
-`/discover` shows daily articles and the free-book catalog inline through `FreeBooksContent`. Readers can filter by category and level, search, and add a book in one tap. Native pull to refresh reloads both sections.
+`/discover` uses `DiscoverContent` for a shared Books / Daily reading switcher, search, level and category/topic filters. Books use a compact two-column cover grid; articles use warm cards. Each item opens accessible details with its source and an add action. The All topic merges news, travel and science by article id, newest first; partial failures remain visible. Native pull to refresh reloads the catalog and active feed. The Library dialog still uses `FreeBooksContent`.
 
 This domain holds collections, groups, lessons, and import. Word colour in the reader comes from the Vocabulary domain. A tap of a word is the Translation domain.
 

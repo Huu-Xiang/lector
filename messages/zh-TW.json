@@ -1452,9 +1452,12 @@
     },
     "discover": {
       "title": "發現",
-      "daily": "每日推薦",
+      "daily": "每日文章",
       "books": "免費書庫",
-      "empty": "前往發現，找一本想讀的書"
+      "empty": "前往發現，找一本想讀的書",
+      "articleSearch": "搜尋文章、來源",
+      "noMatches": "沒有符合的內容",
+      "clearFilters": "清除篩選"
     }
   },
   "readingLevel": {

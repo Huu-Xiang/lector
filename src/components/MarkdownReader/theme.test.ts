@@ -16,12 +16,12 @@ describe('MarkdownReader calm word highlight theme', () => {
     expect(isWordHighlightMode(undefined)).toBe(false);
   });
 
-  it('uses soft paper-wash background tint without solid underlines in saved mode', () => {
-    for (const state of ['level1', 'level2', 'level3'] as const) {
+  it('uses gapped whisper-bar underline classes for level1-level3 in saved mode', () => {
+    expect(SMART_HINT_CLASS).toBe('reader-smart-hint');
+    for (const [index, state] of (['level1', 'level2', 'level3'] as const).entries()) {
       const cls = wordCellHighlightClass({ state, mode: 'saved' });
       expect(cls).toBe(stateClasses[state]);
-      expect(cls).toContain('bg-[var(--w-wash-');
-      expect(cls).not.toContain('underline');
+      expect(cls).toBe(`reader-saved-l${index + 1}`);
     }
     expect(wordCellHighlightClass({ state: 'level4', mode: 'saved' })).toBe('');
     expect(wordCellHighlightClass({ state: 'new', mode: 'saved' })).toBe('');

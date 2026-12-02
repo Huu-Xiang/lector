@@ -26,6 +26,9 @@ export function nativeAuthHandoff(database: Database, issuer: string) {
           const transport = ctx.request?.headers.get('x-readfox-auth-transport') ?? 'cookie';
           if (transport !== 'cookie' && transport !== NATIVE_TRANSPORT)
             throw ctx.error('BAD_REQUEST');
+          if (transport === NATIVE_TRANSPORT && process.env.READFOX_NATIVE_AUTH !== '1') {
+            throw ctx.error('FORBIDDEN');
+          }
           if (
             !allowNativeProof(
               `finish-ip:${ctx.request?.headers.get('x-real-ip') ?? 'unknown'}`,

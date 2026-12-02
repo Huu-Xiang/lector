@@ -7,25 +7,21 @@ export function isWordHighlightMode(value: unknown): value is WordHighlightMode 
   return typeof value === 'string' && (WORD_HIGHLIGHT_MODES as readonly string[]).includes(value);
 }
 
-// Calm paper-wash highlighting: never draws heavy solid underlines that collide
-// with web links or cut through descenders. Unfamiliar saved words get a soft
-// warm ochre wash that fades out as familiarity grows, disappearing by level4.
-// Dedicated --w-wash-l* tokens ensure legibility in both light and dark modes.
-const paperWash = (level: 'l1' | 'l2' | 'l3') => `bg-[var(--w-wash-${level})]`;
-
+// Calm gapped whisper-bar underlines (Scheme B): draws a soft, inset rounded
+// ochre underline that keeps a visual gap between adjacent saved words and
+// fades out as familiarity grows, disappearing by level4.
 export const stateClasses: Record<WordState, string> = {
   new: '',
-  level1: paperWash('l1'),
-  level2: paperWash('l2'),
-  level3: paperWash('l3'),
+  level1: 'reader-saved-l1',
+  level2: 'reader-saved-l2',
+  level3: 'reader-saved-l3',
   level4: '',
   known: '',
   ignored: '',
 };
 
-/** Subtle dotted cue for words predicted above the learner's reading level in Smart mode. */
-export const SMART_HINT_CLASS =
-  'underline decoration-dotted decoration-[1.5px] underline-offset-[5px] decoration-[color-mix(in_srgb,var(--w-l1-fg)_48%,transparent)]';
+/** Subtle slate dotted cue for words predicted above the learner's reading level in Smart mode. */
+export const SMART_HINT_CLASS = 'reader-smart-hint';
 
 export function wordCellHighlightClass({
   state,

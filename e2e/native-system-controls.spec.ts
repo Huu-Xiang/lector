@@ -112,7 +112,7 @@ test('native refresh and reselect events reach the app and respect Reduce Motion
     .toEqual({ enabled: false });
 });
 
-test('Discover refresh reloads both inline sections without hiding native tabs', async ({
+test('Discover refresh reloads the catalog and active feed without hiding native tabs', async ({
   page,
 }) => {
   let catalogRequests = 0;
@@ -129,7 +129,8 @@ test('Discover refresh reloads both inline sections without hiding native tabs',
   });
   try {
     await page.goto('/discover');
-    await expect(page.getByTestId('free-books-empty')).toBeVisible();
+    await expect(page.getByTestId('free-books-no-match')).toBeVisible();
+    await page.getByTestId('discover-tab-articles').click();
     await expect(page.getByTestId('reading-feed-empty')).toBeVisible();
     await expect
       .poll(() =>
