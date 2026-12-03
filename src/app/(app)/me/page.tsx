@@ -1,5 +1,7 @@
 'use client';
 
+import SupportEmail from '@/components/SupportEmail';
+
 import { useAccountSession } from '@/lib/account-session';
 
 import { AppLink as Link } from '@/lib/app-navigation';
@@ -107,6 +109,7 @@ export default function MePage() {
         ))}
       </ul>
       <AccountMenu compact showSignOutLabel />
+      <SupportEmail />
     </main>
   );
 }

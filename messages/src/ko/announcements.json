@@ -43,6 +43,10 @@
       "skipGuide": {
         "title": "첫 레슨 가이드를 건너뛸 수 있어요",
         "body": "첫 레슨의 가이드 카드에 이제 가이드 건너뛰기 버튼이 있어요."
+      },
+      "iphoneTestFlight": {
+        "title": "iPhone에서 Readfox를 써 보세요",
+        "body": "TestFlight에서 Readfox iPhone 앱을 사용해 보세요. 사용 소감이나 불편한 점, 발견한 오류를 알려 주세요."
       }
     }
   }

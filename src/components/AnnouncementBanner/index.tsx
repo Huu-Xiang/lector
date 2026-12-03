@@ -39,11 +39,21 @@ function Banner({ signedUpAt }: { signedUpAt: number }) {
         <p className="font-semibold text-foreground">{t(`items.${banner.id}.title`)}</p>
         <p className="text-muted-foreground">
           {t(`items.${banner.id}.body`)}{' '}
-          {banner.href && (
-            <Link href={banner.href} className="font-medium text-primary hover:underline">
-              {t('learnMore')}
-            </Link>
-          )}
+          {banner.href &&
+            (banner.href.startsWith('https://') ? (
+              <a
+                href={banner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary hover:underline"
+              >
+                {t('learnMore')}
+              </a>
+            ) : (
+              <Link href={banner.href} className="font-medium text-primary hover:underline">
+                {t('learnMore')}
+              </Link>
+            ))}
         </p>
       </div>
       <button

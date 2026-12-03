@@ -259,3 +259,47 @@ test('unsupported languages keep the books view without daily articles', async (
   await expect(page.getByTestId('discover-tab-books')).toBeVisible();
   await expect(page.getByTestId('discover-tab-articles')).toHaveCount(0);
 });
+
+test.describe('native Discover appearance', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 ReadfoxApp/1' });
+
+  for (const dark of [false, true]) {
+    test(`uses one search pill and text-only selections in ${dark ? 'dark' : 'light'} mode`, async ({
+      page,
+    }) => {
+      await page.goto('/discover');
+      await expect(page.locator('html')).toHaveAttribute('data-native-app');
+      await page.evaluate(
+        (isDark) => document.documentElement.classList.toggle('dark', isDark),
+        dark,
+      );
+      await expect(page.locator('.discover-page')).toHaveCSS(
+        'background-color',
+        dark ? 'rgb(23, 20, 15)' : 'rgb(243, 238, 227)',
+      );
+      expect(
+        await page
+          .locator('.discover-page')
+          .evaluate((element) => getComputedStyle(element).getPropertyValue('--card').trim()),
+      ).toBe(dark ? '#211d16' : '#fffdf7');
+      const tab = page.getByTestId('discover-tab-books');
+      const filter = page.getByTestId('free-books-category-all');
+      for (const control of [tab, filter]) {
+        await expect(control).toHaveAttribute('aria-pressed', 'true');
+        await expect(control).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        const box = (await control.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.width).toBeGreaterThanOrEqual(44);
+      }
+      await expect(tab).toHaveCSS('border-bottom-width', '2px');
+      await expect(filter).toHaveCSS('color', dark ? 'rgb(84, 171, 146)' : 'rgb(40, 120, 102)');
+      await expect(page.getByTestId('free-books-search')).toHaveCSS(
+        'background-color',
+        'rgba(0, 0, 0, 0)',
+      );
+      await page.keyboard.press('Tab');
+      await tab.focus();
+      await expect(tab).toHaveCSS('outline-style', 'solid');
+    });
+  }
+});

@@ -14,7 +14,15 @@ test('native Me and Feedback fill the viewport with one semantic page heading', 
     page.getByRole('main').getByRole('heading', { name: 'Me', exact: true }),
   ).toBeVisible();
   await expect(page.getByRole('main').locator('header')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'privacy@readfox.app' })).toHaveAttribute(
+    'href',
+    'mailto:privacy@readfox.app',
+  );
   await page.goto('/feedback');
+  await expect(page.getByRole('link', { name: 'privacy@readfox.app' })).toHaveAttribute(
+    'href',
+    'mailto:privacy@readfox.app',
+  );
   const main = await page.getByRole('main').boundingBox();
   expect(main?.width).toBe(393);
   const message = page.getByTestId('feedback-message');

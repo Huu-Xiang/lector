@@ -15,7 +15,7 @@
       "added": "已把《{title}》新增到書庫",
       "errAdd": "無法新增這本書",
       "tab": {
-        "books": "書",
+        "books": "書籍",
         "news": "時事",
         "travel": "旅行",
         "science": "科普"

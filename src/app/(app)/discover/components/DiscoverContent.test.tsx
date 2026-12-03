@@ -97,3 +97,11 @@ it('distinguishes a loading catalog from a loaded empty catalog', () => {
   expect(empty).toContain('aria-busy="false"');
   expect(empty).toContain('free-books-no-match');
 });
+
+it('keeps the search input transparent in light and dark themes', () => {
+  const markup = renderToStaticMarkup(<DiscoverContent />);
+  const search = markup.match(/<input[^>]*data-testid="free-books-search"[^>]*>/)?.[0];
+  expect(search).toContain('bg-transparent');
+  expect(search).toContain('dark:bg-transparent');
+  expect(search).not.toContain('dark:bg-input/30');
+});

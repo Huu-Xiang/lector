@@ -176,6 +176,10 @@
       "skipGuide": {
         "title": "最初のレッスンのガイドをスキップできます",
         "body": "最初のレッスンのガイドカードに「ガイドをスキップ」ボタンが付きました。"
+      },
+      "iphoneTestFlight": {
+        "title": "iPhone で Readfox を使ってみませんか",
+        "body": "TestFlight で Readfox の iPhone アプリを試せます。使ってみた感想や使いにくいところ、不具合があれば、ぜひ教えてください。"
       }
     }
   },
@@ -1191,7 +1195,8 @@
       "summary": "WeChat のほうが便利ですか？",
       "body": "質問、機能のアイデア、意味の間違いなど、何でもどうぞ。コードをスキャンして WeChat で私を追加してください。私が Readfox を作っています。友だち申請に「Readfox」と書いてください。",
       "alt": "Readfox 作者の WeChat QR コード"
-    }
+    },
+    "emailContact": "ご質問やご意見は、こちらのメールアドレスへ"
   },
   "library": {
     "freeBooks": {

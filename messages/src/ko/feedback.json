@@ -29,6 +29,7 @@
       "summary": "WeChat이 편하신가요?",
       "body": "질문, 기능 아이디어, 잘못된 뜻풀이가 있나요? QR 코드를 스캔해 WeChat으로 저를 추가해 주세요. 제가 Readfox를 만들고 있어요. 친구 요청에 \"Readfox\"라고 적어 주세요.",
       "alt": "Readfox 제작자의 WeChat QR 코드"
-    }
+    },
+    "emailContact": "질문이나 의견이 있으시면 이메일로 연락해 주세요:"
   }
 }

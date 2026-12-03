@@ -106,15 +106,26 @@ function WhatsNewPanel({
                   {t(`items.${entry.id}.title`)}
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">{t(`items.${entry.id}.body`)}</p>
-                {entry.href && (
-                  <Link
-                    href={entry.href}
-                    onClick={() => setOpen(false)}
-                    className="mt-2 inline-block text-sm font-medium text-primary hover:underline"
-                  >
-                    {t('learnMore')}
-                  </Link>
-                )}
+                {entry.href &&
+                  (entry.href.startsWith('https://') ? (
+                    <a
+                      href={entry.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                      className="mt-2 inline-block text-sm font-medium text-primary hover:underline"
+                    >
+                      {t('learnMore')}
+                    </a>
+                  ) : (
+                    <Link
+                      href={entry.href}
+                      onClick={() => setOpen(false)}
+                      className="mt-2 inline-block text-sm font-medium text-primary hover:underline"
+                    >
+                      {t('learnMore')}
+                    </Link>
+                  ))}
               </li>
             ))}
           </ul>

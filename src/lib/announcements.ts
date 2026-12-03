@@ -9,10 +9,11 @@ export interface Announcement {
   level: AnnouncementLevel;
   /** Day after which the entry is hidden everywhere. */
   expires?: string;
-  /** In-app path for the optional link. */
+  /** Internal path or external HTTPS URL for the optional link. */
   href?: string;
   /** Hidden inside the iPhone app, which offers no install help or plan codes. */
   hideInApp?: boolean;
+  webOnly?: boolean;
 }
 
 export interface AnnouncementState {
@@ -26,6 +27,13 @@ export const PANEL_LIMIT = 5;
 
 /** Newest first. Add an entry here and its texts in `messages/src/<locale>/announcements.json`. */
 export const ANNOUNCEMENTS: Announcement[] = [
+  {
+    id: 'iphoneTestFlight',
+    date: '2026-12-03',
+    level: 'important',
+    href: 'https://testflight.apple.com/join/RuBepEsA',
+    webOnly: true,
+  },
   {
     id: 'novemberUpgrades',
     date: '2026-11-24',
@@ -72,7 +80,7 @@ export function visibleAnnouncements(
 ): Announcement[] {
   return all
     .filter((entry) => {
-      if (inApp && entry.hideInApp) return false;
+      if (inApp && (entry.hideInApp || entry.webOnly)) return false;
       const published = Date.parse(entry.date);
       if (Number.isNaN(published) || published > now || published < signedUpAt) return false;
       return !entry.expires || Date.parse(entry.expires) > now;

@@ -2327,23 +2327,22 @@ html[data-native-app] .native-vocab-swipe-content {
   background: var(--card);
 }
 
-.discover-page {
+html:not(.dark) .discover-page {
   --background: #f3eee3;
   --card: #fffdf7;
   --primary: #287866;
   --primary-text: #226553;
   --primary-soft: #28786612;
+}
+
+.discover-page {
   padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   background: var(--background);
   min-height: 100%;
 }
 
 html.dark .discover-page {
-  --background: #1c211f;
-  --card: #252d29;
-  --primary: #87c8af;
-  --primary-text: #a0d7c2;
-  --primary-soft: #87c8af18;
+  --card: #211d16;
 }
 
 @media (width < 40rem) {

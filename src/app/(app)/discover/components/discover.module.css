@@ -11,6 +11,7 @@
 }
 
 .tab.tab {
+  min-width: 44px;
   height: 44px;
   padding: 0 0 10px;
   border-radius: 0;
@@ -20,7 +21,9 @@
   font-weight: 400;
 }
 
+:global(html[data-native-app]) .tab.tab[aria-pressed='true'],
 .tab[aria-pressed='true'] {
+  background: transparent;
   border-bottom: 2px solid var(--primary);
   color: var(--foreground);
   font-weight: 600;
@@ -85,7 +88,8 @@
 
 .filter.filter {
   flex: none;
-  height: 42px;
+  min-width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 0;
   background: transparent;
@@ -94,7 +98,9 @@
   font-weight: 400;
 }
 
+:global(html[data-native-app]) .filter.filter[aria-pressed='true'],
 .filter[aria-pressed='true'] {
+  background: transparent;
   color: var(--primary);
   font-weight: 600;
 }
@@ -203,6 +209,8 @@
   line-height: 1.7;
 }
 
+.tab:focus-visible,
+.filter:focus-visible,
 .bookButton:focus-visible,
 .article:focus-visible {
   outline: 2px solid var(--primary);

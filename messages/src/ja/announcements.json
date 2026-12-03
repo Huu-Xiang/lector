@@ -43,6 +43,10 @@
       "skipGuide": {
         "title": "最初のレッスンのガイドをスキップできます",
         "body": "最初のレッスンのガイドカードに「ガイドをスキップ」ボタンが付きました。"
+      },
+      "iphoneTestFlight": {
+        "title": "iPhone で Readfox を使ってみませんか",
+        "body": "TestFlight で Readfox の iPhone アプリを試せます。使ってみた感想や使いにくいところ、不具合があれば、ぜひ教えてください。"
       }
     }
   }

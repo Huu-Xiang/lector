@@ -176,6 +176,10 @@
       "skipGuide": {
         "title": "首课引导现在可以跳过",
         "body": "第一次读文章时，左下角的引导卡片多了“跳过引导”按钮。"
+      },
+      "iphoneTestFlight": {
+        "title": "在 iPhone 上试试 Readfox",
+        "body": "Readfox iPhone 版已开放 TestFlight 试用。欢迎来试试，有任何建议、用着不顺手的地方或遇到的 bug，都可以告诉我们。"
       }
     }
   },
@@ -1191,7 +1195,8 @@
       "summary": "也可以加微信",
       "body": "有问题、想要的功能、词义不准，都可以扫码加我的微信告诉我。我是 Readfox 的作者。加好友时请备注“Readfox”。",
       "alt": "Readfox 作者的微信二维码"
-    }
+    },
+    "emailContact": "遇到问题或有建议？欢迎发邮件联系"
   },
   "library": {
     "freeBooks": {
@@ -1209,7 +1214,7 @@
       "added": "已把《{title}》添加到书库",
       "errAdd": "无法添加这本书",
       "tab": {
-        "books": "书",
+        "books": "书籍",
         "news": "时事",
         "travel": "旅行",
         "science": "科普"

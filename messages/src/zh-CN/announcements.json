@@ -43,6 +43,10 @@
       "skipGuide": {
         "title": "首课引导现在可以跳过",
         "body": "第一次读文章时，左下角的引导卡片多了“跳过引导”按钮。"
+      },
+      "iphoneTestFlight": {
+        "title": "在 iPhone 上试试 Readfox",
+        "body": "Readfox iPhone 版已开放 TestFlight 试用。欢迎来试试，有任何建议、用着不顺手的地方或遇到的 bug，都可以告诉我们。"
       }
     }
   }

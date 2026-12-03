@@ -15,7 +15,7 @@
       "added": "已把《{title}》添加到书库",
       "errAdd": "无法添加这本书",
       "tab": {
-        "books": "书",
+        "books": "书籍",
         "news": "时事",
         "travel": "旅行",
         "science": "科普"

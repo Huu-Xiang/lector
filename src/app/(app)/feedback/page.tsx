@@ -1,5 +1,7 @@
 'use client';
 
+import SupportEmail from '@/components/SupportEmail';
+
 import PageHeader from '@/components/PageHeader';
 import { useTranslations } from 'next-intl';
 import FeedbackForm from './components/FeedbackForm';
@@ -13,6 +15,7 @@ export default function FeedbackPage() {
       <div className="space-y-6">
         <FeedbackForm />
         <WeChatContact />
+        <SupportEmail />
       </div>
     </main>
   );

@@ -43,6 +43,10 @@
       "skipGuide": {
         "title": "You can skip the first-lesson guide",
         "body": "The guide card in your first lesson now has a Skip guide button."
+      },
+      "iphoneTestFlight": {
+        "title": "Try Readfox on your iPhone",
+        "body": "Readfox is on TestFlight. Try the iPhone app and let us know what works, what feels awkward, or if you find a bug."
       }
     }
   }

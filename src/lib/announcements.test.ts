@@ -47,6 +47,24 @@ describe('visibleAnnouncements', () => {
     expect(list[0].id).toBe(`e${PANEL_LIMIT + 2}`);
   });
 
+  it.each([false, true])(
+    'filters web-only entries before limiting the panel (inApp=%s)',
+    (inApp) => {
+      const all = [
+        ...Array.from({ length: PANEL_LIMIT }, (_, i) =>
+          entry(`web${i}`, '2026-10-30', { webOnly: true, level: 'important' }),
+        ),
+        entry('shared', '2026-10-29', { level: 'important' }),
+      ];
+      const list = visibleAnnouncements(all, { now, signedUpAt, inApp });
+      expect(list.map((e) => e.id)).toEqual(
+        inApp ? ['shared'] : all.slice(0, PANEL_LIMIT).map((e) => e.id),
+      );
+      expect(pickBanner(list, { seen: [], dismissed: [] })?.id).toBe(inApp ? 'shared' : 'web0');
+      expect(unseenCount(list, { seen: [], dismissed: [] })).toBe(inApp ? 1 : PANEL_LIMIT);
+    },
+  );
+
   it('ignores an entry with an unreadable date', () => {
     expect(visibleAnnouncements([entry('bad', 'soon')], { now, signedUpAt })).toEqual([]);
   });

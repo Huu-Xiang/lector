@@ -258,7 +258,7 @@ export default function DiscoverContent() {
             placeholder={isBooks ? t('search') : td('articleSearch')}
             aria-label={isBooks ? t('search') : td('articleSearch')}
             data-testid="free-books-search"
-            className={styles.searchInput}
+            className={`${styles.searchInput} border-0 bg-transparent shadow-none dark:bg-transparent`}
           />
         </div>
         <Select

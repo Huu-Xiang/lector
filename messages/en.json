@@ -176,6 +176,10 @@
       "skipGuide": {
         "title": "You can skip the first-lesson guide",
         "body": "The guide card in your first lesson now has a Skip guide button."
+      },
+      "iphoneTestFlight": {
+        "title": "Try Readfox on your iPhone",
+        "body": "Readfox is on TestFlight. Try the iPhone app and let us know what works, what feels awkward, or if you find a bug."
       }
     }
   },
@@ -1191,7 +1195,8 @@
       "summary": "Prefer WeChat?",
       "body": "Questions, feature ideas, a wrong meaning? Scan the code to add me on WeChat. I build Readfox. Please write \"Readfox\" in the friend request.",
       "alt": "WeChat QR code of the Readfox author"
-    }
+    },
+    "emailContact": "Questions or feedback? Email us at"
   },
   "library": {
     "freeBooks": {
