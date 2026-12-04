@@ -61,7 +61,7 @@ function WhatsNewPanel({
           variant === 'topbar'
             ? 'size-11 justify-center text-foreground active:opacity-60'
             : iconOnly
-              ? 'justify-center p-2 text-muted-foreground hover:bg-accent hover:text-foreground'
+              ? 'size-11 justify-center text-muted-foreground hover:bg-accent hover:text-foreground'
               : 'w-full gap-3 px-3 py-2 text-muted-foreground hover:bg-accent hover:text-foreground',
         )}
       >

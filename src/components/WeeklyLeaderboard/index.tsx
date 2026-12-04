@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from 'react';
 import { ChevronDown, ChevronUp, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { AppLink as Link } from '@/lib/app-navigation';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { getWeeklyLeaderboard, updateProfile, type WeeklyLeaderboard } from '@/lib/leaderboard';
 
 export function LeaderboardContent({
@@ -25,7 +25,9 @@ export function LeaderboardContent({
   const [showTop, setShowTop] = useState(false);
   const listId = useId();
   const me = data.me;
-  const rows = showTop ? data.top : data.neighbors;
+  const hasNeighbors = Boolean(me && data.neighbors.length > 0);
+  const showingTop = showTop || !hasNeighbors;
+  const rows = showingTop ? data.top : data.neighbors;
 
   if (!data.visible) {
     return (
@@ -78,7 +80,7 @@ export function LeaderboardContent({
             </Button>
           )}
         </div>
-        {me && (
+        {me ? (
           <div className="mt-3" data-testid="leaderboard-rank">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <strong className={compact ? 'text-xl text-primary' : 'text-3xl text-primary'}>
@@ -97,6 +99,17 @@ export function LeaderboardContent({
                 <> · {t('nextRank', { minutes: me.minutesToNextRank, rank: me.nextRank })}</>
               )}
             </p>
+          </div>
+        ) : (
+          <div className="mt-3 space-y-2" data-testid="leaderboard-unranked">
+            <h3 className="text-sm font-semibold text-foreground">{t('unranked')}</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">{t('unrankedHint')}</p>
+            <Link
+              href="/"
+              className={buttonVariants({ variant: 'outline', className: 'min-h-11' })}
+            >
+              {t('goToLibrary')}
+            </Link>
           </div>
         )}
         {!compact && (
@@ -127,62 +140,74 @@ export function LeaderboardContent({
       {expanded && (
         <div id={listId} className={compact ? 'border-t border-border px-3 pb-3' : 'panel p-4'}>
           <h3 className="px-2 pt-3 pb-2 text-xs font-semibold text-muted-foreground">
-            {t(showTop ? 'leaders' : 'spotlight')}
+            {t(showingTop ? 'leaders' : 'spotlight')}
           </h3>
-          <ol className="space-y-1" aria-label={t(showTop ? 'leaders' : 'spotlight')}>
-            {rows.map((entry) => {
-              const name = entry.displayName || t('anonymousAlias', { number: entry.aliasNumber });
-              return (
-                <li
-                  key={entry.rank}
-                  className={`flex items-center gap-2 rounded-xl px-2 py-3 text-sm ${entry.isCurrentUser ? 'bg-[var(--primary-soft)] text-[var(--primary-text)]' : 'text-foreground'}`}
-                  aria-current={entry.isCurrentUser ? 'true' : undefined}
-                >
-                  <span className="w-8 shrink-0 text-xs text-muted-foreground tabular-nums">
-                    #{entry.rank}
-                  </span>
-                  {entry.medal && (
-                    <span aria-label={t(entry.medal)} title={t(entry.medal)}>
-                      {entry.medal === 'gold' ? '🥇' : entry.medal === 'silver' ? '🥈' : '🥉'}
-                    </span>
-                  )}
-                  <span
-                    aria-hidden
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold text-muted-foreground"
+          {rows.length === 0 ? (
+            <p
+              className="px-2 py-4 text-sm leading-relaxed text-muted-foreground"
+              data-testid="leaderboard-empty"
+            >
+              {t('empty')}
+            </p>
+          ) : (
+            <ol className="space-y-1" aria-label={t(showingTop ? 'leaders' : 'spotlight')}>
+              {rows.map((entry) => {
+                const name =
+                  entry.displayName || t('anonymousAlias', { number: entry.aliasNumber });
+                return (
+                  <li
+                    key={entry.rank}
+                    className={`flex items-center gap-2 rounded-xl px-2 py-3 text-sm ${entry.isCurrentUser ? 'bg-[var(--primary-soft)] text-[var(--primary-text)]' : 'text-foreground'}`}
+                    aria-current={entry.isCurrentUser ? 'true' : undefined}
                   >
-                    {Array.from(name)[0]}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate font-medium">
-                    {name}
-                    {(entry.awardCount ?? 0) > 0 && (
-                      <span className="ms-1 text-xs font-normal text-muted-foreground">
-                        {t('awardCount', { count: entry.awardCount ?? 0 })}
+                    <span className="w-8 shrink-0 text-xs text-muted-foreground tabular-nums">
+                      #{entry.rank}
+                    </span>
+                    {entry.medal && (
+                      <span aria-label={t(entry.medal)} title={t(entry.medal)}>
+                        {entry.medal === 'gold' ? '🥇' : entry.medal === 'silver' ? '🥈' : '🥉'}
                       </span>
                     )}
-                    {entry.isCurrentUser && (
-                      <span className="ms-1 text-xs font-normal">({t('you')})</span>
-                    )}
-                  </span>
-                  <span className="rounded-md border border-border bg-card px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
-                    {entry.language.toUpperCase()}
-                  </span>
-                  <span className="shrink-0 text-xs font-semibold tabular-nums">
-                    {t('weeklyMinutes', { minutes: entry.minutesRead })}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-          <div className="mt-2 border-t border-border pt-2 text-center">
-            <Button
-              className="min-h-11"
-              size="sm"
-              variant="ghost"
-              onClick={() => setShowTop(!showTop)}
-            >
-              {t(showTop ? 'neighbors' : 'top20')}
-            </Button>
-          </div>
+                    <span
+                      aria-hidden
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold text-muted-foreground"
+                    >
+                      {Array.from(name)[0]}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate font-medium">
+                      {name}
+                      {(entry.awardCount ?? 0) > 0 && (
+                        <span className="ms-1 text-xs font-normal text-muted-foreground">
+                          {t('awardCount', { count: entry.awardCount ?? 0 })}
+                        </span>
+                      )}
+                      {entry.isCurrentUser && (
+                        <span className="ms-1 text-xs font-normal">({t('you')})</span>
+                      )}
+                    </span>
+                    <span className="rounded-md border border-border bg-card px-1.5 py-0.5 text-xs font-semibold text-muted-foreground">
+                      {entry.language.toUpperCase()}
+                    </span>
+                    <span className="shrink-0 text-xs font-semibold tabular-nums">
+                      {t('weeklyMinutes', { minutes: entry.minutesRead })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+          {hasNeighbors && (
+            <div className="mt-2 border-t border-border pt-2 text-center">
+              <Button
+                className="min-h-11"
+                size="sm"
+                variant="ghost"
+                onClick={() => setShowTop(!showTop)}
+              >
+                {t(showingTop ? 'neighbors' : 'top20')}
+              </Button>
+            </div>
+          )}
           {compact && (
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
               <Link

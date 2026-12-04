@@ -6,7 +6,7 @@ On iPhone, a collapsed weekly reading leaderboard appears first, followed by fou
 
 ## Weekly reading leaderboard
 
-Web opens on the weekly reading leaderboard. The header lists Weekly leaderboard first and My stats second; My stats opens personal statistics without changing sidebar navigation. `src/components/WeeklyLeaderboard` uses `src/lib/leaderboard.ts` to load `GET /api/stats/leaderboard` independently of the personal statistics requests. The iOS card keeps rank visible while its list is collapsed.
+Web opens on the weekly reading leaderboard. The header lists Weekly leaderboard first and My stats second; My stats opens personal statistics without changing sidebar navigation. `src/components/WeeklyLeaderboard` uses `src/lib/leaderboard.ts` to load `GET /api/stats/leaderboard` independently of the personal statistics requests. The iOS card keeps rank or the unranked reading prompt visible while its list is collapsed. Readers without neighbors see the top readers by default, without a list toggle. An empty board shows a reset prompt.
 
 The API aggregates `dailyStats` across languages for Monday through Sunday in UTC. `api/src/lib/leaderboard.ts` ranks by reading minutes, then words, then user ID; only public fields leave the server. Participants use a deterministic anonymous fox number until they explicitly save a nickname. Opt-out removes a participant from all lists and totals. A visible current user participates even at zero minutes. The neighboring list clamps to five rows; the top list stops at twenty.
 

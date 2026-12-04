@@ -5,10 +5,9 @@ import { useAppPathname as usePathname } from '@/lib/app-navigation';
 import { Gauge } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActiveLanguage } from '@/utils/hooks';
-import { getNavLinkClassname } from '../utils';
+import { buttonVariants } from '@/components/ui/button';
 
-/** The vocabulary test is English only, so the link shows while English is the active language. */
-export default function VocabTestNavLink({ collapsed = false }: { collapsed?: boolean }) {
+export default function VocabTestNavLink() {
   const t = useTranslations('vocabTest');
   const language = useActiveLanguage().code;
   const pathname = usePathname();
@@ -16,15 +15,13 @@ export default function VocabTestNavLink({ collapsed = false }: { collapsed?: bo
   if (language !== 'en' && !isActive) return null;
   return (
     <Link
-      href="/vocab-test?from=nav"
-      className={getNavLinkClassname({ isActive, isMobile: false, collapsed })}
-      title={collapsed ? t('navLink') : undefined}
-      aria-label={collapsed ? t('navLink') : undefined}
+      href="/vocab-test"
+      className={buttonVariants({ variant: 'outline', className: 'min-h-11 gap-2' })}
       aria-current={isActive ? 'page' : undefined}
       data-testid="vocab-test-nav-link"
     >
-      <Gauge size="20" />
-      {!collapsed && t('navLink')}
+      <Gauge size="20" aria-hidden />
+      {t('navLink')}
     </Link>
   );
 }

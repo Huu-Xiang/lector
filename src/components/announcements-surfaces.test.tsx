@@ -62,3 +62,11 @@ it('keeps internal announcement links in app navigation', () => {
     expect(renderToStaticMarkup(component)).toContain('data-internal="true" href="/vocab-test"');
   }
 });
+
+it('keeps the sidebar utility icon labeled and shows the unread dot', () => {
+  const html = renderToStaticMarkup(<WhatsNew variant="sidebar" collapsed />);
+  expect(html).toMatch(/aria-label="buttonUnseen" title="button"/);
+  expect(html).toContain('whats-new-dot');
+  expect(html).toContain('size-11 justify-center');
+  expect(html).not.toContain('<span>button</span>');
+});

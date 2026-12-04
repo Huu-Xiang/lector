@@ -17,7 +17,7 @@ import {
   finishPostOnboardingTour,
   usePostOnboardingTour,
 } from '@/lib/post-onboarding-tour';
-import { navLinks } from './constants';
+import { learningNavLinks } from './constants';
 import { useReviewReady } from './useReviewReady';
 import NavLink from './components/NavLink';
 import AppName from './components/AppName';
@@ -26,7 +26,9 @@ import NativeTopBar from './components/NativeTopBar';
 import AdminNavLink from './components/AdminNavLink';
 import UpgradeLink from './components/UpgradeLink';
 import FeedbackNavLink from './components/FeedbackNavLink';
-import VocabTestNavLink from './components/VocabTestNavLink';
+import { AppLink } from '@/lib/app-navigation';
+import { Settings } from 'lucide-react';
+import { buttonVariants } from '@/components/ui/button';
 import SidebarCollapseButton from './components/SidebarCollapseButton';
 import PendingInvite from '@/components/PendingInvite';
 import WhatsNew from '@/components/WhatsNew';
@@ -122,7 +124,7 @@ export default function NavHeader() {
             collapsed ? 'px-1' : 'px-3',
           )}
         >
-          {navLinks.map((link) => {
+          {learningNavLinks.map((link) => {
             return (
               <NavLink
                 key={link.href}
@@ -134,17 +136,38 @@ export default function NavHeader() {
               />
             );
           })}
-          <VocabTestNavLink collapsed={collapsed} />
           <AdminNavLink isMobile={false} collapsed={collapsed} />
-          <FeedbackNavLink collapsed={collapsed} />
         </nav>
 
         <div className="shrink-0">
           <AiQuota compact={collapsed} />
         </div>
 
-        <div className={clsx('shrink-0', collapsed ? 'flex justify-center px-1' : 'px-3')}>
-          <WhatsNew variant="sidebar" collapsed={collapsed} />
+        <div
+          data-testid="sidebar-utilities"
+          className={clsx(
+            'flex shrink-0 items-center gap-1 py-2',
+            collapsed ? 'flex-col px-1' : 'justify-center px-3',
+          )}
+        >
+          <AppLink
+            href="/settings"
+            aria-label={tNav('settings')}
+            title={tNav('settings')}
+            aria-current={pathname === '/settings' ? 'page' : undefined}
+            className={buttonVariants({
+              variant: 'ghost',
+              size: 'icon-lg',
+              className:
+                pathname === '/settings'
+                  ? 'bg-[var(--primary-soft)] text-primary'
+                  : 'text-muted-foreground',
+            })}
+          >
+            <Settings className="size-5" aria-hidden />
+          </AppLink>
+          <WhatsNew variant="sidebar" collapsed />
+          <FeedbackNavLink iconOnly />
         </div>
 
         <div className={clsx('shrink-0', collapsed ? 'flex justify-center py-1' : '')}>

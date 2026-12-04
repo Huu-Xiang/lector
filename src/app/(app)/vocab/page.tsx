@@ -39,6 +39,7 @@ import VocabStats from './components/VocabStats';
 import VocabDetailModal from './components/VocabDetailModal';
 import { toast } from 'sonner';
 import PageHeader from '@/components/PageHeader';
+import VocabTestNavLink from '@/components/NavHeader/components/VocabTestNavLink';
 import { useActiveLanguage } from '@/utils/hooks';
 import OnboardingTip from '@/components/OnboardingTip';
 import { finishPostOnboardingTour, usePostOnboardingTour } from '@/lib/post-onboarding-tour';
@@ -403,6 +404,7 @@ export default function VocabPage() {
     <main className="native-compact-page mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <PageHeader title={t('title')}>
         <div className="flex flex-wrap items-center gap-2">
+          <VocabTestNavLink />
           {ankiTransport === 'addon' ? (
             <div className="relative">
               <button

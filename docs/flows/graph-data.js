@@ -111,7 +111,7 @@
     md: "onboarding.md",
   });
   N("domain:stats", "domain", "Stats", {
-    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard with award counts and recap emails. Web defaults to the leaderboard; iOS shows rank first.",
+    summary: "Daily counts, streaks, the fluency radar, and an anonymous weekly reading leaderboard with award counts and recap emails. Web defaults to the leaderboard; iOS shows rank or an unranked prompt first. Without neighbors, the list shows top readers or a reset prompt.",
     md: "stats.md",
   });
   N("domain:auth", "domain", "Auth", {
@@ -555,7 +555,7 @@
   N("file:vocab-test-sampling", "file", "Adaptive vocabulary sampling", { path: "src/lib/vocab-test.ts", domain: "vocabulary" });
   N("file:route-vocab-test-reports", "file", "Vocabulary test reports API", { path: "api/src/routes/vocab-test-reports.ts", domain: "vocabulary" });
   N("file:vocab-test-delivery", "file", "Vocabulary report email", { path: "api/src/lib/vocab-test-report-delivery.ts", domain: "vocabulary" });
-  N("file:vocab-page", "file", "Vocab page", { path: "src/app/vocab/page.tsx", domain: "vocabulary", summary: "On iPhone, grouped vocabulary rows open details, with optional selection for bulk actions; AnkiConnect is not probed in the native app." });
+  N("file:vocab-page", "file", "Vocab page", { path: "src/app/vocab/page.tsx", domain: "vocabulary", summary: "The English vocabulary header links to the vocabulary size test. On iPhone, grouped vocabulary rows open details, with optional selection for bulk actions; AnkiConnect is not probed in the native app." });
   N("file:known-words-import", "file", "KnownWordsImport", { path: "src/app/settings/components/KnownWordsImport/index.tsx", domain: "vocabulary" });
   N("file:listen-along", "file", "ListenAlong", { path: "src/components/ListenAlong/index.tsx", domain: "listen" });
   N("file:youtube-player", "file", "YouTubePlayer", { path: "src/components/YouTubePlayer/index.tsx", domain: "listen" });

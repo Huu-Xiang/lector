@@ -19,6 +19,8 @@ export const navLinks = [
   { href: '/settings', labelKey: 'settings' },
 ] as const;
 
+export const learningNavLinks = navLinks.filter((link) => link.href !== '/settings');
+
 export const iconMap: Record<string, React.FC<{ size?: number | string }>> = {
   '/': Library,
   '/discover': Compass,

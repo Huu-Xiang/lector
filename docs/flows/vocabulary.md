@@ -87,6 +87,8 @@ Vocab create, update and delete, the known-words import, Anki back-sync, restore
 
 ## Vocab list
 
+For English learners, the page header links to the vocabulary size test. The desktop sidebar keeps six learning links and Admin for admins; Settings, What’s New and Feedback sit in an icon utility row above the account.
+
 **App domain:** Vocabulary
 
 | Role | Path | Function |

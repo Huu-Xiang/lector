@@ -1921,7 +1921,11 @@
       "retry": "Try again",
       "spotlight": "Readers near you",
       "leaders": "This week’s top readers",
-      "privacy": "Your anonymous fox alias is shown until you choose a display name."
+      "privacy": "Your anonymous fox alias is shown until you choose a display name.",
+      "unranked": "Not ranked yet this week",
+      "unrankedHint": "Read for at least 1 minute this week to join the leaderboard.",
+      "goToLibrary": "Go to Library",
+      "empty": "The weekly board just reset — be the first reader on it this week."
     }
   },
   "chat": {

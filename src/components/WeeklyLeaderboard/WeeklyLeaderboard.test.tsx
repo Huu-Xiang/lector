@@ -118,3 +118,51 @@ describe('WeeklyLeaderboard', () => {
     expect(html).not.toContain('nextRank:');
   });
 });
+
+it.each([false, true])('shows an unranked reading prompt in compact=%s', (compact) => {
+  const html = renderToStaticMarkup(
+    <LeaderboardContent
+      data={{ ...data, me: null, neighbors: [], top: data.neighbors }}
+      compact={compact}
+      onVisibilityChange={vi.fn()}
+    />,
+  );
+  expect(html).toContain('leaderboard-unranked');
+  expect(html).toContain('unrankedHint');
+  expect(html).toContain('href="/"');
+  expect(html).toContain('goToLibrary');
+  expect(html).not.toContain('leaderboard-rank');
+  if (!compact) {
+    expect(html).toContain('aria-label="leaders"');
+    expect(html).toContain('Fox &lt;script&gt;');
+    expect(html).not.toContain('spotlight');
+    expect(html).not.toContain('top20');
+    expect(html).not.toContain('neighbors');
+  }
+});
+
+it('shows a reset prompt instead of an empty list for an empty board', () => {
+  const html = renderToStaticMarkup(
+    <LeaderboardContent
+      data={{ ...data, me: null, neighbors: [], top: [], totalParticipants: 0 }}
+      onVisibilityChange={vi.fn()}
+    />,
+  );
+  expect(html).toContain('leaderboard-unranked');
+  expect(html).toContain('leaderboard-empty');
+  expect(html).not.toContain('<ol');
+  expect(html).not.toContain('top20');
+});
+
+it('falls back to top readers when a ranked reader has no neighbors', () => {
+  const html = renderToStaticMarkup(
+    <LeaderboardContent
+      data={{ ...data, neighbors: [], top: data.neighbors }}
+      onVisibilityChange={vi.fn()}
+    />,
+  );
+  expect(html).toContain('leaderboard-rank');
+  expect(html).toContain('aria-label="leaders"');
+  expect(html).toContain('Fox &lt;script&gt;');
+  expect(html).not.toContain('top20');
+});
