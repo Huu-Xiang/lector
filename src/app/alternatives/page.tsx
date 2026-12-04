@@ -60,6 +60,7 @@ export default async function AlternativesHubPage() {
     plusPrice: plusPriceText,
     freeLookups: TIER_ALLOWANCES.free.glosses.toLocaleString(locale),
     freeDetailed: TIER_ALLOWANCES.free.detailed,
+    proDetailed: TIER_ALLOWANCES.cloud.detailed.toLocaleString(locale),
   };
 
   const title = t('hub.title');

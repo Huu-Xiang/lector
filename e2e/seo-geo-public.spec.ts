@@ -24,6 +24,25 @@ test.describe('passive SEO and GEO public pages', () => {
     await expect(page.getByTestId('alt-lingq-import')).toHaveCount(0);
   });
 
+  for (const [slug, name] of [
+    ['migaku', 'Migaku'],
+    ['language-reactor', 'Language Reactor'],
+    ['beelinguapp', 'Beelinguapp'],
+    ['duolingo', 'Duolingo'],
+  ]) {
+    test(`${name} comparison is public and navigable`, async ({ page, request }) => {
+      await page.goto('/alternatives');
+      await page.getByTestId(`alt-hub-link-${slug}`).click();
+      await expect(page.getByTestId('alt-comparison-table')).toContainText(name);
+      await expect(page.getByTestId('alt-comparison-table').locator('tbody tr')).toHaveCount(8);
+      await expect(page.getByTestId('alt-faq').locator('details')).toHaveCount(4);
+      const response = await request.get(`/alternatives/${slug}`);
+      expect(response.status()).toBe(200);
+      expect(await response.text()).toContain(`"name":"${name}"`);
+      expect((await request.get('/alternatives/not-a-competitor')).status()).toBe(404);
+    });
+  }
+
   test('localized public URLs render deterministically without cookies or Accept-Language', async ({
     request,
   }) => {

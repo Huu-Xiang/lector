@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox の比較・代替ガイド：LingQ・Readlang など",
-      "metaDescription": "Readfox と LingQ・Readlang を比較：{books}冊の無料CEFRレベル別洋書、FSRS復習、文脈AI辞書、月額{plusPrice}からのプラン。",
+      "metaDescription": "Readfox と6つの読書・動画・語学ツールを比較。無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習。Pro は月額 {plusPrice} から。",
       "title": "Readfox と他ツールの比較",
-      "intro": "収録されたレベル別洋書、FSRS間隔反復、辞書・解説の精度、オープンソース性、料金プランの観点から Readfox と他の語学読書アプリを比較します。",
+      "intro": "Readfox と LingQ、Readlang、Migaku、Language Reactor、Beelinguapp、Duolingo の読書・動画・復習・料金を比較します。",
       "cardCta": "詳しい比較を見る",
       "breadcrumbAlternatives": "比較"
     },
@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "開始料金",
-        "readfox": "無料プランあり（月{freeLookups}回の辞書にない単語のAI翻訳）；Proは月額{plusPrice}〜"
+        "readfox": "無料：辞書検索は無制限、AI単語翻訳は月{freeLookups}回、詳しい解説は月{freeDetailed}回。Proは月額{plusPrice}から、単語検索は無制限（公正利用の範囲内）、詳しい解説は月{proDetailed}回。"
       },
       "freeLibrary": {
         "label": "レベル別収録作品",
@@ -60,7 +60,7 @@
       "title": "LingQ の代替としての Readfox",
       "summary": "Readfoxは、洋書多読で語学を学ぶためのシンプルで手頃なLingQ代替ツールです。CEFR A1〜C2の無料書籍{books}冊、FSRS復習、文脈AI解説、無料TTS読み上げ、LingQ CSVインポートを備え、Proプランは月額{plusPrice}から始められます。",
       "rows": {
-        "price": "無料版は保存語数に制限あり；Premiumは月額約$12.99",
+        "price": "無料版には制限あり。Premium の最新料金は LingQ 公式サイトを確認",
         "freeLibrary": "豊富なコミュニティ教材とミニストーリー（多くはログイン・制限あり）",
         "lookup": "コミュニティ訳と辞書ポップアップ；AI機能は上位プラン向け",
         "review": "LingQステータス（1〜4）連動のフラッシュカード復習",
@@ -101,7 +101,7 @@
       "title": "Readlang の代替としての Readfox",
       "summary": "ReadfoxとReadlangはどちらも読書中心の独立系語学ツールです。Readfoxはタップ翻訳に加え、{books}冊のA1〜C2無料書籍、FSRS間隔反復、コンコーダンス検索、ブラウザTTS読み上げを標準搭載し、無料からPro月額{plusPrice}で利用できます。",
       "rows": {
-        "price": "無料版はフレーズ翻訳に日次制限；Premiumは約$5/月（年$48）",
+        "price": "無料版はフレーズ翻訳に日次制限あり。Premium の最新料金は Readlang 公式サイトを確認",
         "freeLibrary": "ユーザー共有記事が中心で、体系的なA1〜C2古典書籍カタログはなし",
         "lookup": "単語・フレーズの即時翻訳とAI解説",
         "review": "SM-2方式の穴埋めフラッシュカード復習",
@@ -129,6 +129,150 @@
         "reviewA": "Readfoxはサーバー側FSRSアルゴリズムと書籍・Tatoebaの実例句を使った複数の復習モードに加え、Ankiエクスポートを備えています。",
         "differencesQ": "ReadfoxとReadlang、どちらを選ぶべきですか？",
         "differencesA": "数十言語のニュースサイトをChrome拡張でそのまま読みたいならReadlang、レベル別洋書カタログやFSRS復習、コンコーダンス検索を重視するならReadfoxが最適です。"
+      }
+    },
+    "migaku": {
+      "metaTitle": "Migaku の代替としての Readfox",
+      "metaDescription": "Readfox と Migaku を比較。無料のレベル別書籍 {books} 冊、文脈 AI、FSRS。Pro は月額 {plusPrice} から。",
+      "title": "Migaku の代替としての Readfox",
+      "summary": "Migaku は Netflix や YouTube のブラウザー拡張機能と Anki カード作成に強みがあります。Readfox は本の読書に重点を置き、無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習を提供します。",
+      "rows": {
+        "price": "有料プラン。最新料金は公式サイトを確認",
+        "freeLibrary": "実際のコンテンツを使う学習ツール",
+        "lookup": "対応コンテンツ内で単語を検索",
+        "review": "Migaku カードと Anki 連携",
+        "audio": "Netflix、YouTube などの動画学習",
+        "import": "対応サイト用ブラウザー拡張機能",
+        "offline": "端末とオフライン対応は公式サイトを確認",
+        "openSource": "商用製品"
+      },
+      "readfoxWins": {
+        "w1": "落ち着いた読書画面と無料の CEFR 別書籍 {books} 冊。",
+        "w2": "EPUB や記事を取り込み、タップして文脈 AI の解説を確認。",
+        "w3": "辞書検索は無料。Pro は月額 {plusPrice} から、単語検索は無制限（公正利用）で FSRS 復習に対応。"
+      },
+      "competitorWins": {
+        "w1": "拡張機能で Netflix や YouTube を使った学習。",
+        "w2": "動画からカードを作り Anki で利用。",
+        "w3": "動画を中心に学びたい人に適しています。"
+      },
+      "faq": {
+        "freeQ": "Readfox は無料ですか？",
+        "freeA": "はい。無料書籍 {books} 冊と辞書検索は無制限。月 {freeLookups} 回の AI 単語翻訳と {freeDetailed} 回の詳しい解説を利用できます。",
+        "booksQ": "自分の本を読めますか？",
+        "booksA": "EPUB や記事を取り込むか、無料書庫から始められます。",
+        "reviewQ": "復習はどう行いますか？",
+        "reviewA": "保存した単語の復習を FSRS でスケジュールします。",
+        "differencesQ": "どちらを選ぶべきですか？",
+        "differencesA": "動画学習と Ankiを重視するなら Migaku、本に集中して文脈を調べるなら Readfox が選択肢です。"
+      }
+    },
+    "language-reactor": {
+      "metaTitle": "Language Reactor の代替としての Readfox",
+      "metaDescription": "Readfox と Language Reactor を比較。無料のレベル別書籍 {books} 冊、文脈 AI、FSRS。Pro は月額 {plusPrice} から。",
+      "title": "Language Reactor の代替としての Readfox",
+      "summary": "Language Reactor は Netflix と YouTube の二重字幕に強みがあります。Readfox は本の読書に重点を置き、無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習を提供します。",
+      "rows": {
+        "price": "無料・有料プラン。最新料金は公式サイトを確認",
+        "freeLibrary": "動画とテキストの学習ツール",
+        "lookup": "字幕の辞書と翻訳",
+        "review": "単語保存と練習",
+        "audio": "Netflix と YouTube の二重字幕",
+        "import": "対応サイト用ブラウザー拡張機能",
+        "offline": "端末とオフライン対応は公式サイトを確認",
+        "openSource": "商用製品"
+      },
+      "readfoxWins": {
+        "w1": "落ち着いた読書画面と無料の CEFR 別書籍 {books} 冊。",
+        "w2": "EPUB や記事を取り込み、タップして文脈 AI の解説を確認。",
+        "w3": "辞書検索は無料。Pro は月額 {plusPrice} から、単語検索は無制限（公正利用）で FSRS 復習に対応。"
+      },
+      "competitorWins": {
+        "w1": "Netflix と YouTube の二重字幕。",
+        "w2": "視聴中にブラウザー拡張機能で学習。",
+        "w3": "動画を中心に学びたい人に適しています。"
+      },
+      "faq": {
+        "freeQ": "Readfox は無料ですか？",
+        "freeA": "はい。無料書籍 {books} 冊と辞書検索は無制限。月 {freeLookups} 回の AI 単語翻訳と {freeDetailed} 回の詳しい解説を利用できます。",
+        "booksQ": "自分の本を読めますか？",
+        "booksA": "EPUB や記事を取り込むか、無料書庫から始められます。",
+        "reviewQ": "復習はどう行いますか？",
+        "reviewA": "保存した単語の復習を FSRS でスケジュールします。",
+        "differencesQ": "どちらを選ぶべきですか？",
+        "differencesA": "二重字幕の動画を重視するなら Language Reactor、本に集中して文脈を調べるなら Readfox が選択肢です。"
+      }
+    },
+    "beelinguapp": {
+      "metaTitle": "Beelinguapp の代替としての Readfox",
+      "metaDescription": "Readfox と Beelinguapp を比較。無料のレベル別書籍 {books} 冊、文脈 AI、FSRS。Pro は月額 {plusPrice} から。",
+      "title": "Beelinguapp の代替としての Readfox",
+      "summary": "Beelinguapp は対訳の短編と人による朗読に強みがあります。Readfox は本の読書に重点を置き、無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習を提供します。",
+      "rows": {
+        "price": "無料・有料プラン。最新料金は公式サイトを確認",
+        "freeLibrary": "対訳ストーリーの独自カタログ",
+        "lookup": "対訳表示",
+        "review": "単語と練習ツール",
+        "audio": "人によるストーリー朗読",
+        "import": "独自のストーリーが中心",
+        "offline": "オフライン対応は公式サイトを確認",
+        "openSource": "商用製品"
+      },
+      "readfoxWins": {
+        "w1": "落ち着いた読書画面と無料の CEFR 別書籍 {books} 冊。",
+        "w2": "EPUB や記事を取り込み、タップして文脈 AI の解説を確認。",
+        "w3": "辞書検索は無料。Pro は月額 {plusPrice} から、単語検索は無制限（公正利用）で FSRS 復習に対応。"
+      },
+      "competitorWins": {
+        "w1": "短編を二言語で並べて読む。",
+        "w2": "人による朗読を聞ける。",
+        "w3": "対訳ストーリーを重視する人に適しています。"
+      },
+      "faq": {
+        "freeQ": "Readfox は無料ですか？",
+        "freeA": "はい。無料書籍 {books} 冊と辞書検索は無制限。月 {freeLookups} 回の AI 単語翻訳と {freeDetailed} 回の詳しい解説を利用できます。",
+        "booksQ": "自分の本を読めますか？",
+        "booksA": "EPUB や記事を取り込むか、無料書庫から始められます。",
+        "reviewQ": "復習はどう行いますか？",
+        "reviewA": "保存した単語の復習を FSRS でスケジュールします。",
+        "differencesQ": "どちらを選ぶべきですか？",
+        "differencesA": "対訳と人による朗読を重視するなら Beelinguapp、本に集中して文脈を調べるなら Readfox が選択肢です。"
+      }
+    },
+    "duolingo": {
+      "metaTitle": "Duolingo の代替としての Readfox",
+      "metaDescription": "Readfox と Duolingo を比較。無料のレベル別書籍 {books} 冊、文脈 AI、FSRS。Pro は月額 {plusPrice} から。",
+      "title": "Duolingo の代替としての Readfox",
+      "summary": "Duolingo はゲーム感覚の初級練習と連続学習に強みがあります。Readfox は無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習で読書を補います。",
+      "rows": {
+        "price": "無料・有料プラン。最新料金は公式サイトを確認",
+        "freeLibrary": "体系的なコースと一部ストーリー",
+        "lookup": "レッスン内の翻訳",
+        "review": "ゲーム形式の練習",
+        "audio": "レッスン内の音声",
+        "import": "独自のコースが中心",
+        "offline": "オフライン対応は公式サイトを確認",
+        "openSource": "商用製品"
+      },
+      "readfoxWins": {
+        "w1": "落ち着いた読書画面と無料の CEFR 別書籍 {books} 冊。",
+        "w2": "EPUB や記事を取り込み、タップして文脈 AI の解説を確認。",
+        "w3": "辞書検索は無料。Pro は月額 {plusPrice} から、単語検索は無制限（公正利用）で FSRS 復習に対応。"
+      },
+      "competitorWins": {
+        "w1": "短い初級レッスンと体系的なコース。",
+        "w2": "ゲーム形式の練習と連続学習。",
+        "w3": "毎日のガイド付き練習を望む人に適しています。"
+      },
+      "faq": {
+        "freeQ": "Readfox は無料ですか？",
+        "freeA": "はい。無料書籍 {books} 冊と辞書検索は無制限。月 {freeLookups} 回の AI 単語翻訳と {freeDetailed} 回の詳しい解説を利用できます。",
+        "booksQ": "自分の本を読めますか？",
+        "booksA": "EPUB や記事を取り込むか、無料書庫から始められます。",
+        "reviewQ": "復習はどう行いますか？",
+        "reviewA": "保存した単語の復習を FSRS でスケジュールします。",
+        "differencesQ": "どちらを選ぶべきですか？",
+        "differencesA": "ゲーム形式の初級レッスンを重視するなら Duolingo、本に集中して文脈を調べるなら Readfox が選択肢です。"
       }
     }
   }

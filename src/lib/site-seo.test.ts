@@ -95,6 +95,16 @@ describe('site-seo', () => {
     expect(urls).toContain('https://readfox.app');
     expect(urls).not.toContain('https://readfox.app/');
     expect(urls).toContain('https://readfox.app/alternatives');
+    for (const competitor of [
+      'lingq',
+      'readlang',
+      'migaku',
+      'language-reactor',
+      'beelinguapp',
+      'duolingo',
+    ]) {
+      expect(urls).toContain(`https://readfox.app/alternatives/${competitor}`);
+    }
     for (const entry of entries) {
       expect(entry.lastModified).toBeTruthy();
       expect(entry.alternates?.languages?.['x-default']).toBe(entry.url);
