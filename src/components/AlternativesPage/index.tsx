@@ -6,6 +6,7 @@ import PublicLink from '@/components/PublicLink';
 import {
   ALTERNATIVE_COMPETITORS,
   COMPARISON_ROWS,
+  COMPETITOR_DISPLAY_NAMES,
   COMPETITOR_FAQ_KEYS,
   alternativeJsonLd,
   alternativePath,
@@ -31,9 +32,9 @@ export default async function AlternativesPage({
   const bookCount = listPublicBooks().length;
   const plusMonthly = findPrice(prices, 'cloud', 'month')?.unitPrice;
   const plusPriceText = plusMonthly ? formatMoney(plusMonthly, locale) : '$3';
-  const competitorName = competitor === 'lingq' ? 'LingQ' : 'Readlang';
+  const competitorName = COMPETITOR_DISPLAY_NAMES[competitor];
   const other = ALTERNATIVE_COMPETITORS.find((c) => c !== competitor)!;
-  const otherName = other === 'lingq' ? 'LingQ' : 'Readlang';
+  const otherName = COMPETITOR_DISPLAY_NAMES[other];
 
   const faqKeys = COMPETITOR_FAQ_KEYS[competitor];
   const faq = faqKeys.map((key) => ({
@@ -64,6 +65,7 @@ export default async function AlternativesPage({
     plusPrice: plusPriceText,
     freeLookups: TIER_ALLOWANCES.free.glosses.toLocaleString(locale),
     freeDetailed: TIER_ALLOWANCES.free.detailed,
+    proDetailed: TIER_ALLOWANCES.cloud.detailed.toLocaleString(locale),
   };
 
   return (

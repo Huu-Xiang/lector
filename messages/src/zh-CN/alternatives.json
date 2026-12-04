@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox 产品对比：LingQ、Readlang 等语言阅读工具替代方案",
-      "metaDescription": "将 Readfox 与 LingQ、Readlang 全面对比：{books} 本免费 CEFR 分级原著、FSRS 间隔复习、语境 AI 查词，Pro 方案低至 {plusPrice}/月。",
+      "metaDescription": "对比 Readfox 与六款阅读、视频和语言学习工具：{books} 本免费 CEFR 分级书、语境 AI、FSRS 复习，Pro 低至 {plusPrice}/月。",
       "title": "Readfox 与同类产品对比",
-      "intro": "从内置分级原著、FSRS 复习、查词体验、开源透明与价格等维度，看看 Readfox 与其他外语阅读学习应用的差异。",
+      "intro": "从阅读、视频、复习和价格比较 Readfox 与 LingQ、Readlang、Migaku、Language Reactor、Beelinguapp 和 Duolingo。",
       "cardCta": "查看完整对比",
       "breadcrumbAlternatives": "产品对比"
     },
@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "起步价格",
-        "readfox": "免费版可用（每月 {freeLookups} 次生僻词 AI 补译）；Pro 低至 {plusPrice}/月"
+        "readfox": "免费版：无限词典查词，每月 {freeLookups} 次 AI 补译及 {freeDetailed} 次深度讲解。Pro 低至 {plusPrice}/月：无限查词（公平使用），每月 {proDetailed} 次深度讲解。"
       },
       "freeLibrary": {
         "label": "内置分级原著",
@@ -60,7 +60,7 @@
       "title": "Readfox：更轻量实惠的 LingQ 平替",
       "summary": "如果你想用读原著的方式学外语，但觉得 LingQ 订阅太贵或界面杂乱，Readfox 提供了更专注的阅读体验：内置 {books} 本 A1–C2 分级原著、FSRS 间隔复习、AI 上下文查词、免费跟读，还支持直接导入你的 LingQ 生词表，Pro 低至 {plusPrice}/月。",
       "rows": {
-        "price": "免费版限制生词槽位；Premium 月付通常约 $12.99/月",
+        "price": "免费版有额度限制；Premium 最新价格请查看 LingQ 官网",
         "freeLibrary": "社区课程与迷你故事很丰富，但大多需要登录并受限",
         "lookup": "社区释义 + 词典弹窗；部分 AI 功能需更高档位",
         "review": "内置 1–4 级熟悉度卡片复习",
@@ -101,7 +101,7 @@
       "title": "Readfox：自带分级书库的 Readlang 平替",
       "summary": "Readfox 和 Readlang 都是面向认真外语读者的独立阅读工具。Readfox 在点词阅读之外，额外内置 {books} 本 A1–C2 分级原著、服务器端 FSRS 间隔复习、全书语境检索和免费浏览器跟读，免费起步、Pro 低至 {plusPrice}/月。",
       "rows": {
-        "price": "免费版有每日短语翻译次数限制；Premium 约 $5/月（$48/年）",
+        "price": "免费版有每日短语翻译次数限制；Premium 最新价格请查看 Readlang 官网",
         "freeLibrary": "以用户分享的文章为主，没有成体系的 A1–C2 经典原著书库",
         "lookup": "支持即时划词、短语翻译与 AI 解释",
         "review": "内置填空闪卡与 SM-2 风格复习排期",
@@ -129,6 +129,150 @@
         "reviewA": "Readfox 在服务器端运行 FSRS 记忆曲线，结合原著与 Tatoeba 真实例句提供多种复习模式，并支持导出 Anki。",
         "differencesQ": "我该选 Readfox 还是 Readlang？",
         "differencesA": "如果你主要习惯装浏览器插件直接刷几十种语言的新闻网页，Readlang 很顺手；如果你想系统读分级原著、用 FSRS 复习并获得完整的中文友好界面，Readfox 更合适。"
+      }
+    },
+    "migaku": {
+      "metaTitle": "Readfox：Migaku 的替代选择",
+      "metaDescription": "对比 Readfox 和 Migaku：{books} 本免费分级书、语境 AI、FSRS，Pro 低至 {plusPrice}/月。",
+      "title": "Readfox：Migaku 的替代选择",
+      "summary": "Migaku 擅长通过浏览器扩展学习 Netflix、YouTube 等视频，并制作 Anki 卡片。Readfox 更专注整本书阅读，提供 {books} 本免费 CEFR 分级书、语境 AI 和 FSRS 复习。",
+      "rows": {
+        "price": "付费方案；请查看官网最新价格",
+        "freeLibrary": "原生内容与沉浸学习工具",
+        "lookup": "在支持的内容中通过扩展查词",
+        "review": "Migaku 卡片与 Anki 集成",
+        "audio": "Netflix、YouTube 等视频学习",
+        "import": "支持的网站可用浏览器扩展",
+        "offline": "设备和离线支持请查看官网",
+        "openSource": "商业产品"
+      },
+      "readfoxWins": {
+        "w1": "清爽的阅读体验与 {books} 本免费 CEFR 分级书。",
+        "w2": "导入 EPUB 和文章，点词获得语境 AI 讲解。",
+        "w3": "免费词典查词；Pro 低至 {plusPrice}/月，支持无限查词（公平使用）和 FSRS 复习。"
+      },
+      "competitorWins": {
+        "w1": "通过浏览器扩展沉浸学习 Netflix 和 YouTube。",
+        "w2": "从视频制作卡片并使用 Anki。",
+        "w3": "适合以视频为主要学习材料的人。"
+      },
+      "faq": {
+        "freeQ": "Readfox 免费吗？",
+        "freeA": "可以。免费阅读全部 {books} 本书、无限查词典，每月含 {freeLookups} 次 AI 补译和 {freeDetailed} 次深度讲解。",
+        "booksQ": "可以读自己的书吗？",
+        "booksA": "可以导入 EPUB 或文章，也可以从免费书库开始。",
+        "reviewQ": "怎样复习生词？",
+        "reviewA": "Readfox 用 FSRS 为收藏的生词安排复习。",
+        "differencesQ": "该如何选择？",
+        "differencesA": "如果你重视视频沉浸和 Anki，可选择 Migaku；如果想专注阅读原著和语境查词，可选择 Readfox。"
+      }
+    },
+    "language-reactor": {
+      "metaTitle": "Readfox：Language Reactor 的替代选择",
+      "metaDescription": "对比 Readfox 和 Language Reactor：{books} 本免费分级书、语境 AI、FSRS，Pro 低至 {plusPrice}/月。",
+      "title": "Readfox：Language Reactor 的替代选择",
+      "summary": "Language Reactor 擅长为 Netflix 和 YouTube 提供双语字幕。Readfox 更专注整本书阅读，提供 {books} 本免费 CEFR 分级书、语境 AI 和 FSRS 复习。",
+      "rows": {
+        "price": "提供免费与付费选项；请查看官网价格",
+        "freeLibrary": "视频和文本学习工具",
+        "lookup": "字幕词典与翻译工具",
+        "review": "生词收藏与练习工具",
+        "audio": "Netflix 和 YouTube 双语字幕",
+        "import": "支持的网站可用浏览器扩展",
+        "offline": "设备和离线支持请查看官网",
+        "openSource": "商业产品"
+      },
+      "readfoxWins": {
+        "w1": "清爽的阅读体验与 {books} 本免费 CEFR 分级书。",
+        "w2": "导入 EPUB 和文章，点词获得语境 AI 讲解。",
+        "w3": "免费词典查词；Pro 低至 {plusPrice}/月，支持无限查词（公平使用）和 FSRS 复习。"
+      },
+      "competitorWins": {
+        "w1": "Netflix 和 YouTube 双语字幕。",
+        "w2": "观看时通过浏览器扩展学习。",
+        "w3": "适合以视频为主要学习材料的人。"
+      },
+      "faq": {
+        "freeQ": "Readfox 免费吗？",
+        "freeA": "可以。免费阅读全部 {books} 本书、无限查词典，每月含 {freeLookups} 次 AI 补译和 {freeDetailed} 次深度讲解。",
+        "booksQ": "可以读自己的书吗？",
+        "booksA": "可以导入 EPUB 或文章，也可以从免费书库开始。",
+        "reviewQ": "怎样复习生词？",
+        "reviewA": "Readfox 用 FSRS 为收藏的生词安排复习。",
+        "differencesQ": "该如何选择？",
+        "differencesA": "如果你重视双语字幕视频，可选择 Language Reactor；如果想专注阅读原著和语境查词，可选择 Readfox。"
+      }
+    },
+    "beelinguapp": {
+      "metaTitle": "Readfox：Beelinguapp 的替代选择",
+      "metaDescription": "对比 Readfox 和 Beelinguapp：{books} 本免费分级书、语境 AI、FSRS，Pro 低至 {plusPrice}/月。",
+      "title": "Readfox：Beelinguapp 的替代选择",
+      "summary": "Beelinguapp 擅长双语对照短故事和真人朗读。Readfox 更专注整本书阅读，提供 {books} 本免费 CEFR 分级书、语境 AI 和 FSRS 复习。",
+      "rows": {
+        "price": "提供免费与付费选项；请查看官网价格",
+        "freeLibrary": "内置双语故事",
+        "lookup": "双语对照翻译",
+        "review": "词汇和练习工具",
+        "audio": "真人朗读故事",
+        "import": "以自有故事库为主",
+        "offline": "离线支持请查看官网",
+        "openSource": "商业产品"
+      },
+      "readfoxWins": {
+        "w1": "清爽的阅读体验与 {books} 本免费 CEFR 分级书。",
+        "w2": "导入 EPUB 和文章，点词获得语境 AI 讲解。",
+        "w3": "免费词典查词；Pro 低至 {plusPrice}/月，支持无限查词（公平使用）和 FSRS 复习。"
+      },
+      "competitorWins": {
+        "w1": "双语对照阅读短故事。",
+        "w2": "收听真人朗读。",
+        "w3": "适合优先选择双语故事的人。"
+      },
+      "faq": {
+        "freeQ": "Readfox 免费吗？",
+        "freeA": "可以。免费阅读全部 {books} 本书、无限查词典，每月含 {freeLookups} 次 AI 补译和 {freeDetailed} 次深度讲解。",
+        "booksQ": "可以读自己的书吗？",
+        "booksA": "可以导入 EPUB 或文章，也可以从免费书库开始。",
+        "reviewQ": "怎样复习生词？",
+        "reviewA": "Readfox 用 FSRS 为收藏的生词安排复习。",
+        "differencesQ": "该如何选择？",
+        "differencesA": "如果你重视双语真人朗读故事，可选择 Beelinguapp；如果想专注阅读原著和语境查词，可选择 Readfox。"
+      }
+    },
+    "duolingo": {
+      "metaTitle": "Readfox：Duolingo 的替代选择",
+      "metaDescription": "对比 Readfox 和 Duolingo：{books} 本免费分级书、语境 AI、FSRS，Pro 低至 {plusPrice}/月。",
+      "title": "Readfox：Duolingo 的替代选择",
+      "summary": "Duolingo 擅长游戏化的入门练习和每日连续学习。Readfox 提供互补的原著阅读体验，包括 {books} 本免费 CEFR 分级书、语境 AI 和 FSRS 复习。",
+      "rows": {
+        "price": "提供免费与付费选项；请查看官网价格",
+        "freeLibrary": "结构化课程及部分故事",
+        "lookup": "课程内翻译",
+        "review": "游戏化练习与复习",
+        "audio": "课程音频",
+        "import": "以自有课程为主",
+        "offline": "离线支持请查看官网",
+        "openSource": "商业产品"
+      },
+      "readfoxWins": {
+        "w1": "清爽的阅读体验与 {books} 本免费 CEFR 分级书。",
+        "w2": "导入 EPUB 和文章，点词获得语境 AI 讲解。",
+        "w3": "免费词典查词；Pro 低至 {plusPrice}/月，支持无限查词（公平使用）和 FSRS 复习。"
+      },
+      "competitorWins": {
+        "w1": "短小的入门课程和结构化学习。",
+        "w2": "游戏化练习和每日连续学习。",
+        "w3": "适合喜欢每日引导练习的人。"
+      },
+      "faq": {
+        "freeQ": "Readfox 免费吗？",
+        "freeA": "可以。免费阅读全部 {books} 本书、无限查词典，每月含 {freeLookups} 次 AI 补译和 {freeDetailed} 次深度讲解。",
+        "booksQ": "可以读自己的书吗？",
+        "booksA": "可以导入 EPUB 或文章，也可以从免费书库开始。",
+        "reviewQ": "怎样复习生词？",
+        "reviewA": "Readfox 用 FSRS 为收藏的生词安排复习。",
+        "differencesQ": "该如何选择？",
+        "differencesA": "如果你重视游戏化入门课程，可选择 Duolingo；如果想专注阅读原著和语境查词，可选择 Readfox。"
       }
     }
   }

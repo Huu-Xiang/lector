@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { buildLlmsTxt } from './llms-txt';
 import { listPublicBooks } from './public-books';
+import { ALTERNATIVE_COMPETITORS, alternativePath } from './alternatives';
 
 describe('llms.txt', () => {
   const text = buildLlmsTxt();
@@ -20,6 +21,13 @@ describe('llms.txt', () => {
     expect(text).toContain('(https://readfox.app/vocab-test)');
   });
 
+  it('links every comparison page once', () => {
+    for (const competitor of ALTERNATIVE_COMPETITORS) {
+      const url = `https://readfox.app${alternativePath(competitor)})`;
+      expect(text.split(url).length - 1, url).toBe(1);
+    }
+  });
+
   it('counts the library in the facts', () => {
     expect(text).toContain(`Free library: ${listPublicBooks().length} public-domain`);
   });
@@ -35,6 +43,7 @@ describe('llms.txt', () => {
     expect(text).toContain(
       'Pro (from $3/month): unlimited word lookups (dictionary and AI fallback, subject to fair use) and 1,000 phrase translations',
     );
+    expect(text).toContain('$3/month or $30/year; RMB: ¥12.99/month or ¥129/year');
     expect(text).toContain('companion iOS app');
     expect(text).not.toContain('no app-store download');
     expect(text).toContain('https://readfox.app/vocab-test/fr');

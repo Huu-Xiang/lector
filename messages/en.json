@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox Alternatives & Comparisons: LingQ, Readlang & More",
-      "metaDescription": "Compare Readfox with LingQ and Readlang: {books} free CEFR-graded books, FSRS spaced repetition, contextual AI lookup, and plans from {plusPrice}/mo.",
+      "metaDescription": "Compare Readfox with six reading, video and language-learning tools: {books} free CEFR-graded books, contextual AI and FSRS review, with Pro from {plusPrice}/mo.",
       "title": "How Readfox compares",
-      "intro": "See how Readfox compares with other reading-based language learning apps on built-in graded books, FSRS review, lookup quality, open-source transparency, and pricing.",
+      "intro": "Compare Readfox with LingQ, Readlang, Migaku, Language Reactor, Beelinguapp and Duolingo across reading, video, review and pricing.",
       "cardCta": "Read full comparison",
       "breadcrumbAlternatives": "Alternatives"
     },
@@ -23,7 +23,7 @@
     "rows": {
       "price": {
         "label": "Starting price",
-        "readfox": "Free tier ({freeLookups} AI word fallbacks/mo); Pro from {plusPrice}/mo"
+        "readfox": "Free: unlimited dictionary lookups, {freeLookups} AI word fallbacks and {freeDetailed} deep explanations/mo. Pro from {plusPrice}/mo: unlimited word lookups (fair use) and {proDetailed} deep explanations/mo."
       },
       "freeLibrary": {
         "label": "Built-in graded books",
@@ -60,7 +60,7 @@
       "title": "Readfox as a LingQ alternative",
       "summary": "Readfox is a calmer, lower-cost alternative to LingQ for learning languages by reading real books. It includes {books} CEFR-graded public-domain books, FSRS spaced repetition, contextual AI lookup, free browser follow-along audio, and direct LingQ CSV word import, with paid plans starting at {plusPrice}/month.",
       "rows": {
-        "price": "Limited free LingQ slots; Premium typically around $12.99/mo billed monthly",
+        "price": "Limited free plan; check LingQ for current Premium pricing",
         "freeLibrary": "Large community lesson library and mini-stories, mostly gated behind an account",
         "lookup": "Community hints and dictionary popups; AI features on higher tiers",
         "review": "Built-in flashcards and SRS review tied to LingQ statuses (1–4)",
@@ -101,7 +101,7 @@
       "title": "Readfox as a Readlang alternative",
       "summary": "Both Readfox and Readlang are indie, reader-first tools for learning languages from real text. Readfox adds {books} built-in CEFR-graded books, server-scheduled FSRS spaced repetition, library concordance search, and browser text-to-speech follow-along, starting free with Pro at {plusPrice}/month.",
       "rows": {
-        "price": "Free tier with daily phrase limits; Premium around $5/mo ($48/yr)",
+        "price": "Free tier with daily phrase limits; check Readlang for current Premium pricing",
         "freeLibrary": "Community-shared texts and web articles; no curated A1–C2 classic book catalog",
         "lookup": "Instant single-word and phrase translation with AI explanations",
         "review": "Built-in cloze flashcards with SM-2 style scheduling",
@@ -129,6 +129,150 @@
         "reviewA": "Readfox uses the FSRS spaced-repetition algorithm on the server with multiple review modes and real sentences from books and Tatoeba, plus Anki export.",
         "differencesQ": "Should I choose Readfox or Readlang?",
         "differencesA": "Pick Readlang if you primarily want a Chrome extension for reading live news websites in dozens of languages. Pick Readfox if you want curated graded books, FSRS review, concordance search, and multilingual UI support."
+      }
+    },
+    "migaku": {
+      "metaTitle": "Readfox as a Migaku alternative",
+      "metaDescription": "Compare Readfox and Migaku: {books} free graded books, contextual AI, FSRS and Pro from {plusPrice}/mo.",
+      "title": "Readfox as a Migaku alternative",
+      "summary": "Migaku excels at immersion with a browser extension for Netflix and YouTube, plus Anki card creation. Readfox is a reading-first alternative for full-length books, with {books} free CEFR-graded titles, contextual AI and FSRS review.",
+      "rows": {
+        "price": "Paid plans; check Migaku for current pricing",
+        "freeLibrary": "Native content and immersion tools",
+        "lookup": "Browser lookups in supported content",
+        "review": "Migaku flashcards and Anki integration",
+        "audio": "Video immersion, including Netflix and YouTube",
+        "import": "Browser extension for supported websites",
+        "offline": "See Migaku for device and offline support",
+        "openSource": "Commercial product"
+      },
+      "readfoxWins": {
+        "w1": "A calm reading experience and {books} free CEFR-graded books.",
+        "w2": "Import EPUBs and articles; tap words for contextual AI explanations.",
+        "w3": "Free dictionary lookups; Pro from {plusPrice}/mo includes unlimited word lookups (fair use) and FSRS review."
+      },
+      "competitorWins": {
+        "w1": "Browser extension for Netflix and YouTube immersion.",
+        "w2": "Create cards from media and use Anki.",
+        "w3": "A useful choice if video is your main learning material."
+      },
+      "faq": {
+        "freeQ": "Is Readfox free?",
+        "freeA": "Yes. Read all {books} free-library books and use unlimited dictionary lookups; each month includes {freeLookups} AI word fallbacks and {freeDetailed} deep explanations.",
+        "booksQ": "Can I read my own books?",
+        "booksA": "Yes. Import an EPUB or an article, or start with the free library.",
+        "reviewQ": "How does review work?",
+        "reviewA": "Readfox schedules saved-word reviews with FSRS.",
+        "differencesQ": "Which should I choose?",
+        "differencesA": "Choose Migaku for video immersion and Anki; choose Readfox for focused book reading and contextual lookup."
+      }
+    },
+    "language-reactor": {
+      "metaTitle": "Readfox as a Language Reactor alternative",
+      "metaDescription": "Compare Readfox and Language Reactor: {books} free graded books, contextual AI, FSRS and Pro from {plusPrice}/mo.",
+      "title": "Readfox as a Language Reactor alternative",
+      "summary": "Language Reactor excels at dual subtitles for Netflix and YouTube. Readfox is a reading-first alternative for full-length books, with {books} free CEFR-graded titles, contextual AI and FSRS review.",
+      "rows": {
+        "price": "Free and paid options; check current pricing",
+        "freeLibrary": "Video and text learning tools",
+        "lookup": "Subtitle dictionary and translation tools",
+        "review": "Saved words and practice tools",
+        "audio": "Dual subtitles on Netflix and YouTube",
+        "import": "Browser extension for supported sites",
+        "offline": "See Language Reactor for device and offline support",
+        "openSource": "Commercial product"
+      },
+      "readfoxWins": {
+        "w1": "A calm reading experience and {books} free CEFR-graded books.",
+        "w2": "Import EPUBs and articles; tap words for contextual AI explanations.",
+        "w3": "Free dictionary lookups; Pro from {plusPrice}/mo includes unlimited word lookups (fair use) and FSRS review."
+      },
+      "competitorWins": {
+        "w1": "Dual subtitles for Netflix and YouTube.",
+        "w2": "Study with a browser extension while watching.",
+        "w3": "A useful choice if video is your main learning material."
+      },
+      "faq": {
+        "freeQ": "Is Readfox free?",
+        "freeA": "Yes. Read all {books} free-library books and use unlimited dictionary lookups; each month includes {freeLookups} AI word fallbacks and {freeDetailed} deep explanations.",
+        "booksQ": "Can I read my own books?",
+        "booksA": "Yes. Import an EPUB or an article, or start with the free library.",
+        "reviewQ": "How does review work?",
+        "reviewA": "Readfox schedules saved-word reviews with FSRS.",
+        "differencesQ": "Which should I choose?",
+        "differencesA": "Choose Language Reactor for dual-subtitle video; choose Readfox for focused book reading and contextual lookup."
+      }
+    },
+    "beelinguapp": {
+      "metaTitle": "Readfox as a Beelinguapp alternative",
+      "metaDescription": "Compare Readfox and Beelinguapp: {books} free graded books, contextual AI, FSRS and Pro from {plusPrice}/mo.",
+      "title": "Readfox as a Beelinguapp alternative",
+      "summary": "Beelinguapp excels at side-by-side bilingual short stories with human narration. Readfox focuses instead on full-length books, with {books} free CEFR-graded titles, contextual AI and FSRS review.",
+      "rows": {
+        "price": "Free and paid options; check current pricing",
+        "freeLibrary": "Bilingual stories in its own catalog",
+        "lookup": "Side-by-side translations",
+        "review": "Vocabulary and practice tools",
+        "audio": "Human-narrated stories",
+        "import": "Focuses on its story catalog",
+        "offline": "See Beelinguapp for offline availability",
+        "openSource": "Commercial product"
+      },
+      "readfoxWins": {
+        "w1": "A calm reading experience and {books} free CEFR-graded books.",
+        "w2": "Import EPUBs and articles; tap words for contextual AI explanations.",
+        "w3": "Free dictionary lookups; Pro from {plusPrice}/mo includes unlimited word lookups (fair use) and FSRS review."
+      },
+      "competitorWins": {
+        "w1": "Read short stories side by side in two languages.",
+        "w2": "Listen to human narration.",
+        "w3": "A useful choice if bilingual stories are your priority."
+      },
+      "faq": {
+        "freeQ": "Is Readfox free?",
+        "freeA": "Yes. Read all {books} free-library books and use unlimited dictionary lookups; each month includes {freeLookups} AI word fallbacks and {freeDetailed} deep explanations.",
+        "booksQ": "Can I read my own books?",
+        "booksA": "Yes. Import an EPUB or an article, or start with the free library.",
+        "reviewQ": "How does review work?",
+        "reviewA": "Readfox schedules saved-word reviews with FSRS.",
+        "differencesQ": "Which should I choose?",
+        "differencesA": "Choose Beelinguapp for bilingual narrated stories; choose Readfox for focused book reading and contextual lookup."
+      }
+    },
+    "duolingo": {
+      "metaTitle": "Readfox as a Duolingo alternative",
+      "metaDescription": "Compare Readfox and Duolingo: {books} free graded books, contextual AI, FSRS and Pro from {plusPrice}/mo.",
+      "title": "Readfox as a Duolingo alternative",
+      "summary": "Duolingo excels at gamified beginner lessons and daily streaks. Readfox offers a complementary reading-first experience with {books} free CEFR-graded books, contextual AI and FSRS review.",
+      "rows": {
+        "price": "Free and paid options; check current pricing",
+        "freeLibrary": "Structured courses and stories where available",
+        "lookup": "Translations within lessons",
+        "review": "Gamified exercises and practice",
+        "audio": "Audio in lessons",
+        "import": "Focuses on its own courses",
+        "offline": "See Duolingo for offline availability",
+        "openSource": "Commercial product"
+      },
+      "readfoxWins": {
+        "w1": "A calm reading experience and {books} free CEFR-graded books.",
+        "w2": "Import EPUBs and articles; tap words for contextual AI explanations.",
+        "w3": "Free dictionary lookups; Pro from {plusPrice}/mo includes unlimited word lookups (fair use) and FSRS review."
+      },
+      "competitorWins": {
+        "w1": "Bite-sized beginner lessons and structured courses.",
+        "w2": "Gamified exercises and daily streaks.",
+        "w3": "A useful choice if guided daily drills are your priority."
+      },
+      "faq": {
+        "freeQ": "Is Readfox free?",
+        "freeA": "Yes. Read all {books} free-library books and use unlimited dictionary lookups; each month includes {freeLookups} AI word fallbacks and {freeDetailed} deep explanations.",
+        "booksQ": "Can I read my own books?",
+        "booksA": "Yes. Import an EPUB or an article, or start with the free library.",
+        "reviewQ": "How does review work?",
+        "reviewA": "Readfox schedules saved-word reviews with FSRS.",
+        "differencesQ": "Which should I choose?",
+        "differencesA": "Choose Duolingo for gamified beginner lessons; choose Readfox for focused book reading and contextual lookup."
       }
     }
   },

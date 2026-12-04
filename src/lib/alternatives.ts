@@ -1,9 +1,25 @@
 import { SITE_ORIGIN } from './public-books';
 import { publicUrl } from './public-locale';
 
-export const ALTERNATIVE_COMPETITORS = ['lingq', 'readlang'] as const;
+export const ALTERNATIVE_COMPETITORS = [
+  'lingq',
+  'readlang',
+  'migaku',
+  'language-reactor',
+  'beelinguapp',
+  'duolingo',
+] as const;
 
 export type AlternativeCompetitor = (typeof ALTERNATIVE_COMPETITORS)[number];
+
+export const COMPETITOR_DISPLAY_NAMES: Record<AlternativeCompetitor, string> = {
+  lingq: 'LingQ',
+  readlang: 'Readlang',
+  migaku: 'Migaku',
+  'language-reactor': 'Language Reactor',
+  beelinguapp: 'Beelinguapp',
+  duolingo: 'Duolingo',
+};
 
 export const COMPARISON_ROWS = [
   'price',
@@ -21,6 +37,10 @@ export type ComparisonRowKey = (typeof COMPARISON_ROWS)[number];
 export const COMPETITOR_FAQ_KEYS: Record<AlternativeCompetitor, readonly string[]> = {
   lingq: ['import', 'free', 'books', 'differences'],
   readlang: ['free', 'books', 'review', 'differences'],
+  migaku: ['free', 'books', 'review', 'differences'],
+  'language-reactor': ['free', 'books', 'review', 'differences'],
+  beelinguapp: ['free', 'books', 'review', 'differences'],
+  duolingo: ['free', 'books', 'review', 'differences'],
 };
 
 export function isAlternativeCompetitor(value: string): value is AlternativeCompetitor {
@@ -85,7 +105,7 @@ export function alternativeJsonLd({
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       isSimilarTo: {
         '@type': 'SoftwareApplication',
-        name: competitor === 'lingq' ? 'LingQ' : 'Readlang',
+        name: COMPETITOR_DISPLAY_NAMES[competitor],
       },
     },
     {
