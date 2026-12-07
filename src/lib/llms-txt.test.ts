@@ -28,6 +28,13 @@ describe('llms.txt', () => {
     }
   });
 
+  it('describes the Clozemaster comparison and hub count', () => {
+    expect(text).toContain('comparisons with seven language-learning tools');
+    expect(text).toContain(
+      '[Clozemaster alternative](https://readfox.app/alternatives/clozemaster): compare reading full books with cloze sentence drills',
+    );
+  });
+
   it('counts the library in the facts', () => {
     expect(text).toContain(`Free library: ${listPublicBooks().length} public-domain`);
   });

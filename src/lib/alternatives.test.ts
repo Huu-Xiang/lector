@@ -22,6 +22,7 @@ describe('alternatives', () => {
       'language-reactor',
       'beelinguapp',
       'duolingo',
+      'clozemaster',
     ]);
     for (const competitor of ALTERNATIVE_COMPETITORS) {
       expect(isAlternativeCompetitor(competitor)).toBe(true);

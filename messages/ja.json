@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox の比較・代替ガイド：LingQ・Readlang など",
-      "metaDescription": "Readfox と6つの読書・動画・語学ツールを比較。無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習。Pro は月額 {plusPrice} から。",
+      "metaDescription": "Readfox と7つの読書・動画・語学ツールを比較。無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習。Pro は月額 {plusPrice} から。",
       "title": "Readfox と他ツールの比較",
-      "intro": "Readfox と LingQ、Readlang、Migaku、Language Reactor、Beelinguapp、Duolingo の読書・動画・復習・料金を比較します。",
+      "intro": "Readfox と LingQ、Readlang、Migaku、Language Reactor、Beelinguapp、Duolingo、Clozemaster の読書・復習・料金を比較します。",
       "cardCta": "詳しい比較を見る",
       "breadcrumbAlternatives": "比較"
     },
@@ -273,6 +273,42 @@
         "reviewA": "保存した単語の復習を FSRS でスケジュールします。",
         "differencesQ": "どちらを選ぶべきですか？",
         "differencesA": "ゲーム形式の初級レッスンを重視するなら Duolingo、本に集中して文脈を調べるなら Readfox が選択肢です。"
+      }
+    },
+    "clozemaster": {
+      "metaTitle": "Clozemaster の代替としての Readfox",
+      "metaDescription": "Readfox と Clozemaster を比較。無料のレベル別書籍 {books} 冊、文脈 AI、FSRS。Pro は月額 {plusPrice} から。",
+      "title": "Clozemaster の代替としての Readfox",
+      "summary": "Clozemaster は50以上の言語で素早い穴埋め練習ができ、ポイントや連続学習記録もあります。Readfox は長文読書を中心に、無料の CEFR 別書籍 {books} 冊、文脈 AI、FSRS 復習を提供します。",
+      "rows": {
+        "price": "無料で練習可能。Pro は無制限",
+        "freeLibrary": "例文集と穴埋め読書。レベル別書庫ではない",
+        "lookup": "例文の翻訳と AI 解説",
+        "review": "例文の間隔反復",
+        "audio": "音声読み上げとリスニング練習",
+        "import": "Pro は文章を取り込んで穴埋め読書が可能",
+        "offline": "Pro はモバイルでオフライン練習に対応",
+        "openSource": "商用製品"
+      },
+      "readfoxWins": {
+        "w1": "落ち着いた読書画面と無料の CEFR 別書籍 {books} 冊。",
+        "w2": "EPUB や記事を取り込み、タップして文脈 AI の解説を確認。",
+        "w3": "Pro は月額 {plusPrice} から、単語検索は無制限（公正利用）、詳しい AI 解説は月 {proDetailed} 回。"
+      },
+      "competitorWins": {
+        "w1": "穴埋め例文で語彙を素早く大量に練習。",
+        "w2": "50以上の言語、ポイントと連続学習記録。",
+        "w3": "間隔反復とリスニング。Pro はオフラインと文章取り込みにも対応。"
+      },
+      "faq": {
+        "freeQ": "Readfox は無料ですか？",
+        "freeA": "はい。無料書籍 {books} 冊と辞書検索は無制限。月 {freeLookups} 回の AI 単語翻訳と {freeDetailed} 回の詳しい解説を利用できます。",
+        "booksQ": "自分の本を読めますか？",
+        "booksA": "EPUB や記事を取り込むか、無料書庫から始められます。",
+        "reviewQ": "復習はどう行いますか？",
+        "reviewA": "保存した単語の復習を FSRS でスケジュールします。",
+        "differencesQ": "どちらを選ぶべきですか？",
+        "differencesA": "素早いゲーム形式の例文練習なら Clozemaster、本の読書と文脈を踏まえた単語検索なら Readfox。"
       }
     }
   },

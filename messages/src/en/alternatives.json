@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox Alternatives & Comparisons: LingQ, Readlang & More",
-      "metaDescription": "Compare Readfox with six reading, video and language-learning tools: {books} free CEFR-graded books, contextual AI and FSRS review, with Pro from {plusPrice}/mo.",
+      "metaDescription": "Compare Readfox with seven reading, video and language-learning tools: {books} free CEFR-graded books, contextual AI and FSRS review, with Pro from {plusPrice}/mo.",
       "title": "How Readfox compares",
-      "intro": "Compare Readfox with LingQ, Readlang, Migaku, Language Reactor, Beelinguapp and Duolingo across reading, video, review and pricing.",
+      "intro": "Compare Readfox with LingQ, Readlang, Migaku, Language Reactor, Beelinguapp, Duolingo and Clozemaster across reading, review and pricing.",
       "cardCta": "Read full comparison",
       "breadcrumbAlternatives": "Alternatives"
     },
@@ -273,6 +273,42 @@
         "reviewA": "Readfox schedules saved-word reviews with FSRS.",
         "differencesQ": "Which should I choose?",
         "differencesA": "Choose Duolingo for gamified beginner lessons; choose Readfox for focused book reading and contextual lookup."
+      }
+    },
+    "clozemaster": {
+      "metaTitle": "Clozemaster alternative: Readfox",
+      "metaDescription": "Compare Clozemaster with Readfox: {books} free books, AI and FSRS. Pro from {plusPrice}/mo.",
+      "title": "Clozemaster alternative: Readfox",
+      "summary": "Clozemaster drills sentence blanks in 50+ languages with points and streaks. Readfox offers {books} free CEFR-graded books, contextual AI and FSRS review.",
+      "rows": {
+        "price": "Free; Pro offers unlimited practice",
+        "freeLibrary": "Sentence collections and cloze reading",
+        "lookup": "Translations and AI explanations",
+        "review": "Spaced sentence review",
+        "audio": "Speech and listening practice",
+        "import": "Pro imports text for cloze reading",
+        "offline": "Pro offers offline mobile practice",
+        "openSource": "Commercial product"
+      },
+      "readfoxWins": {
+        "w1": "Read {books} free CEFR-graded books.",
+        "w2": "Import EPUBs and articles; tap words for contextual AI.",
+        "w3": "Pro from {plusPrice}/mo: unlimited word lookups (fair use) and {proDetailed} deep AI explanations per month."
+      },
+      "competitorWins": {
+        "w1": "Fast fill-in-the-blank vocabulary drills.",
+        "w2": "50+ languages, points and streaks.",
+        "w3": "Spaced review and listening; Pro adds offline and imported cloze reading."
+      },
+      "faq": {
+        "freeQ": "Is Readfox free?",
+        "freeA": "Yes. Read {books} free books; get {freeLookups} AI word fallbacks and {freeDetailed} deep explanations monthly.",
+        "booksQ": "Can I read my own books?",
+        "booksA": "Yes. Import EPUBs or articles, or read the free library.",
+        "reviewQ": "How does review work?",
+        "reviewA": "FSRS schedules saved-word reviews on the server.",
+        "differencesQ": "Which should I choose?",
+        "differencesA": "Choose Clozemaster for quick sentence drills or Readfox for books and contextual lookup."
       }
     }
   }

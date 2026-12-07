@@ -33,8 +33,7 @@ export default async function AlternativesPage({
   const plusMonthly = findPrice(prices, 'cloud', 'month')?.unitPrice;
   const plusPriceText = plusMonthly ? formatMoney(plusMonthly, locale) : '$3';
   const competitorName = COMPETITOR_DISPLAY_NAMES[competitor];
-  const other = ALTERNATIVE_COMPETITORS.find((c) => c !== competitor)!;
-  const otherName = COMPETITOR_DISPLAY_NAMES[other];
+  const others = ALTERNATIVE_COMPETITORS.filter((c) => c !== competitor);
 
   const faqKeys = COMPETITOR_FAQ_KEYS[competitor];
   const faq = faqKeys.map((key) => ({
@@ -176,13 +175,22 @@ export default async function AlternativesPage({
         ))}
       </section>
 
-      <p className="flex flex-wrap gap-x-4 text-xs text-muted-foreground">
+      <p
+        className="flex flex-wrap gap-2 text-xs text-muted-foreground"
+        data-testid="alt-cross-links"
+      >
         <PublicLink href="/alternatives" className="underline hover:text-foreground">
           {t('hub.breadcrumbAlternatives')}
         </PublicLink>
-        <PublicLink href={alternativePath(other)} className="underline hover:text-foreground">
-          {t('compareOther', { competitor: otherName })}
-        </PublicLink>
+        {others.map((other) => (
+          <PublicLink
+            key={other}
+            href={alternativePath(other)}
+            className="rounded-full border border-border px-3 py-1 hover:bg-muted hover:text-foreground"
+          >
+            {t('compareOther', { competitor: COMPETITOR_DISPLAY_NAMES[other] })}
+          </PublicLink>
+        ))}
         <PublicLink href="/pricing" className="underline hover:text-foreground">
           {t('seePricing')}
         </PublicLink>
