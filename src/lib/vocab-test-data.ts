@@ -5,7 +5,7 @@ import type { VocabAnswerLanguage, VocabTestData } from './vocab-test';
 
 /** Server-only: reads the test words and per-book coverage from `languages/<lang>/content`. */
 
-export const VOCAB_TEST_LANGUAGES = ['en', 'fr', 'es'] as const;
+export const VOCAB_TEST_LANGUAGES = ['en', 'fr', 'es', 'ko', 'zh'] as const;
 export type VocabTestLanguage = (typeof VOCAB_TEST_LANGUAGES)[number];
 
 export function isVocabTestLanguage(code: string): code is VocabTestLanguage {

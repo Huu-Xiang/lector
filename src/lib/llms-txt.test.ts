@@ -48,6 +48,8 @@ describe('llms.txt', () => {
     expect(text).not.toContain('no app-store download');
     expect(text).toContain('https://readfox.app/vocab-test/fr');
     expect(text).toContain('https://readfox.app/vocab-test/es');
+    expect(text).toContain('https://readfox.app/vocab-test/ko');
+    expect(text).toContain('https://readfox.app/vocab-test/zh');
     expect(text).toContain('https://readfox.app/alternatives');
     for (const prefix of ['/zh-cn', '/zh-tw', '/ja', '/ko', '/ru']) {
       expect(text).toContain(`https://readfox.app${prefix}`);

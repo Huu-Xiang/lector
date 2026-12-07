@@ -95,6 +95,8 @@ describe('site-seo', () => {
     expect(urls).toContain('https://readfox.app');
     expect(urls).not.toContain('https://readfox.app/');
     expect(urls).toContain('https://readfox.app/alternatives');
+    expect(urls).toContain('https://readfox.app/vocab-test/ko');
+    expect(urls).toContain('https://readfox.app/vocab-test/zh');
     for (const competitor of [
       'lingq',
       'readlang',

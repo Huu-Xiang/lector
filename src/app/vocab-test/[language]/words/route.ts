@@ -4,7 +4,7 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ language: 'fr' }, { language: 'es' }];
+  return ['fr', 'es', 'ko', 'zh'].map((language) => ({ language }));
 }
 
 export async function GET(
@@ -12,7 +12,7 @@ export async function GET(
   { params }: { params: Promise<{ language: string }> },
 ) {
   const { language } = await params;
-  if (language !== 'fr' && language !== 'es') {
+  if (language !== 'fr' && language !== 'es' && language !== 'ko' && language !== 'zh') {
     return new Response('Not found', { status: 404 });
   }
   const data = loadVocabTestData('en', language);

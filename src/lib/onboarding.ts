@@ -168,6 +168,11 @@ export async function completeOnboarding(): Promise<OnboardingSnapshot> {
   return changedSnapshot(response, 'Could not complete onboarding');
 }
 
+export async function completeOnboardingAfterReview(): Promise<void> {
+  const snapshot = await getOnboardingSnapshot();
+  if (snapshot.progress?.status === 'in_progress') await completeOnboarding();
+}
+
 export async function recordLearnerEvent(input: {
   eventType: LearnerEventType;
   language: string;

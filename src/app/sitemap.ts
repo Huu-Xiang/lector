@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/vocab-test',
     '/vocab-test/fr',
     '/vocab-test/es',
+    '/vocab-test/ko',
+    '/vocab-test/zh',
     '/alternatives',
     ...ALTERNATIVE_COMPETITORS.map((c) => alternativePath(c)),
   ].map((path) => entry(path, 'monthly'));

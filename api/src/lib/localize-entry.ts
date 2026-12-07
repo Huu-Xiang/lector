@@ -140,9 +140,27 @@ export async function localizeEntry(
       task: 'word-gloss',
     }),
   );
-  if (!isCacheableGlosses(result.glosses, source.length)) {
-    throw new Error('Localization returned an unexpected shape');
+  const glosses = result?.glosses;
+  if (isCacheableGlosses(glosses, source.length)) {
+    if (!byok) deps.entryCache?.put(lang, nativeCode, headword, glosses);
+    return withGlosses(glosses);
   }
-  if (!byok) deps.entryCache?.put(lang, nativeCode, headword, result.glosses);
-  return withGlosses(result.glosses);
+  console.warn('Localization returned invalid glosses; using fallback');
+  if (
+    !Array.isArray(glosses) ||
+    glosses.length === 0 ||
+    glosses.length === source.length ||
+    !glosses.every((gloss) => typeof gloss === 'string' && gloss.trim())
+  ) {
+    return { status: 'none' };
+  }
+  const repaired = source.map((sense, i) =>
+    i < glosses.length
+      ? glosses[i]
+          .replace(/[\r\n]+/g, ' ')
+          .trim()
+          .slice(0, MAX_ENTRY_GLOSS_CHARS)
+      : sense.gloss,
+  );
+  return withGlosses(repaired);
 }

@@ -10,6 +10,7 @@ import {
   undoReviewAnswer,
 } from '@/lib/data-layer';
 import { trackProductEvent } from '@/lib/product-analytics';
+import { completeOnboardingAfterReview } from '@/lib/onboarding';
 import { applyCardPatch, resolveLazySentence, type CardPatch } from './lazy-sentence';
 import { playCorrectSound, playIncorrectSound } from '@/lib/sounds';
 import type {
@@ -273,6 +274,9 @@ export function useWordReviewRound() {
           rawAnswer,
           questionType,
         });
+        void completeOnboardingAfterReview().catch((error) =>
+          console.error('Failed to finish onboarding:', error),
+        );
         if (rawAnswer === 'right') playCorrectSound();
         if (rawAnswer === 'wrong') playIncorrectSound();
         pendingEvents.current.delete(eventKey);

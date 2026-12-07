@@ -26,3 +26,13 @@ export function getContent({
   const body = autoSave && stage === 'lookup' ? t('lookup.bodyAutoSave') : t(`${stage}.body`);
   return { icon, eyebrow, title: t(`${stage}.title`), body };
 }
+
+export function coachStage(
+  savedCount: number,
+  encounteredCount: number,
+  autoSave: boolean,
+): OnboardingCoachStage {
+  if (savedCount > 0) return 'practice';
+  if (encounteredCount > 0 && !autoSave) return 'save';
+  return 'lookup';
+}

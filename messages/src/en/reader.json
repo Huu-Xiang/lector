@@ -251,7 +251,7 @@
     "coach": {
       "ariaLabel": "Guided first lesson",
       "skip": "Skip guide",
-      "startPractice": "Start a quick practice",
+      "startPractice": "Review your word →",
       "lookup": {
         "title": "Tap a word you don't know",
         "body": "Every word in the lesson can be looked up. Tap or click one to see its meaning here.",
@@ -262,8 +262,8 @@
         "body": "Select Add to vocabulary in the meaning panel. The word goes to your review list."
       },
       "practice": {
-        "title": "Practise the words you just read",
-        "body": "One quick card while the lesson is fresh helps the word stay with you."
+        "title": "Your word is ready to review",
+        "body": "Try a quick 10-second review of your saved word."
       },
       "step": "Step {step} of {total}"
     },

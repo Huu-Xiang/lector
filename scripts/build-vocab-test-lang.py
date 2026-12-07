@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build French or Spanish vocabulary-size test pools and library book coverage tables.
+"""Build vocabulary-size test pools and library book coverage tables.
 
 Outputs:
   languages/<lang>/content/vocab-test.json
@@ -9,7 +9,7 @@ Outputs:
       For every public library book in <lang>: {"n95": R, "n98": R, "cov": [c1 .. c14]}.
 
 Inputs:
-  --lang   fr or es
+  --lang   fr, es, ko or zh
   --dict   path to SHA-256 verified dictionary-<lang>.db (SQLite: entries, senses, inflections)
 """
 
@@ -26,7 +26,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from wordfreq import word_frequency
+from wordfreq import get_frequency_dict, word_frequency
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = 20261124
@@ -106,14 +106,20 @@ ROMAN_NUMERALS = {
 VALID_WORD_RE = {
     "fr": re.compile(r"^[a-zàâäæçéèêëîïôœùûüÿ]{2,22}$"),
     "es": re.compile(r"^[a-záéíóúüñ]{2,22}$"),
+    "ko": re.compile(r"^[\uac00-\ud7a3]{2,22}$"),
+    "zh": re.compile(r"^[\u4e00-\u9fff]{1,22}$"),
 }
 
 TOKEN_RE = {
     "fr": re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+"),
     "es": re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+"),
+    "ko": re.compile(r"[\uac00-\ud7a3]+"),
+    "zh": re.compile(r"[\u4e00-\u9fff]+"),
 }
 
 DICT_PINS = {
+    "ko": "421289100d9f91c21bf21ebe21f19e91f82ecfc5eb442d1edce9e71e1fa7ecbd",
+    "zh": "80da1e02e67b17cc5fdfd4ae7716fc13710a66a9fdccc2f261969081df1d74bb",
     "fr": "1d11d56d379d1145dd7f0cfb5e74331bc73425fe3a8bf6918304aa2e73eabf0a",
     "es": "eb00c37f29c809d28c466505f21b07df1232fb622db6e591c92c0f4d2782286b",
 }
@@ -138,12 +144,14 @@ def strip_parens(text: str) -> str:
     return " ".join(out.split()).strip()
 
 
-def clean_gloss(raw: str) -> str | None:
+def clean_gloss(raw: str, lang: str = "") -> str | None:
     text = unicodedata.normalize("NFC", raw).strip()
     if not text or BAD_GLOSS_PATTERNS.search(text):
         return None
     # Strip parenthetical qualifiers before splitting on ';' so no dangling '(' survives.
     text = strip_parens(text)
+    if lang in {"ko", "zh"} and (re.search(r"[\uac00-\ud7a3\u4e00-\u9fff]", text) or re.search(r"(?i)\b(adnominal of|honorific of|synonym of|short for|ellipsis of|declarative of)\b", text)):
+        return None
     text = re.split(r"\s*;\s*", text)[0].strip()
     text = text.rstrip(".,;:").strip()
     if not text or BAD_GLOSS_PATTERNS.search(text):
@@ -180,7 +188,7 @@ def option_width(senses: list[dict[str, str]]) -> float:
 
 def load_dictionary(lang: str, db_path: Path):
     word_re = VALID_WORD_RE[lang]
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    conn = sqlite3.connect(f"file:{db_path}?immutable=1", uri=True)
     cur = conn.cursor()
 
     inflections: dict[str, set[str]] = defaultdict(set)
@@ -211,7 +219,7 @@ def load_dictionary(lang: str, db_path: Path):
         pos_low = (pos or "").strip().lower()
         if w_low and w_low not in first_pos and pos_low:
             first_pos[w_low] = pos_low
-        if not w or len(w) < MIN_WORD_LEN or w != w_low or not word_re.fullmatch(w):
+        if not w or len(w) < (1 if lang == "zh" else 2 if lang == "ko" else MIN_WORD_LEN) or w != w_low or not word_re.fullmatch(w):
             continue
         if w in ROMAN_NUMERALS:
             continue
@@ -220,7 +228,7 @@ def load_dictionary(lang: str, db_path: Path):
         norm_pos = POS_MAP.get(pos_low)
         if not norm_pos:
             continue
-        cleaned = clean_gloss(gloss or "")
+        cleaned = clean_gloss(gloss or "", lang)
         if not cleaned:
             continue
         raw_senses[w].append((norm_pos, cleaned))
@@ -257,9 +265,13 @@ def rank_lemmas(
     standalone_words: set[str],
 ):
     # Aggregate wordfreq frequencies of each lemma plus genuinely non-standalone inflections.
+    frequencies = get_frequency_dict(lang) if lang in {"ko", "zh"} else None
+    def frequency(word: str) -> float:
+        return frequencies.get(word, 0.0) if frequencies is not None else word_frequency(word, lang)
+
     base_freq: dict[str, float] = {}
     for lemma in entries:
-        f = word_frequency(lemma, lang)
+        f = frequency(lemma)
         if f > 0:
             base_freq[lemma] = f
 
@@ -272,7 +284,7 @@ def rank_lemmas(
         valid = [lem for lem in lemmas if lem in entries and base_freq.get(lem, 0.0) > 0]
         if not valid:
             continue
-        f = word_frequency(inf, lang)
+        f = frequency(inf)
         if f <= 0:
             continue
         share = f / len(valid)
@@ -342,6 +354,8 @@ def build_bands(lang: str, ranked: list[tuple[str, float]], entries: dict[str, l
                 verified.append(item)
 
         if len(verified) < 40:
+            if lang in {"ko", "zh"} and out_bands:
+                break
             raise RuntimeError(f"{lang} band {lo}-{hi} has too few verified words: {len(verified)}")
 
         out_bands.append({"from": lo, "to": hi, "words": verified})
@@ -371,9 +385,19 @@ def compute_book_needs(
         total = 0
         for md_file in sorted(book_dir.glob("*.md")):
             text = md_file.read_text(encoding="utf-8", errors="ignore")
-            for raw in tok_re.findall(text):
+            tokens = tok_re.findall(text)
+            if lang in {"ko", "zh"}:
+                segmented = []
+                for token in tokens:
+                    i = 0
+                    while i < len(token):
+                        match = next((token[i:j] for j in range(min(len(token), i + 22), i, -1) if token[i:j] in best_form_rank), None)
+                        segmented.append(match or token[i])
+                        i += len(match) if match else 1
+                tokens = segmented
+            for raw in tokens:
                 low = raw.lower()
-                if len(low) == 1:
+                if len(low) == 1 and lang not in {"ko", "zh"}:
                     counts[1] += 1
                     total += 1
                     continue
@@ -427,7 +451,7 @@ def compute_book_needs(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lang", required=True, choices=["fr", "es"])
+    parser.add_argument("--lang", required=True, choices=["fr", "es", "ko", "zh"])
     parser.add_argument("--dict", required=True, type=Path)
     args = parser.parse_args()
 
@@ -453,7 +477,7 @@ def main() -> None:
     total_words = sum(len(b["words"]) for b in bands)
     print(f"{args.lang}: {total_words} words across {len(bands)} bands -> {out_test}")
     print(f"{args.lang}: {len(needs)} books -> {out_needs}")
-    for sample_band in (0, 4, 10, len(bands) - 1):
+    for sample_band in sorted({0, min(4, len(bands) - 1), min(10, len(bands) - 1), len(bands) - 1}):
         b = bands[sample_band]
         sample = [(w["w"], w["r"], w["s"][0]["p"], w["s"][0]["en"]) for w in b["words"][:4]]
         print(f"  band {b['from']}-{b['to']} ({len(b['words'])}): {sample}")
