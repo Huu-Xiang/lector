@@ -76,6 +76,7 @@ import { useTabScroll } from '@/lib/tab-scroll';
 import WordReviewRound from './word-review/WordReviewRound';
 import {
   completeOnboarding,
+  completeOnboardingAfterReview,
   encounteredOnboardingTerms,
   getOnboardingSnapshot,
   onboardingEvents,
@@ -495,6 +496,12 @@ function ClozePractice({ onOpenWordReview }: { onOpenWordReview: () => void }) {
         return;
       }
 
+      if (!onboardingMode) {
+        void completeOnboardingAfterReview().catch((error) =>
+          console.error('Failed to finish onboarding:', error),
+        );
+      }
+
       if (onboardingMode && onboardingSnapshot?.progress) {
         try {
           await recordLearnerEvent({
@@ -581,6 +588,9 @@ function ClozePractice({ onOpenWordReview }: { onOpenWordReview: () => void }) {
         newMastery,
       });
       if (!committed) return; // not saved — stay on the dictation input
+      void completeOnboardingAfterReview().catch((error) =>
+        console.error('Failed to finish onboarding:', error),
+      );
 
       setDictationResult({
         diff,

@@ -6,6 +6,8 @@ const ITEMS: Array<{ code: VocabTestLanguage; href: string; label: string }> = [
   { code: 'en', href: '/vocab-test', label: 'English' },
   { code: 'fr', href: '/vocab-test/fr', label: 'Français' },
   { code: 'es', href: '/vocab-test/es', label: 'Español' },
+  { code: 'ko', href: '/vocab-test/ko', label: '한국어' },
+  { code: 'zh', href: '/vocab-test/zh', label: '中文' },
 ];
 
 export default async function VocabTestLanguageTabs({ active }: { active: VocabTestLanguage }) {

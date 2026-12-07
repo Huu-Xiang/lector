@@ -11,6 +11,7 @@ import { useQueryRefresh } from '@/lib/use-query-refresh';
 import MarkdownReader from '@/components/MarkdownReader';
 import ReaderDisplaySheet from '@/components/MarkdownReader/ReaderDisplaySheet';
 import OnboardingCoach from '@/components/OnboardingCoach';
+import { coachStage } from '@/components/OnboardingCoach/utils';
 import TranslationDrawer, { TranslationDrawerSlot } from '@/components/TranslationDrawer';
 import { Button } from '@/components/ui/button';
 import {
@@ -3003,12 +3004,11 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   const onboardingEncounteredCount = encounteredOnboardingTerms(onboarding).length;
   // After a failed read nothing is saved by itself, so the guide keeps its save step.
   const guideAutoSaves = autoSaveLookups === true;
-  const onboardingCoachStage =
-    onboardingSavedCount >= ONBOARDING_SAVE_TARGET
-      ? 'practice'
-      : onboardingEncounteredCount > 0 && !guideAutoSaves
-        ? 'save'
-        : 'lookup';
+  const onboardingCoachStage = coachStage(
+    onboardingSavedCount,
+    onboardingEncounteredCount,
+    guideAutoSaves,
+  );
   const onboardingCurrentWordSaved = onboardingSavedWords.some(
     (savedWord) => savedWord.id === wordPanel.existingEntry?.id,
   );

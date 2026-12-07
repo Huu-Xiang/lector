@@ -128,3 +128,5 @@ sequenceDiagram
 `e2e/language-opt-in.spec.ts`, `api/src/db-enabled-languages.test.ts`, `api/src/routes/settings.test.ts`, `languages/enabled.test.ts`.
 
 The setup form uses a full-height column, visible two-step progress and a bottom action bar with safe-area spacing.
+
+A first saved word makes the review action available in the reader. Completing a normal practice or word-review answer also completes an active onboarding run.

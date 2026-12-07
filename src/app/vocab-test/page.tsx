@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const FAQ_KEYS = ['how', 'accuracy', 'free', 'level'] as const;
-const BOOK_LINK_LANGUAGES = ['en', 'fr', 'es'] as const;
+const BOOK_LINK_LANGUAGES = ['en', 'fr', 'es', 'ko', 'zh'] as const;
 
 export default async function VocabTestPage() {
   const [t, locale, { canonicalUrl }] = await Promise.all([

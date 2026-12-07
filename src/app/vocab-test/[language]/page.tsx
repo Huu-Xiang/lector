@@ -24,10 +24,10 @@ interface Props {
 }
 
 const FAQ_KEYS = ['how', 'accuracy', 'free', 'level'] as const;
-const BOOK_LINK_LANGUAGES = ['en', 'fr', 'es'] as const;
+const BOOK_LINK_LANGUAGES = ['en', 'fr', 'es', 'ko', 'zh'] as const;
 
 export function generateStaticParams() {
-  return [{ language: 'fr' }, { language: 'es' }];
+  return ['fr', 'es', 'ko', 'zh'].map((language) => ({ language }));
 }
 
 async function resolveTarget(raw: string): Promise<Exclude<VocabTestLanguage, 'en'>> {
@@ -35,7 +35,7 @@ async function resolveTarget(raw: string): Promise<Exclude<VocabTestLanguage, 'e
     const prefix = await activePublicLocalePrefix();
     permanentRedirect(prefix ? `${prefix}/vocab-test` : '/vocab-test');
   }
-  if (raw === 'fr' || raw === 'es') return raw;
+  if (raw === 'fr' || raw === 'es' || raw === 'ko' || raw === 'zh') return raw;
   notFound();
 }
 

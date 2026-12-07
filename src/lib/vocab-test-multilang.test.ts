@@ -10,8 +10,8 @@ import { readVocabResult, writeVocabResult } from './vocab-result';
 import { addSeenWord, readSeenWords } from './vocab-seen';
 
 describe('multi-language vocab test data and storage', () => {
-  it('supports en, fr, and es target languages', () => {
-    expect(VOCAB_TEST_LANGUAGES).toEqual(['en', 'fr', 'es']);
+  it('supports all five target languages', () => {
+    expect(VOCAB_TEST_LANGUAGES).toEqual(['en', 'fr', 'es', 'ko', 'zh']);
     expect(isVocabTestLanguage('fr')).toBe(true);
     expect(isVocabTestLanguage('es')).toBe(true);
     expect(isVocabTestLanguage('de')).toBe(false);
@@ -67,6 +67,34 @@ describe('multi-language vocab test data and storage', () => {
       expect(books.every((b) => Array.isArray(b.cov) && b.cov.length === 14)).toBe(true);
       const picks = recommendBooks(books, 4000, 'B2');
       expect(picks.length).toBeGreaterThan(0);
+    });
+  }
+
+  for (const [lang, count, pattern] of [
+    ['ko', 16, /^[가-힣]+$/],
+    ['zh', 23, /^[\u4e00-\u9fff]+$/],
+  ] as const) {
+    it(`loads complete ${lang} pools and book coverage`, () => {
+      const data = loadVocabTestData(undefined, lang);
+      expect(data).not.toBeNull();
+      expect(data!.bands.length).toBeGreaterThan(0);
+      for (const band of data!.bands) {
+        expect(band.words.length).toBeGreaterThanOrEqual(40);
+        for (const word of band.words) {
+          expect(word.w).toMatch(pattern);
+          expect(word.r).toBeGreaterThanOrEqual(band.from);
+          expect(word.r).toBeLessThanOrEqual(band.to);
+          for (const sense of word.s) {
+            expect(sense.en.trim()).not.toBe('');
+            expect(sense.en).not.toMatch(/[\uac00-\ud7a3\u4e00-\u9fff]/);
+          }
+        }
+      }
+      const books = loadVocabTestBooks(lang);
+      expect(books).toHaveLength(count);
+      expect(books.every((book) => book.cov?.length === 14)).toBe(true);
+      const item = nextItem([], data!, 42, new Set());
+      expect(item?.meanings).toHaveLength(3);
     });
   }
 

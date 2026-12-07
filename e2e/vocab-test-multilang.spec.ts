@@ -12,7 +12,7 @@ test.describe('multi-language vocabulary tests', () => {
     expect(unknown.status()).toBe(404);
   });
 
-  for (const lang of ['fr', 'es'] as const) {
+  for (const lang of ['fr', 'es', 'ko', 'zh'] as const) {
     test(`/vocab-test/${lang} serves SSR page, JSON-LD, hreflang, and static word bank`, async ({
       request,
     }) => {
@@ -45,7 +45,27 @@ test.describe('multi-language vocabulary tests', () => {
         bands?: Array<{ words: unknown[] }>;
       };
       expect(payload.answerLanguage).toBe('en');
-      expect(payload.bands?.length).toBeGreaterThanOrEqual(15);
+      expect(payload.bands?.length).toBeGreaterThanOrEqual(lang === 'ko' ? 10 : 15);
+    });
+  }
+
+  for (const lang of ['ko', 'zh'] as const) {
+    test(`${lang} test completes and recommends books`, async ({ page }) => {
+      await page.goto(`/vocab-test/${lang}`);
+      await page.getByTestId('vocab-start').click();
+      for (let i = 0; i < 8; i++) {
+        const card = page.getByTestId('vocab-card');
+        await expect(card).toHaveAttribute('data-state', 'asking');
+        await page.getByTestId('vocab-not-sure').click();
+        await expect(card).toHaveAttribute('data-state', 'feedback');
+        if (i < 7) await card.click();
+      }
+      await page.getByTestId('vocab-finish').click();
+      await expect(page.getByTestId('vocab-result')).toBeVisible();
+      await expect(page.getByTestId('vocab-book').first()).toHaveAttribute(
+        'href',
+        new RegExp(`^/books/${lang}/`),
+      );
     });
   }
 

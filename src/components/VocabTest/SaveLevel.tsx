@@ -15,7 +15,7 @@ export default function SaveLevel({
   language = 'en',
 }: {
   level: CefrLevel;
-  language?: 'en' | 'fr' | 'es';
+  language?: 'en' | 'fr' | 'es' | 'ko' | 'zh';
 }) {
   const t = useTranslations('vocabTest');
   const locale = useLocale();
