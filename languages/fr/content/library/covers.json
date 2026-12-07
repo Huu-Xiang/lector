@@ -532,5 +532,11 @@
     "kind": "art",
     "credit": "\"Le projet de me couper le nez…\", Jean-Michel Moreau le Jeune, engraved by Philippe Trière, Zadig (Kehl edition of Voltaire), 1784",
     "source": "https://commons.wikimedia.org/wiki/File:Voltaire_-_Zadig_-_Tri%C3%A8re_-_Moreau.jpg"
+  },
+  "lectures-courtes-sciences-et-voyages-1": {
+    "file": "voyage-au-centre-de-la-terre.webp",
+    "kind": "art",
+    "credit": "Eruption of the Volcano Vesuvius, a painting completed in 1821 by Johan Christian Dahl",
+    "source": "https://github.com/standardebooks/jules-verne_journey-to-the-center-of-the-earth_f-a-malleson"
   }
 }

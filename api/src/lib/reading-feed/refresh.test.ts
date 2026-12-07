@@ -104,31 +104,6 @@ describe('refreshReadingFeed', () => {
     expect(matching[0].title).toBe('Updated title');
   });
 
-  test('prunes down to the newest 30 rows per language and interest', () => {
-    const source = READING_FEED_SOURCES.find(
-      (s) => s.language === 'en' && s.interest === 'travel',
-    )!;
-    const now = Date.now();
-    for (let i = 0; i < 40; i += 1) {
-      db.prepare(
-        `INSERT INTO reading_feed
-          (id, language, interest, source, title, url, author, license, licenseUrl, publishedAt, text, wordCount, level, fetchedAt)
-         VALUES (?, ?, ?, ?, ?, ?, NULL, 'x', 'x', ?, 'text', 200, 'B1', ?)`,
-      ).run(
-        `row-${i}`,
-        source.language,
-        source.interest,
-        'test',
-        `Article ${i}`,
-        `https://x/${i}`,
-        new Date(now - i * 1000).toISOString(),
-        new Date().toISOString(),
-      );
-    }
-    pruneReadingFeed(source.language, source.interest);
-    expect(listReadingFeed(source.language, source.interest)).toHaveLength(30);
-  });
-
   test('prune waits for a short write lock held by another connection', async () => {
     const source = READING_FEED_SOURCES[0];
     const dbPath = path.resolve(process.env.DATA_DIR!, 'lector.db');

@@ -1,0 +1,86 @@
+{
+  "title": "Short Reads: Science and Travel 1",
+  "author": "Simple English Wikipedia contributors, Wikivoyage contributors",
+  "level": "B2",
+  "category": "reader",
+  "wordCount": 8470,
+  "source": {
+    "name": "Simple English Wikipedia, Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Sedbergh",
+    "license": "CC BY-SA 3.0; CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Sedbergh"
+    },
+    {
+      "file": "02.md",
+      "title": "Ezcaray"
+    },
+    {
+      "file": "03.md",
+      "title": "Patagonia National Park (Chile)"
+    },
+    {
+      "file": "04.md",
+      "title": "Hymenoptera"
+    },
+    {
+      "file": "05.md",
+      "title": "Brass"
+    },
+    {
+      "file": "06.md",
+      "title": "2NE1"
+    },
+    {
+      "file": "07.md",
+      "title": "Kelly Yang"
+    },
+    {
+      "file": "08.md",
+      "title": "Cape Brett"
+    },
+    {
+      "file": "09.md",
+      "title": "Foot odor"
+    },
+    {
+      "file": "10.md",
+      "title": "Resaca Confederate Cemetery"
+    },
+    {
+      "file": "11.md",
+      "title": "Borodin Quartet"
+    },
+    {
+      "file": "12.md",
+      "title": "Chenghua Emperor"
+    },
+    {
+      "file": "13.md",
+      "title": "Stan Laurel"
+    },
+    {
+      "file": "14.md",
+      "title": "Sevlievo"
+    },
+    {
+      "file": "15.md",
+      "title": "Langmusi"
+    },
+    {
+      "file": "16.md",
+      "title": "Isola Comacina"
+    },
+    {
+      "file": "17.md",
+      "title": "University of Leipzig Medical Center"
+    },
+    {
+      "file": "18.md",
+      "title": "Joan Sutherland"
+    }
+  ]
+}

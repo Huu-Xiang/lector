@@ -2,7 +2,11 @@ import { createHash } from 'crypto';
 import { db } from '../../db';
 import type { CefrLevel, FeedLanguage, ReadingFeedRow, ReadingInterest } from './types';
 
-const MAX_ROWS_PER_BUCKET = 30;
+export const MAX_ROWS_BY_INTEREST: Record<ReadingInterest, number> = {
+  news: 60,
+  travel: 300,
+  science: 300,
+};
 
 export function readingFeedIdFor(url: string): string {
   return `reading-feed-${createHash('sha256').update(url).digest('hex')}`;
@@ -56,7 +60,6 @@ export function upsertReadingFeedArticle(row: {
   );
 }
 
-/** Keeps the newest MAX_ROWS_PER_BUCKET rows per language+interest, prunes the rest. */
 export function pruneReadingFeed(language: FeedLanguage, interest: ReadingInterest): void {
   db.prepare(
     `DELETE FROM reading_feed
@@ -67,7 +70,7 @@ export function pruneReadingFeed(language: FeedLanguage, interest: ReadingIntere
          ORDER BY publishedAt DESC
          LIMIT ?
        )`,
-  ).run(language, interest, language, interest, MAX_ROWS_PER_BUCKET);
+  ).run(language, interest, language, interest, MAX_ROWS_BY_INTEREST[interest]);
   db.prepare(
     `DELETE FROM reading_feed_summary
      WHERE articleId NOT IN (SELECT id FROM reading_feed)

@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://en.wikivoyage.org/wiki/Sedbergh",
+    "title": "Sedbergh",
+    "feedLevel": "B1",
+    "level": "B1",
+    "wordCount": 871,
+    "reason": "Original B1 estimate retained; concrete town, walking and local-history vocabulary."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Ezcaray",
+    "title": "Ezcaray",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 449,
+    "reason": "Original B2 estimate retained; direct travel instructions and concrete local descriptions."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Patagonia_National_Park_(Chile)",
+    "title": "Patagonia National Park (Chile)",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 261,
+    "reason": "Editorial B2 recommendation: concrete landscape and transport vocabulary, short practical sentences; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Hymenoptera",
+    "title": "Hymenoptera",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 220,
+    "reason": "Editorial B2 recommendation: short declarative explanations, with specialist insect terms defined in context; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Brass",
+    "title": "Brass",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 565,
+    "reason": "Original B2 estimate retained; familiar travel topics in short sections."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/2NE1",
+    "title": "2NE1",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 206,
+    "reason": "Original B2 estimate retained; short chronological account with familiar music vocabulary."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Kelly_Yang",
+    "title": "Kelly Yang",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 388,
+    "reason": "Original B2 estimate retained; chronological biography about school and writing."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Cape_Brett",
+    "title": "Cape Brett",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 613,
+    "reason": "Original B2 estimate retained; connected hiking, food and accommodation instructions."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Foot_odor",
+    "title": "Foot odor",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 365,
+    "reason": "Original B2 estimate retained; everyday subject with explained causes and prevention."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Resaca_Confederate_Cemetery",
+    "title": "Resaca Confederate Cemetery",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 238,
+    "reason": "Original B2 estimate retained; short factual history in chronological order."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Borodin_Quartet",
+    "title": "Borodin Quartet",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 363,
+    "reason": "Original B2 estimate retained; compact factual account of musicians and their performances."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Chenghua_Emperor",
+    "title": "Chenghua Emperor",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 329,
+    "reason": "Editorial B2 recommendation: short historical narrative; names and dates raise the automatic heuristic but events remain concrete; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Stan_Laurel",
+    "title": "Stan Laurel",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 237,
+    "reason": "Editorial B2 recommendation: short biography in chronological order and familiar cinema context; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Sevlievo",
+    "title": "Sevlievo",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 569,
+    "reason": "Editorial B2 recommendation: familiar travel structure with contextual history and concrete descriptions; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Langmusi",
+    "title": "Langmusi",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 1366,
+    "reason": "Original B2 estimate retained; longer but concrete travel narrative with section breaks."
+  },
+  {
+    "url": "https://en.wikivoyage.org/wiki/Isola_Comacina",
+    "title": "Isola Comacina",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 212,
+    "reason": "Editorial B2 recommendation: brief geographic description and direct travel instructions; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/University_of_Leipzig_Medical_Center",
+    "title": "University of Leipzig Medical Center",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 872,
+    "reason": "Editorial B2 recommendation: factual institutional description with concrete sections on history, facilities and research; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://simple.wikipedia.org/wiki/Joan_Sutherland",
+    "title": "Joan Sutherland",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 346,
+    "reason": "Editorial B2 recommendation: chronological biography with contextual music vocabulary; original heuristic C1 preserved."
+  }
+]

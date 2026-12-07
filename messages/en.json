@@ -1642,7 +1642,8 @@
       "empty": "Find your next book in Discover",
       "articleSearch": "Search articles or sources",
       "noMatches": "No matching content.",
-      "clearFilters": "Clear filters"
+      "clearFilters": "Clear filters",
+      "loadMore": "Load more ({count} remaining)"
     }
   },
   "readingLevel": {

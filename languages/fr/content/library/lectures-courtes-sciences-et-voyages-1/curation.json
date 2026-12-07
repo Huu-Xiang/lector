@@ -1,0 +1,130 @@
+[
+  {
+    "url": "https://fr.wikivoyage.org/wiki/Haarlem",
+    "title": "Haarlem",
+    "feedLevel": "B2",
+    "level": "B2",
+    "wordCount": 522,
+    "reason": "Original B2 estimate retained; concrete town descriptions and practical travel vocabulary."
+  },
+  {
+    "url": "https://fr.wikivoyage.org/wiki/Lac_Tikem",
+    "title": "Lac Tikem",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 347,
+    "reason": "Editorial B2 recommendation: short concrete descriptions of a lake and everyday travel needs; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.wikivoyage.org/wiki/Pamplemousses",
+    "title": "Pamplemousses",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 613,
+    "reason": "Editorial B2 recommendation: connected garden and travel narrative with chronological history; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Babenda",
+    "title": "Babenda",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 434,
+    "reason": "Editorial B2 recommendation: familiar food and cooking topic, chronological history and direct preparation instructions; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Annie_Londonderry",
+    "title": "Annie Londonderry",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 240,
+    "reason": "Editorial B2 recommendation: short chronological travel biography with concrete events; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Tigre_%C3%A0_dents_de_sabre",
+    "title": "Tigre à dents de sabre",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 266,
+    "reason": "Editorial B2 recommendation: concrete animal descriptions with sizes and habitats; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Alice_Guy",
+    "title": "Alice Guy",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 516,
+    "reason": "Editorial B2 recommendation: chronological biography with concrete family and cinema events; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Pulsar",
+    "title": "Pulsar",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 212,
+    "reason": "Editorial B2 recommendation: short explanatory science text, definitions and discovery story; specialist terms need lookup; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Barbe_(cheval)",
+    "title": "Barbe (cheval)",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 311,
+    "reason": "Editorial B2 recommendation: short factual sections about horses, history and use; specialist words supported by context; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Climat_polaire",
+    "title": "Climat polaire",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 429,
+    "reason": "Editorial B2 recommendation: connected explanatory prose with physical causes stated in context; subject terms may require lookup; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Borne_escamotable",
+    "title": "Borne escamotable",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 212,
+    "reason": "Editorial B2 recommendation: repeated everyday safety vocabulary, definitions and concrete examples; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.wikivoyage.org/wiki/%C3%8Eles_Heard-et-MacDonald",
+    "title": "Îles Heard-et-MacDonald",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 433,
+    "reason": "Editorial B2 recommendation: factual geography and chronological exploration history; proper names supported by context; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Route_de_l%27%C3%A9tain",
+    "title": "Route de l'étain",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 266,
+    "reason": "Editorial B2 recommendation: concrete history of trade and materials with explanatory context; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.wikivoyage.org/wiki/Aqaba",
+    "title": "Aqaba",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 386,
+    "reason": "Editorial B2 recommendation: practical travel instructions and familiar food and transport vocabulary; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/M%C3%A9andre",
+    "title": "Méandre",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 464,
+    "reason": "Editorial B2 recommendation: causal descriptions of observable river movement, terms explained in context; original heuristic C1 preserved."
+  },
+  {
+    "url": "https://fr.vikidia.org/wiki/Voile_(toile)",
+    "title": "Voile (toile)",
+    "feedLevel": "C1",
+    "level": "B2",
+    "wordCount": 318,
+    "reason": "Editorial B2 recommendation: concrete physical descriptions of sails and wind; specialist vocabulary contextualized; original heuristic C1 preserved."
+  }
+]

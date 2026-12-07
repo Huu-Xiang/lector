@@ -2,7 +2,13 @@ import type { ArticleDescription, ReadingFeedArticle } from '@/lib/data-layer';
 
 export const FEED_TOPICS = ['news', 'travel', 'science'] as const;
 export type FeedTopic = (typeof FEED_TOPICS)[number];
-export const hasReadingFeed = (language: string) => language === 'en' || language === 'fr';
+export const ARTICLE_PAGE_SIZE = 24;
+export const hasReadingFeed = (language: string) =>
+  language === 'en' || language === 'fr' || language === 'zh';
+
+export function articlePageCount(page: { scope: string; count: number }, scope: string): number {
+  return page.scope === scope ? page.count : ARTICLE_PAGE_SIZE;
+}
 
 export function mergeFeed(groups: readonly ReadingFeedArticle[][]): ReadingFeedArticle[] {
   const articles = new Map<string, ReadingFeedArticle>();

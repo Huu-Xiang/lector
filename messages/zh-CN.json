@@ -1642,7 +1642,8 @@
       "empty": "去发现，找一本想读的书",
       "articleSearch": "搜索文章、来源",
       "noMatches": "没有匹配的内容",
-      "clearFilters": "清除筛选"
+      "clearFilters": "清除筛选",
+      "loadMore": "加载更多（剩余 {count} 篇）"
     }
   },
   "readingLevel": {

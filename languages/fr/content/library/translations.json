@@ -3380,5 +3380,43 @@
       "vi": "Một chàng trai khôn ngoan ở Babylon cổ đại gặp hết tai họa này đến tai họa khác, trong câu chuyện dí dỏm của Voltaire về số phận và công lý.",
       "tr": "Eski Babil'de bilge bir genç adam, Voltaire'in kader ve adalet üzerine esprili öyküsünde birbiri ardına talihsizliğe uğrar."
     }
+  },
+  "lectures-courtes-sciences-et-voyages-1": {
+    "title": {
+      "en": "Short Reads: Science and Travel 1",
+      "zh-CN": "科学与旅行短读 1",
+      "zh-TW": "科學與旅行短讀 1",
+      "es": "Lecturas breves: ciencia y viajes 1",
+      "fr": "Lectures courtes : sciences et voyages 1",
+      "de": "Kurze Texte: Wissenschaft und Reisen 1",
+      "it": "Letture brevi: scienza e viaggi 1",
+      "pt": "Leituras curtas: ciência e viagens 1",
+      "ru": "Короткие тексты: наука и путешествия 1",
+      "ja": "科学と旅の短い読み物 1",
+      "ko": "과학과 여행 짧은 글 1",
+      "ar": "قراءات قصيرة: العلوم والسفر 1",
+      "hi": "छोटे पाठ: विज्ञान और यात्रा 1",
+      "id": "Bacaan Singkat: Sains dan Perjalanan 1",
+      "vi": "Bài đọc ngắn: Khoa học và du lịch 1",
+      "tr": "Kısa Okumalar: Bilim ve Seyahat 1"
+    },
+    "blurb": {
+      "en": "16 short articles about places, nature and culture, selected from freely licensed encyclopedias and travel guides. Recommended for B2 readers; some specialist words may need lookup.",
+      "zh-CN": "从开放许可的百科全书和旅行指南中精选的 16 篇地点、自然与文化短文。建议 B2 读者阅读，部分专业词汇可能需要查词。",
+      "zh-TW": "從開放授權的百科全書和旅行指南中精選的 16 篇地點、自然與文化短文。建議 B2 讀者閱讀，部分專業詞彙可能需要查詞。",
+      "es": "16 artículos breves sobre lugares, naturaleza y cultura, de enciclopedias y guías con licencia libre. Para lectores B2; algunos términos requieren consulta.",
+      "fr": "16 articles courts sur les lieux, la nature et la culture, issus d’encyclopédies et de guides sous licence libre. Conseillés au niveau B2 ; certains termes peuvent nécessiter un dictionnaire.",
+      "de": "16 kurze Artikel über Orte, Natur und Kultur aus frei lizenzierten Enzyklopädien und Reiseführern. Für B2 empfohlen; manche Fachwörter muss man nachschlagen.",
+      "it": "16 brevi articoli su luoghi, natura e cultura da enciclopedie e guide con licenza libera. Consigliati per il livello B2; alcuni termini richiedono il dizionario.",
+      "pt": "16 artigos curtos sobre lugares, natureza e cultura de enciclopédias e guias com licença livre. Recomendados para B2; alguns termos podem exigir consulta.",
+      "ru": "16 коротких статей о местах, природе и культуре из энциклопедий и путеводителей со свободной лицензией. Для уровня B2; отдельные термины требуют словаря.",
+      "ja": "自由なライセンスの百科事典と旅行ガイドから選んだ、土地・自然・文化についての短い記事16本。B2向け。一部の専門用語は辞書での確認が必要です。",
+      "ko": "자유 라이선스 백과사전과 여행 안내서에서 고른 장소, 자연, 문화에 관한 짧은 글 16편. B2 수준에 권장하며 일부 전문 용어는 사전이 필요할 수 있습니다.",
+      "ar": "16 مقالة قصيرة عن الأماكن والطبيعة والثقافة من موسوعات وأدلة سفر ذات تراخيص حرة. مناسبة للمستوى B2؛ قد تحتاج بعض المصطلحات إلى قاموس.",
+      "hi": "मुक्त लाइसेंस वाले विश्वकोशों और यात्रा गाइडों से चुने गए स्थानों, प्रकृति और संस्कृति पर 16 छोटे लेख। B2 स्तर के लिए; कुछ तकनीकी शब्दों के लिए शब्दकोश की जरूरत हो सकती है।",
+      "id": "16 artikel singkat tentang tempat, alam, dan budaya dari ensiklopedia dan panduan wisata berlisensi bebas. Disarankan untuk B2; beberapa istilah perlu dicari di kamus.",
+      "vi": "16 bài ngắn về địa danh, thiên nhiên và văn hóa từ bách khoa toàn thư và cẩm nang du lịch có giấy phép tự do. Dành cho trình độ B2; một số thuật ngữ cần tra cứu.",
+      "tr": "Özgür lisanslı ansiklopedi ve gezi rehberlerinden yerler, doğa ve kültür üzerine 16 kısa yazı. B2 için önerilir; bazı terimler sözlük gerektirebilir."
+    }
   }
 }

@@ -748,5 +748,11 @@
     "kind": "art",
     "credit": "Edith Villiers, a painting completed in 1862 by George Frederic Watts",
     "source": "https://github.com/standardebooks/emily-bronte_wuthering-heights"
+  },
+  "short-reads-science-and-travel-1": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   }
 }

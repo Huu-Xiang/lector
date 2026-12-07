@@ -521,7 +521,7 @@
     domain: "library",
     summary: "On phones, a compact language/search/import bar leads one continue-reading card and a three-column cover grid. Discover holds daily articles and the free-book catalog. The iPad library features a book and links to its current chapter. Saved books and recommendations reflow with the window.",
   });
-  N("file:discover-page", "file", "Discover page", { path: "src/app/(app)/discover/page.tsx", domain: "library", summary: "Books and daily articles share a switcher, search and intersecting filters; compact covers and warm article cards open details with the existing import actions." });
+  N("file:discover-page", "file", "Discover page", { path: "src/app/(app)/discover/page.tsx", domain: "library", summary: "Books and English/French/Chinese articles share search and intersecting filters. Articles show 24 per page with Load more and visible-only translated summaries. Empty topics stay hidden; filter changes reset pagination. The catalog includes curated evergreen short readers." });
   N("file:collection-page", "file", "Collection page", { path: "src/app/collection/[id]/page.tsx", domain: "library", summary: "Download offline saves every chapter and image for the current account; the control shows chapter progress and removes the saved book. On iPhone, author and lesson counts sit below the title in smaller text. Each lesson row opens the reader or a menu of lesson actions. Rows show opening words for repeated library labels." });
   N("file:read-page", "file", "Read page", { path: "src/app/read/[bookId]/page.tsx", domain: "translation" });
   N("file:markdown-reader", "file", "MarkdownReader", { path: "src/components/MarkdownReader/index.tsx", domain: "library" });

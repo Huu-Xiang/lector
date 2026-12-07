@@ -303,3 +303,81 @@ test.describe('native Discover appearance', () => {
     });
   }
 });
+
+test('Chinese articles paginate and describe only visible pages, resetting each filter', async ({
+  page,
+}) => {
+  await page.request.put(apiUrl('/api/settings/targetLanguage'), { data: { value: 'zh' } });
+  await page.addInitScript(() => localStorage.setItem('lector-target-language', 'zh'));
+  const articles = Array.from({ length: 60 }, (_, index) => ({
+    id: `pagination-${String(index).padStart(2, '0')}`,
+    title: `Story ${index}`,
+    source: 'Wikivoyage',
+    author: null,
+    url: 'https://example.org/article',
+    license: 'CC BY-SA',
+    licenseUrl: 'https://example.org/license',
+    wordCount: 400,
+    level: 'B1',
+    publishedAt: '2026-12-01',
+  }));
+  const requested: string[] = [];
+  await page.route('**/api/reading-feed?*', (route) => {
+    const topic = new URL(route.request().url()).searchParams.get('interest');
+    return route.fulfill({
+      json: {
+        articles:
+          topic === 'news' ? articles.slice(0, 30) : topic === 'travel' ? articles.slice(30) : [],
+      },
+    });
+  });
+  await page.route('**/api/reading-feed/describe', (route) => {
+    const { ids } = route.request().postDataJSON() as { ids: string[] };
+    requested.push(...ids);
+    return route.fulfill({
+      json: {
+        descriptions: Object.fromEntries(
+          ids.map((id) => [id, { title: `Story ${id}`, summary: 'Summary' }]),
+        ),
+      },
+    });
+  });
+  await page.goto('/discover');
+  await page.getByTestId('discover-tab-articles').click();
+  const cards = page.locator('[data-testid^="reading-feed-article-"]');
+  const more = page.getByTestId('discover-load-more');
+  await expect(cards).toHaveCount(24);
+  await expect.poll(() => requested.length).toBe(24);
+  expect(requested).toEqual(articles.slice(0, 24).map((a) => a.id));
+  await expect(page.getByTestId('discover-topic-science')).toHaveCount(0);
+  await more.click();
+  await expect(cards).toHaveCount(48);
+  await expect.poll(() => requested.length).toBe(48);
+  expect(requested).toEqual(articles.slice(0, 48).map((a) => a.id));
+  await more.click();
+  await expect(cards).toHaveCount(60);
+  await expect.poll(() => requested.length).toBe(60);
+  await expect(more).toHaveCount(0);
+  await page.getByTestId('free-books-search').fill('Story');
+  await expect(cards).toHaveCount(24);
+  await more.click();
+  await expect(cards).toHaveCount(48);
+  await page.getByTestId('free-books-search').fill('');
+  await expect(cards).toHaveCount(24);
+  await more.click();
+  await page.getByTestId('discover-level').selectOption('B1');
+  await expect(cards).toHaveCount(24);
+  await more.click();
+  await page.getByTestId('discover-topic-news').click();
+  await expect(cards).toHaveCount(24);
+  await more.click();
+  await expect(cards).toHaveCount(30);
+  await expect(more).toHaveCount(0);
+  await page.getByTestId('discover-topic-all').click();
+  await expect(cards).toHaveCount(24);
+  await page.getByTestId('free-books-search').fill('no-matching-article');
+  await expect(cards).toHaveCount(0);
+  await expect(page.getByTestId('reading-feed-empty')).toBeVisible();
+  await expect(more).toHaveCount(0);
+  expect(requested).toHaveLength(60);
+});

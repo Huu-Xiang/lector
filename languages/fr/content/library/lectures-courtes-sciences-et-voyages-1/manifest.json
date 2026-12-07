@@ -1,0 +1,78 @@
+{
+  "title": "Lectures courtes : sciences et voyages 1",
+  "author": "Vikidia contributors, Wikivoyage contributors",
+  "level": "B2",
+  "category": "reader",
+  "wordCount": 5969,
+  "source": {
+    "name": "Vikidia, Wikivoyage",
+    "url": "https://fr.wikivoyage.org/wiki/Haarlem",
+    "license": "CC BY-SA 3.0; CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Haarlem"
+    },
+    {
+      "file": "02.md",
+      "title": "Lac Tikem"
+    },
+    {
+      "file": "03.md",
+      "title": "Pamplemousses"
+    },
+    {
+      "file": "04.md",
+      "title": "Babenda"
+    },
+    {
+      "file": "05.md",
+      "title": "Annie Londonderry"
+    },
+    {
+      "file": "06.md",
+      "title": "Tigre à dents de sabre"
+    },
+    {
+      "file": "07.md",
+      "title": "Alice Guy"
+    },
+    {
+      "file": "08.md",
+      "title": "Pulsar"
+    },
+    {
+      "file": "09.md",
+      "title": "Barbe (cheval)"
+    },
+    {
+      "file": "10.md",
+      "title": "Climat polaire"
+    },
+    {
+      "file": "11.md",
+      "title": "Borne escamotable"
+    },
+    {
+      "file": "12.md",
+      "title": "Îles Heard-et-MacDonald"
+    },
+    {
+      "file": "13.md",
+      "title": "Route de l'étain"
+    },
+    {
+      "file": "14.md",
+      "title": "Aqaba"
+    },
+    {
+      "file": "15.md",
+      "title": "Méandre"
+    },
+    {
+      "file": "16.md",
+      "title": "Voile (toile)"
+    }
+  ]
+}

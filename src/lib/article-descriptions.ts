@@ -21,7 +21,7 @@ export function useArticleDescriptions(
     const known = knownDescriptions(native, key.split(','));
     const missing = key.split(',').filter((id) => !known[id]);
     (async () => {
-      for (let i = 0; i < missing.length; i += BATCH) {
+      for (let i = 0; i < missing.length && !cancelled; i += BATCH) {
         try {
           const got = await describeReadingFeedArticles(missing.slice(i, i + BATCH), native);
           rememberDescriptions(native, got);

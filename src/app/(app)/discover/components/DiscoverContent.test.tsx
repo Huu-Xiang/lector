@@ -1,9 +1,28 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, expect, it, vi } from 'vitest';
-import type { LibraryBook } from '@/lib/data-layer';
+import type { LibraryBook, ReadingFeedArticle } from '@/lib/data-layer';
 
-const current = vi.hoisted(() => ({ language: 'en', books: [] as LibraryBook[] | null }));
+const current = vi.hoisted(() => ({
+  language: 'en',
+  books: [] as LibraryBook[] | null,
+  articles: [] as ReadingFeedArticle[],
+  section: 'books',
+  count: 24,
+}));
+vi.mock('react', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('react')>();
+  return {
+    ...actual,
+    useState: (initial: unknown) => {
+      const value = actual.useState(initial);
+      if (initial === 'books') return [current.section, value[1]];
+      if (initial && typeof initial === 'object' && 'scope' in initial)
+        return [{ ...initial, count: current.count }, value[1]];
+      return value;
+    },
+  };
+});
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string, values?: Record<string, unknown>) =>
     [key, ...Object.values(values ?? {})].join(' '),
@@ -22,7 +41,7 @@ vi.mock('@/lib/catalog-cache', () => ({
 }));
 vi.mock('@/lib/data-layer', () => ({
   QUERY_SCOPES: {},
-  peekReadingFeed: () => undefined,
+  peekReadingFeed: (_language: string, topic: string) => (topic === 'news' ? current.articles : []),
   getSettingCached: vi.fn(),
   getReadingFeedCached: vi.fn(),
   addLibraryBook: vi.fn(),
@@ -35,14 +54,19 @@ vi.mock('@/lib/native-app', () => ({
 }));
 vi.mock('@/lib/tab-scroll', () => ({ useTabScroll: vi.fn() }));
 vi.mock('@/lib/use-query-refresh', () => ({ useQueryRefresh: vi.fn() }));
-vi.mock('@/lib/article-descriptions', () => ({ useArticleDescriptions: () => ({}) }));
+vi.mock('@/lib/article-descriptions', () => ({ useArticleDescriptions: vi.fn(() => ({})) }));
 vi.mock('@/lib/show-descriptions', () => ({ useShowDescriptions: () => [true] }));
 vi.mock('@/lib/offline/use-asset', () => ({ useOfflineAsset: (url: string) => url }));
 
 import DiscoverContent from './DiscoverContent';
+import { useArticleDescriptions } from '@/lib/article-descriptions';
 
 beforeEach(() => {
   current.language = 'en';
+  current.section = 'books';
+  current.count = 24;
+  current.articles = [];
+  vi.mocked(useArticleDescriptions).mockClear();
   current.books = Array.from({ length: 4 }, (_, index) => ({
     slug: `book-${index}`,
     title: `Title ${index}`,
@@ -104,4 +128,37 @@ it('keeps the search input transparent in light and dark themes', () => {
   expect(search).toContain('bg-transparent');
   expect(search).toContain('dark:bg-transparent');
   expect(search).not.toContain('dark:bg-input/30');
+});
+
+it('passes only the rendered article page to the summary hook and hides empty topics', () => {
+  current.section = 'articles';
+  current.language = 'zh';
+  current.articles = Array.from({ length: 60 }, (_, index) => ({
+    id: `article-${String(index).padStart(2, '0')}`,
+    title: `Story ${index}`,
+    source: 'Wikivoyage',
+    author: null,
+    url: 'https://example.org',
+    license: 'CC BY-SA',
+    licenseUrl: 'https://example.org/license',
+    wordCount: 400,
+    level: 'B1',
+    publishedAt: '2026-12-01',
+  }));
+  const first = renderToStaticMarkup(<DiscoverContent />);
+  expect(first.match(/data-testid="reading-feed-article-/g)).toHaveLength(24);
+  expect(first).toContain('loadMore 36');
+  expect(first).not.toContain('discover-topic-science');
+  expect(vi.mocked(useArticleDescriptions).mock.calls.at(-1)?.[0]).toEqual(
+    current.articles.slice(0, 24).map((a) => a.id),
+  );
+  current.count = 48;
+  const second = renderToStaticMarkup(<DiscoverContent />);
+  expect(second.match(/data-testid="reading-feed-article-/g)).toHaveLength(48);
+  expect(vi.mocked(useArticleDescriptions).mock.calls.at(-1)?.[0]).toEqual(
+    current.articles.slice(0, 48).map((a) => a.id),
+  );
+  current.section = 'books';
+  renderToStaticMarkup(<DiscoverContent />);
+  expect(vi.mocked(useArticleDescriptions).mock.calls.at(-1)?.[0]).toEqual([]);
 });

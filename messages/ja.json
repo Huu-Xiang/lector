@@ -1642,7 +1642,8 @@
       "empty": "見つけるで次の本を探す",
       "articleSearch": "記事・配信元を検索",
       "noMatches": "一致するコンテンツがありません。",
-      "clearFilters": "絞り込みを解除"
+      "clearFilters": "絞り込みを解除",
+      "loadMore": "もっと見る（残り {count} 件）"
     }
   },
   "readingLevel": {

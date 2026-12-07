@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { ReadingFeedArticle } from '@/lib/data-layer';
-import { hasReadingFeed, matchesArticle, mergeFeed } from './feed';
+import {
+  ARTICLE_PAGE_SIZE,
+  articlePageCount,
+  hasReadingFeed,
+  matchesArticle,
+  mergeFeed,
+} from './feed';
 import { matchesFilters } from '@/lib/library-filter';
 
 const article = (id: string, publishedAt = '2026-12-01T09:00:00Z'): ReadingFeedArticle => ({
@@ -30,10 +36,10 @@ describe('Discover feed', () => {
     const newer = { ...article('same', '2026-12-01T09:00:00Z'), title: 'Updated' };
     expect(mergeFeed([[older], [newer]])).toEqual([newer]);
   });
-  it.each(['en', 'fr'])('supports the existing %s feed', (language) => {
+  it.each(['en', 'fr', 'zh'])('supports the existing %s feed', (language) => {
     expect(hasReadingFeed(language)).toBe(true);
   });
-  it.each(['af', 'zh', 'ru'])('does not expose an unsupported %s feed', (language) => {
+  it.each(['af', 'ru'])('does not expose an unsupported %s feed', (language) => {
     expect(hasReadingFeed(language)).toBe(false);
   });
   it('searches original and translated titles, summaries and sources with level intersection', () => {
@@ -61,4 +67,18 @@ describe('Discover feed', () => {
       false,
     );
   });
+});
+
+it('bounds pages and resets immediately when any filter scope changes', () => {
+  const scope = JSON.stringify(['en', 'all', 'all', '', 'articles']);
+  const page = { scope, count: ARTICLE_PAGE_SIZE * 2 };
+  expect(articlePageCount(page, scope)).toBe(48);
+  for (const next of [
+    ['fr', 'all', 'all', '', 'articles'],
+    ['en', 'B1', 'all', '', 'articles'],
+    ['en', 'all', 'travel', '', 'articles'],
+    ['en', 'all', 'all', 'science', 'articles'],
+  ]) {
+    expect(articlePageCount(page, JSON.stringify(next))).toBe(24);
+  }
 });

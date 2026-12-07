@@ -29,6 +29,7 @@ import {
 } from '@/lib/data-layer';
 import { cachedCatalog, loadCatalog } from '@/lib/catalog-cache';
 import { useArticleDescriptions } from '@/lib/article-descriptions';
+import { knownDescriptions } from '@/lib/description-cache';
 import { displayLanguage, translationFor } from '@/lib/display-language';
 import { nativeLanguageFromLocale } from '@/lib/languages';
 import { useActiveLanguage } from '@/utils/hooks';
@@ -41,7 +42,15 @@ import { CEFR_LEVELS } from '@/lib/reading-level';
 import { LIBRARY_CATEGORIES, matchesFilters, type LibraryCategory } from '@/lib/library-filter';
 import { languageDisplayName } from '@/lib/language-names';
 import { trackProductEvent } from '@/lib/product-analytics';
-import { FEED_TOPICS, hasReadingFeed, matchesArticle, mergeFeed, type FeedTopic } from '../feed';
+import {
+  ARTICLE_PAGE_SIZE,
+  articlePageCount,
+  FEED_TOPICS,
+  hasReadingFeed,
+  matchesArticle,
+  mergeFeed,
+  type FeedTopic,
+} from '../feed';
 import styles from './discover.module.css';
 
 type Selection =
@@ -50,6 +59,11 @@ type Selection =
 type FeedGroups = Partial<Record<FeedTopic, ReadingFeedArticle[]>>;
 
 export default function DiscoverContent() {
+  const language = useActiveLanguage();
+  return <DiscoverLanguageContent key={language.code} />;
+}
+
+function DiscoverLanguageContent() {
   const t = useTranslations('library.freeBooks');
   const td = useTranslations('library.discover');
   const tl = useTranslations('readingLevel');
@@ -85,8 +99,23 @@ export default function DiscoverContent() {
   const [addedArticles, setAddedArticles] = useState<Set<string>>(() => new Set());
   const feedAvailable = hasReadingFeed(language.code);
   const feed = mergeFeed(topic === 'all' ? Object.values(groups) : [groups[topic] ?? []]);
+  const scope = JSON.stringify([language.code, level, topic, query, section]);
+  const [page, setPage] = useState({ scope, count: ARTICLE_PAGE_SIZE });
+  const visibleCount = articlePageCount(page, scope);
+  if (page.scope !== scope) setPage({ scope, count: ARTICLE_PAGE_SIZE });
+  const cachedDescriptions =
+    native === language.code
+      ? {}
+      : knownDescriptions(
+          native,
+          feed.map((article) => article.id),
+        );
+  const filteredArticles = feed.filter((article) =>
+    matchesArticle(article, cachedDescriptions[article.id], query, level),
+  );
+  const visibleArticles = section === 'articles' ? filteredArticles.slice(0, visibleCount) : [];
   const described = useArticleDescriptions(
-    feed.map((article) => article.id),
+    visibleArticles.map((article) => article.id),
     native,
     language.code,
   );
@@ -212,9 +241,6 @@ export default function DiscoverContent() {
   const filteredBooks = (books ?? []).filter((book) =>
     matchesFilters(book, { query, level, category }),
   );
-  const filteredArticles = feed.filter((article) =>
-    matchesArticle(article, described[article.id], query, level),
-  );
   const categories = LIBRARY_CATEGORIES.filter((id) => books?.some((book) => book.category === id));
   const isBooks = section === 'books';
   const failed = isBooks ? bookFailed : feedFailed;
@@ -278,7 +304,10 @@ export default function DiscoverContent() {
         </Select>
       </div>
       <nav className={styles.filters} aria-label={t('categoryFilter')}>
-        {(isBooks ? ['all', ...categories] : ['all', ...FEED_TOPICS]).map((id) => (
+        {(isBooks
+          ? ['all', ...categories]
+          : ['all', ...FEED_TOPICS.filter((id) => (groups[id]?.length ?? 0) > 0 || topic === id)]
+        ).map((id) => (
           <Button
             key={id}
             variant="ghost"
@@ -372,7 +401,7 @@ export default function DiscoverContent() {
             </ul>
           ) : (
             <ul className={styles.articles}>
-              {filteredArticles.map((article) => (
+              {visibleArticles.map((article) => (
                 <li key={article.id} data-testid={`reading-feed-article-${article.id}`}>
                   <DialogTrigger
                     render={<button type="button" className={styles.article} />}
@@ -496,6 +525,16 @@ export default function DiscoverContent() {
             )}
           </DialogContent>
         </Dialog>
+        {!isBooks && filteredArticles.length > visibleArticles.length && (
+          <Button
+            variant="outline"
+            className="my-4"
+            data-testid="discover-load-more"
+            onClick={() => setPage({ scope, count: visibleCount + ARTICLE_PAGE_SIZE })}
+          >
+            {td('loadMore', { count: filteredArticles.length - visibleArticles.length })}
+          </Button>
+        )}
       </div>
     </div>
   );

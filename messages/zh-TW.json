@@ -1642,7 +1642,8 @@
       "empty": "前往發現，找一本想讀的書",
       "articleSearch": "搜尋文章、來源",
       "noMatches": "沒有符合的內容",
-      "clearFilters": "清除篩選"
+      "clearFilters": "清除篩選",
+      "loadMore": "載入更多（剩餘 {count} 篇）"
     }
   },
   "readingLevel": {
