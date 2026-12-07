@@ -29,6 +29,7 @@ test.describe('passive SEO and GEO public pages', () => {
     ['language-reactor', 'Language Reactor'],
     ['beelinguapp', 'Beelinguapp'],
     ['duolingo', 'Duolingo'],
+    ['clozemaster', 'Clozemaster'],
   ]) {
     test(`${name} comparison is public and navigable`, async ({ page, request }) => {
       await page.goto('/alternatives');
@@ -42,6 +43,28 @@ test.describe('passive SEO and GEO public pages', () => {
       expect((await request.get('/alternatives/not-a-competitor')).status()).toBe(404);
     });
   }
+
+  test('each comparison links every sibling and the hub', async ({ page }) => {
+    const slugs = [
+      'lingq',
+      'readlang',
+      'migaku',
+      'language-reactor',
+      'beelinguapp',
+      'duolingo',
+      'clozemaster',
+    ];
+    for (const slug of slugs) {
+      await page.goto(`/ja/alternatives/${slug}`);
+      const links = page.getByTestId('alt-cross-links');
+      await expect(links.locator('a[href="/ja/alternatives"]')).toHaveCount(1);
+      for (const sibling of slugs) {
+        await expect(links.locator(`a[href="/ja/alternatives/${sibling}"]`)).toHaveCount(
+          sibling === slug ? 0 : 1,
+        );
+      }
+    }
+  });
 
   test('localized public URLs render deterministically without cookies or Accept-Language', async ({
     request,

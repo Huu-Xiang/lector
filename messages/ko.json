@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox 비교 및 대안: LingQ, Readlang 등",
-      "metaDescription": "Readfox와 6가지 읽기·영상·언어 학습 도구를 비교하세요. 무료 CEFR 수준별 도서 {books}권, 문맥 AI, FSRS 복습과 월 {plusPrice}부터의 Pro.",
+      "metaDescription": "Readfox와 7가지 읽기·영상·언어 학습 도구를 비교하세요. 무료 CEFR 수준별 도서 {books}권, 문맥 AI, FSRS 복습과 월 {plusPrice}부터의 Pro.",
       "title": "Readfox 비교 가이드",
-      "intro": "Readfox와 LingQ, Readlang, Migaku, Language Reactor, Beelinguapp, Duolingo의 읽기, 영상, 복습과 가격을 비교합니다.",
+      "intro": "Readfox와 LingQ, Readlang, Migaku, Language Reactor, Beelinguapp, Duolingo, Clozemaster의 읽기, 복습과 가격을 비교합니다.",
       "cardCta": "전체 비교 보기",
       "breadcrumbAlternatives": "비교"
     },
@@ -273,6 +273,42 @@
         "reviewA": "저장한 단어의 복습 일정을 FSRS로 정합니다.",
         "differencesQ": "어느 쪽을 선택할까요?",
         "differencesA": "게임형 초급 레슨에 중점을 둔다면 Duolingo, 책 읽기와 문맥 검색에 집중한다면 Readfox를 선택하세요."
+      }
+    },
+    "clozemaster": {
+      "metaTitle": "Clozemaster 대안으로서의 Readfox",
+      "metaDescription": "Readfox와 Clozemaster 비교: 무료 수준별 도서 {books}권, 문맥 AI, FSRS, 월 {plusPrice}부터 Pro.",
+      "title": "Clozemaster 대안으로서의 Readfox",
+      "summary": "Clozemaster는 50개 이상 언어의 빠른 문장 빈칸 연습과 점수, 연속 학습 기록을 제공합니다. Readfox는 긴 글 읽기와 무료 CEFR 수준별 도서 {books}권, 문맥 AI, FSRS 복습에 집중합니다.",
+      "rows": {
+        "price": "무료 연습 가능; Pro는 무제한 연습",
+        "freeLibrary": "문장 모음과 빈칸 읽기, 수준별 도서관은 아님",
+        "lookup": "문장 번역과 AI 설명",
+        "review": "문장 간격 반복",
+        "audio": "음성 읽기와 듣기 연습",
+        "import": "Pro에서 텍스트를 가져와 빈칸 읽기 가능",
+        "offline": "Pro에서 모바일 오프라인 연습 지원",
+        "openSource": "상용 제품"
+      },
+      "readfoxWins": {
+        "w1": "차분한 읽기 화면과 무료 CEFR 수준별 도서 {books}권.",
+        "w2": "EPUB와 기사를 가져와 문맥 AI 설명을 탭으로 확인.",
+        "w3": "Pro는 월 {plusPrice}부터 무제한 단어 검색(공정 사용)과 매월 상세 AI 설명 {proDetailed}회를 제공합니다."
+      },
+      "competitorWins": {
+        "w1": "빈칸 문장으로 많은 어휘를 빠르게 연습.",
+        "w2": "50개 이상 언어와 점수, 연속 학습 기록.",
+        "w3": "간격 복습과 듣기 연습; Pro는 오프라인과 텍스트 가져오기도 지원."
+      },
+      "faq": {
+        "freeQ": "Readfox는 무료인가요?",
+        "freeA": "네. 무료 도서 {books}권과 사전 검색은 무제한이며 매월 AI 단어 번역 {freeLookups}회와 상세 해설 {freeDetailed}회를 제공합니다.",
+        "booksQ": "내 책을 읽을 수 있나요?",
+        "booksA": "EPUB나 기사를 가져오거나 무료 도서관에서 시작할 수 있습니다.",
+        "reviewQ": "복습은 어떻게 하나요?",
+        "reviewA": "저장한 단어의 복습 일정을 FSRS로 정합니다.",
+        "differencesQ": "어느 쪽을 선택할까요?",
+        "differencesA": "빠른 게임형 문장 연습에는 Clozemaster, 책 읽기와 문맥 단어 검색에는 Readfox가 적합합니다."
       }
     }
   },

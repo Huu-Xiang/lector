@@ -3,9 +3,9 @@
     "breadcrumbHome": "Readfox",
     "hub": {
       "metaTitle": "Readfox 产品对比：LingQ、Readlang 等语言阅读工具替代方案",
-      "metaDescription": "对比 Readfox 与六款阅读、视频和语言学习工具：{books} 本免费 CEFR 分级书、语境 AI、FSRS 复习，Pro 低至 {plusPrice}/月。",
+      "metaDescription": "对比 Readfox 与七款阅读、视频和语言学习工具：{books} 本免费 CEFR 分级书、语境 AI、FSRS 复习，Pro 低至 {plusPrice}/月。",
       "title": "Readfox 与同类产品对比",
-      "intro": "从阅读、视频、复习和价格比较 Readfox 与 LingQ、Readlang、Migaku、Language Reactor、Beelinguapp 和 Duolingo。",
+      "intro": "从阅读、复习和价格比较 Readfox 与 LingQ、Readlang、Migaku、Language Reactor、Beelinguapp、Duolingo 和 Clozemaster。",
       "cardCta": "查看完整对比",
       "breadcrumbAlternatives": "产品对比"
     },
@@ -273,6 +273,42 @@
         "reviewA": "Readfox 用 FSRS 为收藏的生词安排复习。",
         "differencesQ": "该如何选择？",
         "differencesA": "如果你重视游戏化入门课程，可选择 Duolingo；如果想专注阅读原著和语境查词，可选择 Readfox。"
+      }
+    },
+    "clozemaster": {
+      "metaTitle": "Readfox：Clozemaster 的替代选择",
+      "metaDescription": "对比 Readfox 和 Clozemaster：{books} 本免费分级书、语境 AI、FSRS，Pro 低至 {plusPrice}/月。",
+      "title": "Readfox：Clozemaster 的替代选择",
+      "summary": "Clozemaster 提供 50 多种语言的快速句子填空练习，带积分和连续学习记录。Readfox 专注长篇阅读，提供 {books} 本免费 CEFR 分级书、语境 AI 和 FSRS 复习。",
+      "rows": {
+        "price": "免费练习；Pro 提供无限练习",
+        "freeLibrary": "句子集与填空阅读，并非分级书库",
+        "lookup": "句子翻译与 AI 解释",
+        "review": "句子间隔复习",
+        "audio": "文字转语音和听力练习",
+        "import": "Pro 可导入文本进行填空阅读",
+        "offline": "Pro 支持移动端离线练习",
+        "openSource": "商业产品"
+      },
+      "readfoxWins": {
+        "w1": "清爽的阅读体验与 {books} 本免费 CEFR 分级书。",
+        "w2": "导入 EPUB 和文章，点词获得语境 AI 讲解。",
+        "w3": "Pro 低至 {plusPrice}/月，提供无限查词（公平使用）及每月 {proDetailed} 次深度 AI 讲解。"
+      },
+      "competitorWins": {
+        "w1": "通过句子填空快速练习大量词汇。",
+        "w2": "覆盖 50 多种语言，提供积分和连续学习记录。",
+        "w3": "间隔复习和听力练习；Pro 增加离线模式和导入文本填空。"
+      },
+      "faq": {
+        "freeQ": "Readfox 免费吗？",
+        "freeA": "可以。免费阅读全部 {books} 本书、无限查词典，每月含 {freeLookups} 次 AI 补译和 {freeDetailed} 次深度讲解。",
+        "booksQ": "可以读自己的书吗？",
+        "booksA": "可以导入 EPUB 或文章，也可以从免费书库开始。",
+        "reviewQ": "怎样复习生词？",
+        "reviewA": "Readfox 用 FSRS 为收藏的生词安排复习。",
+        "differencesQ": "该如何选择？",
+        "differencesA": "想快速游戏化练习句子可选 Clozemaster；想阅读书籍并结合语境查词可选 Readfox。"
       }
     }
   }

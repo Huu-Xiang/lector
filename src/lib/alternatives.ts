@@ -8,6 +8,7 @@ export const ALTERNATIVE_COMPETITORS = [
   'language-reactor',
   'beelinguapp',
   'duolingo',
+  'clozemaster',
 ] as const;
 
 export type AlternativeCompetitor = (typeof ALTERNATIVE_COMPETITORS)[number];
@@ -19,6 +20,7 @@ export const COMPETITOR_DISPLAY_NAMES: Record<AlternativeCompetitor, string> = {
   'language-reactor': 'Language Reactor',
   beelinguapp: 'Beelinguapp',
   duolingo: 'Duolingo',
+  clozemaster: 'Clozemaster',
 };
 
 export const COMPARISON_ROWS = [
@@ -41,6 +43,7 @@ export const COMPETITOR_FAQ_KEYS: Record<AlternativeCompetitor, readonly string[
   'language-reactor': ['free', 'books', 'review', 'differences'],
   beelinguapp: ['free', 'books', 'review', 'differences'],
   duolingo: ['free', 'books', 'review', 'differences'],
+  clozemaster: ['free', 'books', 'review', 'differences'],
 };
 
 export function isAlternativeCompetitor(value: string): value is AlternativeCompetitor {

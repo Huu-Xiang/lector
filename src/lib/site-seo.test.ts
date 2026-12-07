@@ -102,6 +102,7 @@ describe('site-seo', () => {
       'language-reactor',
       'beelinguapp',
       'duolingo',
+      'clozemaster',
     ]) {
       expect(urls).toContain(`https://readfox.app/alternatives/${competitor}`);
     }
