@@ -1,0 +1,50 @@
+{
+  "title": "Sous les marronniers: Contes et récits",
+  "author": "Eugène Muller",
+  "level": "B1",
+  "wordCount": 11902,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/11905",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Sous les marronniers: Contes et récits"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Sous les marronniers: Contes et récits"
+    }
+  ],
+  "category": "stories"
+}

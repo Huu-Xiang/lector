@@ -1,0 +1,106 @@
+{
+  "title": "Narrative of the Life of Frederick Douglass",
+  "author": "Frederick Douglass",
+  "level": "B2",
+  "wordCount": 36623,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/23",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Chapter VIII"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Narrative of the Life of Frederick Douglass"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Appendix"
+    },
+    {
+      "file": "23.md",
+      "title": "23. A parody"
+    }
+  ],
+  "category": "nonfiction"
+}

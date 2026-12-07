@@ -381,3 +381,48 @@ test('Chinese articles paginate and describe only visible pages, resetting each 
   await expect(more).toHaveCount(0);
   expect(requested).toHaveLength(60);
 });
+
+test('Spanish Discover shows all three topics and attributed article details', async ({ page }) => {
+  await page.request.put(apiUrl('/api/settings/targetLanguage'), { data: { value: 'es' } });
+  await page.addInitScript(() => localStorage.setItem('lector-target-language', 'es'));
+  const topics = ['news', 'travel', 'science'];
+  await page.route('**/api/reading-feed?*', (route) => {
+    const topic = new URL(route.request().url()).searchParams.get('interest')!;
+    return route.fulfill({
+      json: {
+        articles: [
+          {
+            id: `spanish-${topic}`,
+            title: `El río: ${topic}`,
+            source:
+              topic === 'science' ? 'Vikidia' : topic === 'travel' ? 'Wikivoyage' : 'Global Voices',
+            author: null,
+            url: 'https://es.vikidia.org/wiki/Río',
+            license: 'CC BY-SA 3.0',
+            licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+            wordCount: 300,
+            level: 'B1',
+            publishedAt: '2026-12-07',
+          },
+        ],
+      },
+    });
+  });
+  await page.goto('/discover');
+  await page.getByTestId('discover-tab-articles').click();
+  await expect(page.locator('[data-testid^="reading-feed-article-"]')).toHaveCount(3);
+  for (const topic of topics)
+    await expect(page.getByTestId(`discover-topic-${topic}`)).toBeVisible();
+  await page.getByTestId('discover-topic-science').click();
+  const story = page.getByTestId('reading-feed-article-spanish-science');
+  await expect(page.locator('[data-testid^="reading-feed-article-"]')).toHaveCount(1);
+  await expect(story).toContainText('El río');
+  await story.getByRole('button').click();
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Vikidia' })).toHaveAttribute(
+    'href',
+    'https://es.vikidia.org/wiki/Río',
+  );
+  await page.keyboard.press('Escape');
+  await page.getByTestId('free-books-search').fill('missing-spanish-story');
+  await expect(page.getByTestId('reading-feed-empty')).toBeVisible();
+});

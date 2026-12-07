@@ -1,0 +1,102 @@
+{
+  "title": "Cuentos de mi tiempo",
+  "author": "Jacinto Octavio Picón",
+  "level": "B2",
+  "wordCount": 31563,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/26929",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. La amenaza"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Cuentos de mi tiempo"
+    },
+    {
+      "file": "03.md",
+      "title": "3. II"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Cuentos de mi tiempo"
+    },
+    {
+      "file": "05.md",
+      "title": "5. La cuarta virtud"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Cuentos de mi tiempo"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Cuentos de mi tiempo"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Cuentos de mi tiempo"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Cuentos de mi tiempo"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Cuentos de mi tiempo"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Cuentos de mi tiempo"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Cuentos de mi tiempo"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Cuentos de mi tiempo"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Cuentos de mi tiempo"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Cuentos de mi tiempo"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Cuentos de mi tiempo"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Cuentos de mi tiempo"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Cuentos de mi tiempo"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Cuentos de mi tiempo"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Cuentos de mi tiempo"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Cuentos de mi tiempo"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Cuentos de mi tiempo"
+    }
+  ],
+  "category": "stories"
+}

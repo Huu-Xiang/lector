@@ -1,0 +1,114 @@
+{
+  "title": "Contes et nouvelles",
+  "author": "Édouard Laboulaye",
+  "level": "B1",
+  "wordCount": 35923,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12399",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Contes et nouvelles"
+    },
+    {
+      "file": "02.md",
+      "title": "2. III"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Contes et nouvelles"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Contes et nouvelles"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Contes et nouvelles"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Contes et nouvelles"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Contes et nouvelles"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Contes et nouvelles"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Contes et nouvelles"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Contes et nouvelles"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Contes et nouvelles"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Blandine l'esclave"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Contes et nouvelles"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Contes et nouvelles"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Contes et nouvelles"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Contes et nouvelles"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Contes et nouvelles"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Contes et nouvelles"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Contes et nouvelles"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Contes et nouvelles"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Contes et nouvelles"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Contes et nouvelles"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Contes et nouvelles"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Contes et nouvelles"
+    },
+    {
+      "file": "25.md",
+      "title": "25. Contes et nouvelles"
+    }
+  ],
+  "category": "stories"
+}

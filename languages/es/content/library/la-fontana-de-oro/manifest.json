@@ -1,0 +1,358 @@
+{
+  "title": "La Fontana de Oro",
+  "author": "Benito Pérez Galdós",
+  "level": "C1",
+  "wordCount": 125457,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/11070",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Capítulo primero"
+    },
+    {
+      "file": "02.md",
+      "title": "2. La Fontana de Oro"
+    },
+    {
+      "file": "03.md",
+      "title": "3. La Fontana de Oro"
+    },
+    {
+      "file": "04.md",
+      "title": "4. La Fontana de Oro"
+    },
+    {
+      "file": "05.md",
+      "title": "5. La Fontana de Oro"
+    },
+    {
+      "file": "06.md",
+      "title": "6. La Fontana de Oro"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Capítulo III"
+    },
+    {
+      "file": "08.md",
+      "title": "8. La Fontana de Oro"
+    },
+    {
+      "file": "09.md",
+      "title": "9. La Fontana de Oro"
+    },
+    {
+      "file": "10.md",
+      "title": "10. La Fontana de Oro"
+    },
+    {
+      "file": "11.md",
+      "title": "11. La Fontana de Oro"
+    },
+    {
+      "file": "12.md",
+      "title": "12. La Fontana de Oro"
+    },
+    {
+      "file": "13.md",
+      "title": "13. La Fontana de Oro"
+    },
+    {
+      "file": "14.md",
+      "title": "14. La Fontana de Oro"
+    },
+    {
+      "file": "15.md",
+      "title": "15. La Fontana de Oro"
+    },
+    {
+      "file": "16.md",
+      "title": "16. La Fontana de Oro"
+    },
+    {
+      "file": "17.md",
+      "title": "17. La Fontana de Oro"
+    },
+    {
+      "file": "18.md",
+      "title": "18. La Fontana de Oro"
+    },
+    {
+      "file": "19.md",
+      "title": "19. La Fontana de Oro"
+    },
+    {
+      "file": "20.md",
+      "title": "20. La Fontana de Oro"
+    },
+    {
+      "file": "21.md",
+      "title": "21. La Fontana de Oro"
+    },
+    {
+      "file": "22.md",
+      "title": "22. La Fontana de Oro"
+    },
+    {
+      "file": "23.md",
+      "title": "23. La Fontana de Oro"
+    },
+    {
+      "file": "24.md",
+      "title": "24. La Fontana de Oro"
+    },
+    {
+      "file": "25.md",
+      "title": "25. La Fontana de Oro"
+    },
+    {
+      "file": "26.md",
+      "title": "26. La Fontana de Oro"
+    },
+    {
+      "file": "27.md",
+      "title": "27. La Fontana de Oro"
+    },
+    {
+      "file": "28.md",
+      "title": "28. La Fontana de Oro"
+    },
+    {
+      "file": "29.md",
+      "title": "29. La Fontana de Oro"
+    },
+    {
+      "file": "30.md",
+      "title": "30. La Fontana de Oro"
+    },
+    {
+      "file": "31.md",
+      "title": "31. La Fontana de Oro"
+    },
+    {
+      "file": "32.md",
+      "title": "32. La Fontana de Oro"
+    },
+    {
+      "file": "33.md",
+      "title": "33. La Fontana de Oro"
+    },
+    {
+      "file": "34.md",
+      "title": "34. La Fontana de Oro"
+    },
+    {
+      "file": "35.md",
+      "title": "35. La Fontana de Oro"
+    },
+    {
+      "file": "36.md",
+      "title": "36. La Fontana de Oro"
+    },
+    {
+      "file": "37.md",
+      "title": "37. La Fontana de Oro"
+    },
+    {
+      "file": "38.md",
+      "title": "38. La Fontana de Oro"
+    },
+    {
+      "file": "39.md",
+      "title": "39. La Fontana de Oro"
+    },
+    {
+      "file": "40.md",
+      "title": "40. La Fontana de Oro"
+    },
+    {
+      "file": "41.md",
+      "title": "41. La Fontana de Oro"
+    },
+    {
+      "file": "42.md",
+      "title": "42. La Fontana de Oro"
+    },
+    {
+      "file": "43.md",
+      "title": "43. La Fontana de Oro"
+    },
+    {
+      "file": "44.md",
+      "title": "44. La Fontana de Oro"
+    },
+    {
+      "file": "45.md",
+      "title": "45. La Fontana de Oro"
+    },
+    {
+      "file": "46.md",
+      "title": "46. La Fontana de Oro"
+    },
+    {
+      "file": "47.md",
+      "title": "47. La Fontana de Oro"
+    },
+    {
+      "file": "48.md",
+      "title": "48. La Fontana de Oro"
+    },
+    {
+      "file": "49.md",
+      "title": "49. La Fontana de Oro"
+    },
+    {
+      "file": "50.md",
+      "title": "50. La Fontana de Oro"
+    },
+    {
+      "file": "51.md",
+      "title": "51. La Fontana de Oro"
+    },
+    {
+      "file": "52.md",
+      "title": "52. La Fontana de Oro"
+    },
+    {
+      "file": "53.md",
+      "title": "53. La Fontana de Oro"
+    },
+    {
+      "file": "54.md",
+      "title": "54. La Fontana de Oro"
+    },
+    {
+      "file": "55.md",
+      "title": "55. La Fontana de Oro"
+    },
+    {
+      "file": "56.md",
+      "title": "56. La Fontana de Oro"
+    },
+    {
+      "file": "57.md",
+      "title": "57. La Fontana de Oro"
+    },
+    {
+      "file": "58.md",
+      "title": "58. La Fontana de Oro"
+    },
+    {
+      "file": "59.md",
+      "title": "59. La Fontana de Oro"
+    },
+    {
+      "file": "60.md",
+      "title": "60. La Fontana de Oro"
+    },
+    {
+      "file": "61.md",
+      "title": "61. La Fontana de Oro"
+    },
+    {
+      "file": "62.md",
+      "title": "62. La Fontana de Oro"
+    },
+    {
+      "file": "63.md",
+      "title": "63. La Fontana de Oro"
+    },
+    {
+      "file": "64.md",
+      "title": "64. La Fontana de Oro"
+    },
+    {
+      "file": "65.md",
+      "title": "65. La Fontana de Oro"
+    },
+    {
+      "file": "66.md",
+      "title": "66. La Fontana de Oro"
+    },
+    {
+      "file": "67.md",
+      "title": "67. La Fontana de Oro"
+    },
+    {
+      "file": "68.md",
+      "title": "68. La Fontana de Oro"
+    },
+    {
+      "file": "69.md",
+      "title": "69. Capítulo XXXVI"
+    },
+    {
+      "file": "70.md",
+      "title": "70. La Fontana de Oro"
+    },
+    {
+      "file": "71.md",
+      "title": "71. La Fontana de Oro"
+    },
+    {
+      "file": "72.md",
+      "title": "72. La Fontana de Oro"
+    },
+    {
+      "file": "73.md",
+      "title": "73. La Fontana de Oro"
+    },
+    {
+      "file": "74.md",
+      "title": "74. La Fontana de Oro"
+    },
+    {
+      "file": "75.md",
+      "title": "75. La Fontana de Oro"
+    },
+    {
+      "file": "76.md",
+      "title": "76. La Fontana de Oro"
+    },
+    {
+      "file": "77.md",
+      "title": "77. La Fontana de Oro"
+    },
+    {
+      "file": "78.md",
+      "title": "78. La Fontana de Oro"
+    },
+    {
+      "file": "79.md",
+      "title": "79. La Fontana de Oro"
+    },
+    {
+      "file": "80.md",
+      "title": "80. La Fontana de Oro"
+    },
+    {
+      "file": "81.md",
+      "title": "81. La Fontana de Oro"
+    },
+    {
+      "file": "82.md",
+      "title": "82. La Fontana de Oro"
+    },
+    {
+      "file": "83.md",
+      "title": "83. La Fontana de Oro"
+    },
+    {
+      "file": "84.md",
+      "title": "84. La Fontana de Oro"
+    },
+    {
+      "file": "85.md",
+      "title": "85. La Fontana de Oro"
+    },
+    {
+      "file": "86.md",
+      "title": "86. La Fontana de Oro"
+    }
+  ],
+  "category": "novel"
+}

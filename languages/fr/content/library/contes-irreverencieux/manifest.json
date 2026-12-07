@@ -1,0 +1,122 @@
+{
+  "title": "Contes irrévérencieux",
+  "author": "Armand Silvestre",
+  "level": "C1",
+  "wordCount": 40591,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12080",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Contes irrévérencieux"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Contes irrévérencieux"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Contes irrévérencieux"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Contes irrévérencieux"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Contes irrévérencieux"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Contes irrévérencieux"
+    },
+    {
+      "file": "07.md",
+      "title": "7. II"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Contes irrévérencieux"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Contes irrévérencieux"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Contes irrévérencieux"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Contes irrévérencieux"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Contes irrévérencieux"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Contes irrévérencieux"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Contes irrévérencieux"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Contes irrévérencieux"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Contes irrévérencieux"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Contes irrévérencieux"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Contes irrévérencieux"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Contes irrévérencieux"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Contes irrévérencieux"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Contes irrévérencieux"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Contes irrévérencieux"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Contes irrévérencieux"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Contes irrévérencieux"
+    },
+    {
+      "file": "25.md",
+      "title": "25. Contes irrévérencieux"
+    },
+    {
+      "file": "26.md",
+      "title": "26. Contes irrévérencieux"
+    },
+    {
+      "file": "27.md",
+      "title": "27. Contes irrévérencieux"
+    }
+  ],
+  "category": "stories"
+}

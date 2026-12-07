@@ -1,0 +1,114 @@
+{
+  "title": "La condenada: cuentos",
+  "author": "Vicente Blasco Ibáñez",
+  "level": "B2",
+  "wordCount": 35004,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/27736",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. La condenada"
+    },
+    {
+      "file": "02.md",
+      "title": "2. La condenada: cuentos"
+    },
+    {
+      "file": "03.md",
+      "title": "3. La condenada: cuentos"
+    },
+    {
+      "file": "04.md",
+      "title": "4. La condenada: cuentos"
+    },
+    {
+      "file": "05.md",
+      "title": "5. La condenada: cuentos"
+    },
+    {
+      "file": "06.md",
+      "title": "6. La condenada: cuentos"
+    },
+    {
+      "file": "07.md",
+      "title": "7. La condenada: cuentos"
+    },
+    {
+      "file": "08.md",
+      "title": "8. La condenada: cuentos"
+    },
+    {
+      "file": "09.md",
+      "title": "9. La condenada: cuentos"
+    },
+    {
+      "file": "10.md",
+      "title": "10. La condenada: cuentos"
+    },
+    {
+      "file": "11.md",
+      "title": "11. La condenada: cuentos"
+    },
+    {
+      "file": "12.md",
+      "title": "12. La condenada: cuentos"
+    },
+    {
+      "file": "13.md",
+      "title": "13. La condenada: cuentos"
+    },
+    {
+      "file": "14.md",
+      "title": "14. La condenada: cuentos"
+    },
+    {
+      "file": "15.md",
+      "title": "15. La condenada: cuentos"
+    },
+    {
+      "file": "16.md",
+      "title": "16. La condenada: cuentos"
+    },
+    {
+      "file": "17.md",
+      "title": "17. La condenada: cuentos"
+    },
+    {
+      "file": "18.md",
+      "title": "18. La condenada: cuentos"
+    },
+    {
+      "file": "19.md",
+      "title": "19. La condenada: cuentos"
+    },
+    {
+      "file": "20.md",
+      "title": "20. La condenada: cuentos"
+    },
+    {
+      "file": "21.md",
+      "title": "21. La condenada: cuentos"
+    },
+    {
+      "file": "22.md",
+      "title": "22. La condenada: cuentos"
+    },
+    {
+      "file": "23.md",
+      "title": "23. La condenada: cuentos"
+    },
+    {
+      "file": "24.md",
+      "title": "24. La condenada: cuentos"
+    },
+    {
+      "file": "25.md",
+      "title": "25. La condenada: cuentos"
+    }
+  ],
+  "category": "stories"
+}

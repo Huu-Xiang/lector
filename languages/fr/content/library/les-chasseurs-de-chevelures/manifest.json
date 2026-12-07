@@ -1,0 +1,378 @@
+{
+  "title": "Les chasseurs de chevelures",
+  "author": "Mayne Reid (traduction d’Allyre Bureau)",
+  "level": "B2",
+  "wordCount": 133513,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10682",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Les chasseurs de chevelures"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Les chasseurs de chevelures"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Les chasseurs de chevelures"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Les chasseurs de chevelures"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Les chasseurs de chevelures"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Les chasseurs de chevelures"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Les chasseurs de chevelures"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Les chasseurs de chevelures"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Les chasseurs de chevelures"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Les chasseurs de chevelures"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Les chasseurs de chevelures"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Les chasseurs de chevelures"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Les chasseurs de chevelures"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Les chasseurs de chevelures"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Les chasseurs de chevelures"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Les chasseurs de chevelures"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Les chasseurs de chevelures"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Les chasseurs de chevelures"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Les chasseurs de chevelures"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Les chasseurs de chevelures"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Les chasseurs de chevelures"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Les chasseurs de chevelures"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Les chasseurs de chevelures"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Les chasseurs de chevelures"
+    },
+    {
+      "file": "25.md",
+      "title": "25. Les chasseurs de chevelures"
+    },
+    {
+      "file": "26.md",
+      "title": "26. Les chasseurs de chevelures"
+    },
+    {
+      "file": "27.md",
+      "title": "27. Les chasseurs de chevelures"
+    },
+    {
+      "file": "28.md",
+      "title": "28. Les chasseurs de chevelures"
+    },
+    {
+      "file": "29.md",
+      "title": "29. Les chasseurs de chevelures"
+    },
+    {
+      "file": "30.md",
+      "title": "30. Les chasseurs de chevelures"
+    },
+    {
+      "file": "31.md",
+      "title": "31. Les chasseurs de chevelures"
+    },
+    {
+      "file": "32.md",
+      "title": "32. Les chasseurs de chevelures"
+    },
+    {
+      "file": "33.md",
+      "title": "33. Les chasseurs de chevelures"
+    },
+    {
+      "file": "34.md",
+      "title": "34. Les chasseurs de chevelures"
+    },
+    {
+      "file": "35.md",
+      "title": "35. Les chasseurs de chevelures"
+    },
+    {
+      "file": "36.md",
+      "title": "36. Les chasseurs de chevelures"
+    },
+    {
+      "file": "37.md",
+      "title": "37. Les chasseurs de chevelures"
+    },
+    {
+      "file": "38.md",
+      "title": "38. Les chasseurs de chevelures"
+    },
+    {
+      "file": "39.md",
+      "title": "39. Les chasseurs de chevelures"
+    },
+    {
+      "file": "40.md",
+      "title": "40. Les chasseurs de chevelures"
+    },
+    {
+      "file": "41.md",
+      "title": "41. Les chasseurs de chevelures"
+    },
+    {
+      "file": "42.md",
+      "title": "42. Les chasseurs de chevelures"
+    },
+    {
+      "file": "43.md",
+      "title": "43. XXVI"
+    },
+    {
+      "file": "44.md",
+      "title": "44. Les chasseurs de chevelures"
+    },
+    {
+      "file": "45.md",
+      "title": "45. Les chasseurs de chevelures"
+    },
+    {
+      "file": "46.md",
+      "title": "46. Les chasseurs de chevelures"
+    },
+    {
+      "file": "47.md",
+      "title": "47. Les chasseurs de chevelures"
+    },
+    {
+      "file": "48.md",
+      "title": "48. Les chasseurs de chevelures"
+    },
+    {
+      "file": "49.md",
+      "title": "49. Les chasseurs de chevelures"
+    },
+    {
+      "file": "50.md",
+      "title": "50. Les chasseurs de chevelures"
+    },
+    {
+      "file": "51.md",
+      "title": "51. Les chasseurs de chevelures"
+    },
+    {
+      "file": "52.md",
+      "title": "52. Les chasseurs de chevelures"
+    },
+    {
+      "file": "53.md",
+      "title": "53. Les chasseurs de chevelures"
+    },
+    {
+      "file": "54.md",
+      "title": "54. Les chasseurs de chevelures"
+    },
+    {
+      "file": "55.md",
+      "title": "55. Les chasseurs de chevelures"
+    },
+    {
+      "file": "56.md",
+      "title": "56. Les chasseurs de chevelures"
+    },
+    {
+      "file": "57.md",
+      "title": "57. Les chasseurs de chevelures"
+    },
+    {
+      "file": "58.md",
+      "title": "58. XXXIV. La montagne d'or."
+    },
+    {
+      "file": "59.md",
+      "title": "59. Les chasseurs de chevelures"
+    },
+    {
+      "file": "60.md",
+      "title": "60. XXXVI. L'embuscade nocturne"
+    },
+    {
+      "file": "61.md",
+      "title": "61. XXXVII. Adèle."
+    },
+    {
+      "file": "62.md",
+      "title": "62. Les chasseurs de chevelures"
+    },
+    {
+      "file": "63.md",
+      "title": "63. Les chasseurs de chevelures"
+    },
+    {
+      "file": "64.md",
+      "title": "64. Les chasseurs de chevelures"
+    },
+    {
+      "file": "65.md",
+      "title": "65. Les chasseurs de chevelures"
+    },
+    {
+      "file": "66.md",
+      "title": "66. Les chasseurs de chevelures"
+    },
+    {
+      "file": "67.md",
+      "title": "67. Les chasseurs de chevelures"
+    },
+    {
+      "file": "68.md",
+      "title": "68. Les chasseurs de chevelures"
+    },
+    {
+      "file": "69.md",
+      "title": "69. Les chasseurs de chevelures"
+    },
+    {
+      "file": "70.md",
+      "title": "70. Les chasseurs de chevelures"
+    },
+    {
+      "file": "71.md",
+      "title": "71. Les chasseurs de chevelures"
+    },
+    {
+      "file": "72.md",
+      "title": "72. Les chasseurs de chevelures"
+    },
+    {
+      "file": "73.md",
+      "title": "73. Les chasseurs de chevelures"
+    },
+    {
+      "file": "74.md",
+      "title": "74. Les chasseurs de chevelures"
+    },
+    {
+      "file": "75.md",
+      "title": "75. Les chasseurs de chevelures"
+    },
+    {
+      "file": "76.md",
+      "title": "76. Les chasseurs de chevelures"
+    },
+    {
+      "file": "77.md",
+      "title": "77. Les chasseurs de chevelures"
+    },
+    {
+      "file": "78.md",
+      "title": "78. Les chasseurs de chevelures"
+    },
+    {
+      "file": "79.md",
+      "title": "79. Les chasseurs de chevelures"
+    },
+    {
+      "file": "80.md",
+      "title": "80. Les chasseurs de chevelures"
+    },
+    {
+      "file": "81.md",
+      "title": "81. Les chasseurs de chevelures"
+    },
+    {
+      "file": "82.md",
+      "title": "82. Les chasseurs de chevelures"
+    },
+    {
+      "file": "83.md",
+      "title": "83. Les chasseurs de chevelures"
+    },
+    {
+      "file": "84.md",
+      "title": "84. Les chasseurs de chevelures"
+    },
+    {
+      "file": "85.md",
+      "title": "85. Les chasseurs de chevelures"
+    },
+    {
+      "file": "86.md",
+      "title": "86. Les chasseurs de chevelures"
+    },
+    {
+      "file": "87.md",
+      "title": "87. Les chasseurs de chevelures"
+    },
+    {
+      "file": "88.md",
+      "title": "88. Les chasseurs de chevelures"
+    },
+    {
+      "file": "89.md",
+      "title": "89. Les chasseurs de chevelures"
+    },
+    {
+      "file": "90.md",
+      "title": "90. Les chasseurs de chevelures"
+    },
+    {
+      "file": "91.md",
+      "title": "91. Les chasseurs de chevelures"
+    }
+  ],
+  "category": "novel"
+}

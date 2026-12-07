@@ -1,0 +1,130 @@
+{
+  "title": "The Turn of the Screw",
+  "author": "Henry James",
+  "level": "C2",
+  "wordCount": 43447,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/209",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. The Turn of the Screw"
+    },
+    {
+      "file": "02.md",
+      "title": "2. The Turn of the Screw"
+    },
+    {
+      "file": "03.md",
+      "title": "3. The Turn of the Screw"
+    },
+    {
+      "file": "04.md",
+      "title": "4. II"
+    },
+    {
+      "file": "05.md",
+      "title": "5. The Turn of the Screw"
+    },
+    {
+      "file": "06.md",
+      "title": "6. The Turn of the Screw"
+    },
+    {
+      "file": "07.md",
+      "title": "7. The Turn of the Screw"
+    },
+    {
+      "file": "08.md",
+      "title": "8. The Turn of the Screw"
+    },
+    {
+      "file": "09.md",
+      "title": "9. The Turn of the Screw"
+    },
+    {
+      "file": "10.md",
+      "title": "10. The Turn of the Screw"
+    },
+    {
+      "file": "11.md",
+      "title": "11. The Turn of the Screw"
+    },
+    {
+      "file": "12.md",
+      "title": "12. The Turn of the Screw"
+    },
+    {
+      "file": "13.md",
+      "title": "13. The Turn of the Screw"
+    },
+    {
+      "file": "14.md",
+      "title": "14. X"
+    },
+    {
+      "file": "15.md",
+      "title": "15. XI"
+    },
+    {
+      "file": "16.md",
+      "title": "16. The Turn of the Screw"
+    },
+    {
+      "file": "17.md",
+      "title": "17. The Turn of the Screw"
+    },
+    {
+      "file": "18.md",
+      "title": "18. XIV"
+    },
+    {
+      "file": "19.md",
+      "title": "19. The Turn of the Screw"
+    },
+    {
+      "file": "20.md",
+      "title": "20. The Turn of the Screw"
+    },
+    {
+      "file": "21.md",
+      "title": "21. The Turn of the Screw"
+    },
+    {
+      "file": "22.md",
+      "title": "22. The Turn of the Screw"
+    },
+    {
+      "file": "23.md",
+      "title": "23. The Turn of the Screw"
+    },
+    {
+      "file": "24.md",
+      "title": "24. The Turn of the Screw"
+    },
+    {
+      "file": "25.md",
+      "title": "25. The Turn of the Screw"
+    },
+    {
+      "file": "26.md",
+      "title": "26. The Turn of the Screw"
+    },
+    {
+      "file": "27.md",
+      "title": "27. The Turn of the Screw"
+    },
+    {
+      "file": "28.md",
+      "title": "28. The Turn of the Screw"
+    },
+    {
+      "file": "29.md",
+      "title": "29. The Turn of the Screw"
+    }
+  ],
+  "category": "novel"
+}

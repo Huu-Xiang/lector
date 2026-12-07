@@ -1,0 +1,38 @@
+{
+  "title": "On the Duty of Civil Disobedience",
+  "author": "Henry David Thoreau",
+  "level": "C1",
+  "wordCount": 9450,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/71",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. On the Duty of Civil Disobedience"
+    },
+    {
+      "file": "02.md",
+      "title": "2. On the Duty of Civil Disobedience"
+    },
+    {
+      "file": "03.md",
+      "title": "3. On the Duty of Civil Disobedience"
+    },
+    {
+      "file": "04.md",
+      "title": "4. On the Duty of Civil Disobedience"
+    },
+    {
+      "file": "05.md",
+      "title": "5. On the Duty of Civil Disobedience"
+    },
+    {
+      "file": "06.md",
+      "title": "6. On the Duty of Civil Disobedience"
+    }
+  ],
+  "category": "philosophy"
+}

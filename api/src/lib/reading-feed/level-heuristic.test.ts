@@ -48,3 +48,13 @@ describe('estimateCefrLevel', () => {
     expect(estimateCefrLevel('', 'en')).toBe('B1');
   });
 });
+
+test('Spanish prose uses Spanish syllables and orders simple and technical text', () => {
+  const simple = 'La niña mira la casa. El gato está en el patio. Hoy hace sol y no llueve. ';
+  const technical =
+    'La interdisciplinariedad metodológica y la sistematización epistemológica requieren consideraciones extraordinariamente minuciosas, especialmente cuando las instituciones gubernamentales desarrollan investigaciones multidisciplinarias relacionadas con transformaciones socioeconómicas contemporáneas. ';
+  expect(estimateCefrLevel(simple, 'es')).toBe('A2');
+  expect(estimateCefrLevel(technical, 'es')).toBe('C1');
+  expect(estimateCefrLevel('', 'es')).toBe('B1');
+  expect(estimateCefrLevel('12345 !!!', 'es')).toBe('B1');
+});

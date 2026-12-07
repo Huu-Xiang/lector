@@ -1,0 +1,74 @@
+{
+  "title": "Cuentos ingenuos",
+  "author": "Felipe Trigo",
+  "level": "B2",
+  "wordCount": 21812,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/46000",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. La niña mimosa"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Cuentos ingenuos"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Cuentos ingenuos"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Cuentos ingenuos"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Cuentos ingenuos"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Cuentos ingenuos"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Cuentos ingenuos"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Cuentos ingenuos"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Cuentos ingenuos"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Cuentos ingenuos"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Cuentos ingenuos"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Cuentos ingenuos"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Cuentos ingenuos"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Cuentos ingenuos"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Cuentos ingenuos"
+    }
+  ],
+  "category": "stories"
+}

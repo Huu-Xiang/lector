@@ -1,0 +1,38 @@
+{
+  "title": "La Duchesse de Palliano",
+  "author": "Stendhal",
+  "level": "C1",
+  "wordCount": 9005,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/803",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. La Duchesse de Palliano"
+    },
+    {
+      "file": "02.md",
+      "title": "2. La Duchesse de Palliano"
+    },
+    {
+      "file": "03.md",
+      "title": "3. La Duchesse de Palliano"
+    },
+    {
+      "file": "04.md",
+      "title": "4. La Duchesse de Palliano"
+    },
+    {
+      "file": "05.md",
+      "title": "5. La Duchesse de Palliano"
+    },
+    {
+      "file": "06.md",
+      "title": "6. La Duchesse de Palliano"
+    }
+  ],
+  "category": "stories"
+}

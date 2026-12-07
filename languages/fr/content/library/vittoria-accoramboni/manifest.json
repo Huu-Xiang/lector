@@ -1,0 +1,42 @@
+{
+  "title": "Vittoria Accoramboni",
+  "author": "Stendhal",
+  "level": "C1",
+  "wordCount": 9672,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/802",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Vittoria Accoramboni"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Vittoria Accoramboni"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Vittoria Accoramboni"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Vittoria Accoramboni"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Vittoria Accoramboni"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Vittoria Accoramboni"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Vittoria Accoramboni"
+    }
+  ],
+  "category": "stories"
+}

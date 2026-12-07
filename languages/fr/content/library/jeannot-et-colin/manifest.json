@@ -1,0 +1,22 @@
+{
+  "title": "Jeannot et Colin",
+  "author": "Voltaire",
+  "level": "B1",
+  "wordCount": 3416,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/4772",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Jeannot et Colin"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Jeannot et Colin"
+    }
+  ],
+  "category": "stories"
+}

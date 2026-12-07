@@ -1,0 +1,30 @@
+{
+  "title": "Le Chat du Neptune",
+  "author": "Ernest d’Hervilly",
+  "level": "B1",
+  "wordCount": 4859,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10289",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Le Chat du Neptune"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Le Chat du Neptune"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Le Chat du Neptune"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Le Chat du Neptune"
+    }
+  ],
+  "category": "children"
+}

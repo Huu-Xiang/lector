@@ -1,0 +1,82 @@
+{
+  "title": "L'Ingénu",
+  "author": "Voltaire",
+  "level": "B2",
+  "wordCount": 25091,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/4651",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. L'Ingénu"
+    },
+    {
+      "file": "02.md",
+      "title": "2. L'Ingénu"
+    },
+    {
+      "file": "03.md",
+      "title": "3. L'Ingénu"
+    },
+    {
+      "file": "04.md",
+      "title": "4. L'Ingénu"
+    },
+    {
+      "file": "05.md",
+      "title": "5. L'Ingénu"
+    },
+    {
+      "file": "06.md",
+      "title": "6. L'Ingénu"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Chapitre VIII."
+    },
+    {
+      "file": "08.md",
+      "title": "8. L'Ingénu"
+    },
+    {
+      "file": "09.md",
+      "title": "9. L'Ingénu"
+    },
+    {
+      "file": "10.md",
+      "title": "10. L'Ingénu"
+    },
+    {
+      "file": "11.md",
+      "title": "11. L'Ingénu"
+    },
+    {
+      "file": "12.md",
+      "title": "12. L'Ingénu"
+    },
+    {
+      "file": "13.md",
+      "title": "13. L'Ingénu"
+    },
+    {
+      "file": "14.md",
+      "title": "14. L'Ingénu"
+    },
+    {
+      "file": "15.md",
+      "title": "15. L'Ingénu"
+    },
+    {
+      "file": "16.md",
+      "title": "16. L'Ingénu"
+    },
+    {
+      "file": "17.md",
+      "title": "17. L'Ingénu"
+    }
+  ],
+  "category": "novel"
+}

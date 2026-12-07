@@ -1,0 +1,22 @@
+{
+  "title": "Memnon ou la sagesse humaine",
+  "author": "Voltaire",
+  "level": "B2",
+  "wordCount": 2141,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/4648",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Memnon ou la sagesse humaine"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Memnon ou la sagesse humaine"
+    }
+  ],
+  "category": "stories"
+}

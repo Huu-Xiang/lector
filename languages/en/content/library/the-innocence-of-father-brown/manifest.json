@@ -1,0 +1,234 @@
+{
+  "title": "The Innocence of Father Brown",
+  "author": "G. K. Chesterton",
+  "level": "B2",
+  "wordCount": 80360,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/204",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. The Innocence of Father Brown"
+    },
+    {
+      "file": "02.md",
+      "title": "2. The Innocence of Father Brown"
+    },
+    {
+      "file": "03.md",
+      "title": "3. The Innocence of Father Brown"
+    },
+    {
+      "file": "04.md",
+      "title": "4. The Innocence of Father Brown"
+    },
+    {
+      "file": "05.md",
+      "title": "5. The Innocence of Father Brown"
+    },
+    {
+      "file": "06.md",
+      "title": "6. The Innocence of Father Brown"
+    },
+    {
+      "file": "07.md",
+      "title": "7. The Innocence of Father Brown"
+    },
+    {
+      "file": "08.md",
+      "title": "8. The Innocence of Father Brown"
+    },
+    {
+      "file": "09.md",
+      "title": "9. The Innocence of Father Brown"
+    },
+    {
+      "file": "10.md",
+      "title": "10. The Innocence of Father Brown"
+    },
+    {
+      "file": "11.md",
+      "title": "11. The Innocence of Father Brown"
+    },
+    {
+      "file": "12.md",
+      "title": "12. The Innocence of Father Brown"
+    },
+    {
+      "file": "13.md",
+      "title": "13. The Innocence of Father Brown"
+    },
+    {
+      "file": "14.md",
+      "title": "14. The Innocence of Father Brown"
+    },
+    {
+      "file": "15.md",
+      "title": "15. The Innocence of Father Brown"
+    },
+    {
+      "file": "16.md",
+      "title": "16. The Innocence of Father Brown"
+    },
+    {
+      "file": "17.md",
+      "title": "17. The Innocence of Father Brown"
+    },
+    {
+      "file": "18.md",
+      "title": "18. The Innocence of Father Brown"
+    },
+    {
+      "file": "19.md",
+      "title": "19. The Innocence of Father Brown"
+    },
+    {
+      "file": "20.md",
+      "title": "20. The Innocence of Father Brown"
+    },
+    {
+      "file": "21.md",
+      "title": "21. The Innocence of Father Brown"
+    },
+    {
+      "file": "22.md",
+      "title": "22. The Innocence of Father Brown"
+    },
+    {
+      "file": "23.md",
+      "title": "23. The Innocence of Father Brown"
+    },
+    {
+      "file": "24.md",
+      "title": "24. The Innocence of Father Brown"
+    },
+    {
+      "file": "25.md",
+      "title": "25. The Innocence of Father Brown"
+    },
+    {
+      "file": "26.md",
+      "title": "26. The Innocence of Father Brown"
+    },
+    {
+      "file": "27.md",
+      "title": "27. The Innocence of Father Brown"
+    },
+    {
+      "file": "28.md",
+      "title": "28. The Innocence of Father Brown"
+    },
+    {
+      "file": "29.md",
+      "title": "29. The Innocence of Father Brown"
+    },
+    {
+      "file": "30.md",
+      "title": "30. The Innocence of Father Brown"
+    },
+    {
+      "file": "31.md",
+      "title": "31. The Innocence of Father Brown"
+    },
+    {
+      "file": "32.md",
+      "title": "32. The Innocence of Father Brown"
+    },
+    {
+      "file": "33.md",
+      "title": "33. The Innocence of Father Brown"
+    },
+    {
+      "file": "34.md",
+      "title": "34. The Innocence of Father Brown"
+    },
+    {
+      "file": "35.md",
+      "title": "35. The Innocence of Father Brown"
+    },
+    {
+      "file": "36.md",
+      "title": "36. The Innocence of Father Brown"
+    },
+    {
+      "file": "37.md",
+      "title": "37. The Innocence of Father Brown"
+    },
+    {
+      "file": "38.md",
+      "title": "38. The Innocence of Father Brown"
+    },
+    {
+      "file": "39.md",
+      "title": "39. The Innocence of Father Brown"
+    },
+    {
+      "file": "40.md",
+      "title": "40. The Innocence of Father Brown"
+    },
+    {
+      "file": "41.md",
+      "title": "41. The Innocence of Father Brown"
+    },
+    {
+      "file": "42.md",
+      "title": "42. The Innocence of Father Brown"
+    },
+    {
+      "file": "43.md",
+      "title": "43. The Innocence of Father Brown"
+    },
+    {
+      "file": "44.md",
+      "title": "44. The Innocence of Father Brown"
+    },
+    {
+      "file": "45.md",
+      "title": "45. The Innocence of Father Brown"
+    },
+    {
+      "file": "46.md",
+      "title": "46. The Innocence of Father Brown"
+    },
+    {
+      "file": "47.md",
+      "title": "47. The Innocence of Father Brown"
+    },
+    {
+      "file": "48.md",
+      "title": "48. The Innocence of Father Brown"
+    },
+    {
+      "file": "49.md",
+      "title": "49. The Innocence of Father Brown"
+    },
+    {
+      "file": "50.md",
+      "title": "50. The Innocence of Father Brown"
+    },
+    {
+      "file": "51.md",
+      "title": "51. The Innocence of Father Brown"
+    },
+    {
+      "file": "52.md",
+      "title": "52. The Innocence of Father Brown"
+    },
+    {
+      "file": "53.md",
+      "title": "53. The Innocence of Father Brown"
+    },
+    {
+      "file": "54.md",
+      "title": "54. The Innocence of Father Brown"
+    },
+    {
+      "file": "55.md",
+      "title": "55. The Innocence of Father Brown"
+    }
+  ],
+  "category": "stories"
+}

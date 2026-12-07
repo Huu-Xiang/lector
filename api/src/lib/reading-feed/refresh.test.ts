@@ -104,6 +104,51 @@ describe('refreshReadingFeed', () => {
     expect(matching[0].title).toBe('Updated title');
   });
 
+  test('refresh stores all three Spanish topics and updates them without duplicates', async () => {
+    const text = 'La niña visita el río. '.repeat(60);
+    const fakeFetch = Object.assign(
+      async (input: string | URL | Request) => {
+        const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
+        if (url.pathname.includes('wp-json'))
+          return new Response(
+            JSON.stringify([
+              {
+                link: `https://${url.host}/story`,
+                date: '2026-12-07T10:00:00Z',
+                title: { rendered: 'Una historia' },
+                content: { rendered: `<p>${text}</p>` },
+              },
+            ]),
+          );
+        if (url.searchParams.get('list') === 'random')
+          return new Response(JSON.stringify({ query: { random: [{ id: 1 }] } }));
+        return new Response(
+          JSON.stringify({
+            query: {
+              pages: {
+                '1': {
+                  title: 'El río',
+                  extract: text,
+                  fullurl: `https://${url.host}/wiki/Rio`,
+                },
+              },
+            },
+          }),
+        );
+      },
+      { preconnect: fetch.preconnect },
+    ) as typeof fetch;
+    await refreshReadingFeed(fakeFetch);
+    await refreshReadingFeed(fakeFetch);
+    for (const topic of ['news', 'travel', 'science'] as const) {
+      const rows = listReadingFeed('es', topic);
+      expect(rows).toHaveLength(1);
+      expect(rows[0].language).toBe('es');
+      expect(rows[0].level).toBe('A2');
+      expect(rows[0].wordCount).toBeGreaterThanOrEqual(150);
+    }
+  });
+
   test('prune waits for a short write lock held by another connection', async () => {
     const source = READING_FEED_SOURCES[0];
     const dbPath = path.resolve(process.env.DATA_DIR!, 'lector.db');

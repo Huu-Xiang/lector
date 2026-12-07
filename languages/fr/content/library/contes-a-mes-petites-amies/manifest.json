@@ -1,0 +1,146 @@
+{
+  "title": "Contes à mes petites amies",
+  "author": "Jean Nicolas Bouilly",
+  "level": "B1",
+  "wordCount": 49922,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12251",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Contes à mes petites amies"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Contes à mes petites amies"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Contes à mes petites amies"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Contes à mes petites amies"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Contes à mes petites amies"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Contes à mes petites amies"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Contes à mes petites amies"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Contes à mes petites amies"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Contes à mes petites amies"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Contes à mes petites amies"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Contes à mes petites amies"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Contes à mes petites amies"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Contes à mes petites amies"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Contes à mes petites amies"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Contes à mes petites amies"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Contes à mes petites amies"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Contes à mes petites amies"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Contes à mes petites amies"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Contes à mes petites amies"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Contes à mes petites amies"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Les deux orphelines"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Contes à mes petites amies"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Contes à mes petites amies"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Contes à mes petites amies"
+    },
+    {
+      "file": "25.md",
+      "title": "25. Contes à mes petites amies"
+    },
+    {
+      "file": "26.md",
+      "title": "26. Contes à mes petites amies"
+    },
+    {
+      "file": "27.md",
+      "title": "27. Contes à mes petites amies"
+    },
+    {
+      "file": "28.md",
+      "title": "28. Contes à mes petites amies"
+    },
+    {
+      "file": "29.md",
+      "title": "29. Contes à mes petites amies"
+    },
+    {
+      "file": "30.md",
+      "title": "30. Contes à mes petites amies"
+    },
+    {
+      "file": "31.md",
+      "title": "31. Contes à mes petites amies"
+    },
+    {
+      "file": "32.md",
+      "title": "32. Contes à mes petites amies"
+    },
+    {
+      "file": "33.md",
+      "title": "33. Contes à mes petites amies"
+    }
+  ],
+  "category": "children"
+}

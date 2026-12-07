@@ -1,0 +1,114 @@
+{
+  "title": "Histoires grises",
+  "author": "E. Edouard Tavernier",
+  "level": "B2",
+  "wordCount": 35722,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/5892",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Histoires grises"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Histoires grises"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Histoires grises"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Histoires grises"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Histoires grises"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Histoires grises"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Histoires grises"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Histoires grises"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Histoires grises"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Histoires grises"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Histoires grises"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Histoires grises"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Histoires grises"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Histoires grises"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Histoires grises"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Histoires grises"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Histoires grises"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Histoires grises"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Histoires grises"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Histoires grises"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Histoires grises"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Histoires grises"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Histoires grises"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Histoires grises"
+    },
+    {
+      "file": "25.md",
+      "title": "25. IX"
+    }
+  ],
+  "category": "stories"
+}

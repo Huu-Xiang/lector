@@ -162,3 +162,8 @@ it('passes only the rendered article page to the summary hook and hides empty to
   renderToStaticMarkup(<DiscoverContent />);
   expect(vi.mocked(useArticleDescriptions).mock.calls.at(-1)?.[0]).toEqual([]);
 });
+
+it('offers daily articles for Spanish learners', () => {
+  current.language = 'es';
+  expect(renderToStaticMarkup(<DiscoverContent />)).toContain('discover-tab-articles');
+});

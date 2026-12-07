@@ -1,0 +1,94 @@
+{
+  "title": "Fantastic Fables",
+  "author": "Ambrose Bierce",
+  "level": "C1",
+  "wordCount": 27840,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/374",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Fantastic Fables"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Fantastic Fables"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Fantastic Fables"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Fantastic Fables"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Fantastic Fables"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Fantastic Fables"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Fantastic Fables"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Fantastic Fables"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Fantastic Fables"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Fantastic Fables"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Fantastic Fables"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Fantastic Fables"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Fantastic Fables"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Fantastic Fables"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Fantastic Fables"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Fantastic Fables"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Fantastic Fables"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Fantastic Fables"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Fantastic Fables"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Fantastic Fables"
+    }
+  ],
+  "category": "stories"
+}

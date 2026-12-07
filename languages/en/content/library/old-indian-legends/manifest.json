@@ -1,0 +1,66 @@
+{
+  "title": "Old Indian Legends",
+  "author": "1876-1938 Zitkala-Sa",
+  "level": "B1",
+  "wordCount": 18312,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/338",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Old Indian Legends"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Old Indian Legends"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Old Indian Legends"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Old Indian Legends"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Old Indian Legends"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Old Indian Legends"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Old Indian Legends"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Old Indian Legends"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Old Indian Legends"
+    },
+    {
+      "file": "10.md",
+      "title": "10. The toad and the boy"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Old Indian Legends"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Old Indian Legends"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Old Indian Legends"
+    }
+  ],
+  "category": "stories"
+}

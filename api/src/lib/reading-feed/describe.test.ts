@@ -116,6 +116,18 @@ describe('describeArticles', () => {
     expect(prompt).toContain('English');
   });
 
+  test('Spanish descriptions name the source language when generating a French summary', async () => {
+    const article = {
+      ...seed(),
+      language: 'es' as const,
+      title: 'El río',
+      text: 'El río cruza la ciudad.',
+    };
+    expect(buildDescribePrompt(article, 'French')).toContain('an article in Spanish');
+    expect((await describeArticles([article], 'fr')).has(article.id)).toBe(true);
+    expect(fake.calls).toHaveLength(1);
+  });
+
   test('tags AI calls with feed timing label and records hit/miss metrics', async () => {
     db.prepare('DELETE FROM ai_timing_daily').run();
     const seenLabels: Array<string | undefined> = [];

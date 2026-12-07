@@ -1,0 +1,442 @@
+{
+  "title": "The Song of the Lark",
+  "author": "Willa Cather",
+  "level": "C1",
+  "wordCount": 155520,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/44",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. The Song of the Lark"
+    },
+    {
+      "file": "02.md",
+      "title": "2. The Song of the Lark"
+    },
+    {
+      "file": "03.md",
+      "title": "3. The Song of the Lark"
+    },
+    {
+      "file": "04.md",
+      "title": "4. The Song of the Lark"
+    },
+    {
+      "file": "05.md",
+      "title": "5. The Song of the Lark"
+    },
+    {
+      "file": "06.md",
+      "title": "6. The Song of the Lark"
+    },
+    {
+      "file": "07.md",
+      "title": "7. The Song of the Lark"
+    },
+    {
+      "file": "08.md",
+      "title": "8. The Song of the Lark"
+    },
+    {
+      "file": "09.md",
+      "title": "9. The Song of the Lark"
+    },
+    {
+      "file": "10.md",
+      "title": "10. The Song of the Lark"
+    },
+    {
+      "file": "11.md",
+      "title": "11. The Song of the Lark"
+    },
+    {
+      "file": "12.md",
+      "title": "12. The Song of the Lark"
+    },
+    {
+      "file": "13.md",
+      "title": "13. The Song of the Lark"
+    },
+    {
+      "file": "14.md",
+      "title": "14. The Song of the Lark"
+    },
+    {
+      "file": "15.md",
+      "title": "15. The Song of the Lark"
+    },
+    {
+      "file": "16.md",
+      "title": "16. The Song of the Lark"
+    },
+    {
+      "file": "17.md",
+      "title": "17. The Song of the Lark"
+    },
+    {
+      "file": "18.md",
+      "title": "18. The Song of the Lark"
+    },
+    {
+      "file": "19.md",
+      "title": "19. The Song of the Lark"
+    },
+    {
+      "file": "20.md",
+      "title": "20. The Song of the Lark"
+    },
+    {
+      "file": "21.md",
+      "title": "21. The Song of the Lark"
+    },
+    {
+      "file": "22.md",
+      "title": "22. The Song of the Lark"
+    },
+    {
+      "file": "23.md",
+      "title": "23. The Song of the Lark"
+    },
+    {
+      "file": "24.md",
+      "title": "24. XV"
+    },
+    {
+      "file": "25.md",
+      "title": "25. The Song of the Lark"
+    },
+    {
+      "file": "26.md",
+      "title": "26. The Song of the Lark"
+    },
+    {
+      "file": "27.md",
+      "title": "27. The Song of the Lark"
+    },
+    {
+      "file": "28.md",
+      "title": "28. The Song of the Lark"
+    },
+    {
+      "file": "29.md",
+      "title": "29. The Song of the Lark"
+    },
+    {
+      "file": "30.md",
+      "title": "30. The Song of the Lark"
+    },
+    {
+      "file": "31.md",
+      "title": "31. The Song of the Lark"
+    },
+    {
+      "file": "32.md",
+      "title": "32. The Song of the Lark"
+    },
+    {
+      "file": "33.md",
+      "title": "33. The Song of the Lark"
+    },
+    {
+      "file": "34.md",
+      "title": "34. The Song of the Lark"
+    },
+    {
+      "file": "35.md",
+      "title": "35. The Song of the Lark"
+    },
+    {
+      "file": "36.md",
+      "title": "36. The Song of the Lark"
+    },
+    {
+      "file": "37.md",
+      "title": "37. The Song of the Lark"
+    },
+    {
+      "file": "38.md",
+      "title": "38. The Song of the Lark"
+    },
+    {
+      "file": "39.md",
+      "title": "39. The Song of the Lark"
+    },
+    {
+      "file": "40.md",
+      "title": "40. The Song of the Lark"
+    },
+    {
+      "file": "41.md",
+      "title": "41. The Song of the Lark"
+    },
+    {
+      "file": "42.md",
+      "title": "42. The Song of the Lark"
+    },
+    {
+      "file": "43.md",
+      "title": "43. The Song of the Lark"
+    },
+    {
+      "file": "44.md",
+      "title": "44. The Song of the Lark"
+    },
+    {
+      "file": "45.md",
+      "title": "45. The Song of the Lark"
+    },
+    {
+      "file": "46.md",
+      "title": "46. The Song of the Lark"
+    },
+    {
+      "file": "47.md",
+      "title": "47. The Song of the Lark"
+    },
+    {
+      "file": "48.md",
+      "title": "48. The Song of the Lark"
+    },
+    {
+      "file": "49.md",
+      "title": "49. The Song of the Lark"
+    },
+    {
+      "file": "50.md",
+      "title": "50. The Song of the Lark"
+    },
+    {
+      "file": "51.md",
+      "title": "51. The Song of the Lark"
+    },
+    {
+      "file": "52.md",
+      "title": "52. The Song of the Lark"
+    },
+    {
+      "file": "53.md",
+      "title": "53. The Song of the Lark"
+    },
+    {
+      "file": "54.md",
+      "title": "54. The Song of the Lark"
+    },
+    {
+      "file": "55.md",
+      "title": "55. The Song of the Lark"
+    },
+    {
+      "file": "56.md",
+      "title": "56. The Song of the Lark"
+    },
+    {
+      "file": "57.md",
+      "title": "57. The Song of the Lark"
+    },
+    {
+      "file": "58.md",
+      "title": "58. The Song of the Lark"
+    },
+    {
+      "file": "59.md",
+      "title": "59. The Song of the Lark"
+    },
+    {
+      "file": "60.md",
+      "title": "60. The Song of the Lark"
+    },
+    {
+      "file": "61.md",
+      "title": "61. The Song of the Lark"
+    },
+    {
+      "file": "62.md",
+      "title": "62. The Song of the Lark"
+    },
+    {
+      "file": "63.md",
+      "title": "63. The Song of the Lark"
+    },
+    {
+      "file": "64.md",
+      "title": "64. The Song of the Lark"
+    },
+    {
+      "file": "65.md",
+      "title": "65. The Song of the Lark"
+    },
+    {
+      "file": "66.md",
+      "title": "66. The Song of the Lark"
+    },
+    {
+      "file": "67.md",
+      "title": "67. The Song of the Lark"
+    },
+    {
+      "file": "68.md",
+      "title": "68. The Song of the Lark"
+    },
+    {
+      "file": "69.md",
+      "title": "69. The Song of the Lark"
+    },
+    {
+      "file": "70.md",
+      "title": "70. The Song of the Lark"
+    },
+    {
+      "file": "71.md",
+      "title": "71. The Song of the Lark"
+    },
+    {
+      "file": "72.md",
+      "title": "72. The Song of the Lark"
+    },
+    {
+      "file": "73.md",
+      "title": "73. The Song of the Lark"
+    },
+    {
+      "file": "74.md",
+      "title": "74. The Song of the Lark"
+    },
+    {
+      "file": "75.md",
+      "title": "75. The Song of the Lark"
+    },
+    {
+      "file": "76.md",
+      "title": "76. The Song of the Lark"
+    },
+    {
+      "file": "77.md",
+      "title": "77. The Song of the Lark"
+    },
+    {
+      "file": "78.md",
+      "title": "78. The Song of the Lark"
+    },
+    {
+      "file": "79.md",
+      "title": "79. The Song of the Lark"
+    },
+    {
+      "file": "80.md",
+      "title": "80. The Song of the Lark"
+    },
+    {
+      "file": "81.md",
+      "title": "81. The Song of the Lark"
+    },
+    {
+      "file": "82.md",
+      "title": "82. The Song of the Lark"
+    },
+    {
+      "file": "83.md",
+      "title": "83. The Song of the Lark"
+    },
+    {
+      "file": "84.md",
+      "title": "84. The Song of the Lark"
+    },
+    {
+      "file": "85.md",
+      "title": "85. II"
+    },
+    {
+      "file": "86.md",
+      "title": "86. The Song of the Lark"
+    },
+    {
+      "file": "87.md",
+      "title": "87. The Song of the Lark"
+    },
+    {
+      "file": "88.md",
+      "title": "88. The Song of the Lark"
+    },
+    {
+      "file": "89.md",
+      "title": "89. The Song of the Lark"
+    },
+    {
+      "file": "90.md",
+      "title": "90. The Song of the Lark"
+    },
+    {
+      "file": "91.md",
+      "title": "91. The Song of the Lark"
+    },
+    {
+      "file": "92.md",
+      "title": "92. The Song of the Lark"
+    },
+    {
+      "file": "93.md",
+      "title": "93. The Song of the Lark"
+    },
+    {
+      "file": "94.md",
+      "title": "94. The Song of the Lark"
+    },
+    {
+      "file": "95.md",
+      "title": "95. The Song of the Lark"
+    },
+    {
+      "file": "96.md",
+      "title": "96. The Song of the Lark"
+    },
+    {
+      "file": "97.md",
+      "title": "97. The Song of the Lark"
+    },
+    {
+      "file": "98.md",
+      "title": "98. The Song of the Lark"
+    },
+    {
+      "file": "99.md",
+      "title": "99. The Song of the Lark"
+    },
+    {
+      "file": "100.md",
+      "title": "100. The Song of the Lark"
+    },
+    {
+      "file": "101.md",
+      "title": "101. The Song of the Lark"
+    },
+    {
+      "file": "102.md",
+      "title": "102. The Song of the Lark"
+    },
+    {
+      "file": "103.md",
+      "title": "103. The Song of the Lark"
+    },
+    {
+      "file": "104.md",
+      "title": "104. The Song of the Lark"
+    },
+    {
+      "file": "105.md",
+      "title": "105. The Song of the Lark"
+    },
+    {
+      "file": "106.md",
+      "title": "106. The Song of the Lark"
+    },
+    {
+      "file": "107.md",
+      "title": "107. The Song of the Lark"
+    }
+  ],
+  "category": "novel"
+}

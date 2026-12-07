@@ -1,0 +1,22 @@
+{
+  "title": "Histoire des voyages de Scarmentado",
+  "author": "Voltaire",
+  "level": "B2",
+  "wordCount": 3002,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/4718",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Histoire des voyages de Scarmentado"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Histoire des voyages de Scarmentado"
+    }
+  ],
+  "category": "stories"
+}

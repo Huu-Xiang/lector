@@ -1,0 +1,46 @@
+{
+  "title": "The Communist Manifesto",
+  "author": "Karl Marx and Friedrich Engels",
+  "level": "C1",
+  "wordCount": 11531,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/61",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. The Communist Manifesto"
+    },
+    {
+      "file": "02.md",
+      "title": "2. The Communist Manifesto"
+    },
+    {
+      "file": "03.md",
+      "title": "3. The Communist Manifesto"
+    },
+    {
+      "file": "04.md",
+      "title": "4. The Communist Manifesto"
+    },
+    {
+      "file": "05.md",
+      "title": "5. The Communist Manifesto"
+    },
+    {
+      "file": "06.md",
+      "title": "6. The Communist Manifesto"
+    },
+    {
+      "file": "07.md",
+      "title": "7. The Communist Manifesto"
+    },
+    {
+      "file": "08.md",
+      "title": "8. The Communist Manifesto"
+    }
+  ],
+  "category": "philosophy"
+}

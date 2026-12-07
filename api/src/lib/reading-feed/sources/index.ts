@@ -1,10 +1,17 @@
-import { GLOBAL_VOICES_EN, GLOBAL_VOICES_FR, GLOBAL_VOICES_ZH } from './global-voices';
+import {
+  GLOBAL_VOICES_EN,
+  GLOBAL_VOICES_FR,
+  GLOBAL_VOICES_ZH,
+  GLOBAL_VOICES_ES,
+} from './global-voices';
 import {
   SIMPLE_WIKIPEDIA_EN,
   VIKIDIA_FR,
   WIKIVOYAGE_EN,
   WIKIVOYAGE_FR,
   WIKIVOYAGE_ZH,
+  WIKIVOYAGE_ES,
+  VIKIDIA_ES,
 } from './mediawiki';
 import type { ReadingFeedSource } from '../types';
 
@@ -16,9 +23,12 @@ export const READING_FEED_SOURCES: readonly ReadingFeedSource[] = [
   GLOBAL_VOICES_EN,
   GLOBAL_VOICES_FR,
   GLOBAL_VOICES_ZH,
+  GLOBAL_VOICES_ES,
   WIKIVOYAGE_EN,
   WIKIVOYAGE_FR,
   WIKIVOYAGE_ZH,
+  WIKIVOYAGE_ES,
+  VIKIDIA_ES,
   SIMPLE_WIKIPEDIA_EN,
   VIKIDIA_FR,
 ];

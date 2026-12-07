@@ -12,7 +12,7 @@ import { firstMarkdownImage } from '../lib/markdown-image';
 import { sourceName } from '../lib/reading-feed/source-names';
 import type { FeedLanguage, ReadingInterest } from '../lib/reading-feed/types';
 
-const FEED_LANGUAGES = new Set<FeedLanguage>(['en', 'fr', 'zh']);
+const FEED_LANGUAGES = new Set<FeedLanguage>(['en', 'fr', 'zh', 'es']);
 const FEED_INTERESTS = new Set<ReadingInterest>(['news', 'travel', 'science']);
 
 function isFeedLanguage(value: string | undefined): value is FeedLanguage {

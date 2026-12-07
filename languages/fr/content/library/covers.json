@@ -538,5 +538,365 @@
     "kind": "art",
     "credit": "Eruption of the Volcano Vesuvius, a painting completed in 1821 by Johan Christian Dahl",
     "source": "https://github.com/standardebooks/jules-verne_journey-to-the-center-of-the-earth_f-a-malleson"
+  },
+  "conversations-d-une-petite-fille-avec-sa-poupee": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "le-chat-du-neptune": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "histoire-d-un-casse-noisette": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "pauvre-blaise": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "contes-a-jeannot": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "le-mauvais-genie": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "sous-les-marronniers": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "tartarin-sur-les-alpes": {
+    "file": "cinq-semaines-en-ballon.webp",
+    "kind": "art",
+    "credit": "The Lost Balloon, a painting completed in 1882 by William Holbrook Beard",
+    "source": "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland"
+  },
+  "nouveaux-contes-bleus": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "contes-a-mes-petites-amies": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "contes-et-nouvelles-laboulaye": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "contes-d-une-grand-mere": {
+    "file": "entre-nous.webp",
+    "kind": "art",
+    "credit": "L'Après-midi des enfants à Wargemont, Pierre-Auguste Renoir, 1884",
+    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_L%27apr%C3%A8s-midi_des_enfants_%C3%A0_Wargemont_-_Google_Art_Project.jpg"
+  },
+  "nouveaux-contes-extraordinaires": {
+    "file": "cinq-semaines-en-ballon.webp",
+    "kind": "art",
+    "credit": "The Lost Balloon, a painting completed in 1882 by William Holbrook Beard",
+    "source": "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland"
+  },
+  "nouveaux-contes-a-ninon": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "le-chateau-des-carpathes": {
+    "file": "le-mystere-de-la-chambre-jaune.webp",
+    "kind": "art",
+    "credit": "The Coin Collector, a painting completed in 1904 by Vilhelm Hammershøi",
+    "source": "https://github.com/standardebooks/gaston-leroux_the-mystery-of-the-yellow-room_brentanos"
+  },
+  "la-vampire": {
+    "file": "le-mystere-de-la-chambre-jaune.webp",
+    "kind": "art",
+    "credit": "The Coin Collector, a painting completed in 1904 by Vilhelm Hammershøi",
+    "source": "https://github.com/standardebooks/gaston-leroux_the-mystery-of-the-yellow-room_brentanos"
+  },
+  "contes-a-ninon": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "mademoiselle-fifi": {
+    "file": "la-chartreuse-de-parme.webp",
+    "kind": "art",
+    "credit": "The Battle of Waterloo, a painting completed in 1824 by Jan Willem Pieneman",
+    "source": "https://github.com/standardebooks/stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff"
+  },
+  "les-joies-du-pardon": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "la-bretagne-paysages-et-recits": {
+    "file": "pierre-et-jean.webp",
+    "kind": "art",
+    "credit": "The Beach at Sainte-Adresse, a painting completed in 1867 by Claude Monet",
+    "source": "https://github.com/standardebooks/guy-de-maupassant_pierre-and-jean_clara-bell"
+  },
+  "les-chasseurs-de-chevelures": {
+    "file": "cinq-semaines-en-ballon.webp",
+    "kind": "art",
+    "credit": "The Lost Balloon, a painting completed in 1882 by William Holbrook Beard",
+    "source": "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland"
+  },
+  "contes-irreverencieux": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "contes-litteraires-du-bibliophile-jacob": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "contes-de-caliban": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "a-quoi-tient-l-amour": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "contes-a-la-brune": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "les-cenci": {
+    "file": "la-chartreuse-de-parme.webp",
+    "kind": "art",
+    "credit": "The Battle of Waterloo, a painting completed in 1824 by Jan Willem Pieneman",
+    "source": "https://github.com/standardebooks/stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff"
+  },
+  "l-abbesse-de-castro": {
+    "file": "la-chartreuse-de-parme.webp",
+    "kind": "art",
+    "credit": "The Battle of Waterloo, a painting completed in 1824 by Jan Willem Pieneman",
+    "source": "https://github.com/standardebooks/stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff"
+  },
+  "la-duchesse-de-palliano": {
+    "file": "la-chartreuse-de-parme.webp",
+    "kind": "art",
+    "credit": "The Battle of Waterloo, a painting completed in 1824 by Jan Willem Pieneman",
+    "source": "https://github.com/standardebooks/stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff"
+  },
+  "contes-nouvelles-et-recits": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "derniers-contes-poe": {
+    "file": "le-mystere-de-la-chambre-jaune.webp",
+    "kind": "art",
+    "credit": "The Coin Collector, a painting completed in 1904 by Vilhelm Hammershøi",
+    "source": "https://github.com/standardebooks/gaston-leroux_the-mystery-of-the-yellow-room_brentanos"
+  },
+  "vittoria-accoramboni": {
+    "file": "la-chartreuse-de-parme.webp",
+    "kind": "art",
+    "credit": "The Battle of Waterloo, a painting completed in 1824 by Jan Willem Pieneman",
+    "source": "https://github.com/standardebooks/stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff"
+  },
+  "histoire-des-voyages-de-scarmentado": {
+    "file": "candide.webp",
+    "kind": "art",
+    "credit": "Voltaire à son lever à Ferney, dictant à son secrétaire Collini, a painting completed circa 1772 by Jean Huber",
+    "source": "https://github.com/standardebooks/voltaire_candide_the-modern-library"
+  },
+  "les-cinq-cents-millions-de-la-begum": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "les-indes-noires": {
+    "file": "germinal.webp",
+    "kind": "art",
+    "credit": "Return of the Miners, a painting completed in 1905 by Constantin Meunier",
+    "source": "https://github.com/standardebooks/emile-zola_germinal_havelock-ellis"
+  },
+  "robur-le-conquerant": {
+    "file": "cinq-semaines-en-ballon.webp",
+    "kind": "art",
+    "credit": "The Lost Balloon, a painting completed in 1882 by William Holbrook Beard",
+    "source": "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland"
+  },
+  "histoires-grises": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "bric-a-brac": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "le-pays-de-l-or": {
+    "file": "cinq-semaines-en-ballon.webp",
+    "kind": "art",
+    "credit": "The Lost Balloon, a painting completed in 1882 by William Holbrook Beard",
+    "source": "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland"
+  },
+  "quinze-jours-en-egypte": {
+    "file": "pierre-et-jean.webp",
+    "kind": "art",
+    "credit": "The Beach at Sainte-Adresse, a painting completed in 1867 by Claude Monet",
+    "source": "https://github.com/standardebooks/guy-de-maupassant_pierre-and-jean_clara-bell"
+  },
+  "l-inutile-beaute": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "clair-de-lune": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "legendes-normandes": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "recits-d-un-soldat": {
+    "file": "la-chartreuse-de-parme.webp",
+    "kind": "art",
+    "credit": "The Battle of Waterloo, a painting completed in 1824 by Jan Willem Pieneman",
+    "source": "https://github.com/standardebooks/stendhal_the-charterhouse-of-parma_c-k-scott-moncrieff"
+  },
+  "pecheur-d-islande": {
+    "file": "pierre-et-jean.webp",
+    "kind": "art",
+    "credit": "The Beach at Sainte-Adresse, a painting completed in 1867 by Claude Monet",
+    "source": "https://github.com/standardebooks/guy-de-maupassant_pierre-and-jean_clara-bell"
+  },
+  "la-main-gauche": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "plus-fort-que-sherlock-holmes": {
+    "file": "le-mystere-de-la-chambre-jaune.webp",
+    "kind": "art",
+    "credit": "The Coin Collector, a painting completed in 1904 by Vilhelm Hammershøi",
+    "source": "https://github.com/standardebooks/gaston-leroux_the-mystery-of-the-yellow-room_brentanos"
+  },
+  "le-docteur-ox": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "la-maison-tellier": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "monsieur-parent": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "l-orco": {
+    "file": "pierre-et-jean.webp",
+    "kind": "art",
+    "credit": "The Beach at Sainte-Adresse, a painting completed in 1867 by Claude Monet",
+    "source": "https://github.com/standardebooks/guy-de-maupassant_pierre-and-jean_clara-bell"
+  },
+  "aventures-du-capitaine-hatteras": {
+    "file": "cinq-semaines-en-ballon.webp",
+    "kind": "art",
+    "credit": "The Lost Balloon, a painting completed in 1882 by William Holbrook Beard",
+    "source": "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland"
+  },
+  "les-douze-nouvelles-nouvelles": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "pauline": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "memnon-ou-la-sagesse-humaine": {
+    "file": "candide.webp",
+    "kind": "art",
+    "credit": "Voltaire à son lever à Ferney, dictant à son secrétaire Collini, a painting completed circa 1772 by Jean Huber",
+    "source": "https://github.com/standardebooks/voltaire_candide_the-modern-library"
+  },
+  "l-ingenu": {
+    "file": "candide.webp",
+    "kind": "art",
+    "credit": "Voltaire à son lever à Ferney, dictant à son secrétaire Collini, a painting completed circa 1772 by Jean Huber",
+    "source": "https://github.com/standardebooks/voltaire_candide_the-modern-library"
+  },
+  "l-escalier-d-or": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
+  },
+  "jeannot-et-colin": {
+    "file": "candide.webp",
+    "kind": "art",
+    "credit": "Voltaire à son lever à Ferney, dictant à son secrétaire Collini, a painting completed circa 1772 by Jean Huber",
+    "source": "https://github.com/standardebooks/voltaire_candide_the-modern-library"
+  },
+  "le-monde-comme-il-va": {
+    "file": "candide.webp",
+    "kind": "art",
+    "credit": "Voltaire à son lever à Ferney, dictant à son secrétaire Collini, a painting completed circa 1772 by Jean Huber",
+    "source": "https://github.com/standardebooks/voltaire_candide_the-modern-library"
+  },
+  "ma-cousine-pot-au-feu": {
+    "file": "contes-du-jour-et-de-la-nuit.webp",
+    "kind": "art",
+    "credit": "Evening (Le Bal), James Tissot, 1878",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_The_Ball.jpg"
   }
 }

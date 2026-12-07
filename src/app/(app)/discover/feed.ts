@@ -4,7 +4,7 @@ export const FEED_TOPICS = ['news', 'travel', 'science'] as const;
 export type FeedTopic = (typeof FEED_TOPICS)[number];
 export const ARTICLE_PAGE_SIZE = 24;
 export const hasReadingFeed = (language: string) =>
-  language === 'en' || language === 'fr' || language === 'zh';
+  language === 'en' || language === 'fr' || language === 'zh' || language === 'es';
 
 export function articlePageCount(page: { scope: string; count: number }, scope: string): number {
   return page.scope === scope ? page.count : ARTICLE_PAGE_SIZE;

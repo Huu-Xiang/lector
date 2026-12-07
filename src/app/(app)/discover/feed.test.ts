@@ -36,7 +36,7 @@ describe('Discover feed', () => {
     const newer = { ...article('same', '2026-12-01T09:00:00Z'), title: 'Updated' };
     expect(mergeFeed([[older], [newer]])).toEqual([newer]);
   });
-  it.each(['en', 'fr', 'zh'])('supports the existing %s feed', (language) => {
+  it.each(['en', 'fr', 'zh', 'es'])('supports the existing %s feed', (language) => {
     expect(hasReadingFeed(language)).toBe(true);
   });
   it.each(['af', 'ru'])('does not expose an unsupported %s feed', (language) => {

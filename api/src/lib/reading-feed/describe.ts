@@ -15,6 +15,7 @@ const FEED_LANGUAGE_NAMES: Record<FeedLanguage, string> = {
   en: 'English',
   fr: 'French',
   zh: 'Chinese',
+  es: 'Spanish',
 };
 const MAX_PARALLEL = 4;
 

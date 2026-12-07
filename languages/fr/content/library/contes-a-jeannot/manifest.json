@@ -1,0 +1,54 @@
+{
+  "title": "Contes à Jeannot",
+  "author": "Jules Girardin",
+  "level": "A2",
+  "wordCount": 13440,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/11767",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Contes à Jeannot"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Contes à Jeannot"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Contes à Jeannot"
+    },
+    {
+      "file": "04.md",
+      "title": "4. VI"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Contes à Jeannot"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Contes à Jeannot"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Contes à Jeannot"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Contes à Jeannot"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Contes à Jeannot"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Contes à Jeannot"
+    }
+  ],
+  "category": "children"
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Fables",
+  "author": "Robert Louis Stevenson",
+  "level": "B2",
+  "wordCount": 14687,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/343",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Fables"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Fables"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Fables"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Fables"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Fables"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Fables"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Fables"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Fables"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Fables"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Fables"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Fables"
+    }
+  ],
+  "category": "stories"
+}

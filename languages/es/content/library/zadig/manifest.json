@@ -1,0 +1,82 @@
+{
+  "title": "Zadig, o el destino",
+  "author": "Voltaire",
+  "level": "B2",
+  "wordCount": 25823,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/5985",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Dedicatoria de zadig"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Capitulo II"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Zadig, o el destino"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Zadig, o el destino"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Zadig, o el destino"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Zadig, o el destino"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Zadig, o el destino"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Zadig, o el destino"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Zadig, o el destino"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Capitulo XIII."
+    },
+    {
+      "file": "11.md",
+      "title": "11. Zadig, o el destino"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Zadig, o el destino"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Zadig, o el destino"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Zadig, o el destino"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Zadig, o el destino"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Capitulo XX."
+    },
+    {
+      "file": "17.md",
+      "title": "17. Zadig, o el destino"
+    }
+  ],
+  "category": "philosophy"
+}

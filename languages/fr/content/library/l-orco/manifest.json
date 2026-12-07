@@ -1,0 +1,34 @@
+{
+  "title": "L'Orco",
+  "author": "George Sand",
+  "level": "B2",
+  "wordCount": 6778,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12448",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. L'Orco"
+    },
+    {
+      "file": "02.md",
+      "title": "2. L'Orco"
+    },
+    {
+      "file": "03.md",
+      "title": "3. L'Orco"
+    },
+    {
+      "file": "04.md",
+      "title": "4. L'Orco"
+    },
+    {
+      "file": "05.md",
+      "title": "5. L'Orco"
+    }
+  ],
+  "category": "stories"
+}

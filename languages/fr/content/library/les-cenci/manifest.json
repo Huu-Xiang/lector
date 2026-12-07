@@ -1,0 +1,50 @@
+{
+  "title": "Les Cenci",
+  "author": "Stendhal",
+  "level": "C1",
+  "wordCount": 12161,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/801",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Les Cenci"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Les Cenci"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Les Cenci"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Les Cenci"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Les Cenci"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Les Cenci"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Les Cenci"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Les Cenci"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Les Cenci"
+    }
+  ],
+  "category": "stories"
+}

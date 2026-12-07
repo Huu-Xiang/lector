@@ -16,9 +16,10 @@ Practise it. Send it to Anki. A self-host stores data in one SQLite file.
 ![The Lector reader with colour-coded word states](https://lector.dev/images/reader.png)
 
 On phones, Library shows a continue-reading card and a three-column cover grid.
-Discover has daily reading in English, French, and Chinese, plus a free book catalog.
+Discover has daily reading in English, French, Chinese, and Spanish, plus a free book catalog.
 Articles load 24 at a time. Translated summaries load for the articles on screen.
-The catalog includes English and French short science and travel collections.
+The catalog has 200 English, 150 French, and 60 Spanish books, with CEFR reading levels.
+It includes English and French short science and travel collections.
 The iOS tabs are Library, Discover, Statistics, and Me. You can add Practice or Journal.
 
 Statistics includes a weekly reading leaderboard, with an anonymous fox alias by

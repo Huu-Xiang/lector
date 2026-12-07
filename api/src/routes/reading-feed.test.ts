@@ -2,6 +2,7 @@ import '../test-guard';
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { backfillReadingFeedCovers, db } from '../db';
 import app from './reading-feed';
+import type { FeedLanguage } from '../lib/reading-feed/types';
 import { pruneReadingFeed, upsertReadingFeedArticle } from '../lib/reading-feed/store';
 import {
   makeEntitlements,
@@ -39,9 +40,9 @@ function reset() {
   db.prepare('DELETE FROM reading_feed').run();
 }
 
-function seedArticle(text = 'word '.repeat(300)) {
+function seedArticle(text = 'word '.repeat(300), language: FeedLanguage = 'en') {
   upsertReadingFeedArticle({
-    language: 'en',
+    language,
     interest: 'news',
     source: 'global-voices',
     title: 'Test Article',
@@ -81,6 +82,31 @@ describe('reading-feed route', () => {
     expect(articles[0].wordCount).toBe(300);
     expect(articles[0].level).toBe('B1');
     expect(articles[0].text).toBeUndefined();
+  });
+
+  test('Spanish articles list, import and retain their target language', async () => {
+    const { id } = seedArticle('La niña lee un libro. '.repeat(60), 'es');
+    const nativeDescription = await app.request('/describe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: [id], native: 'es' }),
+    });
+    expect(await nativeDescription.json()).toEqual({ descriptions: {} });
+
+    const response = await app.request('/?language=es&interest=news');
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ articles: [{ id }] });
+    expect((await app.request('/?language=en&interest=news')).status).toBe(200);
+    expect(await (await app.request('/?language=en&interest=news')).json()).toEqual({
+      articles: [],
+    });
+    expect(await (await app.request('/?language=es&interest=science')).json()).toEqual({
+      articles: [],
+    });
+    expect((await addArticle({ id })).status).toBe(200);
+    expect(
+      db.prepare('SELECT language FROM collections WHERE id = ?').get(`reading-feed-${id}`),
+    ).toEqual({ language: 'es' });
   });
 
   test('rejects an unknown language or interest', async () => {

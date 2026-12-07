@@ -1,0 +1,118 @@
+{
+  "title": "Contes à la brune",
+  "author": "Armand Silvestre",
+  "level": "C1",
+  "wordCount": 38547,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/12331",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Contes à la brune"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Contes à la brune"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Contes à la brune"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Contes à la brune"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Contes à la brune"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Contes à la brune"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Contes à la brune"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Contes à la brune"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Contes à la brune"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Contes à la brune"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Contes à la brune"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Contes à la brune"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Contes à la brune"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Contes à la brune"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Contes à la brune"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Contes à la brune"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Contes à la brune"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Contes à la brune"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Contes à la brune"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Contes à la brune"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Contes à la brune"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Contes à la brune"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Contes à la brune"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Contes à la brune"
+    },
+    {
+      "file": "25.md",
+      "title": "25. Contes à la brune"
+    },
+    {
+      "file": "26.md",
+      "title": "26. Contes à la brune"
+    }
+  ],
+  "category": "stories"
+}

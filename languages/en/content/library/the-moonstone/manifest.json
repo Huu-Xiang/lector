@@ -1,0 +1,562 @@
+{
+  "title": "The Moonstone",
+  "author": "Wilkie Collins",
+  "level": "C1",
+  "wordCount": 199783,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/155",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. The Moonstone"
+    },
+    {
+      "file": "02.md",
+      "title": "2. The Moonstone"
+    },
+    {
+      "file": "03.md",
+      "title": "3. The Moonstone"
+    },
+    {
+      "file": "04.md",
+      "title": "4. The Moonstone"
+    },
+    {
+      "file": "05.md",
+      "title": "5. The Moonstone"
+    },
+    {
+      "file": "06.md",
+      "title": "6. The Moonstone"
+    },
+    {
+      "file": "07.md",
+      "title": "7. The Moonstone"
+    },
+    {
+      "file": "08.md",
+      "title": "8. The Moonstone"
+    },
+    {
+      "file": "09.md",
+      "title": "9. The Moonstone"
+    },
+    {
+      "file": "10.md",
+      "title": "10. The Moonstone"
+    },
+    {
+      "file": "11.md",
+      "title": "11. The Moonstone"
+    },
+    {
+      "file": "12.md",
+      "title": "12. The Moonstone"
+    },
+    {
+      "file": "13.md",
+      "title": "13. The Moonstone"
+    },
+    {
+      "file": "14.md",
+      "title": "14. The Moonstone"
+    },
+    {
+      "file": "15.md",
+      "title": "15. The Moonstone"
+    },
+    {
+      "file": "16.md",
+      "title": "16. The Moonstone"
+    },
+    {
+      "file": "17.md",
+      "title": "17. The Moonstone"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Chapter IX"
+    },
+    {
+      "file": "19.md",
+      "title": "19. The Moonstone"
+    },
+    {
+      "file": "20.md",
+      "title": "20. The Moonstone"
+    },
+    {
+      "file": "21.md",
+      "title": "21. The Moonstone"
+    },
+    {
+      "file": "22.md",
+      "title": "22. The Moonstone"
+    },
+    {
+      "file": "23.md",
+      "title": "23. The Moonstone"
+    },
+    {
+      "file": "24.md",
+      "title": "24. The Moonstone"
+    },
+    {
+      "file": "25.md",
+      "title": "25. The Moonstone"
+    },
+    {
+      "file": "26.md",
+      "title": "26. The Moonstone"
+    },
+    {
+      "file": "27.md",
+      "title": "27. The Moonstone"
+    },
+    {
+      "file": "28.md",
+      "title": "28. The Moonstone"
+    },
+    {
+      "file": "29.md",
+      "title": "29. The Moonstone"
+    },
+    {
+      "file": "30.md",
+      "title": "30. The Moonstone"
+    },
+    {
+      "file": "31.md",
+      "title": "31. The Moonstone"
+    },
+    {
+      "file": "32.md",
+      "title": "32. The Moonstone"
+    },
+    {
+      "file": "33.md",
+      "title": "33. The Moonstone"
+    },
+    {
+      "file": "34.md",
+      "title": "34. The Moonstone"
+    },
+    {
+      "file": "35.md",
+      "title": "35. The Moonstone"
+    },
+    {
+      "file": "36.md",
+      "title": "36. The Moonstone"
+    },
+    {
+      "file": "37.md",
+      "title": "37. The Moonstone"
+    },
+    {
+      "file": "38.md",
+      "title": "38. The Moonstone"
+    },
+    {
+      "file": "39.md",
+      "title": "39. The Moonstone"
+    },
+    {
+      "file": "40.md",
+      "title": "40. The Moonstone"
+    },
+    {
+      "file": "41.md",
+      "title": "41. The Moonstone"
+    },
+    {
+      "file": "42.md",
+      "title": "42. The Moonstone"
+    },
+    {
+      "file": "43.md",
+      "title": "43. The Moonstone"
+    },
+    {
+      "file": "44.md",
+      "title": "44. The Moonstone"
+    },
+    {
+      "file": "45.md",
+      "title": "45. The Moonstone"
+    },
+    {
+      "file": "46.md",
+      "title": "46. The Moonstone"
+    },
+    {
+      "file": "47.md",
+      "title": "47. The Moonstone"
+    },
+    {
+      "file": "48.md",
+      "title": "48. The Moonstone"
+    },
+    {
+      "file": "49.md",
+      "title": "49. The Moonstone"
+    },
+    {
+      "file": "50.md",
+      "title": "50. The Moonstone"
+    },
+    {
+      "file": "51.md",
+      "title": "51. The Moonstone"
+    },
+    {
+      "file": "52.md",
+      "title": "52. The Moonstone"
+    },
+    {
+      "file": "53.md",
+      "title": "53. The Moonstone"
+    },
+    {
+      "file": "54.md",
+      "title": "54. The Moonstone"
+    },
+    {
+      "file": "55.md",
+      "title": "55. The Moonstone"
+    },
+    {
+      "file": "56.md",
+      "title": "56. The Moonstone"
+    },
+    {
+      "file": "57.md",
+      "title": "57. The Moonstone"
+    },
+    {
+      "file": "58.md",
+      "title": "58. The Moonstone"
+    },
+    {
+      "file": "59.md",
+      "title": "59. The Moonstone"
+    },
+    {
+      "file": "60.md",
+      "title": "60. The Moonstone"
+    },
+    {
+      "file": "61.md",
+      "title": "61. The Moonstone"
+    },
+    {
+      "file": "62.md",
+      "title": "62. The Moonstone"
+    },
+    {
+      "file": "63.md",
+      "title": "63. The Moonstone"
+    },
+    {
+      "file": "64.md",
+      "title": "64. The Moonstone"
+    },
+    {
+      "file": "65.md",
+      "title": "65. The Moonstone"
+    },
+    {
+      "file": "66.md",
+      "title": "66. The Moonstone"
+    },
+    {
+      "file": "67.md",
+      "title": "67. The Moonstone"
+    },
+    {
+      "file": "68.md",
+      "title": "68. The Moonstone"
+    },
+    {
+      "file": "69.md",
+      "title": "69. The Moonstone"
+    },
+    {
+      "file": "70.md",
+      "title": "70. The Moonstone"
+    },
+    {
+      "file": "71.md",
+      "title": "71. The Moonstone"
+    },
+    {
+      "file": "72.md",
+      "title": "72. The Moonstone"
+    },
+    {
+      "file": "73.md",
+      "title": "73. The Moonstone"
+    },
+    {
+      "file": "74.md",
+      "title": "74. The Moonstone"
+    },
+    {
+      "file": "75.md",
+      "title": "75. The Moonstone"
+    },
+    {
+      "file": "76.md",
+      "title": "76. The Moonstone"
+    },
+    {
+      "file": "77.md",
+      "title": "77. The Moonstone"
+    },
+    {
+      "file": "78.md",
+      "title": "78. The Moonstone"
+    },
+    {
+      "file": "79.md",
+      "title": "79. The Moonstone"
+    },
+    {
+      "file": "80.md",
+      "title": "80. The Moonstone"
+    },
+    {
+      "file": "81.md",
+      "title": "81. The Moonstone"
+    },
+    {
+      "file": "82.md",
+      "title": "82. The Moonstone"
+    },
+    {
+      "file": "83.md",
+      "title": "83. The Moonstone"
+    },
+    {
+      "file": "84.md",
+      "title": "84. The Moonstone"
+    },
+    {
+      "file": "85.md",
+      "title": "85. The Moonstone"
+    },
+    {
+      "file": "86.md",
+      "title": "86. The Moonstone"
+    },
+    {
+      "file": "87.md",
+      "title": "87. The Moonstone"
+    },
+    {
+      "file": "88.md",
+      "title": "88. The Moonstone"
+    },
+    {
+      "file": "89.md",
+      "title": "89. The Moonstone"
+    },
+    {
+      "file": "90.md",
+      "title": "90. The Moonstone"
+    },
+    {
+      "file": "91.md",
+      "title": "91. The Moonstone"
+    },
+    {
+      "file": "92.md",
+      "title": "92. The Moonstone"
+    },
+    {
+      "file": "93.md",
+      "title": "93. The Moonstone"
+    },
+    {
+      "file": "94.md",
+      "title": "94. The Moonstone"
+    },
+    {
+      "file": "95.md",
+      "title": "95. The Moonstone"
+    },
+    {
+      "file": "96.md",
+      "title": "96. The Moonstone"
+    },
+    {
+      "file": "97.md",
+      "title": "97. The Moonstone"
+    },
+    {
+      "file": "98.md",
+      "title": "98. The Moonstone"
+    },
+    {
+      "file": "99.md",
+      "title": "99. The Moonstone"
+    },
+    {
+      "file": "100.md",
+      "title": "100. The Moonstone"
+    },
+    {
+      "file": "101.md",
+      "title": "101. The Moonstone"
+    },
+    {
+      "file": "102.md",
+      "title": "102. The Moonstone"
+    },
+    {
+      "file": "103.md",
+      "title": "103. The Moonstone"
+    },
+    {
+      "file": "104.md",
+      "title": "104. The Moonstone"
+    },
+    {
+      "file": "105.md",
+      "title": "105. The Moonstone"
+    },
+    {
+      "file": "106.md",
+      "title": "106. The Moonstone"
+    },
+    {
+      "file": "107.md",
+      "title": "107. The Moonstone"
+    },
+    {
+      "file": "108.md",
+      "title": "108. The Moonstone"
+    },
+    {
+      "file": "109.md",
+      "title": "109. The Moonstone"
+    },
+    {
+      "file": "110.md",
+      "title": "110. The Moonstone"
+    },
+    {
+      "file": "111.md",
+      "title": "111. The Moonstone"
+    },
+    {
+      "file": "112.md",
+      "title": "112. The Moonstone"
+    },
+    {
+      "file": "113.md",
+      "title": "113. The Moonstone"
+    },
+    {
+      "file": "114.md",
+      "title": "114. The Moonstone"
+    },
+    {
+      "file": "115.md",
+      "title": "115. The Moonstone"
+    },
+    {
+      "file": "116.md",
+      "title": "116. The Moonstone"
+    },
+    {
+      "file": "117.md",
+      "title": "117. The Moonstone"
+    },
+    {
+      "file": "118.md",
+      "title": "118. The Moonstone"
+    },
+    {
+      "file": "119.md",
+      "title": "119. The Moonstone"
+    },
+    {
+      "file": "120.md",
+      "title": "120. The Moonstone"
+    },
+    {
+      "file": "121.md",
+      "title": "121. The Moonstone"
+    },
+    {
+      "file": "122.md",
+      "title": "122. The Moonstone"
+    },
+    {
+      "file": "123.md",
+      "title": "123. The Moonstone"
+    },
+    {
+      "file": "124.md",
+      "title": "124. The Moonstone"
+    },
+    {
+      "file": "125.md",
+      "title": "125. The Moonstone"
+    },
+    {
+      "file": "126.md",
+      "title": "126. The Moonstone"
+    },
+    {
+      "file": "127.md",
+      "title": "127. The Moonstone"
+    },
+    {
+      "file": "128.md",
+      "title": "128. The Moonstone"
+    },
+    {
+      "file": "129.md",
+      "title": "129. The Moonstone"
+    },
+    {
+      "file": "130.md",
+      "title": "130. The Moonstone"
+    },
+    {
+      "file": "131.md",
+      "title": "131. The Moonstone"
+    },
+    {
+      "file": "132.md",
+      "title": "132. The Moonstone"
+    },
+    {
+      "file": "133.md",
+      "title": "133. The Moonstone"
+    },
+    {
+      "file": "134.md",
+      "title": "134. The Moonstone"
+    },
+    {
+      "file": "135.md",
+      "title": "135. The Moonstone"
+    },
+    {
+      "file": "136.md",
+      "title": "136. The Moonstone"
+    },
+    {
+      "file": "137.md",
+      "title": "137. The Moonstone"
+    }
+  ],
+  "category": "novel"
+}

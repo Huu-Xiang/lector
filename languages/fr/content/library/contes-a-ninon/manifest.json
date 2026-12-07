@@ -1,0 +1,210 @@
+{
+  "title": "Contes à Ninon",
+  "author": "Émile Zola",
+  "level": "B2",
+  "wordCount": 71330,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/7462",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Contes à Ninon"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Contes à Ninon"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Contes à Ninon"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Contes à Ninon"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Contes à Ninon"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Contes à Ninon"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Contes à Ninon"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Contes à Ninon"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Contes à Ninon"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Contes à Ninon"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Contes à Ninon"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Contes à Ninon"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Contes à Ninon"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Contes à Ninon"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Les voleurs et l'âne"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Contes à Ninon"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Contes à Ninon"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Contes à Ninon"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Contes à Ninon"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Contes à Ninon"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Contes à Ninon"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Contes à Ninon"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Contes à Ninon"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Contes à Ninon"
+    },
+    {
+      "file": "25.md",
+      "title": "25. Contes à Ninon"
+    },
+    {
+      "file": "26.md",
+      "title": "26. Contes à Ninon"
+    },
+    {
+      "file": "27.md",
+      "title": "27. Contes à Ninon"
+    },
+    {
+      "file": "28.md",
+      "title": "28. Contes à Ninon"
+    },
+    {
+      "file": "29.md",
+      "title": "29. Contes à Ninon"
+    },
+    {
+      "file": "30.md",
+      "title": "30. Contes à Ninon"
+    },
+    {
+      "file": "31.md",
+      "title": "31. Contes à Ninon"
+    },
+    {
+      "file": "32.md",
+      "title": "32. Contes à Ninon"
+    },
+    {
+      "file": "33.md",
+      "title": "33. Contes à Ninon"
+    },
+    {
+      "file": "34.md",
+      "title": "34. Contes à Ninon"
+    },
+    {
+      "file": "35.md",
+      "title": "35. Contes à Ninon"
+    },
+    {
+      "file": "36.md",
+      "title": "36. Contes à Ninon"
+    },
+    {
+      "file": "37.md",
+      "title": "37. Contes à Ninon"
+    },
+    {
+      "file": "38.md",
+      "title": "38. Contes à Ninon"
+    },
+    {
+      "file": "39.md",
+      "title": "39. Contes à Ninon"
+    },
+    {
+      "file": "40.md",
+      "title": "40. Contes à Ninon"
+    },
+    {
+      "file": "41.md",
+      "title": "41. Contes à Ninon"
+    },
+    {
+      "file": "42.md",
+      "title": "42. Contes à Ninon"
+    },
+    {
+      "file": "43.md",
+      "title": "43. Contes à Ninon"
+    },
+    {
+      "file": "44.md",
+      "title": "44. Contes à Ninon"
+    },
+    {
+      "file": "45.md",
+      "title": "45. Contes à Ninon"
+    },
+    {
+      "file": "46.md",
+      "title": "46. Contes à Ninon"
+    },
+    {
+      "file": "47.md",
+      "title": "47. Contes à Ninon"
+    },
+    {
+      "file": "48.md",
+      "title": "48. Contes à Ninon"
+    },
+    {
+      "file": "49.md",
+      "title": "49. Contes à Ninon"
+    }
+  ],
+  "category": "stories"
+}

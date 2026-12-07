@@ -154,3 +154,23 @@ export const VIKIDIA_FR = makeMediaWikiSource({
   licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   sampleSize: 15,
 });
+
+export const WIKIVOYAGE_ES = makeMediaWikiSource({
+  id: 'wikivoyage',
+  interest: 'travel',
+  language: 'es',
+  host: 'es.wikivoyage.org',
+  license: 'CC BY-SA 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  sampleSize: 15,
+});
+
+export const VIKIDIA_ES = makeMediaWikiSource({
+  id: 'vikidia',
+  interest: 'science',
+  language: 'es',
+  host: 'es.vikidia.org',
+  license: 'CC BY-SA 3.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+  sampleSize: 15,
+});

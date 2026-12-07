@@ -1,0 +1,90 @@
+{
+  "title": "Clair de lune",
+  "author": "Guy de Maupassant",
+  "level": "B2",
+  "wordCount": 26589,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/11199",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Clair de lune"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Clair de lune"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Clair de lune"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Clair de lune"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Clair de lune"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Clair de lune"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Clair de lune"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Clair de lune"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Clair de lune"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Clair de lune"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Clair de lune"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Clair de lune"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Clair de lune"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Clair de lune"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Clair de lune"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Clair de lune"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Clair de lune"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Clair de lune"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Clair de lune"
+    }
+  ],
+  "category": "stories"
+}

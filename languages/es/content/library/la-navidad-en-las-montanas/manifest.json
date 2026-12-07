@@ -1,0 +1,74 @@
+{
+  "title": "La Navidad en las montañas",
+  "author": "Ignacio Manuel Altamirano",
+  "level": "B1",
+  "wordCount": 17413,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/10825",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. I"
+    },
+    {
+      "file": "02.md",
+      "title": "2. La Navidad en las montañas"
+    },
+    {
+      "file": "03.md",
+      "title": "3. La Navidad en las montañas"
+    },
+    {
+      "file": "04.md",
+      "title": "4. La Navidad en las montañas"
+    },
+    {
+      "file": "05.md",
+      "title": "5. La Navidad en las montañas"
+    },
+    {
+      "file": "06.md",
+      "title": "6. La Navidad en las montañas"
+    },
+    {
+      "file": "07.md",
+      "title": "7. La Navidad en las montañas"
+    },
+    {
+      "file": "08.md",
+      "title": "8. La Navidad en las montañas"
+    },
+    {
+      "file": "09.md",
+      "title": "9. La Navidad en las montañas"
+    },
+    {
+      "file": "10.md",
+      "title": "10. La Navidad en las montañas"
+    },
+    {
+      "file": "11.md",
+      "title": "11. La Navidad en las montañas"
+    },
+    {
+      "file": "12.md",
+      "title": "12. La Navidad en las montañas"
+    },
+    {
+      "file": "13.md",
+      "title": "13. La Navidad en las montañas"
+    },
+    {
+      "file": "14.md",
+      "title": "14. La Navidad en las montañas"
+    },
+    {
+      "file": "15.md",
+      "title": "15. La Navidad en las montañas"
+    }
+  ],
+  "category": "novel"
+}

@@ -1,0 +1,46 @@
+{
+  "title": "The Legend of Sleepy Hollow",
+  "author": "Washington Irving",
+  "level": "B2",
+  "wordCount": 12321,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/41",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "02.md",
+      "title": "2. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "03.md",
+      "title": "3. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "04.md",
+      "title": "4. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "05.md",
+      "title": "5. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "06.md",
+      "title": "6. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "07.md",
+      "title": "7. The Legend of Sleepy Hollow"
+    },
+    {
+      "file": "08.md",
+      "title": "8. The Legend of Sleepy Hollow"
+    }
+  ],
+  "category": "stories"
+}

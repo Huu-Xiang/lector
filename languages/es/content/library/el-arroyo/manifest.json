@@ -1,0 +1,150 @@
+{
+  "title": "El arroyo",
+  "author": "Élisée Reclus",
+  "level": "C1",
+  "wordCount": 50006,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/11663",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Capítulo primero"
+    },
+    {
+      "file": "02.md",
+      "title": "2. El arroyo"
+    },
+    {
+      "file": "03.md",
+      "title": "3. El arroyo"
+    },
+    {
+      "file": "04.md",
+      "title": "4. El arroyo"
+    },
+    {
+      "file": "05.md",
+      "title": "5. El arroyo"
+    },
+    {
+      "file": "06.md",
+      "title": "6. El arroyo"
+    },
+    {
+      "file": "07.md",
+      "title": "7. El arroyo"
+    },
+    {
+      "file": "08.md",
+      "title": "8. El arroyo"
+    },
+    {
+      "file": "09.md",
+      "title": "9. El arroyo"
+    },
+    {
+      "file": "10.md",
+      "title": "10. El arroyo"
+    },
+    {
+      "file": "11.md",
+      "title": "11. El arroyo"
+    },
+    {
+      "file": "12.md",
+      "title": "12. El arroyo"
+    },
+    {
+      "file": "13.md",
+      "title": "13. El arroyo"
+    },
+    {
+      "file": "14.md",
+      "title": "14. El arroyo"
+    },
+    {
+      "file": "15.md",
+      "title": "15. El arroyo"
+    },
+    {
+      "file": "16.md",
+      "title": "16. El arroyo"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Capítulo x"
+    },
+    {
+      "file": "18.md",
+      "title": "18. El arroyo"
+    },
+    {
+      "file": "19.md",
+      "title": "19. El arroyo"
+    },
+    {
+      "file": "20.md",
+      "title": "20. El arroyo"
+    },
+    {
+      "file": "21.md",
+      "title": "21. El arroyo"
+    },
+    {
+      "file": "22.md",
+      "title": "22. El arroyo"
+    },
+    {
+      "file": "23.md",
+      "title": "23. El arroyo"
+    },
+    {
+      "file": "24.md",
+      "title": "24. El arroyo"
+    },
+    {
+      "file": "25.md",
+      "title": "25. El arroyo"
+    },
+    {
+      "file": "26.md",
+      "title": "26. El arroyo"
+    },
+    {
+      "file": "27.md",
+      "title": "27. El arroyo"
+    },
+    {
+      "file": "28.md",
+      "title": "28. El arroyo"
+    },
+    {
+      "file": "29.md",
+      "title": "29. Capítulo XVII"
+    },
+    {
+      "file": "30.md",
+      "title": "30. El arroyo"
+    },
+    {
+      "file": "31.md",
+      "title": "31. Capítulo XVIII"
+    },
+    {
+      "file": "32.md",
+      "title": "32. El arroyo"
+    },
+    {
+      "file": "33.md",
+      "title": "33. El arroyo"
+    },
+    {
+      "file": "34.md",
+      "title": "34. El arroyo"
+    }
+  ],
+  "category": "nonfiction"
+}

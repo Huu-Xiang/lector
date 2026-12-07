@@ -23,6 +23,20 @@ function countSyllablesFr(word: string): number {
   return Math.max(1, count);
 }
 
+function countSyllablesEs(word: string): number {
+  const normalized = word
+    .toLowerCase()
+    .normalize('NFC')
+    .replace(/qu(?=[eiéí])/g, 'k')
+    .replace(/gu(?=[eiéí])/g, 'g')
+    .replace(/y$/, 'i');
+  const groups = normalized.match(/[aeiouáéíóúü]+/g) ?? [];
+  return groups.reduce(
+    (sum, group) => sum + Math.max(1, (group.match(/[aeoáéóíú]/g) ?? []).length),
+    0,
+  );
+}
+
 function splitSentences(text: string): string[] {
   return text
     .split(/[.!?]+(?:\s|$)/)
@@ -50,12 +64,7 @@ function estimateCefrLevelZh(text: string): CefrLevel {
   return 'C1';
 }
 
-/**
- * Flesch-Kincaid grade level for English, Kandel-Moles for French, each
- * mapped to a CEFR band. Both formulas rise with sentence length and
- * syllable count, so the band edges are tuned to typical course material,
- * not a validated linguistic equivalence.
- */
+/** Language-specific readability estimates; the CEFR bands are guidance, not validated equivalences. */
 export function estimateCefrLevel(text: string, language: FeedLanguage): CefrLevel {
   if (language === 'zh') return estimateCefrLevelZh(text);
   const sentences = splitSentences(text);
@@ -63,6 +72,16 @@ export function estimateCefrLevel(text: string, language: FeedLanguage): CefrLev
   if (words.length === 0 || sentences.length === 0) return 'B1';
 
   const wordsPerSentence = words.length / sentences.length;
+
+  if (language === 'es') {
+    const syllables = words.reduce((total, word) => total + countSyllablesEs(word), 0);
+    // Fernández-Huerta uses syllables per 100 words and words per sentence; bands are heuristic.
+    const score = 206.84 - 60 * (syllables / words.length) - 1.02 * wordsPerSentence;
+    if (score >= 90) return 'A2';
+    if (score >= 75) return 'B1';
+    if (score >= 60) return 'B2';
+    return 'C1';
+  }
 
   if (language === 'fr') {
     const syllables = words.reduce((total, w) => total + countSyllablesFr(w), 0);

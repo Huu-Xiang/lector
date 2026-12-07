@@ -1,0 +1,110 @@
+{
+  "title": "Tom Sawyer Abroad",
+  "author": "Mark Twain",
+  "level": "B2",
+  "wordCount": 35454,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/91",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. Tom Sawyer Abroad"
+    },
+    {
+      "file": "02.md",
+      "title": "2. Tom Sawyer Abroad"
+    },
+    {
+      "file": "03.md",
+      "title": "3. Tom Sawyer Abroad"
+    },
+    {
+      "file": "04.md",
+      "title": "4. Tom Sawyer Abroad"
+    },
+    {
+      "file": "05.md",
+      "title": "5. Chapter III. tom explains"
+    },
+    {
+      "file": "06.md",
+      "title": "6. Tom Sawyer Abroad"
+    },
+    {
+      "file": "07.md",
+      "title": "7. Tom Sawyer Abroad"
+    },
+    {
+      "file": "08.md",
+      "title": "8. Tom Sawyer Abroad"
+    },
+    {
+      "file": "09.md",
+      "title": "9. Tom Sawyer Abroad"
+    },
+    {
+      "file": "10.md",
+      "title": "10. Tom Sawyer Abroad"
+    },
+    {
+      "file": "11.md",
+      "title": "11. Chapter VII. tom respects the flea"
+    },
+    {
+      "file": "12.md",
+      "title": "12. Tom Sawyer Abroad"
+    },
+    {
+      "file": "13.md",
+      "title": "13. Tom Sawyer Abroad"
+    },
+    {
+      "file": "14.md",
+      "title": "14. Tom Sawyer Abroad"
+    },
+    {
+      "file": "15.md",
+      "title": "15. Tom Sawyer Abroad"
+    },
+    {
+      "file": "16.md",
+      "title": "16. Tom Sawyer Abroad"
+    },
+    {
+      "file": "17.md",
+      "title": "17. Tom Sawyer Abroad"
+    },
+    {
+      "file": "18.md",
+      "title": "18. Tom Sawyer Abroad"
+    },
+    {
+      "file": "19.md",
+      "title": "19. Tom Sawyer Abroad"
+    },
+    {
+      "file": "20.md",
+      "title": "20. Tom Sawyer Abroad"
+    },
+    {
+      "file": "21.md",
+      "title": "21. Tom Sawyer Abroad"
+    },
+    {
+      "file": "22.md",
+      "title": "22. Tom Sawyer Abroad"
+    },
+    {
+      "file": "23.md",
+      "title": "23. Tom Sawyer Abroad"
+    },
+    {
+      "file": "24.md",
+      "title": "24. Tom Sawyer Abroad"
+    }
+  ],
+  "category": "novel"
+}

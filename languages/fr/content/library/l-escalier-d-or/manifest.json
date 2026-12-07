@@ -1,0 +1,122 @@
+{
+  "title": "L’Escalier d’or",
+  "author": "Edmond Jaloux",
+  "level": "C1",
+  "wordCount": 38978,
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/4933",
+    "license": "Public domain in the United States"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "1. L’Escalier d’or"
+    },
+    {
+      "file": "02.md",
+      "title": "2. L’Escalier d’or"
+    },
+    {
+      "file": "03.md",
+      "title": "3. L’Escalier d’or"
+    },
+    {
+      "file": "04.md",
+      "title": "4. L’Escalier d’or"
+    },
+    {
+      "file": "05.md",
+      "title": "5. L’Escalier d’or"
+    },
+    {
+      "file": "06.md",
+      "title": "6. L’Escalier d’or"
+    },
+    {
+      "file": "07.md",
+      "title": "7. L’Escalier d’or"
+    },
+    {
+      "file": "08.md",
+      "title": "8. L’Escalier d’or"
+    },
+    {
+      "file": "09.md",
+      "title": "9. L’Escalier d’or"
+    },
+    {
+      "file": "10.md",
+      "title": "10. L’Escalier d’or"
+    },
+    {
+      "file": "11.md",
+      "title": "11. L’Escalier d’or"
+    },
+    {
+      "file": "12.md",
+      "title": "12. L’Escalier d’or"
+    },
+    {
+      "file": "13.md",
+      "title": "13. L’Escalier d’or"
+    },
+    {
+      "file": "14.md",
+      "title": "14. L’Escalier d’or"
+    },
+    {
+      "file": "15.md",
+      "title": "15. L’Escalier d’or"
+    },
+    {
+      "file": "16.md",
+      "title": "16. L’Escalier d’or"
+    },
+    {
+      "file": "17.md",
+      "title": "17. L’Escalier d’or"
+    },
+    {
+      "file": "18.md",
+      "title": "18. L’Escalier d’or"
+    },
+    {
+      "file": "19.md",
+      "title": "19. L’Escalier d’or"
+    },
+    {
+      "file": "20.md",
+      "title": "20. L’Escalier d’or"
+    },
+    {
+      "file": "21.md",
+      "title": "21. L’Escalier d’or"
+    },
+    {
+      "file": "22.md",
+      "title": "22. L’Escalier d’or"
+    },
+    {
+      "file": "23.md",
+      "title": "23. L’Escalier d’or"
+    },
+    {
+      "file": "24.md",
+      "title": "24. L’Escalier d’or"
+    },
+    {
+      "file": "25.md",
+      "title": "25. L’Escalier d’or"
+    },
+    {
+      "file": "26.md",
+      "title": "26. L’Escalier d’or"
+    },
+    {
+      "file": "27.md",
+      "title": "27. L’Escalier d’or"
+    }
+  ],
+  "category": "novel"
+}
