@@ -108,6 +108,14 @@ export function purgeTenantData(userId: string, email?: string): void {
   ).map((r) => r.audioPath);
 
   const run = db.transaction(() => {
+    db.prepare(
+      `DELETE FROM annotation_reports WHERE reporterUserId = ? OR annotationId IN
+      (SELECT id FROM reader_annotations WHERE userId = ?)`,
+    ).run(userId, userId);
+    db.prepare('DELETE FROM user_blocks WHERE blockerUserId = ? OR blockedUserId = ?').run(
+      userId,
+      userId,
+    );
     // Capture the Paddle customer ids linked to this tenant BEFORE deleting the
     // subscription rows, so the billing_customers mirror can be cleared too.
     const customerIds = present.has('billing_subscriptions')

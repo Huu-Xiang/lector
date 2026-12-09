@@ -25,6 +25,7 @@ function createSchema(db: Database): void {
     CREATE TABLE image_assets (userId TEXT NOT NULL DEFAULT 'local', id TEXT NOT NULL, PRIMARY KEY (userId,id));
     CREATE TABLE collections      (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
     CREATE TABLE lessons          (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
+    CREATE TABLE reader_annotations (id TEXT PRIMARY KEY, userId TEXT NOT NULL);
     CREATE TABLE vocab            (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
     CREATE TABLE clozeSentences   (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
     CREATE TABLE journal_entries  (id TEXT NOT NULL, userId TEXT NOT NULL DEFAULT 'local', PRIMARY KEY (userId, id));
@@ -59,6 +60,7 @@ function seedLocal(db: Database): void {
   const idRows: [string, number][] = [
     ['collections', 2],
     ['lessons', 3],
+    ['reader_annotations', 1],
     ['vocab', 5],
     ['clozeSentences', 4],
     ['journal_entries', 1],
@@ -142,7 +144,7 @@ function seedLocal(db: Database): void {
   );
 }
 
-const LOCAL_TOTAL = 43;
+const LOCAL_TOTAL = 44;
 
 describe('adoptLocalData', () => {
   let db: Database;
@@ -290,6 +292,7 @@ describe('TENANT_TABLES ratchet', () => {
     'native_families',
     'native_access',
     'native_refresh',
+    'leaderboard_weekly_awards',
   ]);
 
   test('every table with a userId column is covered by adoption', () => {

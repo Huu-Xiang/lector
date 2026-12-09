@@ -62,7 +62,11 @@
       "autoPronounce": "点击词语时自动发音",
       "autoPronounceTouch": "轻点词语时自动发音",
       "autoPronounceHint": "默认关闭；随时可点词典里的小喇叭听发音。",
-      "settingSaveFailed": "无法保存此设置，请重试。"
+      "settingSaveFailed": "无法保存此设置，请重试。",
+      "discussionsSection": "书友讨论",
+      "showCommunityNotes": "显示书友讨论",
+      "showCommunityNotesHint": "默认开启静心阅读。打开后仅在有讨论的段落边缘显示轻微计数。",
+      "notesAndDiscussions": "划线与笔记"
     },
     "markdown": {
       "saveFailed": "保存失败",
@@ -237,7 +241,8 @@
       "explainSentenceRetry": "重试整句拆解",
       "explainingSentence": "正在拆解…",
       "sentenceBreakdownHeading": "整句拆解",
-      "askTutor": "问 AI 导师"
+      "askTutor": "问 AI 导师",
+      "highlightNote": "划线 / 笔记"
     },
     "onboardingTip": {
       "dismiss": "关闭新手提示"
@@ -290,6 +295,42 @@
       "voiceGender": "语音性别",
       "femaleVoice": "女声",
       "maleVoice": "男声"
+    },
+    "annotations": {
+      "title": "笔记与讨论",
+      "myNotes": "我的笔记",
+      "community": "书友讨论",
+      "exportMarkdown": "导出 Markdown",
+      "emptyMine": "还没有划线或笔记。选中单词或短语即可添加。",
+      "emptyCommunity": "这一章还没有书友讨论。",
+      "emptyCommunityParagraph": "这一段还没有书友讨论。",
+      "loadingCommunity": "正在加载书友讨论…",
+      "showAllParagraphs": "查看全部",
+      "paragraphFilter": "仅看当前段落",
+      "jumpToPassage": "跳转到原文",
+      "edit": "编辑",
+      "delete": "删除",
+      "shared": "已公开",
+      "notePlaceholder": "写下笔记（可选）…",
+      "sharePublic": "分享到书友讨论",
+      "colorAmber": "琥珀",
+      "colorSage": "鼠尾草",
+      "colorSky": "晴空",
+      "save": "保存",
+      "saving": "保存中…",
+      "cancel": "取消",
+      "saveFailed": "无法保存笔记，请重试。",
+      "deleteFailed": "无法删除笔记，请重试。",
+      "report": "举报",
+      "reportPlaceholder": "填写举报原因…",
+      "reportSubmit": "提交",
+      "reportSent": "已提交举报",
+      "reportFailed": "举报提交失败。",
+      "blockUser": "屏蔽用户",
+      "userBlocked": "已屏蔽该用户",
+      "blockFailed": "屏蔽用户失败。",
+      "communityPillLabel": "{count} 条书友讨论",
+      "close": "关闭"
     }
   }
 }

@@ -18,6 +18,7 @@ export interface UserExport {
   collections: unknown[];
   collectionGroups: unknown[];
   lessons: unknown[];
+  readerAnnotations: unknown[];
   imageAssets: unknown[];
   vocab: unknown[];
   knownWords: unknown[];
@@ -174,6 +175,9 @@ export function buildUserExport(userId: string): UserExport {
            FROM lessons WHERE userId = ?`,
         )
         .all(userId),
+    ),
+    readerAnnotations: portableRows(
+      db.prepare('SELECT * FROM reader_annotations WHERE userId = ?').all(userId),
     ),
     vocab: portableRows(
       db

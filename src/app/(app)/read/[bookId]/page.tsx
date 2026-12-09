@@ -10,6 +10,10 @@ import PageOutline from '@/components/PageOutline';
 import { useQueryRefresh } from '@/lib/use-query-refresh';
 import MarkdownReader from '@/components/MarkdownReader';
 import ReaderDisplaySheet from '@/components/MarkdownReader/ReaderDisplaySheet';
+import ReaderAnnotationsDrawer, {
+  type AnnotationDraftSelection,
+  type AnnotationsDrawerTab,
+} from '@/components/ReaderAnnotationsDrawer';
 import OnboardingCoach from '@/components/OnboardingCoach';
 import { coachStage } from '@/components/OnboardingCoach/utils';
 import TranslationDrawer, { TranslationDrawerSlot } from '@/components/TranslationDrawer';
@@ -44,6 +48,7 @@ import {
   lessonAudioUrl,
   retryTranscription,
   getKnownWordsMap,
+  peekCollection,
   peekKnownWordsMap,
   peekLesson,
   peekLessonsForCollection,
@@ -116,6 +121,7 @@ import { toast } from 'sonner';
 import {
   CheckCheck,
   Headphones,
+  Highlighter,
   LoaderCircle,
   MessageSquare,
   SlidersHorizontal,
@@ -136,7 +142,21 @@ import {
 } from '../types';
 import { useActiveLanguage } from '@/utils/hooks';
 import { patchWordState } from '@/components/MarkdownReader/optimistic-word-state';
-import type { WordSource } from '@/components/MarkdownReader/types';
+import type { AnnotationSelection, WordSource } from '@/components/MarkdownReader/types';
+import {
+  blockAnnotationUser,
+  createAnnotation,
+  deleteAnnotation,
+  getShowCommunityNotes,
+  listAnnotations,
+  listPublicAnnotations,
+  reportAnnotation,
+  setShowCommunityNotes,
+  updateAnnotation,
+  type AnnotationColor,
+  type PublicAnnotation,
+  type ReaderAnnotation,
+} from '@/lib/annotations';
 import { consumeConcordanceJump, type ConcordanceJumpPayload } from '@/lib/concordance-jump';
 import {
   dismissOnboarding,
@@ -244,6 +264,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   const { bookId: lessonId } = use(params);
   const t = useTranslations('reader.page');
   const tMarkdown = useTranslations('reader.markdown');
+  const tAnnotations = useTranslations('reader.annotations');
   const router = useRouter();
   const activeLang = useActiveLanguage();
   const ankiTransport = useAnkiTransport();
@@ -549,6 +570,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   useEffect(() => {
     void loadMonolingualSetting();
   }, [loadMonolingualSetting]);
+
   useRefreshOnReturn(() => {
     void loadMonolingualSetting();
   });
@@ -626,6 +648,28 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   const [smartHintWords, setSmartHintWords] = useState<Set<string> | undefined>(undefined);
   const [smartHintsRefreshTick, setSmartHintsRefreshTick] = useState(0);
 
+  // Highlights & optional community discussions (Quiet Mode ON by default).
+  const [showCommunityNotes, setShowCommunityNotesState] = useState(false);
+  const [personalAnnotations, setPersonalAnnotations] = useState<ReaderAnnotation[]>([]);
+  const [publicAnnotations, setPublicAnnotations] = useState<PublicAnnotation[]>([]);
+  const [canSharePublic, setCanSharePublic] = useState(false);
+  const [isLoadingPublicAnnotations, setIsLoadingPublicAnnotations] = useState(false);
+  const [annotationsDrawerOpen, setAnnotationsDrawerOpen] = useState(false);
+  const [annotationsDrawerTab, setAnnotationsDrawerTab] = useState<AnnotationsDrawerTab>('mine');
+  const [annotationsFilterBlock, setAnnotationsFilterBlock] = useState<number | null>(null);
+  const [annotationDraft, setAnnotationDraft] = useState<AnnotationDraftSelection | null>(null);
+  const [selectedAnnotationTarget, setSelectedAnnotationTarget] =
+    useState<AnnotationSelection | null>(null);
+
+  useEffect(() => {
+    setShowCommunityNotesState(getShowCommunityNotes());
+  }, []);
+
+  const handleShowCommunityNotesChange = useCallback((next: boolean) => {
+    setShowCommunityNotesState(next);
+    setShowCommunityNotes(next);
+  }, []);
+
   const loadReaderDisplaySettings = useCallback(() => {
     const pronounceVersion = autoPronounceVersionRef.current;
     getSetting<boolean | null>('autoPronounceOnLookup')
@@ -648,6 +692,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   useEffect(() => {
     loadReaderDisplaySettings();
   }, [loadReaderDisplaySettings]);
+
   useRefreshOnReturn(() => {
     loadReaderDisplaySettings();
     if (highlightModeRef.current === 'smart') {
@@ -691,6 +736,194 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
       }
     },
     [t],
+  );
+
+  const lessonCollectionId = lesson?.collectionId;
+  const currentLessonId = lesson?.id;
+
+  // Load personal highlights/notes + public-sharing eligibility for the current lesson.
+  useEffect(() => {
+    setPersonalAnnotations([]);
+    setPublicAnnotations([]);
+    setCanSharePublic(false);
+    setAnnotationsDrawerOpen(false);
+    setAnnotationsFilterBlock(null);
+    setAnnotationDraft(null);
+    setSelectedAnnotationTarget(null);
+    if (!lessonCollectionId || !currentLessonId) return;
+    let active = true;
+    listAnnotations(lessonCollectionId, currentLessonId)
+      .then((res) => {
+        if (!active) return;
+        setPersonalAnnotations(res.items);
+        setCanSharePublic(Boolean(res.canSharePublic));
+      })
+      .catch(() => {
+        if (!active) return;
+        setPersonalAnnotations([]);
+        setCanSharePublic(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [lessonCollectionId, currentLessonId]);
+
+  const shouldFetchPublicAnnotations =
+    canSharePublic &&
+    Boolean(lessonCollectionId) &&
+    Boolean(currentLessonId) &&
+    (showCommunityNotes || (annotationsDrawerOpen && annotationsDrawerTab === 'community'));
+
+  const refreshPublicAnnotations = useCallback(async () => {
+    if (!lessonCollectionId || !currentLessonId || !canSharePublic) return;
+    setIsLoadingPublicAnnotations(true);
+    try {
+      const res = await listPublicAnnotations(lessonCollectionId, currentLessonId);
+      setPublicAnnotations(res.items);
+    } catch {
+      /* fail soft */
+    } finally {
+      setIsLoadingPublicAnnotations(false);
+    }
+  }, [lessonCollectionId, currentLessonId, canSharePublic]);
+
+  useEffect(() => {
+    if (!shouldFetchPublicAnnotations || !lessonCollectionId || !currentLessonId) return;
+    let active = true;
+    setIsLoadingPublicAnnotations(true);
+    listPublicAnnotations(lessonCollectionId, currentLessonId)
+      .then((res) => {
+        if (active) setPublicAnnotations(res.items);
+      })
+      .catch(() => {
+        /* fail soft */
+      })
+      .finally(() => {
+        if (active) setIsLoadingPublicAnnotations(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [shouldFetchPublicAnnotations, lessonCollectionId, currentLessonId]);
+
+  const publicNoteCounts = useMemo(() => {
+    if (!showCommunityNotes || !canSharePublic || publicAnnotations.length === 0) return null;
+    const counts = new Map<number, number>();
+    for (const item of publicAnnotations) {
+      counts.set(item.blockIndex, (counts.get(item.blockIndex) ?? 0) + 1);
+    }
+    return counts;
+  }, [showCommunityNotes, canSharePublic, publicAnnotations]);
+
+  const handleOpenNotesDrawer = useCallback(() => {
+    setAnnotationDraft(null);
+    setAnnotationsFilterBlock(null);
+    setAnnotationsDrawerTab('mine');
+    setAnnotationsDrawerOpen(true);
+  }, []);
+
+  const handleOpenBlockCommunity = useCallback((blockIndex: number) => {
+    setAnnotationDraft(null);
+    setAnnotationsFilterBlock(blockIndex);
+    setAnnotationsDrawerTab('community');
+    setAnnotationsDrawerOpen(true);
+  }, []);
+
+  const handleStartHighlightNote = useCallback(() => {
+    if (!selectedAnnotationTarget) return;
+    setAnnotationDraft(selectedAnnotationTarget);
+    setAnnotationsFilterBlock(null);
+    setAnnotationsDrawerTab('mine');
+    setAnnotationsDrawerOpen(true);
+  }, [selectedAnnotationTarget]);
+
+  const handleJumpToAnnotationBlock = useCallback((blockIndex: number) => {
+    if (typeof document === 'undefined') return;
+    const target = document.querySelector<HTMLElement>(`[data-block-index="${blockIndex}"]`);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, []);
+
+  const handleCreateAnnotation = useCallback(
+    async (payload: {
+      blockIndex: number;
+      startWord: number;
+      endWord: number;
+      quoteText: string;
+      note: string;
+      color: AnnotationColor;
+      isPublic: boolean;
+    }) => {
+      if (!lessonCollectionId || !currentLessonId) return;
+      const created = await createAnnotation({
+        collectionId: lessonCollectionId,
+        lessonId: currentLessonId,
+        ...payload,
+      });
+      setPersonalAnnotations((prev) =>
+        [...prev, created].sort(
+          (a, b) => a.blockIndex - b.blockIndex || a.startWord - b.startWord,
+        ),
+      );
+      if (payload.isPublic && (showCommunityNotes || annotationsDrawerOpen)) {
+        void refreshPublicAnnotations();
+      }
+    },
+    [
+      lessonCollectionId,
+      currentLessonId,
+      showCommunityNotes,
+      annotationsDrawerOpen,
+      refreshPublicAnnotations,
+    ],
+  );
+
+  const handleUpdateAnnotation = useCallback(
+    async (id: string, payload: { note: string; color: AnnotationColor; isPublic: boolean }) => {
+      const updated = await updateAnnotation(id, payload);
+      setPersonalAnnotations((prev) => prev.map((item) => (item.id === id ? updated : item)));
+      if (canSharePublic && (showCommunityNotes || annotationsDrawerOpen)) {
+        void refreshPublicAnnotations();
+      }
+    },
+    [canSharePublic, showCommunityNotes, annotationsDrawerOpen, refreshPublicAnnotations],
+  );
+
+  const handleDeleteAnnotation = useCallback(
+    async (id: string) => {
+      try {
+        await deleteAnnotation(id);
+        setPersonalAnnotations((prev) => prev.filter((item) => item.id !== id));
+        setPublicAnnotations((prev) => prev.filter((item) => item.id !== id));
+      } catch {
+        toast.error(tAnnotations('deleteFailed'));
+      }
+    },
+    [tAnnotations],
+  );
+
+  const handleReportAnnotation = useCallback(
+    async (id: string, reason: string) => {
+      try {
+        await reportAnnotation(id, reason);
+        toast.success(tAnnotations('reportSent'));
+      } catch {
+        toast.error(tAnnotations('reportFailed'));
+      }
+    },
+    [tAnnotations],
+  );
+
+  const handleBlockAnnotationUser = useCallback(
+    async (userId: string) => {
+      try {
+        await blockAnnotationUser(userId);
+        setPublicAnnotations((prev) => prev.filter((item) => item.userId !== userId));
+        toast.success(tAnnotations('userBlocked'));
+      } catch {
+        toast.error(tAnnotations('blockFailed'));
+      }
+    },
+    [tAnnotations],
   );
 
   useRefreshOnReturn(() => {
@@ -1349,6 +1582,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
     cancelAllPanelAiOps();
     lookupAbortRef.current?.abort();
     lookupAbortRef.current = null;
+    setSelectedAnnotationTarget(null);
     setWordPanel((prev) => ({ ...prev, isOpen: false }));
   }, [cancelAllPanelAiOps]);
 
@@ -2571,6 +2805,21 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
             />
           </div>
         )}
+        <button
+          type="button"
+          onClick={handleOpenNotesDrawer}
+          title={t('notesAndDiscussions')}
+          aria-label={t('notesAndDiscussions')}
+          data-testid="reader-notes-button"
+          className={`relative flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent active:opacity-60 ${nativeApp ? 'max-sm:order-2' : ''}`}
+        >
+          <Highlighter className="h-5 w-5" aria-hidden />
+          {personalAnnotations.length > 0 && (
+            <span className="ml-0.5 text-[11px] font-medium tabular-nums">
+              {personalAnnotations.length}
+            </span>
+          )}
+        </button>
         {nativePhone ? (
           <ReaderDisplaySheet
             startEdit={startEdit}
@@ -2578,6 +2827,8 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
             onModeChange={(mode) => void handleHighlightModeChange(mode)}
             autoPronounce={autoPronounceOnLookup}
             onAutoPronounceChange={(value) => void handleAutoPronounceChange(value)}
+            showCommunityNotes={showCommunityNotes}
+            onShowCommunityNotesChange={handleShowCommunityNotesChange}
             showDifficulty={cloud && difficultySubmittedFor !== lessonId}
             onDifficulty={(outcome) => {
               trackProductEvent({
@@ -2666,6 +2917,25 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
                   </div>
                 </DropdownMenuCheckboxItem>
               </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>{t('discussionsSection')}</DropdownMenuLabel>
+                <DropdownMenuCheckboxItem
+                  checked={showCommunityNotes}
+                  onCheckedChange={(checked) => handleShowCommunityNotesChange(checked === true)}
+                  data-testid="toggle-community-notes"
+                  className="items-start py-2"
+                >
+                  <div className="flex flex-col gap-0.5 pr-2">
+                    <span className="text-sm leading-tight font-medium">
+                      {t('showCommunityNotes')}
+                    </span>
+                    <span className="text-[11px] leading-snug text-muted-foreground">
+                      {t('showCommunityNotesHint')}
+                    </span>
+                  </div>
+                </DropdownMenuCheckboxItem>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
         )}
@@ -2693,8 +2963,12 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
       readingLanguage,
       wordHighlightMode,
       autoPronounceOnLookup,
+      showCommunityNotes,
+      personalAnnotations.length,
       handleHighlightModeChange,
       handleAutoPronounceChange,
+      handleShowCommunityNotesChange,
+      handleOpenNotesDrawer,
       t,
       tMarkdown,
     ],
@@ -3080,6 +3354,10 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
             onDismissConcordanceJump={dismissConcordanceJump}
             chapterFooter={chapterFooter}
             clearHighlightToken={clearHighlightToken}
+            annotations={personalAnnotations}
+            publicNoteCounts={publicNoteCounts}
+            onOpenBlockCommunity={handleOpenBlockCommunity}
+            onSelectionChange={setSelectedAnnotationTarget}
           />
         )}
       </div>
@@ -3163,8 +3441,33 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
           onLookupWord={handleNestedLookup}
           onAddToAnki={!cloud && !panelIsPhrase ? addWordToAnki : undefined}
           onAddCloze={!cloud && panelIsPhrase ? addClozeToAnki : undefined}
+          onHighlightNote={selectedAnnotationTarget ? handleStartHighlightNote : undefined}
         />
       </TranslationDrawerSlot>
+      <ReaderAnnotationsDrawer
+        open={annotationsDrawerOpen}
+        onOpenChange={setAnnotationsDrawerOpen}
+        tab={annotationsDrawerTab}
+        onTabChange={setAnnotationsDrawerTab}
+        bookTitle={
+          (lesson.collectionId ? peekCollection(lesson.collectionId)?.title : undefined) ??
+          lesson.title
+        }
+        annotations={personalAnnotations}
+        publicAnnotations={publicAnnotations}
+        canSharePublic={canSharePublic}
+        isLoadingPublic={isLoadingPublicAnnotations}
+        filterBlockIndex={annotationsFilterBlock}
+        onClearFilterBlock={() => setAnnotationsFilterBlock(null)}
+        draftSelection={annotationDraft}
+        onClearDraft={() => setAnnotationDraft(null)}
+        onJumpToBlock={handleJumpToAnnotationBlock}
+        onCreateAnnotation={handleCreateAnnotation}
+        onUpdateAnnotation={handleUpdateAnnotation}
+        onDeleteAnnotation={handleDeleteAnnotation}
+        onReportAnnotation={handleReportAnnotation}
+        onBlockUser={handleBlockAnnotationUser}
+      />
       {onboardingActive && autoSaveChecked && (
         <OnboardingCoach
           stage={onboardingCoachStage}

@@ -121,4 +121,6 @@ export interface TranslationDrawerProps {
   onAddToAnki?: () => Promise<void>;
   /** Push a cloze card — called with the word the user chose to blank (phrase selections only). */
   onAddCloze?: (blankWord: string) => Promise<void>;
+  /** Open the Highlight / Note editor prefilled with the current selection. */
+  onHighlightNote?: () => void;
 }

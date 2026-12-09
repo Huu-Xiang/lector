@@ -13,6 +13,8 @@ export default function ReaderDisplaySheet({
   onModeChange,
   autoPronounce,
   onAutoPronounceChange,
+  showCommunityNotes = false,
+  onShowCommunityNotesChange,
   showDifficulty,
   onDifficulty,
 }: {
@@ -21,6 +23,8 @@ export default function ReaderDisplaySheet({
   onModeChange: (mode: WordHighlightMode) => void;
   autoPronounce: boolean;
   onAutoPronounceChange: (value: boolean) => void;
+  showCommunityNotes?: boolean;
+  onShowCommunityNotesChange?: (value: boolean) => void;
   showDifficulty: boolean;
   onDifficulty: (outcome: 'too_easy' | 'just_right' | 'too_hard') => void;
 }) {
@@ -149,6 +153,28 @@ export default function ReaderDisplaySheet({
               </span>
               {autoPronounce && <Check className="size-5 shrink-0 text-primary" aria-hidden />}
             </button>
+            {onShowCommunityNotesChange && (
+              <button
+                type="button"
+                role="menuitemcheckbox"
+                aria-checked={showCommunityNotes}
+                data-testid="toggle-community-notes"
+                onClick={() => choose(() => onShowCommunityNotesChange(!showCommunityNotes))}
+                className="flex min-h-12 w-full items-center gap-3 rounded-xl bg-[var(--ios-fill)] px-4 py-2 text-start"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[17px] font-medium">
+                    {t('showCommunityNotes')}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {t('showCommunityNotesHint')}
+                  </span>
+                </span>
+                {showCommunityNotes && (
+                  <Check className="size-5 shrink-0 text-primary" aria-hidden />
+                )}
+              </button>
+            )}
             {showDifficulty && (
               <div
                 role="group"

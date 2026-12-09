@@ -20,6 +20,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Ellipsis,
+  Highlighter,
   RefreshCw,
   Search,
   Sparkles,
@@ -92,6 +93,7 @@ export default function TranslationDrawer({
   onLookupWord,
   onAddToAnki,
   onAddCloze,
+  onHighlightNote,
 }: TranslationDrawerProps) {
   const t = useTranslations('reader.drawer');
   const posLabel = usePosLabel();
@@ -1108,6 +1110,30 @@ export default function TranslationDrawer({
                 )}
               >
                 {!compact && requestContextButton}
+                {onHighlightNote && (
+                  <button
+                    type="button"
+                    onClick={onHighlightNote}
+                    data-testid="highlight-note-btn"
+                    title={t('highlightNote')}
+                    className={clsx(
+                      compact
+                        ? 'inline-flex min-h-11 min-w-11 items-center'
+                        : 'mt-3 inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground',
+                    )}
+                  >
+                    <span
+                      className={
+                        compact
+                          ? 'inline-flex h-8 items-center gap-1.5 rounded-full bg-muted px-3 text-xs font-medium text-muted-foreground'
+                          : 'contents'
+                      }
+                    >
+                      <Highlighter className="size-3 shrink-0" aria-hidden />
+                      {t('highlightNote')}
+                    </span>
+                  </button>
+                )}
                 {onExplainSentence &&
                   sentence.trim() &&
                   !isLoading &&

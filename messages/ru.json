@@ -2781,7 +2781,11 @@
       "autoPronounce": "Озвучивать слово при нажатии",
       "autoPronounceTouch": "Озвучивать слово при касании",
       "autoPronounceHint": "По умолчанию выключено. Озвучку всегда можно включить значком динамика.",
-      "settingSaveFailed": "Не удалось сохранить настройку. Попробуйте снова."
+      "settingSaveFailed": "Не удалось сохранить настройку. Попробуйте снова.",
+      "discussionsSection": "Обсуждения",
+      "showCommunityNotes": "Показывать обсуждения читателей",
+      "showCommunityNotesHint": "Тихий режим включён по умолчанию. Показывает аккуратный счётчик заметок у абзацев.",
+      "notesAndDiscussions": "Выделения и заметки"
     },
     "markdown": {
       "saveFailed": "Не удалось сохранить",
@@ -2956,7 +2960,8 @@
       "explainSentenceRetry": "Повторить разбор предложения",
       "explainingSentence": "Разбираю…",
       "sentenceBreakdownHeading": "Разбор предложения",
-      "askTutor": "Спросить тьютора"
+      "askTutor": "Спросить тьютора",
+      "highlightNote": "Выделить / Заметка"
     },
     "onboardingTip": {
       "dismiss": "Закрыть подсказку"
@@ -3009,6 +3014,42 @@
       "voiceGender": "Пол голоса",
       "femaleVoice": "Женский",
       "maleVoice": "Мужской"
+    },
+    "annotations": {
+      "title": "Заметки и обсуждения",
+      "myNotes": "Мои заметки",
+      "community": "Сообщество",
+      "exportMarkdown": "Экспорт в Markdown",
+      "emptyMine": "Пока нет выделений и заметок. Выберите слово или фразу, чтобы добавить.",
+      "emptyCommunity": "К этой главе пока нет общих заметок.",
+      "emptyCommunityParagraph": "К этому абзацу пока нет общих заметок.",
+      "loadingCommunity": "Загрузка обсуждений…",
+      "showAllParagraphs": "Показать все",
+      "paragraphFilter": "Фильтр по абзацу",
+      "jumpToPassage": "Перейти к фрагменту",
+      "edit": "Изменить",
+      "delete": "Удалить",
+      "shared": "Опубликовано",
+      "notePlaceholder": "Добавить заметку (необязательно)…",
+      "sharePublic": "Поделиться в обсуждении книги",
+      "colorAmber": "Янтарный",
+      "colorSage": "Шалфейный",
+      "colorSky": "Небесный",
+      "save": "Сохранить",
+      "saving": "Сохранение…",
+      "cancel": "Отмена",
+      "saveFailed": "Не удалось сохранить заметку. Попробуйте снова.",
+      "deleteFailed": "Не удалось удалить заметку. Попробуйте снова.",
+      "report": "Пожаловаться",
+      "reportPlaceholder": "Причина жалобы…",
+      "reportSubmit": "Отправить",
+      "reportSent": "Жалоба отправлена",
+      "reportFailed": "Не удалось отправить жалобу.",
+      "blockUser": "Заблокировать",
+      "userBlocked": "Пользователь заблокирован",
+      "blockFailed": "Не удалось заблокировать пользователя.",
+      "communityPillLabel": "{count, plural, one {# заметка сообщества} few {# заметки сообщества} many {# заметок сообщества} other {# заметок сообщества}}",
+      "close": "Закрыть"
     }
   },
   "subscribe": {

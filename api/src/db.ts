@@ -69,6 +69,27 @@ function getDb(): Database {
   migrateImageAssets(_db);
   migrateNativeSessions(_db);
   _db.exec(`
+    CREATE TABLE IF NOT EXISTS reader_annotations (
+      id TEXT PRIMARY KEY, userId TEXT NOT NULL, collectionId TEXT NOT NULL,
+      lessonId TEXT NOT NULL, publicBookKey TEXT, blockIndex INTEGER NOT NULL,
+      startWord INTEGER NOT NULL, endWord INTEGER NOT NULL, quoteText TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '', color TEXT NOT NULL DEFAULT 'amber',
+      isPublic INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0,
+      createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS reader_annotations_owner ON reader_annotations(userId, collectionId, lessonId);
+    CREATE INDEX IF NOT EXISTS reader_annotations_public ON reader_annotations(publicBookKey, isPublic, hidden);
+    CREATE TABLE IF NOT EXISTS annotation_reports (
+      id TEXT PRIMARY KEY, annotationId TEXT NOT NULL, reporterUserId TEXT NOT NULL,
+      reason TEXT NOT NULL, createdAt TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS annotation_reports_annotation ON annotation_reports(annotationId);
+    CREATE INDEX IF NOT EXISTS annotation_reports_reporter ON annotation_reports(reporterUserId);
+    CREATE TABLE IF NOT EXISTS user_blocks (
+      blockerUserId TEXT NOT NULL, blockedUserId TEXT NOT NULL, createdAt TEXT NOT NULL,
+      PRIMARY KEY (blockerUserId, blockedUserId)
+    );
+    CREATE INDEX IF NOT EXISTS user_blocks_blocked ON user_blocks(blockedUserId);
     CREATE TABLE IF NOT EXISTS collections (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,

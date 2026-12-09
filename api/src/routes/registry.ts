@@ -49,6 +49,7 @@ import productAnalytics from './product-analytics';
 import push from './push';
 import vocabTestReports from './vocab-test-reports';
 import bootstrap from './bootstrap';
+import annotations from './annotations';
 
 export type RouteMount = {
   /** Mount prefix, exactly as `app.route()` receives it. */
@@ -78,6 +79,7 @@ export type RouteMount = {
  * see a route that `index.ts` registers directly, so register routes here.
  */
 export const routeMounts: readonly RouteMount[] = [
+  { prefix: '/api/annotations', app: annotations },
   { prefix: '/api/native-session', app: nativeSession },
   { prefix: '/api/native-media', app: nativeMedia },
   { prefix: '/api/collections', app: collections },

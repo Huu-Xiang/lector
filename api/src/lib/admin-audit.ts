@@ -26,7 +26,8 @@ export type AdminAction =
   | 'impersonate_stop'
   | 'reveal_email'
   | 'redeem_campaign'
-  | 'product_emails';
+  | 'product_emails'
+  | 'hide_annotation';
 
 export interface AuditEntry {
   actorUserId: string;

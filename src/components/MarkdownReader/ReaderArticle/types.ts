@@ -1,7 +1,9 @@
+import type { ReaderAnnotation } from '@/lib/annotations';
 import type { LanguageConfig, WordSegmentation } from '@/lib/languages';
 import type { WordState } from '@/types';
 import type { AnnotationMode } from '../annotation';
 import type { WordHighlightMode } from '../theme';
+import type { AnnotationSelection } from '../types';
 import type { HighlightedPhrase } from '../utils';
 import type { ProseStyle } from '@/lib/prose-style';
 
@@ -37,4 +39,8 @@ export interface ReaderArticleProps {
   ) => void;
   onActivateWord: (word: ActiveReaderWord) => void;
   onClearPhrase: () => void;
+  personalAnnotationsByBlock?: ReadonlyMap<number, ReaderAnnotation[]>;
+  publicNoteCounts?: ReadonlyMap<number, number> | null;
+  onOpenBlockCommunity?: (blockIndex: number) => void;
+  onSelectionChange?: (selection: AnnotationSelection | null) => void;
 }
