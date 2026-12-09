@@ -62,7 +62,11 @@
       "autoPronounce": "単語クリック時に自動発音",
       "autoPronounceTouch": "単語タップ時に自動発音",
       "autoPronounceHint": "初期設定はオフ。スピーカーアイコンでいつでも聞けます。",
-      "settingSaveFailed": "この設定を保存できませんでした。もう一度お試しください。"
+      "settingSaveFailed": "この設定を保存できませんでした。もう一度お試しください。",
+      "discussionsSection": "ディスカッション",
+      "showCommunityNotes": "みんなのノートを表示",
+      "showCommunityNotesHint": "初期設定は静かな読書モードです。有効にすると共有ノートがある段落に控えめな件数を表示します。",
+      "notesAndDiscussions": "ハイライトとノート"
     },
     "markdown": {
       "saveFailed": "保存に失敗しました",
@@ -237,7 +241,8 @@
       "explainSentenceRetry": "文の解説を再試行",
       "explainingSentence": "解説中…",
       "sentenceBreakdownHeading": "文の解説",
-      "askTutor": "チューターに質問"
+      "askTutor": "チューターに質問",
+      "highlightNote": "ハイライト / ノート"
     },
     "onboardingTip": {
       "dismiss": "ヒントを閉じる"
@@ -290,6 +295,42 @@
       "voiceGender": "音声の性別",
       "femaleVoice": "女性",
       "maleVoice": "男性"
+    },
+    "annotations": {
+      "title": "ノートとディスカッション",
+      "myNotes": "自分のノート",
+      "community": "コミュニティ",
+      "exportMarkdown": "Markdown を書き出す",
+      "emptyMine": "まだハイライトやノートがありません。単語やフレーズを選ぶと追加できます。",
+      "emptyCommunity": "この章にはまだ共有ノートがありません。",
+      "emptyCommunityParagraph": "この段落にはまだ共有ノートがありません。",
+      "loadingCommunity": "共有ノートを読み込み中…",
+      "showAllParagraphs": "すべて表示",
+      "paragraphFilter": "この段落に絞り込み中",
+      "jumpToPassage": "本文へ移動",
+      "edit": "編集",
+      "delete": "削除",
+      "shared": "共有中",
+      "notePlaceholder": "ノートを追加（任意）…",
+      "sharePublic": "本のディスカッションに共有する",
+      "colorAmber": "アンバー",
+      "colorSage": "セージ",
+      "colorSky": "スカイ",
+      "save": "保存",
+      "saving": "保存中…",
+      "cancel": "キャンセル",
+      "saveFailed": "ノートを保存できませんでした。もう一度お試しください。",
+      "deleteFailed": "ノートを削除できませんでした。もう一度お試しください。",
+      "report": "通報",
+      "reportPlaceholder": "通報の理由…",
+      "reportSubmit": "送信",
+      "reportSent": "通報を送信しました",
+      "reportFailed": "通報を送信できませんでした。",
+      "blockUser": "ユーザーをブロック",
+      "userBlocked": "ユーザーをブロックしました",
+      "blockFailed": "ブロックできませんでした。",
+      "communityPillLabel": "{count} 件の共有ノート",
+      "close": "閉じる"
     }
   }
 }

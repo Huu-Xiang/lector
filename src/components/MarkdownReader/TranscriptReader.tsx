@@ -3,11 +3,13 @@
 import { memo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Play } from 'lucide-react';
+import type { ReaderAnnotation } from '@/lib/annotations';
 import type { LanguageConfig, WordSegmentation } from '@/lib/languages';
 import { foldWord, lookupByVocabKeys } from '@/lib/languages';
 import type { TranscriptSegment, WordState } from '@/types';
-import type { WordSource } from './types';
+import type { AnnotationSelection, WordSource } from './types';
 import type { ActiveReaderWord } from './ReaderArticle';
+import { annotationColorForWord, CommunityNotePill } from './CommunityNotePill';
 import {
   computePhraseHighlightSetForBlock,
   phraseHighlightTouchesBlock,
@@ -63,6 +65,10 @@ interface TranscriptReaderProps {
   onActivateWord: (word: ActiveReaderWord) => void;
   onClearPhrase: () => void;
   onSeek: (seconds: number, segmentIndex: number) => void;
+  personalAnnotationsByBlock?: ReadonlyMap<number, ReaderAnnotation[]>;
+  publicNoteCounts?: ReadonlyMap<number, number> | null;
+  onOpenBlockCommunity?: (blockIndex: number) => void;
+  onSelectionChange?: (selection: AnnotationSelection | null) => void;
 }
 
 /**
@@ -92,6 +98,10 @@ function TranscriptReader({
   onActivateWord,
   onClearPhrase,
   onSeek,
+  personalAnnotationsByBlock,
+  publicNoteCounts,
+  onOpenBlockCommunity,
+  onSelectionChange,
 }: TranscriptReaderProps) {
   const t = useTranslations('reader.markdown');
   // Whether the reading sits out of flow above the word, or in the line box
@@ -134,6 +144,8 @@ function TranscriptReader({
         let wordIndex = -1;
         const isActiveSegment = activeSegmentIndex === segmentIndex;
         const isConcordanceSegment = concordanceSegmentIndex === segmentIndex;
+        const blockAnnotations = personalAnnotationsByBlock?.get(segmentIndex);
+        const publicNoteCount = publicNoteCounts?.get(segmentIndex) ?? 0;
         const segmentHighlightClass =
           isActiveSegment && isConcordanceSegment
             ? 'bg-[color-mix(in_srgb,var(--clay)_12%,transparent)] ring-2 ring-[var(--gold-lip)]'
@@ -147,6 +159,7 @@ function TranscriptReader({
             key={segmentIndex}
             data-testid="transcript-segment"
             data-segment-index={segmentIndex}
+            data-block-index={segmentIndex}
             data-active-segment={isActiveSegment || undefined}
             data-concordance-segment={isConcordanceSegment || undefined}
             className={`group flex gap-3 rounded-lg px-2 py-1.5 transition-colors sm:gap-4 ${segmentHighlightClass}`}
@@ -196,6 +209,7 @@ function TranscriptReader({
                     highlightMode={wordHighlightMode}
                     isSmartHint={isSmartHint}
                     wordIndex={thisIndex}
+                    annotationColor={annotationColorForWord(blockAnnotations, thisIndex)}
                     isActive={
                       activeWord?.blockId === segmentIndex && activeWord.wordIndex === thisIndex
                     }
@@ -205,6 +219,12 @@ function TranscriptReader({
                     onActivate={() => {
                       onClearPhrase();
                       onActivateWord({ blockId: segmentIndex, wordIndex: thisIndex });
+                      onSelectionChange?.({
+                        blockIndex: segmentIndex,
+                        startWord: thisIndex,
+                        endWord: thisIndex,
+                        quoteText: part.text,
+                      });
                       onWordClick(
                         part.text,
                         segment.text,
@@ -216,6 +236,13 @@ function TranscriptReader({
                   />
                 );
               })}
+              {publicNoteCount > 0 && onOpenBlockCommunity && (
+                <CommunityNotePill
+                  blockIndex={segmentIndex}
+                  count={publicNoteCount}
+                  onOpen={onOpenBlockCommunity}
+                />
+              )}
             </p>
           </div>
         );

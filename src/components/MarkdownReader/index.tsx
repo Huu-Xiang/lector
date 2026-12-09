@@ -14,6 +14,7 @@ import {
   SquarePen,
   X,
 } from 'lucide-react';
+import type { ReaderAnnotation } from '@/lib/annotations';
 import { getLessonReadings, updateLessonProgress } from '@/lib/data-layer';
 import {
   findMatchingBlockId,
@@ -83,6 +84,10 @@ export default function MarkdownReader({
   clearHighlightToken = 0,
   wordHighlightMode = 'saved',
   smartHintWords = null,
+  annotations,
+  publicNoteCounts = null,
+  onOpenBlockCommunity,
+  onSelectionChange,
 }: MarkdownReaderProps) {
   const t = useTranslations('reader.markdown');
   const inApp = useIsNativeApp();
@@ -156,6 +161,17 @@ export default function MarkdownReader({
   const [draftContent, setDraftContent] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+
+  const personalAnnotationsByBlock = useMemo(() => {
+    const grouped = new Map<number, ReaderAnnotation[]>();
+    if (!annotations || annotations.length === 0) return grouped;
+    for (const item of annotations) {
+      const list = grouped.get(item.blockIndex);
+      if (list) list.push(item);
+      else grouped.set(item.blockIndex, [item]);
+    }
+    return grouped;
+  }, [annotations]);
 
   // YouTube transcript lessons (#334): parse the stored segments + provenance.
   // A malformed/empty payload falls back to the ordinary markdown reader.
@@ -489,11 +505,13 @@ export default function MarkdownReader({
       if (onClearSelection) {
         clearPhraseHighlight();
         setActiveWord(null);
+        onSelectionChange?.(null);
         onClearSelection();
       }
     },
     [
       onClearSelection,
+      onSelectionChange,
       hasConcordanceHighlight,
       isEditing,
       clearConcordanceHighlight,
@@ -543,6 +561,55 @@ export default function MarkdownReader({
       setActiveWord(null);
       setHighlightedPhrase(coords ? { words, coords } : { words });
 
+      if (coords && coords.startBlockId >= 0) {
+        if (coords.startBlockId === coords.endBlockId) {
+          onSelectionChange?.({
+            blockIndex: coords.startBlockId,
+            startWord: coords.startWordIndex,
+            endWord: coords.endWordIndex,
+            quoteText: cleaned,
+          });
+        } else {
+          // Annotation coordinates belong to a single block; clamp cross-block selections to the start block.
+          const startBlockEl = containerRef.current?.querySelector<HTMLElement>(
+            `[data-block-id="${coords.startBlockId}"], [data-segment-index="${coords.startBlockId}"]`,
+          );
+          const wordEls = startBlockEl
+            ? Array.from(startBlockEl.querySelectorAll<HTMLElement>('[data-word-index]'))
+            : [];
+          const lastInBlock = wordEls.at(-1);
+          const lastIdx = lastInBlock
+            ? Number(lastInBlock.getAttribute('data-word-index'))
+            : coords.startWordIndex;
+          const firstInRange = wordEls.find(
+            (el) => Number(el.getAttribute('data-word-index')) >= coords.startWordIndex,
+          );
+          let blockQuote = cleaned;
+          if (firstInRange && lastInBlock) {
+            const subRange = document.createRange();
+            subRange.setStartBefore(firstInRange);
+            subRange.setEndAfter(lastInBlock);
+            const spaced = pack.script.kind !== 'cjk-unspaced';
+            const subText = stripEdgePunctuation(
+              readableRangeText(subRange, spaced).trim(),
+              pack,
+              segmentation,
+            );
+            if (subText) blockQuote = subText;
+          }
+          onSelectionChange?.({
+            blockIndex: coords.startBlockId,
+            startWord: coords.startWordIndex,
+            endWord: Number.isFinite(lastIdx)
+              ? Math.max(coords.startWordIndex, lastIdx)
+              : coords.startWordIndex,
+            quoteText: blockQuote,
+          });
+        }
+      } else {
+        onSelectionChange?.(null);
+      }
+
       // Resolve merged sentence context & YouTube provenance for transcript phrases.
       let sentence = wordElement ? findSentence(wordElement) : '';
       let source: { sourceUrl: string; startMs: number; endMs: number } | undefined;
@@ -566,7 +633,15 @@ export default function MarkdownReader({
 
       handleReaderWordClick(cleaned, sentence, source, undefined, { isPhrase: true });
     },
-    [handleReaderWordClick, phraseWords, findSentence, transcript, pack, segmentation],
+    [
+      handleReaderWordClick,
+      onSelectionChange,
+      phraseWords,
+      findSentence,
+      transcript,
+      pack,
+      segmentation,
+    ],
   );
 
   // Handle text selection for phrases
@@ -850,6 +925,10 @@ export default function MarkdownReader({
               onActivateWord={setActiveWord}
               onClearPhrase={clearPhraseHighlight}
               onSeek={handleSeek}
+              personalAnnotationsByBlock={personalAnnotationsByBlock}
+              publicNoteCounts={publicNoteCounts}
+              onOpenBlockCommunity={onOpenBlockCommunity}
+              onSelectionChange={onSelectionChange}
             />
           </>
         ) : (
@@ -870,6 +949,10 @@ export default function MarkdownReader({
             onWordClick={handleReaderWordClick}
             onActivateWord={setActiveWord}
             onClearPhrase={clearPhraseHighlight}
+            personalAnnotationsByBlock={personalAnnotationsByBlock}
+            publicNoteCounts={publicNoteCounts}
+            onOpenBlockCommunity={onOpenBlockCommunity}
+            onSelectionChange={onSelectionChange}
           />
         )}
 

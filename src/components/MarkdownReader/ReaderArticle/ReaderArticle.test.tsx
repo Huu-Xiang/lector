@@ -6,6 +6,7 @@ vi.mock('next-intl', () => ({
 }));
 
 import { LANGUAGES } from '@/lib/languages';
+import type { ReaderAnnotation } from '@/lib/annotations';
 import { DEFAULT_PROSE_STYLE } from '@/lib/prose-style';
 import ReaderArticle, {
   READER_MARKDOWN_COMPONENTS,
@@ -141,7 +142,9 @@ describe('ReaderArticle', () => {
     );
 
     expect(html).toContain('data-block-id="0"');
+    expect(html).toContain('data-block-index="0"');
     expect(html).toContain('data-block-id="9"');
+    expect(html).toContain('data-block-index="9"');
     expect(html).toContain('data-concordance-highlighted="true"');
 
     const onWordClick = vi.fn();
@@ -207,5 +210,59 @@ describe('imported tables and images', () => {
     expect(html).toContain('src="http://localhost:3457/api/assets/test-image"');
     expect(html).toContain('max-w-full');
     expect(html).not.toContain('javascript:');
+  });
+});
+
+describe('ReaderArticle highlights and community pills', () => {
+  it('renders personal highlight colors on matching word ranges and community pills only for non-empty blocks', () => {
+    const personalAnnotationsByBlock = new Map<number, ReaderAnnotation[]>([
+      [
+        0,
+        [
+          {
+            id: 'ann-1',
+            userId: 'u1',
+            collectionId: 'c1',
+            lessonId: 'l1',
+            publicBookKey: null,
+            blockIndex: 0,
+            startWord: 1,
+            endWord: 2,
+            quoteText: 'le monde',
+            note: '',
+            color: 'sage',
+            isPublic: 0,
+            hidden: 0,
+            createdAt: '2026-12-09T00:00:00Z',
+            updatedAt: '2026-12-09T00:00:00Z',
+          },
+        ],
+      ],
+    ]);
+    const publicNoteCounts = new Map<number, number>([[19, 3]]);
+    const html = renderToStaticMarkup(
+      <ReaderArticle
+        content={'Bonjour le monde.\n\nMerci beaucoup.'}
+        pack={fr}
+        prose={DEFAULT_PROSE_STYLE}
+        segmentation={null}
+        knownWordsMap={new Map()}
+        readings={null}
+        annotationMode="off"
+        highlightedPhrase={[]}
+        activeWord={null}
+        onWordClick={vi.fn()}
+        onActivateWord={vi.fn()}
+        onClearPhrase={vi.fn()}
+        personalAnnotationsByBlock={personalAnnotationsByBlock}
+        publicNoteCounts={publicNoteCounts}
+        onOpenBlockCommunity={vi.fn()}
+      />,
+    );
+
+    expect(html).toContain('bg-emerald-200/40 dark:bg-emerald-400/20');
+    expect(html).toContain('data-testid="community-note-pill-19"');
+    expect(html).not.toContain('data-testid="community-note-pill-0"');
+    expect(html).toContain('>3</span>');
   });
 });

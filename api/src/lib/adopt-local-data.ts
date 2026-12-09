@@ -37,6 +37,7 @@ export const TENANT_TABLES = [
   'image_assets',
   'collections',
   'lessons',
+  'reader_annotations',
   'vocab',
   'clozeSentences',
   'journal_entries',

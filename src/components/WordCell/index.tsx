@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import type { AnnotationColor } from '@/lib/annotations';
 import type { WordState } from '@/types';
 import {
   SMART_HINT_CLASS,
@@ -35,8 +36,16 @@ export interface WordCellProps {
   readingOverhangs?: boolean;
   /** Index of this word inside its containing block, used for coordinate phrase highlighting. */
   wordIndex?: number;
+  /** Personal highlight color applied to this word (harmonizes with Scheme B underlines). */
+  annotationColor?: AnnotationColor | null;
   testId?: string;
 }
+
+const ANNOTATION_HIGHLIGHT_CLASSES: Record<AnnotationColor, string> = {
+  amber: 'bg-amber-200/45 dark:bg-amber-400/20',
+  sage: 'bg-emerald-200/40 dark:bg-emerald-400/20',
+  sky: 'bg-sky-200/40 dark:bg-sky-400/20',
+};
 
 /**
  * One tappable word with the reader's known/level coloring — extracted from
@@ -58,12 +67,15 @@ export default function WordCell({
   reading,
   readingOverhangs = false,
   wordIndex,
+  annotationColor = null,
   testId = 'reader-word',
 }: WordCellProps) {
   const t = useTranslations('reader.wordCell');
   const colorClass = wordCellHighlightClass({ state, mode: highlightMode, isSmartHint });
   const showSmartAttr = colorClass === SMART_HINT_CLASS;
   const isHighlighted = isPhraseHighlighted || isActive;
+  const annotationClass =
+    !isHighlighted && annotationColor ? ANNOTATION_HIGHLIGHT_CLASSES[annotationColor] : '';
   // A word with no handler is decoration — the settings preview (#570) draws the
   // chips to show a typography change, and there is nothing to look up. Button
   // semantics there would put five dead stops in the keyboard order and read
@@ -90,11 +102,12 @@ export default function WordCell({
       }}
       data-phrase-highlighted={isPhraseHighlighted || undefined}
       data-active-word={isActive || undefined}
+      data-annotation-color={annotationColor || undefined}
       className={`-mx-[2px] rounded-[4px] px-[2px] ${
         interactive
           ? 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--clay)_12%,transparent)]'
           : ''
-      } ${isHighlighted ? 'reader-word-selected' : colorClass}`}
+      }${annotationClass ? ` ${annotationClass}` : ''} ${isHighlighted ? 'reader-word-selected' : colorClass}`}
       // The weight is a reader setting. Surfaces outside the reader publish no
       // custom property and use the fallback, which matches DEFAULT_PROSE_STYLE.
       style={{

@@ -62,7 +62,11 @@
       "autoPronounce": "Auto-pronounce on word click",
       "autoPronounceTouch": "Auto-pronounce on word tap",
       "autoPronounceHint": "Off by default. Tap the speaker icon anytime to hear a word.",
-      "settingSaveFailed": "Could not save this setting. Try again."
+      "settingSaveFailed": "Could not save this setting. Try again.",
+      "discussionsSection": "Discussions",
+      "showCommunityNotes": "Show community discussions",
+      "showCommunityNotesHint": "Quiet mode is on by default. Shows subtle note counts on shared paragraphs.",
+      "notesAndDiscussions": "Highlights & notes"
     },
     "markdown": {
       "saveFailed": "Failed to save",
@@ -237,7 +241,8 @@
       "explainSentenceRetry": "Retry sentence breakdown",
       "explainingSentence": "Breaking down…",
       "sentenceBreakdownHeading": "Sentence breakdown",
-      "askTutor": "Ask Tutor"
+      "askTutor": "Ask Tutor",
+      "highlightNote": "Highlight / Note"
     },
     "onboardingTip": {
       "dismiss": "Dismiss onboarding tip"
@@ -290,6 +295,42 @@
       "voiceGender": "Voice gender",
       "femaleVoice": "Female",
       "maleVoice": "Male"
+    },
+    "annotations": {
+      "title": "Notes & Discussions",
+      "myNotes": "My Notes",
+      "community": "Community",
+      "exportMarkdown": "Export Markdown",
+      "emptyMine": "No highlights or notes yet. Select a word or phrase to add one.",
+      "emptyCommunity": "No community notes on this passage yet.",
+      "emptyCommunityParagraph": "No community notes on this paragraph yet.",
+      "loadingCommunity": "Loading community notes…",
+      "showAllParagraphs": "Show all",
+      "paragraphFilter": "Filtered to this paragraph",
+      "jumpToPassage": "Jump to passage",
+      "edit": "Edit",
+      "delete": "Delete",
+      "shared": "Shared",
+      "notePlaceholder": "Add a note (optional)…",
+      "sharePublic": "Share to book discussion",
+      "colorAmber": "Amber",
+      "colorSage": "Sage",
+      "colorSky": "Sky",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "saveFailed": "Could not save note. Please try again.",
+      "deleteFailed": "Could not delete note. Please try again.",
+      "report": "Report",
+      "reportPlaceholder": "Reason for report…",
+      "reportSubmit": "Send",
+      "reportSent": "Report submitted",
+      "reportFailed": "Could not submit report.",
+      "blockUser": "Block user",
+      "userBlocked": "User blocked",
+      "blockFailed": "Could not block user.",
+      "communityPillLabel": "{count, plural, one {# community note} other {# community notes}}",
+      "close": "Close"
     }
   }
 }

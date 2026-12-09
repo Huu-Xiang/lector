@@ -145,6 +145,7 @@ const RESTORE_ARRAY_LIMITS = {
   collectionGroups: 10_000,
   collections: 10_000,
   lessons: 25_000,
+  readerAnnotations: 100_000,
   books: 10_000,
   vocab: 100_000,
   knownWords: 100_000,
@@ -254,6 +255,7 @@ function validateRestoreEnvelope(value: unknown): string | null {
     'collectionGroups',
     'collections',
     'lessons',
+    'readerAnnotations',
     'books',
     'vocab',
     'clozeSentences',
@@ -617,6 +619,31 @@ app.post(
       error ??= validateOptionalTimestamp(row, 'createdAt', 'lessons');
       error ??= validateOptionalTimestamp(row, 'lastReadAt', 'lessons');
       if (error) return c.json({ error }, 400);
+    }
+
+    for (const row of data.readerAnnotations ?? []) {
+      if (
+        validatePersistedId(row.collectionId) ||
+        validatePersistedId(row.lessonId) ||
+        typeof row.quoteText !== 'string' ||
+        !row.quoteText.trim() ||
+        row.quoteText.length > 500 ||
+        typeof row.note !== 'string' ||
+        row.note.length > 2000 ||
+        !['amber', 'sage', 'sky'].includes(row.color) ||
+        ![row.blockIndex, row.startWord, row.endWord].every(
+          (n) => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0,
+        ) ||
+        row.endWord < row.startWord ||
+        !isValidTimestamp(row.createdAt) ||
+        !isValidTimestamp(row.updatedAt)
+      )
+        return c.json({ error: 'Invalid reader annotation' }, 400);
+      const existing = db
+        .prepare('SELECT userId FROM reader_annotations WHERE id = ?')
+        .get(row.id) as { userId: string } | undefined;
+      if (existing && existing.userId !== userId)
+        return c.json({ error: 'Reader annotation ID belongs to another account' }, 409);
     }
 
     for (const row of data.books ?? []) {
@@ -1096,6 +1123,17 @@ app.post(
       });
     }
 
+    for (const row of data.readerAnnotations ?? []) {
+      const incoming = finalLessons.get(row.lessonId);
+      const owned =
+        incoming ??
+        (db
+          .prepare('SELECT collectionId FROM lessons WHERE userId = ? AND id = ?')
+          .get(userId, row.lessonId) as { collectionId: string } | undefined);
+      if (!owned || owned.collectionId !== row.collectionId)
+        return c.json({ error: 'Reader annotation references a missing lesson' }, 400);
+    }
+
     // `vocab.bookId` is the legacy name for a source lesson id. Very old
     // flat-book takeouts used the book id, so migrate those references to the
     // deterministic lesson created above. If a source lesson was deleted,
@@ -1442,6 +1480,7 @@ app.post(
       collections: 0,
       collectionGroups: 0,
       lessons: 0,
+      readerAnnotations: 0,
       vocab: 0,
       knownWords: 0,
       clozeSentences: 0,
@@ -1539,6 +1578,34 @@ app.post(
             userId,
           );
           results.lessons++;
+        }
+      }
+
+      if (data.readerAnnotations?.length) {
+        const stmt = db.prepare(`INSERT INTO reader_annotations
+          (id, userId, collectionId, lessonId, blockIndex, startWord, endWord, quoteText, note, color, createdAt, updatedAt)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET collectionId = excluded.collectionId, lessonId = excluded.lessonId,
+            blockIndex = excluded.blockIndex, startWord = excluded.startWord, endWord = excluded.endWord,
+            quoteText = excluded.quoteText, note = excluded.note, color = excluded.color,
+            isPublic = 0, publicBookKey = NULL, createdAt = excluded.createdAt, updatedAt = excluded.updatedAt
+          WHERE reader_annotations.userId = excluded.userId`);
+        for (const row of data.readerAnnotations) {
+          stmt.run(
+            row.id,
+            userId,
+            row.collectionId,
+            row.lessonId,
+            row.blockIndex,
+            row.startWord,
+            row.endWord,
+            row.quoteText,
+            row.note,
+            row.color,
+            row.createdAt,
+            row.updatedAt,
+          );
+          results.readerAnnotations++;
         }
       }
 

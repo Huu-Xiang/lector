@@ -62,7 +62,11 @@
       "autoPronounce": "點擊詞語時自動發音",
       "autoPronounceTouch": "輕點詞語時自動發音",
       "autoPronounceHint": "預設關閉；隨時可點詞典裡的小喇叭聽發音。",
-      "settingSaveFailed": "無法儲存此設定，請重試。"
+      "settingSaveFailed": "無法儲存此設定，請重試。",
+      "discussionsSection": "書友討論",
+      "showCommunityNotes": "顯示書友討論",
+      "showCommunityNotesHint": "預設開啟靜心閱讀。開啟後僅在有討論的段落旁顯示低調計數。",
+      "notesAndDiscussions": "劃線與筆記"
     },
     "markdown": {
       "saveFailed": "儲存失敗",
@@ -237,7 +241,8 @@
       "explainSentenceRetry": "重試整句拆解",
       "explainingSentence": "正在拆解…",
       "sentenceBreakdownHeading": "整句拆解",
-      "askTutor": "問 AI 導師"
+      "askTutor": "問 AI 導師",
+      "highlightNote": "劃線 / 筆記"
     },
     "onboardingTip": {
       "dismiss": "關閉新手提示"
@@ -290,6 +295,42 @@
       "voiceGender": "語音性別",
       "femaleVoice": "女聲",
       "maleVoice": "男聲"
+    },
+    "annotations": {
+      "title": "筆記與討論",
+      "myNotes": "我的筆記",
+      "community": "書友討論",
+      "exportMarkdown": "匯出 Markdown",
+      "emptyMine": "還沒有劃線或筆記。選取單字或片語即可新增。",
+      "emptyCommunity": "這一章還沒有書友討論。",
+      "emptyCommunityParagraph": "這一段還沒有書友討論。",
+      "loadingCommunity": "正在載入書友討論…",
+      "showAllParagraphs": "查看全部",
+      "paragraphFilter": "僅顯示目前段落",
+      "jumpToPassage": "跳轉至原文",
+      "edit": "編輯",
+      "delete": "刪除",
+      "shared": "已公開",
+      "notePlaceholder": "寫下筆記（選填）…",
+      "sharePublic": "分享到書友討論",
+      "colorAmber": "琥珀",
+      "colorSage": "鼠尾草",
+      "colorSky": "晴空",
+      "save": "儲存",
+      "saving": "儲存中…",
+      "cancel": "取消",
+      "saveFailed": "無法儲存筆記，請重試。",
+      "deleteFailed": "無法刪除筆記，請重試。",
+      "report": "檢舉",
+      "reportPlaceholder": "請輸入檢舉原因…",
+      "reportSubmit": "送出",
+      "reportSent": "已送出檢舉",
+      "reportFailed": "檢舉送出失敗。",
+      "blockUser": "封鎖用戶",
+      "userBlocked": "已封鎖該用戶",
+      "blockFailed": "封鎖用戶失敗。",
+      "communityPillLabel": "{count} 則書友討論",
+      "close": "關閉"
     }
   }
 }

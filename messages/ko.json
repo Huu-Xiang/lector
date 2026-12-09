@@ -2781,7 +2781,11 @@
       "autoPronounce": "단어 클릭 시 자동 발음",
       "autoPronounceTouch": "단어 탭 시 자동 발음",
       "autoPronounceHint": "기본은 꺼짐이에요. 스피커 아이콘을 눌러 언제든 들을 수 있어요.",
-      "settingSaveFailed": "이 설정을 저장하지 못했어요. 다시 시도해 주세요."
+      "settingSaveFailed": "이 설정을 저장하지 못했어요. 다시 시도해 주세요.",
+      "discussionsSection": "독서 토론",
+      "showCommunityNotes": "커뮤니티 토론 보기",
+      "showCommunityNotesHint": "기본값은 조용한 읽기 모드입니다. 켜면 공유 노트가 있는 문단 옆에 숫자를 표시합니다.",
+      "notesAndDiscussions": "하이라이트 및 노트"
     },
     "markdown": {
       "saveFailed": "저장하지 못했어요",
@@ -2956,7 +2960,8 @@
       "explainSentenceRetry": "문장 분석 다시 시도",
       "explainingSentence": "분석 중…",
       "sentenceBreakdownHeading": "문장 분석",
-      "askTutor": "튜터에게 묻기"
+      "askTutor": "튜터에게 묻기",
+      "highlightNote": "하이라이트 / 노트"
     },
     "onboardingTip": {
       "dismiss": "온보딩 팁 닫기"
@@ -3009,6 +3014,42 @@
       "voiceGender": "음성 성별",
       "femaleVoice": "여성",
       "maleVoice": "남성"
+    },
+    "annotations": {
+      "title": "노트 및 토론",
+      "myNotes": "내 노트",
+      "community": "커뮤니티",
+      "exportMarkdown": "Markdown 내보내기",
+      "emptyMine": "아직 하이라이트나 노트가 없습니다. 단어나 구절을 선택해 추가해 보세요.",
+      "emptyCommunity": "이 장에는 아직 커뮤니티 노트가 없습니다.",
+      "emptyCommunityParagraph": "이 문단에는 아직 커뮤니티 노트가 없습니다.",
+      "loadingCommunity": "커뮤니티 노트를 불러오는 중…",
+      "showAllParagraphs": "전체 보기",
+      "paragraphFilter": "선택한 문단만 보기",
+      "jumpToPassage": "본문으로 이동",
+      "edit": "편집",
+      "delete": "삭제",
+      "shared": "공유됨",
+      "notePlaceholder": "노트를 입력하세요 (선택 사항)…",
+      "sharePublic": "책 토론에 공유하기",
+      "colorAmber": "앰버",
+      "colorSage": "세이지",
+      "colorSky": "스카이",
+      "save": "저장",
+      "saving": "저장 중…",
+      "cancel": "취소",
+      "saveFailed": "노트를 저장하지 못했습니다. 다시 시도해 주세요.",
+      "deleteFailed": "노트를 삭제하지 못했습니다. 다시 시도해 주세요.",
+      "report": "신고",
+      "reportPlaceholder": "신고 사유…",
+      "reportSubmit": "보내기",
+      "reportSent": "신고가 접수되었습니다",
+      "reportFailed": "신고를 접수하지 못했습니다.",
+      "blockUser": "사용자 차단",
+      "userBlocked": "사용자를 차단했습니다",
+      "blockFailed": "사용자를 차단하지 못했습니다.",
+      "communityPillLabel": "커뮤니티 노트 {count}개",
+      "close": "닫기"
     }
   },
   "subscribe": {

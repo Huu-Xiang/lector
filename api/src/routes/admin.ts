@@ -430,6 +430,19 @@ export function makeAdminRoutes(
     return row?.email ?? null;
   }
 
+  app.post('/annotations/:id/hide', (c) => {
+    const id = c.req.param('id');
+    const annotation = db
+      .prepare('SELECT userId FROM reader_annotations WHERE id = ? AND isPublic = 1')
+      .get(id) as { userId: string } | undefined;
+    if (!annotation) return c.json({ error: 'Annotation not found' }, 404);
+    db.transaction(() => {
+      db.prepare('UPDATE reader_annotations SET hidden = 1 WHERE id = ?').run(id);
+      audit(c, 'hide_annotation', annotation.userId, null, id);
+    })();
+    return c.json({ ok: true });
+  });
+
   // Shared assembly: every account with its plan/status/usage/library facts.
   function buildUserRows(periods = currentPeriods(now)) {
     const users = db

@@ -62,7 +62,11 @@
       "autoPronounce": "Prononciation automatique au clic",
       "autoPronounceTouch": "Prononciation automatique au toucher",
       "autoPronounceHint": "Désactivé par défaut. Touchez l’icône haut-parleur à tout moment pour entendre un mot.",
-      "settingSaveFailed": "Impossible d’enregistrer ce réglage. Réessayez."
+      "settingSaveFailed": "Impossible d’enregistrer ce réglage. Réessayez.",
+      "discussionsSection": "Discussions",
+      "showCommunityNotes": "Afficher les discussions",
+      "showCommunityNotesHint": "Mode lecture calme activé par défaut. Affiche un compteur discret sur les paragraphes commentés.",
+      "notesAndDiscussions": "Surlignages et notes"
     },
     "markdown": {
       "saveFailed": "Échec de l’enregistrement",
@@ -237,7 +241,8 @@
       "explainSentenceRetry": "Réessayer l’analyse de phrase",
       "explainingSentence": "Analyse en cours…",
       "sentenceBreakdownHeading": "Analyse de la phrase",
-      "askTutor": "Demander au tuteur"
+      "askTutor": "Demander au tuteur",
+      "highlightNote": "Surligner / Note"
     },
     "onboardingTip": {
       "dismiss": "Fermer l’astuce d’accueil"
@@ -290,6 +295,42 @@
       "voiceGender": "Voix",
       "femaleVoice": "Féminine",
       "maleVoice": "Masculine"
+    },
+    "annotations": {
+      "title": "Notes et discussions",
+      "myNotes": "Mes notes",
+      "community": "Communauté",
+      "exportMarkdown": "Exporter en Markdown",
+      "emptyMine": "Aucun surlignage ni aucune note. Sélectionnez un mot ou une expression pour en ajouter.",
+      "emptyCommunity": "Aucune note de la communauté pour ce chapitre.",
+      "emptyCommunityParagraph": "Aucune note de la communauté pour ce paragraphe.",
+      "loadingCommunity": "Chargement des discussions…",
+      "showAllParagraphs": "Tout afficher",
+      "paragraphFilter": "Filtré sur ce paragraphe",
+      "jumpToPassage": "Aller au passage",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "shared": "Partagée",
+      "notePlaceholder": "Ajouter une note (facultatif)…",
+      "sharePublic": "Partager dans la discussion du livre",
+      "colorAmber": "Ambre",
+      "colorSage": "Sauge",
+      "colorSky": "Ciel",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler",
+      "saveFailed": "Impossible d’enregistrer la note. Réessayez.",
+      "deleteFailed": "Impossible de supprimer la note. Réessayez.",
+      "report": "Signaler",
+      "reportPlaceholder": "Motif du signalement…",
+      "reportSubmit": "Envoyer",
+      "reportSent": "Signalement envoyé",
+      "reportFailed": "Impossible d’envoyer le signalement.",
+      "blockUser": "Bloquer l’utilisateur",
+      "userBlocked": "Utilisateur bloqué",
+      "blockFailed": "Impossible de bloquer l’utilisateur.",
+      "communityPillLabel": "{count, plural, one {# note de la communauté} other {# notes de la communauté}}",
+      "close": "Fermer"
     }
   }
 }

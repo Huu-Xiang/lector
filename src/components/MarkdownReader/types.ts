@@ -1,7 +1,15 @@
 import type { ReactNode } from 'react';
+import type { ReaderAnnotation } from '@/lib/annotations';
 import type { Lesson, LessonSummary, WordState } from '@/types';
 import type { ConcordanceJumpPayload } from '@/lib/concordance-jump';
 import type { WordHighlightMode } from './theme';
+
+export interface AnnotationSelection {
+  blockIndex: number;
+  startWord: number;
+  endWord: number;
+  quoteText: string;
+}
 
 /** Where a clicked word came from, when the lesson is a video transcript
  *  (#334). Threaded to the reader page so a mined card can carry the segment's
@@ -51,4 +59,12 @@ export interface MarkdownReaderProps {
   wordHighlightMode?: WordHighlightMode;
   /** Lowercased folded words predicted above the learner's reading level (used when mode === 'smart'). */
   smartHintWords?: ReadonlySet<string> | null;
+  /** Personal highlights/notes for this lesson. */
+  annotations?: ReaderAnnotation[];
+  /** Paragraph index -> public discussion count (non-empty only when community discussions are enabled). */
+  publicNoteCounts?: ReadonlyMap<number, number> | null;
+  /** Opens the annotations drawer on the Community tab filtered to a paragraph. */
+  onOpenBlockCommunity?: (blockIndex: number) => void;
+  /** Notifies the reader page when a word or phrase selection changes. */
+  onSelectionChange?: (selection: AnnotationSelection | null) => void;
 }

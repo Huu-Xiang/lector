@@ -18,6 +18,7 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 import OfflineImage from '@/components/OfflineImage';
+import type { ReaderAnnotation } from '@/lib/annotations';
 import type { LanguageConfig, WordSegmentation } from '@/lib/languages';
 import { foldWord, lookupByVocabKeys, vocabKeys } from '@/lib/languages';
 import type { WordState } from '@/types';
@@ -34,7 +35,9 @@ import { wordReading, type AnnotationMode } from '../annotation';
 import { readerWrapClass } from '../wrap';
 import { proseStyleVars } from '@/lib/prose-style';
 import WordCell from '@/components/WordCell';
+import { annotationColorForWord, CommunityNotePill } from '../CommunityNotePill';
 import type { WordHighlightMode } from '../theme';
+import type { AnnotationSelection } from '../types';
 import type { ActiveReaderWord, ReaderArticleProps } from './types';
 
 export type { ActiveReaderWord } from './types';
@@ -112,6 +115,10 @@ export interface ReaderBlockProps {
   ) => void;
   onActivateWord: (word: ActiveReaderWord) => void;
   onClearPhrase: () => void;
+  personalAnnotationsByBlock?: ReadonlyMap<number, ReaderAnnotation[]>;
+  publicNoteCounts?: ReadonlyMap<number, number> | null;
+  onOpenBlockCommunity?: (blockIndex: number) => void;
+  onSelectionChange?: (selection: AnnotationSelection | null) => void;
 }
 
 /** Only re-render a body block when its own words or interaction state changed. */
@@ -136,7 +143,13 @@ export function readerBlockPropsEqual(previous: ReaderBlockProps, next: ReaderBl
     previous.readings !== next.readings ||
     previous.onWordClick !== next.onWordClick ||
     previous.onActivateWord !== next.onActivateWord ||
-    previous.onClearPhrase !== next.onClearPhrase
+    previous.onClearPhrase !== next.onClearPhrase ||
+    previous.onOpenBlockCommunity !== next.onOpenBlockCommunity ||
+    previous.onSelectionChange !== next.onSelectionChange ||
+    previous.personalAnnotationsByBlock?.get(previous.blockId) !==
+      next.personalAnnotationsByBlock?.get(next.blockId) ||
+    (previous.publicNoteCounts?.get(previous.blockId) ?? 0) !==
+      (next.publicNoteCounts?.get(next.blockId) ?? 0)
   ) {
     return false;
   }
@@ -192,7 +205,13 @@ const ReaderBlock = memo(function ReaderBlock({
   onWordClick,
   onActivateWord,
   onClearPhrase,
+  personalAnnotationsByBlock,
+  publicNoteCounts,
+  onOpenBlockCommunity,
+  onSelectionChange,
 }: ReaderBlockProps) {
+  const blockAnnotations = personalAnnotationsByBlock?.get(blockId);
+  const publicNoteCount = publicNoteCounts?.get(blockId) ?? 0;
   const blockWords = phraseHighlightTouchesBlock(blockId, highlightedPhrase)
     ? collectWords(children, pack, segmentation)
     : [];
@@ -227,6 +246,7 @@ const ReaderBlock = memo(function ReaderBlock({
           (smartHintWords.has(key) || smartHintWords.has(part.text.toLowerCase()));
         const isPhraseHighlighted = phraseSet.has(wordIndex);
         const isActiveWord = activeWord?.blockId === blockId && activeWord.wordIndex === wordIndex;
+        const annotationColor = annotationColorForWord(blockAnnotations, wordIndex);
 
         return (
           <WordCell
@@ -236,6 +256,7 @@ const ReaderBlock = memo(function ReaderBlock({
             highlightMode={wordHighlightMode}
             isSmartHint={isSmartHint}
             wordIndex={wordIndex}
+            annotationColor={annotationColor}
             isActive={isActiveWord}
             isPhraseHighlighted={isPhraseHighlighted}
             reading={wordReading(annotationMode, readings, key, state)}
@@ -243,6 +264,12 @@ const ReaderBlock = memo(function ReaderBlock({
             onActivate={(text, element) => {
               onClearPhrase();
               onActivateWord({ blockId, wordIndex });
+              onSelectionChange?.({
+                blockIndex: blockId,
+                startWord: wordIndex,
+                endWord: wordIndex,
+                quoteText: text,
+              });
               onWordClick(
                 text,
                 extractSentenceAtElement(element, pack),
@@ -289,11 +316,19 @@ const ReaderBlock = memo(function ReaderBlock({
   return (
     <Tag
       data-block-id={blockId}
+      data-block-index={blockId}
       data-concordance-highlighted={isConcordanceHighlighted || undefined}
       className={blockClassName}
       style={{ ...style, lineHeight }}
     >
       {content}
+      {publicNoteCount > 0 && onOpenBlockCommunity && (
+        <CommunityNotePill
+          blockIndex={blockId}
+          count={publicNoteCount}
+          onOpen={onOpenBlockCommunity}
+        />
+      )}
     </Tag>
   );
 }, readerBlockPropsEqual);
@@ -413,6 +448,10 @@ function ReaderArticle({
   onWordClick,
   onActivateWord,
   onClearPhrase,
+  personalAnnotationsByBlock,
+  publicNoteCounts,
+  onOpenBlockCommunity,
+  onSelectionChange,
 }: ReaderArticleProps) {
   const blockProps = useMemo<ReaderBlockSharedProps>(
     () => ({
@@ -431,6 +470,10 @@ function ReaderArticle({
       onWordClick,
       onActivateWord,
       onClearPhrase,
+      personalAnnotationsByBlock,
+      publicNoteCounts,
+      onOpenBlockCommunity,
+      onSelectionChange,
     }),
     [
       content,
@@ -448,6 +491,10 @@ function ReaderArticle({
       onWordClick,
       onActivateWord,
       onClearPhrase,
+      personalAnnotationsByBlock,
+      publicNoteCounts,
+      onOpenBlockCommunity,
+      onSelectionChange,
     ],
   );
 

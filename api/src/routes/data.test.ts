@@ -21,6 +21,7 @@ const {
 } = await import('../routes/data');
 
 const TABLES = [
+  'reader_annotations',
   'vocab_test_report_deliveries',
   'vocab_test_reports',
   'cached_senses',
@@ -54,6 +55,63 @@ function importData(payload: unknown) {
 }
 
 const TS = '2026-01-01T00:00:00Z';
+
+describe('reader annotation backup', () => {
+  beforeEach(reset);
+  afterEach(reset);
+
+  test('round trips annotations privately and rejects foreign IDs and invalid references', async () => {
+    const annotation = {
+      id: 'ann-backup',
+      collectionId: 'book-backup',
+      lessonId: 'lesson-backup',
+      blockIndex: 1,
+      startWord: 0,
+      endWord: 1,
+      quoteText: 'hello world',
+      note: 'note',
+      color: 'sage',
+      createdAt: TS,
+      updatedAt: TS,
+      isPublic: 1,
+      publicBookKey: 'forged',
+    };
+    const payload = {
+      collections: [{ id: 'book-backup', title: 'Book' }],
+      lessons: [
+        {
+          id: 'lesson-backup',
+          collectionId: 'book-backup',
+          title: 'Lesson',
+          textContent: 'hello world',
+        },
+      ],
+      readerAnnotations: [annotation],
+    };
+    expect((await importData(payload)).status).toBe(200);
+    expect(
+      db
+        .prepare('SELECT isPublic, publicBookKey FROM reader_annotations WHERE id = ?')
+        .get(annotation.id),
+    ).toEqual({ isPublic: 0, publicBookKey: null });
+    const backup = buildUserExport('local');
+    reset();
+    expect((await importData(backup)).status).toBe(200);
+    expect(buildUserExport('local').readerAnnotations).toHaveLength(1);
+    expect(
+      (
+        await importData({
+          readerAnnotations: [{ ...annotation, id: 'other', lessonId: 'missing' }],
+        })
+      ).status,
+    ).toBe(400);
+    db.prepare('UPDATE reader_annotations SET userId = ? WHERE id = ?').run(
+      'foreign',
+      annotation.id,
+    );
+    expect((await importData(payload)).status).toBe(409);
+  });
+});
 
 describe('portable vocabulary test reports', () => {
   beforeEach(reset);

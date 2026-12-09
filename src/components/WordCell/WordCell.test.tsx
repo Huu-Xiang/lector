@@ -72,4 +72,19 @@ describe('WordCell', () => {
     expect(zhHtml).toContain('<span class="reader-word-ink"><ruby>');
     expect(zhHtml).not.toContain('reader-word-ruby-overhang');
   });
+
+  it('renders soft personal highlight washes alongside Scheme B underlines', () => {
+    const amber = renderToStaticMarkup(
+      <WordCell text="hello" state="level1" annotationColor="amber" />,
+    );
+    expect(amber).toContain('bg-amber-200/45 dark:bg-amber-400/20');
+    expect(amber).toContain('reader-saved-l1');
+    expect(amber).toContain('data-annotation-color="amber"');
+
+    const sage = renderToStaticMarkup(<WordCell text="hello" state="new" annotationColor="sage" />);
+    expect(sage).toContain('bg-emerald-200/40 dark:bg-emerald-400/20');
+
+    const sky = renderToStaticMarkup(<WordCell text="hello" state="new" annotationColor="sky" />);
+    expect(sky).toContain('bg-sky-200/40 dark:bg-sky-400/20');
+  });
 });

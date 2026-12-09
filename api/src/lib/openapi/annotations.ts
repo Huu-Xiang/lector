@@ -3832,6 +3832,51 @@ const internalOps: Record<string, OperationDoc> = {
 };
 
 export const operations: Record<string, OperationDoc> = {
+  'GET /api/annotations': {
+    summary: 'List own reader annotations',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'POST /api/annotations': {
+    summary: 'Create a reader annotation',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'GET /api/annotations/public': {
+    summary: 'List public reader annotations',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'PATCH /api/annotations/{id}': {
+    summary: 'Update a reader annotation',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'DELETE /api/annotations/{id}': {
+    summary: 'Delete a reader annotation',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'POST /api/annotations/{id}/report': {
+    summary: 'Report a public annotation',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'POST /api/annotations/block/{targetUserId}': {
+    summary: 'Block a public annotation author',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'DELETE /api/annotations/block/{targetUserId}': {
+    summary: 'Unblock an annotation author',
+    tag: 'Library',
+    visibility: 'internal',
+  },
+  'POST /api/admin/annotations/{id}/hide': {
+    summary: 'Hide a public annotation',
+    tag: 'Service',
+    visibility: 'internal',
+  },
   'GET /api/profile': {
     summary: 'Get current account profile',
     tag: 'Settings',
