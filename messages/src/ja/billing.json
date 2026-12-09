@@ -28,7 +28,10 @@
     "cycleLabel": "請求期間",
     "cycleYear": "年払い",
     "cycleYearSave": "年払い（最大 {percent}% お得）",
-    "cycleMonth": "月払い"
+    "cycleMonth": "月払い",
+    "audiobookPerkLabel": "PRO 特典 · 追加料金なし",
+    "audiobookPerkTitle": "本を無料で高速オーディオブック化",
+    "audiobookPerkDetail": "表現豊かな男女のスタジオ音声 · 章ごとに生成（約1分／章） · 追加料金なし"
   },
   "pricing": {
     "metaTitle": "料金 – Readfox",

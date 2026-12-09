@@ -1269,7 +1269,10 @@
     "cycleLabel": "付费周期",
     "cycleYear": "年付",
     "cycleYearSave": "年付（最多省 {percent}%）",
-    "cycleMonth": "月付"
+    "cycleMonth": "月付",
+    "audiobookPerkLabel": "PRO 权益 · 免费包含",
+    "audiobookPerkTitle": "私人书免费极速有声书",
+    "audiobookPerkDetail": "生动自然男/女声 · 逐章生成（约 1 分钟/章）边生成边听 · 零额外费用"
   },
   "pricing": {
     "metaTitle": "价格 – Readfox",
@@ -1672,7 +1675,19 @@
       "error": "无法加载或更新有声书，请重试。",
       "readyHeading": "收听章节",
       "paidLane": "付费队列",
-      "retry": "重试"
+      "retry": "重试",
+      "perkCopy": "把书籍变成生动的有声书：Pro 可免费逐章快速生成男声和女声。",
+      "perkLink": "查看 Pro 权益",
+      "perkIncluded": "已包含 Pro 极速有声书",
+      "fastComparison": "Pro GPU 极速 · 约 1 分钟/章（Pro 免费）",
+      "freeComparison": "免费队列 · 约 40 分钟/章",
+      "activeBadge": "已启用",
+      "standardVoice": "标准声音（免费）",
+      "studioVoice": "神经网络录音室音色",
+      "playPreview": "播放{voice}试听",
+      "stopPreview": "停止{voice}试听",
+      "voiceUpgrade": "Pro 包含私人书免费极速有声书。",
+      "voiceActive": "Pro 极速录音室音色已启用"
     }
   },
   "readingLevel": {

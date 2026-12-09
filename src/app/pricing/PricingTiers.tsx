@@ -1,5 +1,6 @@
 'use client';
 
+import { Headphones } from 'lucide-react';
 import { useAccountSession } from '@/lib/account-session';
 
 import { useEffect, useState } from 'react';
@@ -117,7 +118,6 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
             ? t('features.phraseWords', { count: allowance.phraseWords })
             : t('features.phraseUnlimited'),
           t('features.unlimitedLibrary'),
-          t('features.audiobook'),
           t('features.byokPaid'),
         ],
       };
@@ -189,6 +189,19 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
                     {line}
                   </p>
                 ))}
+              {tier !== 'free' && (
+                <div
+                  className="mt-4 rounded-xl border border-primary/20 bg-[var(--primary-soft)] p-3 text-foreground"
+                  data-testid="pricing-audiobook-perk"
+                >
+                  <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-primary uppercase">
+                    <Headphones className="size-4" aria-hidden="true" />
+                    {t('audiobookPerkLabel')}
+                  </div>
+                  <p className="mt-1 font-semibold text-balance">{t('audiobookPerkTitle')}</p>
+                  <p className="mt-1 text-xs leading-relaxed">{t('audiobookPerkDetail')}</p>
+                </div>
+              )}
               <ul className="mt-3 mb-4 space-y-1 text-xs text-muted-foreground">
                 {features.map((feature) => (
                   <li key={feature} className="flex gap-2">

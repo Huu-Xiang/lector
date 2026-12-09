@@ -28,7 +28,10 @@
     "cycleLabel": "Période de facturation",
     "cycleYear": "Annuelle",
     "cycleYearSave": "Annuelle (jusqu’à {percent} % d’économie)",
-    "cycleMonth": "Mensuelle"
+    "cycleMonth": "Mensuelle",
+    "audiobookPerkLabel": "AVANTAGE PRO · INCLUS",
+    "audiobookPerkTitle": "Livres audio rapides inclus pour vos livres",
+    "audiobookPerkDetail": "Voix studio féminines et masculines expressives · Chapitre par chapitre (~1 min/chapitre) · Sans frais supplémentaires"
   },
   "pricing": {
     "metaTitle": "Tarifs – Readfox",

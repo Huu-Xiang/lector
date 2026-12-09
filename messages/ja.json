@@ -1269,7 +1269,10 @@
     "cycleLabel": "請求期間",
     "cycleYear": "年払い",
     "cycleYearSave": "年払い（最大 {percent}% お得）",
-    "cycleMonth": "月払い"
+    "cycleMonth": "月払い",
+    "audiobookPerkLabel": "PRO 特典 · 追加料金なし",
+    "audiobookPerkTitle": "本を無料で高速オーディオブック化",
+    "audiobookPerkDetail": "表現豊かな男女のスタジオ音声 · 章ごとに生成（約1分／章） · 追加料金なし"
   },
   "pricing": {
     "metaTitle": "料金 – Readfox",
@@ -1672,7 +1675,19 @@
       "error": "音声の状態を取得または更新できませんでした。もう一度お試しください。",
       "readyHeading": "章を聴く",
       "paidLane": "有料キュー",
-      "retry": "再試行"
+      "retry": "再試行",
+      "perkCopy": "本を表現豊かなオーディオブックに。Pro なら男女の声で章ごとにすばやく追加料金なしで生成できます。",
+      "perkLink": "Pro の特典を見る",
+      "perkIncluded": "Pro 高速オーディオブック込み",
+      "fastComparison": "Pro 高速 GPU · 約1分／章（Pro に付属）",
+      "freeComparison": "無料の待機列 · 約40分／章",
+      "activeBadge": "有効",
+      "standardVoice": "標準（無料）",
+      "studioVoice": "スタジオ音声",
+      "playPreview": "{voice}の試聴を再生",
+      "stopPreview": "{voice}の試聴を停止",
+      "voiceUpgrade": "Pro には本の高速オーディオブックが追加料金なしで含まれます。",
+      "voiceActive": "Pro 高速スタジオ音声が有効"
     }
   },
   "readingLevel": {

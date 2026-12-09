@@ -1269,7 +1269,10 @@
     "cycleLabel": "付費週期",
     "cycleYear": "年付",
     "cycleYearSave": "年付（最多省 {percent}%）",
-    "cycleMonth": "月付"
+    "cycleMonth": "月付",
+    "audiobookPerkLabel": "PRO 權益 · 免費包含",
+    "audiobookPerkTitle": "私人書免費極速有聲書",
+    "audiobookPerkDetail": "生動自然男／女聲 · 逐章產生（約 1 分鐘/章）邊產生邊聽 · 零額外費用"
   },
   "pricing": {
     "metaTitle": "價格 – Readfox",
@@ -1672,7 +1675,19 @@
       "error": "無法載入或更新有聲書，請重試。",
       "readyHeading": "收聽章節",
       "paidLane": "付費佇列",
-      "retry": "重試"
+      "retry": "重試",
+      "perkCopy": "將書籍變成生動的有聲書：Pro 可免費逐章快速產生男聲和女聲。",
+      "perkLink": "查看 Pro 權益",
+      "perkIncluded": "已包含 Pro 極速有聲書",
+      "fastComparison": "Pro GPU 極速 · 約 1 分鐘/章（Pro 免費）",
+      "freeComparison": "免費佇列 · 約 40 分鐘/章",
+      "activeBadge": "已啟用",
+      "standardVoice": "標準聲音（免費）",
+      "studioVoice": "神經網路錄音室音色",
+      "playPreview": "播放{voice}試聽",
+      "stopPreview": "停止{voice}試聽",
+      "voiceUpgrade": "Pro 包含私人書免費極速有聲書。",
+      "voiceActive": "Pro 極速錄音室音色已啟用"
     }
   },
   "readingLevel": {

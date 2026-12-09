@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, buttonVariants } from '@/components/ui/button';
+import ProAudiobookPerkStrip from '@/components/ProAudiobookPerkStrip';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useActiveLanguage } from '@/utils/hooks';
 import { countTypedWords } from '@/lib/languages';
@@ -141,6 +142,9 @@ export default function PasteImportModal({ isOpen, onClose, onSave }: PasteImpor
               t('common.saveToLibrary')
             )}
           </Button>
+        </div>
+        <div className="px-6 pb-4">
+          <ProAudiobookPerkStrip />
         </div>
       </DialogContent>
     </Dialog>

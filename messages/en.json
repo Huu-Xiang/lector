@@ -1269,7 +1269,10 @@
     "cycleLabel": "Billing period",
     "cycleYear": "Yearly",
     "cycleYearSave": "Yearly (save up to {percent}%)",
-    "cycleMonth": "Monthly"
+    "cycleMonth": "Monthly",
+    "audiobookPerkLabel": "PRO PERK · INCLUDED FREE",
+    "audiobookPerkTitle": "Free Fast Audiobooks for Your Books",
+    "audiobookPerkDetail": "Expressive male and female studio voices · Ready chapter by chapter (~1 min/ch) · $0 extra"
   },
   "pricing": {
     "metaTitle": "Pricing – Readfox",
@@ -1672,7 +1675,19 @@
       "error": "Could not load or update the audiobook. Please try again.",
       "readyHeading": "Listen to a chapter",
       "paidLane": "Paid queue",
-      "retry": "Retry"
+      "retry": "Retry",
+      "perkCopy": "Turn your books into expressive audiobooks — Pro generates male and female voices fast, chapter by chapter, at no extra cost.",
+      "perkLink": "See Pro perks",
+      "perkIncluded": "Pro fast audiobook included",
+      "fastComparison": "Pro fast GPU · ~1 min/ch (included with Pro)",
+      "freeComparison": "Free queue · ~40 min/ch",
+      "activeBadge": "Active",
+      "standardVoice": "Standard (Free)",
+      "studioVoice": "Studio Neural",
+      "playPreview": "Play {voice} preview",
+      "stopPreview": "Stop {voice} preview",
+      "voiceUpgrade": "Pro includes fast audiobooks for your books at no extra cost.",
+      "voiceActive": "Pro fast studio voices active"
     }
   },
   "readingLevel": {

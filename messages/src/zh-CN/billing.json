@@ -28,7 +28,10 @@
     "cycleLabel": "付费周期",
     "cycleYear": "年付",
     "cycleYearSave": "年付（最多省 {percent}%）",
-    "cycleMonth": "月付"
+    "cycleMonth": "月付",
+    "audiobookPerkLabel": "PRO 权益 · 免费包含",
+    "audiobookPerkTitle": "私人书免费极速有声书",
+    "audiobookPerkDetail": "生动自然男/女声 · 逐章生成（约 1 分钟/章）边生成边听 · 零额外费用"
   },
   "pricing": {
     "metaTitle": "价格 – Readfox",

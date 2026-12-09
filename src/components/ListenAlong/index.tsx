@@ -15,6 +15,7 @@
 // onWordClick contract MarkdownReader uses, so vocab actions work identically.
 
 import { Button } from '@/components/ui/button';
+import VoicePopover from './VoicePopover';
 import { createNeuralTtsPlayer } from './neural-tts-player';
 import { serverTtsConfigured, type VoiceGender } from '@/lib/offline/tts-audio';
 import { getSettingCached, setSetting } from '@/lib/data-layer';
@@ -160,6 +161,8 @@ export default function ListenAlong(props: ListenAlongProps) {
   const nativeAudio = useNativeMediaSource(audioUrl, audioRef);
   const unitPlayerRef = useRef<UnitPlayer | null>(null);
   const [neuralConfigured, setNeuralConfigured] = useState(false);
+  const [standardVoice, setStandardVoice] = useState(false);
+  const standardVoiceRef = useRef(false);
   const [voiceGender, setVoiceGender] = useState<VoiceGender>('female');
   const genderChanged = useRef(false);
   const voiceGenderRef = useRef<VoiceGender>('female');
@@ -249,14 +252,15 @@ export default function ListenAlong(props: ListenAlongProps) {
   const getTtsPlayer = useCallback((): BrowserTtsPlayer => {
     if (!ttsPlayerRef.current) {
       const fallback = createBrowserTtsPlayer({ pack });
-      ttsPlayerRef.current = neuralConfigured
-        ? createNeuralTtsPlayer({
-            language: pack.code,
-            voiceGender: voiceGenderRef.current,
-            fallback,
-            getSentenceAt: (index) => rows[index]?.text,
-          })
-        : fallback;
+      ttsPlayerRef.current =
+        neuralConfigured && !standardVoiceRef.current
+          ? createNeuralTtsPlayer({
+              language: pack.code,
+              voiceGender: voiceGenderRef.current,
+              fallback,
+              getSentenceAt: (index) => rows[index]?.text,
+            })
+          : fallback;
     }
     return ttsPlayerRef.current;
   }, [pack, neuralConfigured, rows]);
@@ -821,15 +825,21 @@ export default function ListenAlong(props: ListenAlongProps) {
               ))}
             </div>
             {isTts && neuralConfigured && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="min-h-11 shrink-0 text-primary"
-                data-testid="listen-voice-gender"
-                aria-label={`${t('voiceGender')}: ${t(voiceGender === 'female' ? 'femaleVoice' : 'maleVoice')}`}
-                onClick={() => {
+              <VoicePopover
+                gender={voiceGender}
+                standard={standardVoice}
+                onStandard={() => {
+                  standardVoiceRef.current = true;
+                  setStandardVoice(true);
+                  ttsPlayerRef.current?.dispose();
+                  ttsPlayerRef.current = null;
+                  isPlayingRef.current = false;
+                  setIsPlaying(false);
+                }}
+                onGenderChange={(next) => {
+                  standardVoiceRef.current = false;
+                  setStandardVoice(false);
                   genderChanged.current = true;
-                  const next = voiceGenderRef.current === 'female' ? 'male' : 'female';
                   voiceGenderRef.current = next;
                   setVoiceGender(next);
                   void setSetting('ttsVoiceGender', next).catch(() => {});
@@ -838,9 +848,7 @@ export default function ListenAlong(props: ListenAlongProps) {
                   if (isPlayingRef.current)
                     speakSentenceAt(sentenceIdxRef.current, rateRef.current, true);
                 }}
-              >
-                {t(voiceGender === 'female' ? 'femaleVoice' : 'maleVoice')}
-              </Button>
+              />
             )}
             <div
               className="text-xs text-muted-foreground tabular-nums"
