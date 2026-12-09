@@ -442,8 +442,8 @@ export default function Trends() {
               </p>
             </ChartCard>
             <ChartCard
-              title="Popular public books"
-              note="Distinct learners with a library collection · all-time"
+              title={`Popular public books (${range}d)`}
+              note="Distinct learners who added or read a book in this range"
             >
               {data.growth.books.length ? (
                 <ol className="space-y-1">
