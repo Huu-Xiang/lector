@@ -15,7 +15,7 @@ vi.mock('@/lib/app-navigation', () => ({ AppLink: () => null }));
 import FeedbackPage from '@/app/(app)/feedback/page';
 import MePage from '@/app/(app)/me/page';
 
-it.each(['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'ru'])(
+it.each(['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'ru', 'fr'])(
   'shows a neutral email contact on Feedback and Me in %s',
   (locale) => {
     const messages = JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8'));

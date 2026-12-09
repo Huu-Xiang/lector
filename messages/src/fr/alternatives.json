@@ -1,0 +1,315 @@
+{
+  "alternatives": {
+    "breadcrumbHome": "Readfox",
+    "hub": {
+      "metaTitle": "Alternatives à Readfox et comparatifs : LingQ, Readlang et plus",
+      "metaDescription": "Comparez Readfox à sept outils de lecture, vidéo et langues : {books} livres gratuits classés CECR, IA contextuelle et révision FSRS, Pro dès {plusPrice}/mois.",
+      "title": "Comment Readfox se compare",
+      "intro": "Comparez Readfox à LingQ, Readlang, Migaku, Language Reactor, Beelinguapp, Duolingo et Clozemaster sur la lecture, la révision et les tarifs.",
+      "cardCta": "Voir le comparatif complet",
+      "breadcrumbAlternatives": "Alternatives"
+    },
+    "ctaBooks": "Parcourir {books} livres gratuits",
+    "ctaVocabTest": "Passer le test de vocabulaire gratuit",
+    "ctaRegister": "Créer un compte gratuit",
+    "tableHeading": "Readfox vs {competitor}",
+    "colFeature": "Fonctionnalité",
+    "whenReadfoxHeading": "Quand Readfox convient mieux",
+    "whenCompetitorHeading": "Quand {competitor} convient mieux",
+    "faqHeading": "Questions fréquentes",
+    "compareOther": "Comparer avec {competitor}",
+    "seePricing": "Voir les tarifs",
+    "browseLibrary": "Bibliothèque gratuite",
+    "rows": {
+      "price": {
+        "label": "Tarif de départ",
+        "readfox": "Gratuit : dictionnaire illimité, {freeLookups} recherches IA et {freeDetailed} explications détaillées/mois. Pro dès {plusPrice}/mois : recherches de mots illimitées (usage raisonnable) et {proDetailed} explications détaillées/mois."
+      },
+      "freeLibrary": {
+        "label": "Livres gradués intégrés",
+        "readfox": "{books} livres du domaine public classés A1–C2, premier chapitre lisible sans inscription"
+      },
+      "lookup": {
+        "label": "Recherche de mots et d’expressions",
+        "readfox": "Dictionnaire local gratuit et explications IA en contexte (langue maternelle ou cible)"
+      },
+      "review": {
+        "label": "Révision du vocabulaire",
+        "readfox": "Répétition espacée FSRS planifiée sur serveur avec phrases d’exemple réelles et export Anki"
+      },
+      "audio": {
+        "label": "Audio et suivi de lecture",
+        "readfox": "Synthèse vocale gratuite du navigateur avec suivi sur chaque leçon écrite"
+      },
+      "import": {
+        "label": "Import de contenu et de mots",
+        "readfox": "EPUB, URL web, texte brut et import direct de mots connus via CSV LingQ"
+      },
+      "offline": {
+        "label": "Mobile et hors ligne",
+        "readfox": "PWA installable avec lecteur hors ligne pour les leçons ouvertes récemment"
+      },
+      "openSource": {
+        "label": "Open source et confidentialité",
+        "readfox": "Fork open source AGPL-3.0, aucun traceur publicitaire tiers, export JSON complet"
+      }
+    },
+    "lingq": {
+      "metaTitle": "Readfox vs LingQ : alternative open source et abordable à LingQ",
+      "metaDescription": "Comparez Readfox et LingQ : {books} livres gratuits classés CECR, révision FSRS, IA contextuelle, import CSV LingQ et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à LingQ",
+      "summary": "Readfox est une alternative plus calme et moins coûteuse à LingQ pour apprendre les langues en lisant de vrais livres : {books} titres du domaine public classés CECR, répétition espacée FSRS, IA contextuelle, audio du navigateur gratuit et import CSV LingQ direct, avec offres payantes dès {plusPrice}/mois.",
+      "rows": {
+        "price": "Offre gratuite limitée ; consultez LingQ pour le tarif Premium actuel",
+        "freeLibrary": "Grande bibliothèque communautaire et mini-histoires, surtout après inscription",
+        "lookup": "Indices communautaires et dictionnaires ; fonctions IA sur offres supérieures",
+        "review": "Cartes mémoire et révision SRS liées aux statuts LingQ (1–4)",
+        "audio": "Audio humain et TTS synchronisé sur de nombreuses leçons communautaires",
+        "import": "Extension navigateur, livres numériques, import YouTube/Netflix",
+        "offline": "Applications iOS et Android natives avec téléchargement hors ligne",
+        "openSource": "Plateforme commerciale propriétaire"
+      },
+      "migrationHeading": "Importez votre vocabulaire LingQ en moins d’une minute",
+      "migrationBody": "Vous suivez déjà des milliers de mots dans LingQ ? Readfox lit directement les exports CSV LingQ en conservant vos traductions et niveaux de maîtrise 1–4.",
+      "migrationStep1": "Exportez votre liste de vocabulaire depuis LingQ au format CSV.",
+      "migrationStep2": "Ouvrez Paramètres → Import de mots connus dans Readfox et importez le CSV.",
+      "migrationStep3": "Vos mots connus et niveaux de maîtrise s’appliquent aussitôt à chaque livre ouvert.",
+      "readfoxWins": {
+        "w1": "Moins cher : l’offre gratuite inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées par mois, et Pro commence à {plusPrice}/mois.",
+        "w2": "Interface de lecture plus épurée avec {books} livres A1–C2 sélectionnés, révision FSRS et recherche de concordances dans toute la bibliothèque.",
+        "w3": "Code source ouvert AGPL, sans traceurs publicitaires, avec import CSV LingQ en une étape."
+      },
+      "competitorWins": {
+        "w1": "Prend en charge plus de 40 langues aujourd’hui, tandis que Readfox privilégie d’abord quelques bibliothèques soignées.",
+        "w2": "Propose des applications mobiles natives et un vaste catalogue de podcasts et mini-histoires audio.",
+        "w3": "Offre des extensions navigateur pour importer en un clic depuis YouTube et les sites de streaming."
+      },
+      "faq": {
+        "importQ": "Puis-je importer mes mots enregistrés et mes statuts depuis LingQ ?",
+        "importA": "Oui. Exportez votre vocabulaire LingQ en CSV et importez-le dans Readfox sous Paramètres → Import de mots connus. Readfox convertit directement les statuts LingQ dans votre liste.",
+        "freeQ": "Jusqu’où puis-je utiliser Readfox gratuitement ?",
+        "freeA": "Les comptes gratuits incluent la lecture illimitée des {books} livres gratuits, les recherches illimitées dans le dictionnaire local, {freeLookups} recherches IA et {freeDetailed} explications détaillées par mois.",
+        "booksQ": "Dois-je importer mes propres livres pour commencer ?",
+        "booksA": "Non. Readfox inclut {books} livres du domaine public classés de A1 à C2 en anglais, français, espagnol, chinois et coréen, avec le premier chapitre lisible sans inscription.",
+        "differencesQ": "Quelle est la principale différence entre Readfox et LingQ ?",
+        "differencesA": "LingQ propose un écosystème multimédia plus large et 40+ langues à un tarif plus élevé. Readfox mise sur la lecture de livres sans distraction, la révision FSRS, un prix dès {plusPrice}/mois et la transparence open source."
+      }
+    },
+    "readlang": {
+      "metaTitle": "Readfox vs Readlang : alternative avec livres gradués et révision FSRS",
+      "metaDescription": "Comparez Readfox et Readlang : {books} livres A1–C2 intégrés, révision FSRS, explications IA contextuelles, synthèse vocale et offres dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Readlang",
+      "summary": "Readfox et Readlang sont deux outils indépendants centrés sur la lecture de textes réels. Readfox ajoute {books} livres classés CECR intégrés, la répétition espacée FSRS sur serveur, la recherche de concordances et le suivi vocal du navigateur, gratuit avec Pro dès {plusPrice}/mois.",
+      "rows": {
+        "price": "Offre gratuite avec limite quotidienne d’expressions ; voir Readlang pour le tarif Premium",
+        "freeLibrary": "Textes et articles web partagés par la communauté ; sans catalogue classique A1–C2 dédié",
+        "lookup": "Traduction instantanée de mots et d’expressions avec explications IA",
+        "review": "Cartes à trous intégrées avec planification de type SM-2",
+        "audio": "Lecture TTS sur les cartes mémoire et textes web",
+        "import": "Excellente extension Web Reader Chrome/Safari, import EPUB et articles web",
+        "offline": "Application web ; pas de lecteur PWA hors ligne",
+        "openSource": "Application web indépendante propriétaire"
+      },
+      "readfoxWins": {
+        "w1": "Catalogue prêt à lire de {books} livres classés CECR avec titres et résumés localisés, et aperçu du premier chapitre sans inscription.",
+        "w2": "Révision FSRS moderne avec phrases réelles et recherche de concordances sur toute la bibliothèque.",
+        "w3": "Logiciel open source AGPL avec interface en 6 langues et offre gratuite dès le départ (Pro dès {plusPrice}/mois)."
+      },
+      "competitorWins": {
+        "w1": "L’extension Web Reader de Readlang permet de traduire n’importe quelle page web directement sur place.",
+        "w2": "Prend en charge des dizaines de langues immédiatement via des moteurs de traduction web.",
+        "w3": "Flux de travail éprouvé et minimaliste, adopté par des apprenants autonomes depuis plus de dix ans."
+      },
+      "faq": {
+        "freeQ": "Comment l’offre gratuite de Readfox se compare-t-elle à celle de Readlang ?",
+        "freeA": "Readfox inclut la lecture illimitée des {books} livres gratuits, le dictionnaire gratuit, {freeLookups} recherches IA et {freeDetailed} réponses IA détaillées par mois, avec Pro dès {plusPrice}/mois.",
+        "booksQ": "Readfox nécessite-t-il une extension de navigateur ?",
+        "booksA": "Non. Lisez directement l’un des {books} livres gradués intégrés sur ordinateur ou mobile, ou importez une URL ou un EPUB dans votre bibliothèque.",
+        "reviewQ": "En quoi la révision de vocabulaire diffère-t-elle ?",
+        "reviewA": "Readfox utilise l’algorithme de répétition espacée FSRS côté serveur avec plusieurs modes de révision, des phrases tirées de livres et de Tatoeba, et l’export Anki.",
+        "differencesQ": "Choisir Readfox ou Readlang ?",
+        "differencesA": "Choisissez Readlang si vous voulez surtout une extension Chrome pour lire des sites d’actualité dans des dizaines de langues. Choisissez Readfox pour des livres gradués, la révision FSRS, les concordances et une interface multilingue."
+      }
+    },
+    "migaku": {
+      "metaTitle": "Readfox comme alternative à Migaku",
+      "metaDescription": "Comparez Readfox et Migaku : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Migaku",
+      "summary": "Migaku excelle dans l’immersion vidéo sur Netflix et YouTube avec création de cartes Anki. Readfox est une alternative centrée sur la lecture de livres complets, avec {books} titres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Offres payantes ; voir Migaku pour les tarifs actuels",
+        "freeLibrary": "Contenu natif et outils d’immersion",
+        "lookup": "Recherches dans le navigateur sur les contenus pris en charge",
+        "review": "Cartes Migaku et intégration Anki",
+        "audio": "Immersion vidéo, dont Netflix et YouTube",
+        "import": "Extension navigateur pour les sites pris en charge",
+        "offline": "Voir Migaku pour les appareils et le mode hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Extension navigateur pour l’immersion sur Netflix et YouTube.",
+        "w2": "Créez des cartes depuis vos vidéos et utilisez Anki.",
+        "w3": "Un bon choix si la vidéo est votre support principal."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Migaku pour l’immersion vidéo et Anki ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "language-reactor": {
+      "metaTitle": "Readfox comme alternative à Language Reactor",
+      "metaDescription": "Comparez Readfox et Language Reactor : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Language Reactor",
+      "summary": "Language Reactor excelle avec les doubles sous-titres sur Netflix et YouTube. Readfox est une alternative centrée sur la lecture de livres complets, avec {books} titres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Options gratuites et payantes ; voir les tarifs actuels",
+        "freeLibrary": "Outils d’apprentissage vidéo et texte",
+        "lookup": "Dictionnaire et traduction dans les sous-titres",
+        "review": "Mots enregistrés et outils d’entraînement",
+        "audio": "Doubles sous-titres sur Netflix et YouTube",
+        "import": "Extension navigateur pour les sites pris en charge",
+        "offline": "Voir Language Reactor pour les appareils et le hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Doubles sous-titres pour Netflix et YouTube.",
+        "w2": "Étudiez avec une extension navigateur tout en regardant.",
+        "w3": "Un bon choix si la vidéo est votre support principal."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Language Reactor pour la vidéo avec doubles sous-titres ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "beelinguapp": {
+      "metaTitle": "Readfox comme alternative à Beelinguapp",
+      "metaDescription": "Comparez Readfox et Beelinguapp : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Beelinguapp",
+      "summary": "Beelinguapp propose des histoires bilingues côte à côte avec narration humaine. Readfox privilégie les livres complets, avec {books} titres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Options gratuites et payantes ; voir les tarifs actuels",
+        "freeLibrary": "Histoires bilingues dans son propre catalogue",
+        "lookup": "Traductions côte à côte",
+        "review": "Outils de vocabulaire et d’entraînement",
+        "audio": "Histoires narrées par des humains",
+        "import": "Centré sur son catalogue d’histoires",
+        "offline": "Voir Beelinguapp pour l’accès hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Lisez de courtes histoires côte à côte en deux langues.",
+        "w2": "Écoutez une narration humaine.",
+        "w3": "Un bon choix si les histoires bilingues sont votre priorité."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Beelinguapp pour des histoires bilingues narrées ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "duolingo": {
+      "metaTitle": "Readfox comme alternative à Duolingo",
+      "metaDescription": "Comparez Readfox et Duolingo : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Duolingo",
+      "summary": "Duolingo excelle dans les leçons ludiques pour débutants et les séries quotidiennes. Readfox offre une approche complémentaire centrée sur la lecture, avec {books} livres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Options gratuites et payantes ; voir les tarifs actuels",
+        "freeLibrary": "Parcours structurés et histoires selon la langue",
+        "lookup": "Traductions intégrées aux leçons",
+        "review": "Exercices ludiques et pratique",
+        "audio": "Audio dans les leçons",
+        "import": "Centré sur ses propres cours",
+        "offline": "Voir Duolingo pour l’accès hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Courtes leçons de débutant et cours structurés.",
+        "w2": "Exercices ludiques et séries quotidiennes.",
+        "w3": "Un bon choix si les exercices quotidiens guidés sont votre priorité."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Duolingo pour des leçons ludiques de débutant ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "clozemaster": {
+      "metaTitle": "Alternative à Clozemaster : Readfox",
+      "metaDescription": "Comparez Clozemaster et Readfox : {books} livres gratuits, IA et FSRS. Pro dès {plusPrice}/mois.",
+      "title": "Alternative à Clozemaster : Readfox",
+      "summary": "Clozemaster entraîne aux phrases à trous dans 50+ langues avec points et séries. Readfox propose {books} livres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Gratuit ; Pro offre une pratique illimitée",
+        "freeLibrary": "Collections de phrases et lecture à trous",
+        "lookup": "Traductions et explications IA",
+        "review": "Révision espacée de phrases",
+        "audio": "Pratique orale et compréhension",
+        "import": "Pro importe du texte pour la lecture à trous",
+        "offline": "Pro offre la pratique mobile hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Lisez {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour l’IA contextuelle.",
+        "w3": "Pro dès {plusPrice}/mois : recherches illimitées (usage raisonnable) et {proDetailed} explications IA détaillées par mois."
+      },
+      "competitorWins": {
+        "w1": "Exercices rapides de vocabulaire à trous.",
+        "w2": "50+ langues, points et séries.",
+        "w3": "Révision espacée et écoute ; Pro ajoute le hors ligne et l’import de textes à trous."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez {books} livres gratuits ; profitez de {freeLookups} recherches IA et {freeDetailed} explications détaillées par mois.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez des EPUB ou articles, ou lisez la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "FSRS planifie les révisions des mots enregistrés sur le serveur.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Clozemaster pour des exercices rapides de phrases ou Readfox pour les livres et l’aide contextuelle."
+      }
+    }
+  }
+}

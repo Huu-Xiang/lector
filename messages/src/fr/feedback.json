@@ -1,0 +1,35 @@
+{
+  "feedback": {
+    "nav": "Commentaires",
+    "title": "Commentaires",
+    "intro": "Signalez un problème ou proposez une amélioration. Nous lisons tous les messages.",
+    "messageLabel": "Votre message",
+    "placeholder": "Décrivez le problème ou votre idée. Vous pouvez coller des captures d’écran ici.",
+    "placeholderTouch": "Racontez ce qui s’est passé ou partagez une idée.",
+    "counter": "{count} / {max}",
+    "addImage": "Ajouter une image",
+    "removeImage": "Supprimer l’image {name}",
+    "imagesHint": "Jusqu’à {count} images de {size} Mo chacune. PNG, JPEG, WebP ou GIF.",
+    "replyTo": "Nous vous répondrons à {email}.",
+    "send": "Envoyer",
+    "sending": "Envoi en cours…",
+    "successTitle": "Merci, nous avons reçu votre message. Nous vous répondrons par e-mail.",
+    "sendAnother": "Envoyer un autre message",
+    "errors": {
+      "empty": "Écrivez d’abord un message.",
+      "tooLong": "Le message est trop long.",
+      "tooManyImages": "Vous pouvez ajouter jusqu’à {count} images.",
+      "imageTooLarge": "Une image dépasse {size} Mo.",
+      "imageType": "Utilisez une image PNG, JPEG, WebP ou GIF.",
+      "tooLarge": "Le message et les images sont trop volumineux.",
+      "rateLimited": "Vous avez envoyé beaucoup de messages. Réessayez plus tard.",
+      "failed": "Impossible d’envoyer le message. Réessayez plus tard."
+    },
+    "wechat": {
+      "summary": "Vous préférez WeChat ?",
+      "body": "Une question, une idée ou une traduction incorrecte ? Scannez le code pour m’ajouter sur WeChat. Je développe Readfox. Indiquez « Readfox » dans votre demande d’ajout.",
+      "alt": "Code QR WeChat du créateur de Readfox"
+    },
+    "emailContact": "Une question ou un commentaire ? Écrivez-nous à"
+  }
+}

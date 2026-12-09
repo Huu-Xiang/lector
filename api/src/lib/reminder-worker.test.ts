@@ -177,8 +177,10 @@ describe('sweepReminders', () => {
     expect(bodies['token-rem-zh-TW']).toBe(reminderCopy('zh-TW', 4).body);
     expect(bodies['token-rem-ja']).toBe(reminderCopy('ja', 4).body);
     expect(bodies['token-rem-ko']).toBe(reminderCopy('ko', 4).body);
-    expect(bodies['token-rem-fr']).toBe('4 cards due for review');
+    expect(bodies['token-rem-fr']).toBe('4 cartes à réviser');
     expect(reminderCopy('zh-TW', 4).body).toContain('4');
+    expect(reminderCopy('fr', 1).body).toBe('1 carte à réviser');
+    expect(reminderCopy('fr', 4).body).toBe('4 cartes à réviser');
   });
 });
 

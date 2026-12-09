@@ -1,0 +1,34 @@
+{
+  "dailyGoal": {
+    "editor": {
+      "type": "Type d’objectif",
+      "kind": { "minutes": "Lecture", "reviews": "Révision" },
+      "target": { "minutes": "Minutes de lecture", "reviews": "Mots à réviser" },
+      "unit": { "minutes": "min", "reviews": "mots" },
+      "save": "Enregistrer",
+      "pace": {
+        "easy": "Facile",
+        "steady": "Régulier",
+        "focused": "Soutenu",
+        "intense": "Intense"
+      },
+      "inputHint": "Cliquez sur le nombre pour saisir un objectif précis.",
+      "saved": "Enregistré",
+      "adjusting": "Modification…"
+    },
+    "label": "Série de {count, plural, one {# jour} other {# jours}}. Aujourd’hui : {amount}",
+    "amount": { "minutes": "{done}/{target} min", "reviews": "{done}/{target} mots" },
+    "metToast": "Objectif quotidien atteint ! Série : {count, plural, one {# jour} other {# jours}}",
+    "doneToday": "Objectif du jour atteint",
+    "todayProgress": "Aujourd’hui : {amount}",
+    "streakLine": "Série : {count, plural, one {# jour} other {# jours}}",
+    "longestLine": "Record : {count, plural, one {# jour} other {# jours}}",
+    "changeGoal": "Objectif quotidien",
+    "preset": { "minutes": "Lire {count} minutes", "reviews": "Réviser {count} mots" },
+    "saveFailed": "Impossible d’enregistrer l’objectif",
+    "setupTitle": "Objectif quotidien",
+    "setupHint": "Atteignez-le chaque jour pour prolonger votre série. Vous pourrez le modifier plus tard.",
+    "settingsLabel": "Objectif quotidien",
+    "settingsHint": "Une journée compte dans votre série lorsque vous atteignez cet objectif."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "auth": {
+    "oauth": {
+      "returnToApp": "Retourner à Readfox",
+      "continue": "Continuer avec {provider}",
+      "errCancelled": "La connexion a été annulée. Vous pouvez réessayer.",
+      "errNotLinked": "Un compte utilise déjà cette adresse, mais le fournisseur ne l’a pas confirmée. Connectez-vous avec votre adresse e-mail et votre mot de passe.",
+      "errInviteRequired": "Un code d’invitation valide est nécessaire pour s’inscrire. Saisissez-le sur la page d’inscription, puis réessayez.",
+      "errEmailAlias": "Un compte utilise déjà cette adresse sous une autre forme. Connectez-vous avec cette adresse.",
+      "errEmailDisposable": "Les adresses e-mail temporaires ne sont pas acceptées. Utilisez votre adresse habituelle.",
+      "errTwoFactor": "La vérification en deux étapes est activée pour ce compte. Connectez-vous avec votre adresse e-mail et votre mot de passe.",
+      "errFailed": "La connexion a échoué. Réessayez."
+    },
+    "native": {
+      "continue": "Continuer dans votre navigateur",
+      "description": "Connectez-vous et gérez votre compte dans le navigateur du système. Une connexion Internet est nécessaire."
+    }
+  }
+}

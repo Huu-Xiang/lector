@@ -1,0 +1,295 @@
+{
+  "share": {
+    "working": "Ajout de l’article…",
+    "errorTitle": "Impossible d’ajouter l’article",
+    "retry": "Réessayer",
+    "library": "Aller à la bibliothèque",
+    "invalid": "Ce lien ne peut pas être importé."
+  },
+  "betaNotice": {
+    "message": "Ce site de test utilise une version en cours de développement.",
+    "productionLink": "Site officiel : readfox.app"
+  },
+  "common": {
+    "appName": "Readfox",
+    "tagline": "Apprenez une langue en lisant"
+  },
+  "uiLanguage": {
+    "label": "Langue de l’interface",
+    "title": "Langue de l’interface",
+    "description": "Langue des boutons, menus, titres de livres et descriptions. Les traductions et explications utilisent la langue de traduction ci-dessous.",
+    "alsoNative": "Utiliser aussi {language} pour les traductions et les titres de livres ?",
+    "alsoNativeYes": "Changer",
+    "alsoNativeNo": "Conserver",
+    "alsoNativeDone": "Langue de traduction modifiée",
+    "alsoNativeFailed": "Impossible de modifier la langue de traduction"
+  },
+  "legal": {
+    "nav": "Mentions légales",
+    "pricing": "Tarifs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "about": "À propos",
+    "source": "Code source",
+    "refunds": "Remboursements",
+    "freeBooks": "Livres gratuits",
+    "alternatives": "Alternatives",
+    "back": "Retour",
+    "contact": "Contact"
+  },
+  "nav": {
+    "me": "Moi",
+    "upgrade": "Passer à Pro",
+    "library": "Bibliothèque",
+    "practice": "Pratique",
+    "journal": "Journal",
+    "vocab": "Vocabulaire",
+    "stats": "Statistiques",
+    "settings": "Paramètres",
+    "back": "Retour",
+    "reviewReady": "{count, plural, one {# mot} other {# mots}} à réviser",
+    "discover": "Découvrir"
+  },
+  "auth": {
+    "welcome": {
+      "title": "Apprenez une langue grâce aux histoires",
+      "description": "Lisez de vrais livres. Touchez un mot pour voir son sens dans la phrase.",
+      "inContext": "Dans cette phrase",
+      "gloss": "Replié sous son corps."
+    },
+    "loadingAuth": "Chargement de l’authentification",
+    "login": {
+      "title": "Connexion",
+      "deleted": "Votre compte et toutes ses données ont été supprimés définitivement.",
+      "unverified": "<b>{email}</b> n’a pas encore été vérifié. Consultez votre boîte de réception pour le lien.",
+      "resend": "Renvoyer l’e-mail de vérification",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "github": "Continuer avec GitHub",
+      "noAccount": "Pas encore de compte ?",
+      "create": "Créer un compte",
+      "errInvalid": "E-mail ou mot de passe incorrect.",
+      "errFailed": "Échec de la connexion.",
+      "errResend": "Impossible de renvoyer l’e-mail.",
+      "resent": "E-mail de vérification envoyé — vérifiez votre boîte de réception."
+    },
+    "register": {
+      "title": "Créer votre compte",
+      "name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "passwordHint": "8 caractères minimum avec au moins une lettre et un chiffre.",
+      "submit": "Créer un compte",
+      "submitting": "Création du compte…",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter",
+      "errFailed": "Échec de l’inscription.",
+      "checkTitle": "Vérifiez votre boîte de réception",
+      "checkBody": "Nous avons envoyé un lien de vérification à <b>{email}</b>. Cliquez dessus pour activer votre compte, puis connectez-vous.",
+      "goSignIn": "Aller à la connexion",
+      "checkHint": "Aucun e-mail après une minute ? Vérifiez vos spams ou renvoyez le lien. Il reste valable 3 jours.",
+      "resend": "Renvoyer l’e-mail de vérification",
+      "resent": "E-mail de vérification envoyé — vérifiez votre boîte de réception.",
+      "errResend": "Impossible de renvoyer l’e-mail.",
+      "orEmail": "ou s’inscrire par e-mail",
+      "confirmPassword": "Confirmer le mot de passe",
+      "errMismatch": "Les deux mots de passe ne correspondent pas.",
+      "errWeak": "Choisissez un mot de passe plus sûr : au moins 8 caractères, avec une lettre et un chiffre.",
+      "matches": "Les mots de passe correspondent",
+      "errEmailDisposable": "Les adresses e-mail jetables ne sont pas autorisées. Utilisez votre adresse habituelle.",
+      "errEmailAlias": "Un compte utilise déjà cette adresse e-mail sous une autre forme. Connectez-vous avec cette adresse.",
+      "invite": "Code d’invitation ou cadeau",
+      "inviteOptional": "(facultatif)",
+      "inviteRequired": "(requis)",
+      "inviteHint": "Le code d’invitation d’un ami ou un code reçu.",
+      "errInviteRequired": "Un code d’invitation valide est requis pour s’inscrire."
+    },
+    "reset": {
+      "expiredTitle": "Lien expiré",
+      "expiredBody": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau ci-dessous.",
+      "requestNew": "Demander un nouveau lien",
+      "checkTitle": "Vérifiez votre boîte de réception",
+      "checkBody": "Si un compte existe pour <b>{email}</b>, un lien de réinitialisation vient d’être envoyé.",
+      "backToSignIn": "Retour à la connexion",
+      "title": "Réinitialiser votre mot de passe",
+      "intro": "Saisissez l’adresse e-mail de votre compte pour recevoir un lien de réinitialisation.",
+      "email": "E-mail",
+      "send": "Envoyer le lien",
+      "sending": "Envoi…",
+      "errRequest": "Impossible de demander la réinitialisation.",
+      "newTitle": "Choisir un nouveau mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "passwordHint": "8 caractères minimum avec au moins une lettre et un chiffre.",
+      "setNew": "Enregistrer le mot de passe",
+      "updating": "Mise à jour…",
+      "errReset": "Impossible de réinitialiser le mot de passe.",
+      "updated": "Mot de passe mis à jour — connectez-vous avec le nouveau.",
+      "confirmPassword": "Confirmer le mot de passe",
+      "errMismatch": "Les deux mots de passe ne correspondent pas.",
+      "errWeak": "Choisissez un mot de passe plus sûr : au moins 8 caractères, avec une lettre et un chiffre."
+    },
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "introBackup": "Saisissez l’un de vos codes de secours. Chaque code est à usage unique.",
+      "introTotp": "Saisissez le code à 6 chiffres de votre application d’authentification.",
+      "labelBackup": "Code de secours",
+      "labelTotp": "Code de vérification",
+      "placeholderBackup": "ex. abcde-fghij",
+      "trust": "Faire confiance à cet appareil pendant 30 jours",
+      "verify": "Vérifier",
+      "verifying": "Vérification…",
+      "useTotp": "Utiliser plutôt un code d’application",
+      "useBackup": "Utiliser plutôt un code de secours",
+      "backToSignIn": "Retour à la connexion",
+      "errExpired": "Cette tentative de connexion a expiré — saisissez à nouveau votre mot de passe.",
+      "errLocked": "Trop d’essais échoués — patientez un peu puis reconnectez-vous.",
+      "errBackup": "Ce code de secours n’a pas fonctionné.",
+      "errTotp": "Ce code n’a pas fonctionné — essayez le code actuel."
+    },
+    "passwordMeter": {
+      "weak": "Faible",
+      "fair": "Moyen",
+      "strong": "Fort",
+      "rules": {
+        "length": "Au moins 8 caractères",
+        "letter": "Contient une lettre",
+        "digit": "Contient un chiffre"
+      }
+    }
+  },
+  "setup": {
+    "badge": "Votre première séance de lecture",
+    "welcome": "Bienvenue sur Readfox",
+    "intro": "Indiquez juste le nécessaire pour choisir une première leçon utile. Chaque réponse est facultative.",
+    "chooseLanguage": "2. Choisissez une langue à apprendre",
+    "learn": "Apprendre : {name}",
+    "showMore": "Afficher {count} langues supplémentaires",
+    "personalise": "Votre niveau",
+    "personaliseHint": "Nous l’utilisons pour afficher d’abord les livres gratuits adaptés.",
+    "optional": "Facultatif",
+    "level": "Niveau de lecture",
+    "ready": "Prêt pour votre premier texte ?",
+    "readyHint": "Le guide reste intégré à une vraie leçon de départ et peut être quitté à tout moment.",
+    "pendingBook": "Vous commencerez par « {title} », le livre choisi.",
+    "startBook": "Commencer « {title} »",
+    "skip": "Aller à la bibliothèque",
+    "preparing": "Préparation de la leçon…",
+    "start": "Commencer la leçon guidée",
+    "errSave": "Impossible d’enregistrer votre configuration",
+    "levelHint": "Vous pourrez le modifier plus tard dans Livres gratuits.",
+    "nativeTitle": "1. Votre langue",
+    "nativeHint": "Les traductions et explications utilisent cette langue.",
+    "interests": "Vos centres d’intérêt",
+    "interestsHint": "Facultatif — nous ajouterons des articles récents sur ces thèmes dans Livres gratuits.",
+    "interest": {
+      "news": "Actualités",
+      "travel": "Voyage",
+      "science": "Sciences",
+      "literature": "Littérature"
+    },
+    "inDevelopment": "En développement",
+    "showMoreSoon": "Afficher {count} langues en développement",
+    "recommendBadge": "Sélectionné pour vous",
+    "recommendTitle": "Choisissez votre première lecture",
+    "recommendIntro": "Selon votre niveau ({level}) et vos goûts. Choisissez un titre pour être guidé lors de votre première lecture.",
+    "recommendBack": "Modifier mes réponses",
+    "recommendSkip": "Parcourir la bibliothèque",
+    "stepProgress": "Étape {current} sur {total}",
+    "continue": "Continuer",
+    "back": "Retour aux langues",
+    "step1Ready": "Ensuite : niveau et objectif quotidien",
+    "step1ReadyHint": "Tout est facultatif — ou passez directement à votre bibliothèque.",
+    "step2Title": "Adaptez votre première leçon",
+    "step2Intro": "Chaque choix ici est facultatif. Vous pourrez tout modifier dans Paramètres."
+  },
+  "landing": {
+    "metaTitle": "Readfox – lisez de vrais livres dans la langue que vous apprenez",
+    "metaDescription": "Importez un livre ou collez un texte, touchez un mot pour sa traduction instantanée et révisez par répétition espacée. Gratuit et open source.",
+    "signIn": "Connexion",
+    "freeBooks": "Livres gratuits",
+    "getStarted": "Commencer gratuitement",
+    "heroTitle": "Lisez de vrais livres dans la langue que vous apprenez",
+    "heroBody": "Readfox transforme la lecture en apprentissage. Touchez n’importe quel mot pour sa traduction, enrichissez votre vocabulaire et révisez par répétition espacée.",
+    "languagesNow": "Disponible :",
+    "languagesSoon": "{count} autres langues en développement",
+    "languagesUi": "Interface : {ui} · Sens et explications : {count} langues (modifiable dans Paramètres)",
+    "createAccount": "Créer un compte gratuit",
+    "demo": {
+      "label": "Démo interactive de lecture",
+      "panelLabel": "Explication",
+      "hintFine": "Cliquez sur un mot ou glissez sur une phrase.",
+      "hintCoarse": "Touchez un mot ou maintenez et glissez sur une phrase.",
+      "stepWord": "À vous : touchez le mot surligné.",
+      "stepContext": "Touchez maintenant « En contexte » pour voir le sens dans cette phrase.",
+      "stepDragFine": "Dernière étape : maintenez et glissez sur la phrase.",
+      "stepDragCoarse": "Dernière étape : appui long, puis glissez sur la phrase.",
+      "done": "Voilà comment fonctionne la lecture. Vous pouvez toucher d’autres mots.",
+      "pause": "Pause",
+      "replay": "Rejouer",
+      "startFree": "Commencer gratuitement",
+      "inContext": "En contexte",
+      "usage": "Usage",
+      "idiom": "Expression"
+    },
+    "howTitle": "Comment ça marche",
+    "features": {
+      "read": {
+        "title": "Lisez ce que vous aimez",
+        "body": "Importez un EPUB ou collez un texte. Vos propres livres deviennent vos leçons."
+      },
+      "tap": {
+        "title": "Touchez un mot, comprenez-le",
+        "body": "Traductions et explications en contexte via un quota mensuel inclus. Les offres payantes acceptent aussi votre propre clé IA."
+      },
+      "vocab": {
+        "title": "Enregistrez les mots à pratiquer",
+        "body": "Ajoutez un mot à votre liste avec la phrase où vous l’avez rencontré."
+      },
+      "srs": {
+        "title": "Répétition espacée",
+        "body": "Révisez vos mots au bon moment pour les retenir durablement."
+      },
+      "write": {
+        "title": "Écrivez et recevez des retours",
+        "body": "Tenez un journal dans votre langue cible et faites-le corriger."
+      }
+    },
+    "openTitle": "Open source, et vos lectures restent à vous",
+    "openBody": "Readfox est un logiciel open source (AGPL-3.0) basé sur le lecteur open source Lector. Les fonctions IA incluent un quota mensuel. Aucun traceur publicitaire ni analytique tiers. Lire la <privacy>politique de confidentialité</privacy>.",
+    "pricing": "Tarifs",
+    "vocabTest": "Incertain de votre niveau d’anglais ? Passez le test de vocabulaire gratuit de 2 min →",
+    "quickDemo": {
+      "badge": "Essayez de toucher un mot",
+      "hint": "Touchez un mot surligné pour voir son sens instantané — sans inscription.",
+      "cta": "Lire des livres entiers gratuitement"
+    }
+  },
+  "settings": {
+    "nativeLanguage": {
+      "title": "Langue de traduction",
+      "description": "Les sens des mots, explications, réponses du tuteur et retours du journal sont rédigés dans cette langue. Elle peut différer de la langue d’interface (ex. interface en chinois, explications en français). Le dictionnaire intégré reste en anglais.",
+      "saved": "Langue enregistrée",
+      "errSave": "Impossible d’enregistrer votre langue",
+      "useBrowser": "Utiliser la langue de mon navigateur",
+      "sameAsLearning": "Vous apprenez déjà {language}. Choisissez une autre langue de traduction pour obtenir des explications utiles."
+    },
+    "languagePrefs": {
+      "title": "Langues d’interface et de traduction",
+      "hint": "Ce sont deux choix distincts. Vous pouvez par exemple utiliser une interface en français et lire les explications en anglais tout en apprenant l’espagnol."
+    },
+    "monolingual": {
+      "title": "Explications dans la langue cible",
+      "description": "Explique les mots et expressions consultés dans la langue lue, adaptés à votre niveau, plutôt que de les traduire dans votre langue maternelle.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "failed": "Impossible de mettre à jour les explications en langue cible"
+    }
+  },
+  "welcomeOffer": {
+    "body": "Nouveau ici ? Vérifiez votre e-mail et profitez de <b>15 jours de Pro offerts</b> jusqu’au 15 décembre. Sans code.",
+    "signUp": "S’inscrire"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "library": {
+    "starterBlurb": "Un court parcours pour vos mille premiers mots, dans l’ordre le plus utile.",
+    "common": {
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "saving": "Enregistrement…",
+      "back": "Retour",
+      "delete": "Supprimer",
+      "title": "Titre",
+      "authorSource": "Auteur / Source",
+      "saveToLibrary": "Enregistrer dans la bibliothèque",
+      "tryAgain": "Réessayer",
+      "text": "Texte",
+      "words": "{count, plural, one {# mot} other {# mots}}"
+    },
+    "errors": {
+      "createGroup": "Impossible de créer le groupe",
+      "renameGroup": "Impossible de renommer le groupe",
+      "deleteGroup": "Impossible de supprimer le groupe",
+      "reorderCollections": "Impossible de réorganiser les collections",
+      "importAudio": "Échec de l’importation du fichier audio.",
+      "importFile": "Échec de l’importation. Vérifiez qu’il s’agit d’un fichier valide.",
+      "deleteCollection": "Impossible de supprimer la collection",
+      "updateCollection": "Impossible de mettre à jour la collection",
+      "deleteLesson": "Impossible de supprimer la leçon",
+      "updateLesson": "Impossible de mettre à jour la leçon",
+      "reorderLessons": "Impossible de réorganiser les leçons",
+      "retryTranscription": "Impossible de relancer la transcription"
+    },
+    "page": {
+      "title": "Votre bibliothèque",
+      "loading": "Chargement de la bibliothèque",
+      "newGroup": "Nouveau groupe",
+      "groupNamePlaceholder": "Nom du groupe",
+      "addGroup": "Ajouter",
+      "ungrouped": "Sans groupe",
+      "selectFile": "Veuillez sélectionner un fichier EPUB ou Markdown",
+      "audioUploaded": "« {title} » importé — transcription lancée",
+      "audioMinutes": " (~{minutes} min d’audio ; la transcription prend généralement quelques minutes)"
+    },
+    "group": {
+      "expand": "Développer {name}",
+      "collapse": "Réduire {name}",
+      "items": "{count, plural, one {# élément} other {# éléments}}",
+      "newCollection": "Nouvelle collection",
+      "rename": "Renommer",
+      "delete": "Supprimer",
+      "renamePrompt": "Renommer le groupe :",
+      "deleteConfirm": "Supprimer le groupe « {name} » ? Les collections de ce groupe ne seront plus classées."
+    },
+    "onboarding": {
+      "title": "Poursuivez votre premier cycle d’apprentissage",
+      "practiceReady": "Vos trois mots enregistrés sont prêts pour une révision rapide.",
+      "resumeLesson": "Reprenez {title} là où vous vous êtes arrêté.",
+      "fallbackLesson": "votre leçon de départ",
+      "resume": "Reprendre"
+    },
+    "empty": {
+      "title": "Aucun livre dans votre bibliothèque",
+      "description": "Importez un livre (EPUB ou Markdown) pour commencer à apprendre. Votre vocabulaire et votre progression seront suivis au fil de votre lecture.",
+      "importBook": "Importer un livre",
+      "addStarter": "Ajouter le contenu de départ",
+      "adding": "Ajout…"
+    },
+    "addTile": {
+      "placeholder": "Titre de la collection",
+      "create": "Créer"
+    },
+    "card": {
+      "coverAlt": "Couverture de {title}",
+      "details": "Détails de « {title} »",
+      "complete": "{percent} % terminé",
+      "notStarted": "Non commencé",
+      "lessons": "{count, plural, one {# leçon} other {# leçons}}",
+      "dragToReorder": "Glisser pour réorganiser {title}",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "daysAgo": "Il y a {count, plural, one {# jour} other {# jours}}",
+      "weeksAgo": "Il y a {count, plural, one {# semaine} other {# semaines}}",
+      "monthsAgo": "Il y a {count, plural, one {# mois} other {# mois}}"
+    },
+    "import": {
+      "label": "Importer",
+      "importing": "Importation…",
+      "addTo": "Ajouter à",
+      "ungrouped": "Bibliothèque (sans groupe)",
+      "comingSoon": "Bientôt disponible",
+      "options": {
+        "file": "Importer un fichier",
+        "audio": "Importer un audio",
+        "url": "Importer depuis une URL",
+        "youtube": "Transcription YouTube",
+        "paste": "Coller du texte"
+      }
+    },
+    "paste": {
+      "title": "Coller du texte",
+      "titlePlaceholder": "Titre de l’article ou du texte",
+      "optional": "Facultatif",
+      "textPlaceholder": "Collez votre texte en {language} ici…"
+    },
+    "web": {
+      "title": "Importer depuis le Web",
+      "urlLabel": "URL de l’article",
+      "extract": "Extraire",
+      "extracting": "Extraction…",
+      "help": "Collez l’URL d’un article de presse ou de blog en {language}. Son contenu sera extrait et ajouté à votre bibliothèque.",
+      "contentPreview": "Aperçu du contenu",
+      "fromSite": "de {site}",
+      "saveFailed": "Échec de l’enregistrement de l’article.",
+      "extractFailed": "Impossible d’extraire l’article",
+      "networkError": "Erreur réseau. Vérifiez votre connexion."
+    },
+    "youtube": {
+      "title": "Importer une transcription YouTube",
+      "urlLabel": "URL de la vidéo YouTube",
+      "find": "Chercher les sous-titres",
+      "finding": "Recherche…",
+      "help": "Importe la transcription disponible d’une vidéo sous forme de leçon avec horodatages cliquables. La vidéo n’est jamais téléchargée ni hébergée — cliquer sur une ligne ouvre YouTube à ce moment précis.",
+      "chooseTrack": "Choisir une piste de sous-titres",
+      "auto": "Générés automatiquement",
+      "creator": "Sous-titres du créateur",
+      "importing": "Importation de la transcription « {language} »…",
+      "note": "Les sous-titres générés automatiquement peuvent contenir des erreurs de reconnaissance. Vous pourrez modifier le texte après l’importation.",
+      "importFailed": "Impossible d’importer la transcription."
+    },
+    "lessonForm": {
+      "add": "Ajouter une leçon",
+      "edit": "Modifier la leçon",
+      "create": "Créer la leçon",
+      "save": "Enregistrer",
+      "titlePlaceholder": "Titre de la leçon",
+      "textPlaceholder": "Texte de la leçon. Markdown pris en charge."
+    },
+    "collection": {
+      "back": "Bibliothèque",
+      "loading": "Chargement de la collection",
+      "actions": "Actions du livre",
+      "editDetails": "Modifier les détails de la collection",
+      "lessonsCount": "{count, plural, one {# leçon} other {# leçons}}",
+      "completed": "{count} terminées",
+      "group": "Groupe :",
+      "none": "Aucun",
+      "newGroupOption": "+ Nouveau groupe…",
+      "newGroupPrompt": "Nom du nouveau groupe :",
+      "continueReading": "Continuer la lecture",
+      "deleteConfirm": "Supprimer cette collection et toutes ses leçons ?",
+      "deleteLessonConfirm": "Supprimer « {title} » ?",
+      "addLesson": "Ajouter une leçon",
+      "form": {
+        "title": "Modifier la collection",
+        "titlePlaceholder": "Titre de la collection",
+        "author": "Auteur",
+        "authorPlaceholder": "Auteur",
+        "save": "Enregistrer"
+      },
+      "row": {
+        "read": "Lire",
+        "reread": "Relire",
+        "continue": "Continuer",
+        "transcribing": "Transcription…",
+        "transcriptionFailed": "Échec de la transcription",
+        "retryTranscription": "Relancer la transcription",
+        "edit": "Modifier la leçon",
+        "delete": "Supprimer la leçon",
+        "actions": "Actions de la leçon",
+        "moveUp": "Monter",
+        "moveDown": "Descendre",
+        "dragToReorder": "Glisser pour réorganiser {title}"
+      },
+      "offline": {
+        "download": "Télécharger hors ligne",
+        "downloading": "Téléchargement {done}/{total}…",
+        "downloaded": "Téléchargé · Supprimer le cache",
+        "failed": "Impossible de mettre à jour le livre hors ligne. Veuillez réessayer.",
+        "audioDownload": "Télécharger l’audio du livre",
+        "audioDownloading": "Audio {done}/{total}…",
+        "audioRemove": "Cache audio · Supprimer",
+        "audioFailed": "Impossible de télécharger l’audio du livre. Vérifiez votre connexion et votre quota vocal.",
+        "audioCancel": "Annuler"
+      }
+    },
+    "view": {
+      "label": "Affichage de la bibliothèque",
+      "grid": "Vue grille",
+      "list": "Vue liste"
+    },
+    "search": {
+      "placeholder": "Rechercher des mots dans votre bibliothèque…",
+      "ariaLabel": "Rechercher dans votre bibliothèque",
+      "clear": "Effacer la recherche",
+      "scopeLabel": "Portée de la recherche",
+      "allLibrary": "Toute la bibliothèque",
+      "ungrouped": "Sans groupe",
+      "searching": "Recherche…",
+      "error": "Impossible de rechercher dans votre bibliothèque.",
+      "retry": "Réessayer",
+      "noResults": "Aucune phrase contenant « {query} ».",
+      "searchAllLibrary": "Rechercher dans toute la bibliothèque",
+      "resultCount": "{count, plural, one {# résultat} other {# résultats}}",
+      "truncated": "Affichage des {count} premiers résultats"
+    },
+    "discover": {
+      "title": "Découvrir",
+      "daily": "Articles du jour",
+      "books": "Livres gratuits",
+      "empty": "Trouvez votre prochain livre dans Découvrir",
+      "articleSearch": "Rechercher des articles ou des sources",
+      "noMatches": "Aucun contenu correspondant.",
+      "clearFilters": "Effacer les filtres",
+      "loadMore": "Charger plus ({count} restants)"
+    }
+  }
+}

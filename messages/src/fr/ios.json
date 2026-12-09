@@ -1,0 +1,18 @@
+{
+  "nativeBundle": {
+    "offlineReading": "Lecture hors ligne",
+    "readStarter": "Lire un premier chapitre",
+    "recoveryTitle": "Application locale indisponible",
+    "recoveryBody": "La configuration locale est absente ou invalide. Réinstallez l’application ou réessayez.",
+    "offlineTitle": "Leçons hors ligne",
+    "offlineEmpty": "Aucune leçon n’est encore enregistrée sur ce téléphone.",
+    "back": "Retour",
+    "saveWord": "Enregistrer le mot",
+    "saved": "Enregistré. Il sera synchronisé lors de la connexion.",
+    "needsConnection": "Une connexion est nécessaire pour afficher les sens.",
+    "tryOnline": "Retourner à l’application",
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "signInNeedsConnection": "Une connexion Internet est nécessaire pour se connecter."
+  }
+}
