@@ -44,10 +44,12 @@ export default function HomeRecommendations({
   language,
   defaultOpen,
   keepControlsWhenEmpty = false,
+  inline = false,
 }: {
   language: string;
   defaultOpen: boolean;
   keepControlsWhenEmpty?: boolean;
+  inline?: boolean;
 }) {
   const t = useTranslations('recommend');
   const router = useRouter();
@@ -110,16 +112,22 @@ export default function HomeRecommendations({
 
   return (
     <section
-      className="mb-4 rounded-xl border border-border bg-card px-3 sm:mb-6 sm:px-5"
+      className={
+        inline ? 'contents' : 'mb-4 rounded-xl border border-border bg-card px-3 sm:mb-6 sm:px-5'
+      }
       data-testid="home-recommend"
     >
-      <h2 className="-mx-3 sm:-mx-5">
+      <h2 className={inline ? 'sm:col-start-2 sm:row-start-1' : '-mx-3 sm:-mx-5'}>
         <Button
           variant="ghost"
           onClick={toggle}
           aria-expanded={expanded}
           title={expanded ? t('collapse') : t('expand')}
-          className="recommendations-header h-auto min-h-14 w-full justify-between gap-2 rounded-xl px-3 text-start text-base font-semibold whitespace-normal text-foreground sm:px-5"
+          className={
+            inline
+              ? 'h-11 w-full justify-between gap-2 rounded-lg border border-border bg-card px-3 font-semibold sm:h-10 sm:w-auto'
+              : 'recommendations-header h-auto min-h-14 w-full justify-between gap-2 rounded-xl px-3 text-start text-base font-semibold whitespace-normal text-foreground sm:px-5'
+          }
           data-testid="home-recommend-toggle"
         >
           {t('homeTitle')}
@@ -130,7 +138,13 @@ export default function HomeRecommendations({
         </Button>
       </h2>
       {expanded && (
-        <>
+        <div
+          className={
+            inline
+              ? 'rounded-xl border border-border bg-card px-3 sm:col-span-2 sm:row-start-2 sm:px-5'
+              : ''
+          }
+        >
           <RecommendedForYou
             language={language}
             level={profile.level}
@@ -168,7 +182,7 @@ export default function HomeRecommendations({
               />
             </div>
           )}
-        </>
+        </div>
       )}
     </section>
   );

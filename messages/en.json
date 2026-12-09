@@ -1621,7 +1621,7 @@
       "list": "List view"
     },
     "search": {
-      "placeholder": "Search words in your library…",
+      "placeholder": "Search titles, authors, or text…",
       "ariaLabel": "Search your library",
       "clear": "Clear search",
       "scopeLabel": "Search scope",
@@ -1630,10 +1630,12 @@
       "searching": "Searching…",
       "error": "Could not search your library.",
       "retry": "Try again",
-      "noResults": "No sentences matching “{query}”.",
+      "noResults": "No results for “{query}”.",
       "searchAllLibrary": "Search all library",
       "resultCount": "{count, plural, one {# match} other {# matches}}",
-      "truncated": "Showing first {count} matches"
+      "truncated": "Showing first {count} matches",
+      "books": "Books",
+      "passages": "Passages"
     },
     "discover": {
       "title": "Discover",

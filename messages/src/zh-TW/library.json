@@ -187,7 +187,7 @@
       "list": "清單檢視"
     },
     "search": {
-      "placeholder": "搜尋書庫中的詞句…",
+      "placeholder": "搜尋書名、作者或內容…",
       "ariaLabel": "搜尋書庫",
       "clear": "清除搜尋",
       "scopeLabel": "搜尋範圍",
@@ -196,10 +196,12 @@
       "searching": "正在搜尋…",
       "error": "無法搜尋書庫。",
       "retry": "重試",
-      "noResults": "找不到包含「{query}」的句子。",
+      "noResults": "找不到「{query}」。",
       "searchAllLibrary": "在全部書庫中搜尋",
       "resultCount": "{count} 筆符合",
-      "truncated": "僅顯示前 {count} 筆符合"
+      "truncated": "僅顯示前 {count} 筆符合",
+      "books": "書籍",
+      "passages": "內文"
     },
     "discover": {
       "title": "發現",

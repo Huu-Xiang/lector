@@ -140,7 +140,7 @@
   N("flow:load-library-item", "flow", "Load library item", {
     domain: "library",
     md: "library.md#load-library-item",
-    summary: "Open the library or resume the latest unfinished chapter on iPhone. The reader paints word states and hides its phone toolbar while scrolling down.",
+    summary: "Open the library, search book titles, authors and passages, or resume the latest unfinished chapter on iPhone. The reader paints word states and hides its phone toolbar while scrolling down.",
     steps: [
       "fn:home-loadData",
       "route:collections-list",
