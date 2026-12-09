@@ -20,7 +20,8 @@
       "phraseUnlimited": "Select any length of text for one translation",
       "moreRoom": "Up to 50 collections and 1,000 lessons",
       "unlimitedLibrary": "Unlimited collections and lessons",
-      "byokPaid": "Use your own AI key if you want more"
+      "byokPaid": "Use your own AI key if you want more",
+      "audiobook": "Fast audiobooks for imported books: choose a female or male voice and listen chapter by chapter"
     },
     "current": "Current plan",
     "choose": "Choose {plan}",

@@ -48,6 +48,7 @@ import {
   type LessonSummary,
 } from '@/lib/data-layer';
 import BookDownloadControl from '../components/BookDownloadControl';
+import AudiobookPanel from '../components/AudiobookPanel';
 import { prefetchLesson } from '@/lib/reading-prefetch';
 import SortableLessonRow from '../components/SortableLessonRow';
 import CollectionFormModal, { type CollectionFormData } from '../components/CollectionFormModal';
@@ -456,6 +457,15 @@ export default function CollectionPage({ params }: { params: Promise<{ id: strin
           )}
         </div>
       </div>
+
+      {!/^library-[a-z]{2,3}-/.test(collection.id) && (
+        <AudiobookPanel
+          key={collection.id}
+          collectionId={collection.id}
+          lessons={lessons}
+          onReadyChange={async () => setLessons(await getLessonsForCollection(id, { fresh: true }))}
+        />
+      )}
 
       {/* Lesson list */}
       <div

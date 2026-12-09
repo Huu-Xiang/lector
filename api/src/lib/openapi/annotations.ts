@@ -915,6 +915,27 @@ const libraryOps: Record<string, OperationDoc> = {
     requestBody: { schema: ref('IdList'), required: true },
     responses: { '200': { description: 'The new order is stored.', schema: ref('Success') } },
   },
+  'GET /api/collections/{id}/audiobook': {
+    summary: 'Get audiobook progress',
+    tag: 'Library',
+    notFound: true,
+    pathParams: { id: 'Collection identifier.' },
+    responses: { '200': { description: 'Audiobook job status.' } },
+  },
+  'POST /api/collections/{id}/audiobook': {
+    summary: 'Queue an audiobook',
+    tag: 'Library',
+    notFound: true,
+    pathParams: { id: 'Collection identifier.' },
+    responses: { '200': { description: 'Audiobook job status.' } },
+  },
+  'DELETE /api/collections/{id}/audiobook': {
+    summary: 'Cancel an audiobook',
+    tag: 'Library',
+    notFound: true,
+    pathParams: { id: 'Collection identifier.' },
+    responses: { '200': { description: 'Audiobook job status.' } },
+  },
   'GET /api/collections/{id}': {
     notFound: true,
     summary: 'Get a collection',

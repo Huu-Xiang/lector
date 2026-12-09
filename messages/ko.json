@@ -1261,7 +1261,8 @@
       "phraseUnlimited": "한 번의 번역에 길이 제한 없이 선택할 수 있어요",
       "moreRoom": "컬렉션 최대 50개, 레슨 최대 1,000개",
       "unlimitedLibrary": "컬렉션과 레슨 무제한",
-      "byokPaid": "더 필요하면 내 AI 키를 사용하세요"
+      "byokPaid": "더 필요하면 내 AI 키를 사용하세요",
+      "audiobook": "가져온 책의 빠른 오디오북: 여성 또는 남성 음성을 선택하고 장별로 듣기"
     },
     "current": "현재 플랜",
     "choose": "{plan} 선택",
@@ -1526,7 +1527,10 @@
         "url": "URL에서 가져오기",
         "youtube": "YouTube 자막",
         "paste": "텍스트 붙여넣기"
-      }
+      },
+      "audiobookFree": "VIP는 가져온 책을 여성 또는 남성 음성으로 빠르게 생성하며, 준비된 장부터 들을 수 있습니다.",
+      "audiobookPaid": "VIP 빠른 오디오북 포함. 가져온 후 여성 또는 남성 음성을 선택하세요.",
+      "audiobookUpgrade": "요금제 보기"
     },
     "paste": {
       "title": "텍스트 붙여넣기",
@@ -1646,6 +1650,29 @@
       "noMatches": "일치하는 콘텐츠가 없습니다.",
       "clearFilters": "필터 초기화",
       "loadMore": "더 보기 (남은 글 {count}개)"
+    },
+    "audiobook": {
+      "title": "오디오북",
+      "description": "이 책을 한 장씩 오디오로 만듭니다.",
+      "vipLane": "VIP 빠른 생성",
+      "freeLane": "무료 대기열",
+      "upgradeCopy": "업그레이드하면 여성 또는 남성 음성으로 더 빠르게 생성합니다.",
+      "upgradeLink": "요금제 보기",
+      "voice": "음성",
+      "female": "여성",
+      "male": "남성",
+      "generate": "오디오북 생성",
+      "regenerate": "오디오북 다시 생성",
+      "progress": "{total}장 중 {completed}장 준비됨",
+      "queue": "대기 순서 {position}번",
+      "listenNow": "나머지 장이 생성되는 동안 준비된 장부터 들을 수 있습니다.",
+      "cancel": "취소",
+      "failed": "오디오북 생성에 실패했습니다. 다시 시도해 주세요.",
+      "limit": "무료 대기열에 이미 다른 책이 있습니다. 취소하거나 완료될 때까지 기다려 주세요.",
+      "error": "오디오북을 불러오거나 업데이트하지 못했습니다. 다시 시도해 주세요.",
+      "readyHeading": "장 듣기",
+      "paidLane": "유료 대기열",
+      "retry": "다시 시도"
     }
   },
   "readingLevel": {

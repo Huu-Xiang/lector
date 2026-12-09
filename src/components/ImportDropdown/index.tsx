@@ -10,6 +10,8 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui
 import { haptic } from '@/lib/native-app';
 import { useIsNativePhone } from '@/lib/use-native-phone';
 import { X } from 'lucide-react';
+import { AppLink as Link } from '@/lib/app-navigation';
+import { getEntitlements } from '@/lib/data-layer';
 import { IMPORT_OPTIONS } from './constants';
 import type { ImportDropdownProps, ImportSource } from './types';
 
@@ -36,6 +38,19 @@ export default function ImportDropdown({
   const nativePhone = useIsNativePhone();
   const youtubeImportPending = useYouTubeImportPending();
   const [isOpen, setIsOpen] = useState(false);
+  const [paid, setPaid] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    let alive = true;
+    void getEntitlements()
+      .then((ent) => {
+        if (alive && ent) setPaid(ent.plan !== 'free');
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [isOpen]);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close dropdown when clicking outside
@@ -123,6 +138,23 @@ export default function ImportDropdown({
               );
             })}
           </div>
+        </div>
+      )}
+      {paid !== null && (
+        <div
+          className="mx-3 mt-2 mb-1 rounded-lg bg-[var(--primary-soft)] px-3 py-2 text-xs leading-relaxed text-foreground"
+          data-testid="import-audiobook-callout"
+        >
+          {paid ? t('audiobookPaid') : t('audiobookFree')}{' '}
+          {!paid && (
+            <Link
+              href="/pricing"
+              className="font-semibold text-primary underline"
+              onClick={() => setIsOpen(false)}
+            >
+              {t('audiobookUpgrade')}
+            </Link>
+          )}
         </div>
       )}
       {IMPORT_OPTIONS.map(({ source, icon: Icon }) => {

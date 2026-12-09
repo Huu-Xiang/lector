@@ -123,6 +123,7 @@ export interface Lesson {
 }
 
 export interface LessonSummary {
+  hasAudio?: boolean | number;
   id: string;
   collectionId: string | null;
   title: string;

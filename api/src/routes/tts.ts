@@ -43,7 +43,7 @@ function parseTtsProvider(raw: string | undefined): TtsProvider | null {
  * `/v1` segment, and return `origin + pathname` (dropping query/hash so
  * neither the speech endpoint nor cache keys carry extraneous tokens).
  */
-function normalizeOpenAiTtsBaseUrl(raw: string): string | null {
+export function normalizeOpenAiTtsBaseUrl(raw: string): string | null {
   let url: URL;
   try {
     url = new URL(raw);
@@ -183,10 +183,14 @@ async function synthesizeWithEspeak(text: string, voice: string, rate: number): 
 const app = new Hono();
 
 app.get('/status', (c) => {
-  const configured = isServerTtsConfigured();
+  const vipUrl = process.env.VIP_TTS_URL?.trim();
+  const vipConfigured =
+    Boolean(vipUrl && normalizeOpenAiTtsBaseUrl(vipUrl)) &&
+    entitlements.resolveEntitlements(getCurrentUserId(c)).plan !== 'free';
+  const configured = isServerTtsConfigured() || vipConfigured;
   return c.json({
     configured,
-    provider: parseTtsProvider(process.env.TTS_PROVIDER) ?? 'none',
+    provider: vipConfigured ? 'openai' : (parseTtsProvider(process.env.TTS_PROVIDER) ?? 'none'),
     supportsGender: configured,
   });
 });
@@ -252,7 +256,9 @@ app.post(
           ? Math.max(0.25, Math.min(4.0, rate))
           : 0.9;
 
-      const provider = parseTtsProvider(process.env.TTS_PROVIDER);
+      const vipUrl = process.env.VIP_TTS_URL?.trim();
+      const useVip = Boolean(vipUrl) && entitlements.resolveEntitlements(userId).plan !== 'free';
+      const provider = useVip ? 'openai' : parseTtsProvider(process.env.TTS_PROVIDER);
       if (provider === null) {
         console.error(`Unknown TTS_PROVIDER: "${process.env.TTS_PROVIDER}"`);
         return c.json({ error: 'TTS service unavailable', fallback: true }, 503);
@@ -261,16 +267,19 @@ app.post(
       const cache = getTtsCache();
 
       if (provider === 'openai') {
-        const rawUrl = (process.env.TTS_URL ?? '').trim();
+        const rawUrl = useVip ? vipUrl! : (process.env.TTS_URL ?? '').trim();
         const baseUrl = rawUrl ? normalizeOpenAiTtsBaseUrl(rawUrl) : DEFAULT_OPENAI_TTS_URL;
         if (!baseUrl) {
           console.error('Invalid TTS_URL configuration for OpenAI-compatible TTS');
           return c.json({ error: 'TTS service unavailable', fallback: true }, 503);
         }
 
-        const apiKey = (process.env.TTS_API_KEY ?? '').trim() || undefined;
+        const apiKey =
+          (useVip ? process.env.VIP_TTS_API_KEY : process.env.TTS_API_KEY)?.trim() || undefined;
         const model = (process.env.TTS_MODEL ?? '').trim() || DEFAULT_OPENAI_TTS_MODEL;
-        const voice = resolveOpenAiVoice(lang, process.env, voiceGender);
+        const voice = useVip
+          ? `${lang}:${voiceGender}`
+          : resolveOpenAiVoice(lang, process.env, voiceGender);
 
         // Cache first: checked before the missing-config gate (keyless cache
         // replay) and before usage metering.

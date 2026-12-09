@@ -39,6 +39,7 @@ function dialogSeenToday(metric: string): boolean {
 
 export default function PlanLimitPrompt() {
   const t = useTranslations('planLimits');
+  const tPlans = useTranslations('plans');
   const [dialog, setDialog] = useState<PlanLimitPayload | null>(null);
   const inApp = useIsNativeApp();
 
@@ -94,7 +95,7 @@ export default function PlanLimitPrompt() {
             </DialogDescription>
             {!inApp && (
               <p className="text-sm text-foreground">
-                {t('dialog.plus', { detailed: plus.detailed })}
+                {t('dialog.plus', { detailed: plus.detailed })} {tPlans('features.audiobook')}
               </p>
             )}
             <p className="text-sm text-muted-foreground">{t('dialog.freeReset')}</p>

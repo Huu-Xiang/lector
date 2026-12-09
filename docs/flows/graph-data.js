@@ -776,6 +776,8 @@
   // ── Routes ────────────────────────────────────────────────────────────────
 
   N("route:collections-list", "route", "GET /api/collections", { path: "api/src/routes/collections.ts" });
+  N("route:audiobook", "route", "GET/POST/DELETE /api/collections/:id/audiobook", { path: "api/src/routes/collections.ts", domain: "library" });
+  N("file:audiobook-panel", "file", "AudiobookPanel.tsx", { path: "src/app/(app)/collection/components/AudiobookPanel.tsx", domain: "library" });
   N("route:collections-get", "route", "GET /api/collections/:id", { path: "api/src/routes/collections.ts" });
   N("route:collection-lessons", "route", "GET /api/collections/:id/lessons", { path: "api/src/routes/collections.ts" });
   N("route:lessons-get", "route", "GET /api/lessons/:id", { path: "api/src/routes/lessons.ts" });
@@ -994,6 +996,9 @@
   edge("fn:collection-load", "file:collection-page", "in");
   edge("fn:collection-load", "fn:getCollection", "calls");
   edge("fn:collection-load", "fn:getLessonsForCollection", "calls");
+  edge("file:collection-page", "file:audiobook-panel", "renders");
+  edge("file:audiobook-panel", "route:audiobook", "http");
+  edge("route:audiobook", "file:route-collections", "in");
   edge("fn:getCollection", "route:collections-get", "http");
   edge("fn:getLessonsForCollection", "route:collection-lessons", "http");
   edge("fn:getCollection", "file:data-layer", "in");

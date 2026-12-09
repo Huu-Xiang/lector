@@ -90,6 +90,17 @@ function getDb(): Database {
       PRIMARY KEY (blockerUserId, blockedUserId)
     );
     CREATE INDEX IF NOT EXISTS user_blocks_blocked ON user_blocks(blockedUserId);
+    CREATE TABLE IF NOT EXISTS audiobook_jobs (
+      id TEXT PRIMARY KEY, userId TEXT NOT NULL, collectionId TEXT NOT NULL,
+      language TEXT NOT NULL, tier TEXT NOT NULL CHECK(tier IN ('vip', 'free')),
+      voiceGender TEXT NOT NULL CHECK(voiceGender IN ('female', 'male')),
+      status TEXT NOT NULL CHECK(status IN ('queued', 'processing', 'completed', 'failed', 'cancelled')),
+      totalChapters INTEGER NOT NULL DEFAULT 0, completedChapters INTEGER NOT NULL DEFAULT 0,
+      currentLessonId TEXT, errorMessage TEXT, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_audiobook_jobs_collection ON audiobook_jobs(userId, collectionId, updatedAt DESC);
+    CREATE INDEX IF NOT EXISTS idx_audiobook_jobs_queue ON audiobook_jobs(tier, status, createdAt ASC);
+
     CREATE TABLE IF NOT EXISTS collections (
       id TEXT PRIMARY KEY,
       title TEXT NOT NULL,
