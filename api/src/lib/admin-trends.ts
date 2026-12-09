@@ -467,7 +467,13 @@ export function buildAdminTrends(
     for (const book of listLibraryBooks(language))
       bookNames.set(`library-${language}-${book.slug}`, book.title);
   const bookUsers = new Map<string, Set<string>>();
-  for (const row of db.prepare('SELECT id,userId FROM collections').all() as {
+  for (const row of db
+    .prepare(
+      `SELECT id, userId FROM collections
+       WHERE substr(COALESCE(lastReadAt, createdAt), 1, 10) >= ?
+         AND substr(COALESCE(lastReadAt, createdAt), 1, 10) <= ?`,
+    )
+    .all(from, to) as {
     id: string;
     userId: string;
   }[]) {
