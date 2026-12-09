@@ -551,7 +551,7 @@
   N("file:chat-widget", "file", "ChatWidget", { path: "src/components/ChatWidget/index.tsx", domain: "tutor" });
   N("file:cloze-feedback", "file", "ClozeFeedback", { path: "src/components/ClozeFeedback/index.tsx", domain: "tutor" });
   N("file:vocab-test-page", "file", "Vocabulary test", { path: "src/app/vocab-test/page.tsx", domain: "vocabulary", summary: "Public vocabulary tests cover English, French, Spanish, Korean, and Chinese." });
-  N("file:vocab-test-quiz", "file", "Vocabulary quiz and progress", { path: "src/components/VocabTest/index.tsx", domain: "vocabulary", summary: "On iPhone, result notes and precision use smaller text." });
+  N("file:vocab-test-quiz", "file", "Vocabulary quiz and progress", { path: "src/components/VocabTest/index.tsx", domain: "vocabulary", summary: "Result actions export a PNG card; on iPhone, result notes and precision use smaller text." });
   N("file:vocab-test-sampling", "file", "Adaptive vocabulary sampling", { path: "src/lib/vocab-test.ts", domain: "vocabulary" });
   N("file:route-vocab-test-reports", "file", "Vocabulary test reports API", { path: "api/src/routes/vocab-test-reports.ts", domain: "vocabulary" });
   N("file:vocab-test-delivery", "file", "Vocabulary report email", { path: "api/src/lib/vocab-test-report-delivery.ts", domain: "vocabulary" });
@@ -565,7 +565,7 @@
   N("file:setup-page", "file", "Setup page", { path: "src/app/setup/page.tsx", domain: "onboarding", summary: "On iPhone, the setup fields use smaller help text below their titles." });
   N("file:setup-guard", "file", "SetupGuard", { path: "src/components/SetupGuard/index.tsx", domain: "onboarding" });
   N("file:onboarding-client", "file", "onboarding.ts", { path: "src/lib/onboarding.ts", domain: "onboarding" });
-  N("file:stats-page", "file", "Stats page", { path: "src/app/stats/page.tsx", domain: "stats", summary: "On iPhone, totals and vocabulary growth appear first; sparse histories show a count milestone. Activity, topics, and details expand as inset groups." });
+  N("file:stats-page", "file", "Stats page", { path: "src/app/stats/page.tsx", domain: "stats", summary: "The header exports a last-seven-days PNG recap. On iPhone, totals and vocabulary growth appear first; sparse histories show a count milestone. Activity, topics, and details expand as inset groups." });
   N("file:web-import", "file", "WebImportModal", { path: "src/components/WebImportModal/index.tsx", domain: "library" });
   N("file:youtube-import", "file", "YouTubeImportModal", { path: "src/components/YouTubeImportModal/index.tsx", domain: "library" });
   N("file:paste-import", "file", "PasteImportModal", { path: "src/components/PasteImportModal/index.tsx", domain: "library" });

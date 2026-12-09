@@ -2107,6 +2107,16 @@
       "unrankedHint": "今週1分以上読むと、自動的にランキングに参加できます。",
       "goToLibrary": "ライブラリで読む",
       "empty": "今週のランキングがリセットされました。最初の読者として参加しましょう。"
+    },
+    "shareCard": {
+      "statsButton": "読書まとめを共有",
+      "saved": "保存しました！",
+      "error": "画像を作成できませんでした",
+      "tagline": "毎日少しずつ読もう",
+      "weekEyebrow": "過去7日間の読書",
+      "minutes": "分",
+      "words": "{count}語を読了",
+      "streak": "{count}日連続"
     }
   },
   "chat": {
@@ -3215,6 +3225,16 @@
       }
     },
     "browseBooksHeading": "無料のレベル別洋書で練習する",
-    "browseBooksFor": "{language}の本"
+    "browseBooksFor": "{language}の本",
+    "shareCard": {
+      "vocabButton": "結果カードを共有",
+      "saved": "保存しました！",
+      "error": "画像を作成できませんでした",
+      "vocabEyebrow": "{language}の語彙数",
+      "vocabSubtitle": "推定語彙数",
+      "bands": "頻度帯ごとの正答率",
+      "book": "おすすめの本",
+      "tagline": "毎日少しずつ読もう"
+    }
   }
 }

@@ -6,6 +6,45 @@ test.describe('Stats Page', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
   });
 
+  test('shares a seven-day recap and hides it for an empty history', async ({ page }) => {
+    let empty = true;
+    await page.route('**/api/stats?*', async (route) => {
+      const date = new Date().toISOString().slice(0, 10);
+      await route.fulfill({
+        json: empty
+          ? []
+          : [
+              {
+                date,
+                minutesRead: 5,
+                wordsRead: 42,
+                newWordsSaved: 0,
+                wordsMarkedKnown: 0,
+                clozePracticed: 0,
+                points: 0,
+                dictionaryLookups: 0,
+                ankiReviews: 0,
+              },
+            ],
+      });
+    });
+    await page.goto('/stats');
+    await page.getByRole('button', { name: 'My stats', exact: true }).click();
+    await expect(page.getByTestId('stats-top-cards')).toBeVisible();
+    await expect(page.getByTestId('stats-share-recap-btn')).toHaveCount(0);
+    empty = false;
+    await page.evaluate(() => {
+      localStorage.clear();
+      sessionStorage.clear();
+    });
+    await page.reload();
+    await expect(page.getByTestId('stats-share-recap-btn')).toBeVisible();
+    const download = page.waitForEvent('download');
+    await page.getByTestId('stats-share-recap-btn').click();
+    expect((await download).suggestedFilename()).toBe('readfox-week.png');
+    await expect(page.getByText('Saved!', { exact: true })).toBeVisible();
+  });
+
   test('should not display the removed Time Reading and Books Read cards', async ({ page }) => {
     await page.goto('/stats');
     await page.getByRole('button', { name: 'My stats', exact: true }).click();

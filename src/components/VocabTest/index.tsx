@@ -28,6 +28,7 @@ import {
   type VocabBand,
   type VocabTestData,
 } from '@/lib/vocab-test';
+import { buildBandScores, renderVocabShareCard, shareOrDownloadCard } from '@/lib/share-card';
 import { readVocabResult, writeVocabResult } from '@/lib/vocab-result';
 import { addSeenWord, readSeenWords } from '@/lib/vocab-seen';
 import { trackProductEvent } from '@/lib/product-analytics';
@@ -185,6 +186,8 @@ export default function VocabTest({
   wordsUrl?: string;
 }) {
   const t = useTranslations('vocabTest');
+  const shareT = useTranslations('vocabTest.shareCard');
+  const [shareState, setShareState] = useState<'idle' | 'busy' | 'saved' | 'error'>('idle');
   const nativeApp = useIsNativeApp();
   const nativePhone = nativeApp && !isIPadApp();
   const locale = useLocale();
@@ -737,6 +740,52 @@ export default function VocabTest({
               {t('continue')}
             </Button>
           )}
+          <Button
+            variant="outline"
+            className="min-h-11"
+            disabled={shareState === 'busy'}
+            data-testid="vocab-share-card-btn"
+            onClick={async () => {
+              setShareState('busy');
+              try {
+                const blob = await renderVocabShareCard({
+                  locale,
+                  estimate: score.estimate,
+                  level: score.level,
+                  bands: buildBandScores(meta.bands, answers),
+                  book: recommended[0] ? shownTitle(recommended[0], locale) : undefined,
+                  url:
+                    targetLanguage === 'en'
+                      ? 'readfox.app/vocab-test'
+                      : `readfox.app/vocab-test/${targetLanguage}`,
+                  labels: {
+                    eyebrow: shareT('vocabEyebrow', { language: targetLanguageName }),
+                    subtitle: shareT('vocabSubtitle'),
+                    chart: shareT('bands'),
+                    book: shareT('book'),
+                    tagline: shareT('tagline'),
+                  },
+                });
+                const result = await shareOrDownloadCard(
+                  blob,
+                  'readfox-vocab.png',
+                  shareT('vocabButton'),
+                );
+                setShareState(result === 'downloaded' ? 'saved' : 'idle');
+              } catch {
+                setShareState('error');
+              }
+            }}
+          >
+            {shareT('vocabButton')}
+          </Button>
+          <span aria-live="polite" className="text-sm">
+            {shareState === 'saved'
+              ? shareT('saved')
+              : shareState === 'error'
+                ? shareT('error')
+                : ''}
+          </span>
           <Button
             variant="ghost"
             size="default"

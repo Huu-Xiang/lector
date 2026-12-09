@@ -37,6 +37,16 @@
       "unrankedHint": "이번 주에 1분 이상 읽으면 자동으로 순위에 올라요.",
       "goToLibrary": "서재에서 읽기",
       "empty": "이번 주 순위가 방금 초기화됐어요. 첫 번째 독자가 되어 보세요."
+    },
+    "shareCard": {
+      "statsButton": "주간 독서 기록 공유",
+      "saved": "저장했어요!",
+      "error": "이미지를 만들 수 없습니다",
+      "tagline": "매일 조금씩 읽어요",
+      "weekEyebrow": "최근 7일 독서",
+      "minutes": "분",
+      "words": "{count}단어 읽음",
+      "streak": "{count}일 연속"
     }
   }
 }

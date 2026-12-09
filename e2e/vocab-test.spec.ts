@@ -80,6 +80,10 @@ test.describe('vocabulary test', () => {
     await expect(page.getByTestId('vocab-continue-setup')).toHaveCount(0);
     await expect(page.getByTestId('vocab-precision')).toContainText('8 words answered');
     await expect(page.getByTestId('vocab-missed')).toBeVisible();
+    const download = page.waitForEvent('download');
+    await page.getByTestId('vocab-share-card-btn').click();
+    expect((await download).suggestedFilename()).toBe('readfox-vocab.png');
+    await expect(page.getByText('Saved!', { exact: true })).toBeVisible();
 
     await page.getByTestId('vocab-retake').click();
     await expect(page.getByTestId('vocab-answered')).toHaveText('0 answered');
