@@ -135,6 +135,16 @@
       }
     },
     "browseBooksHeading": "用免費分級原著繼續練習",
-    "browseBooksFor": "{language}免費書籍"
+    "browseBooksFor": "{language}免費書籍",
+    "shareCard": {
+      "vocabButton": "分享成績單",
+      "saved": "已儲存！",
+      "error": "無法產生圖片",
+      "vocabEyebrow": "{language}詞彙量",
+      "vocabSubtitle": "估計詞彙量",
+      "bands": "各頻段答題情況",
+      "book": "推薦閱讀",
+      "tagline": "每天讀一點"
+    }
   }
 }

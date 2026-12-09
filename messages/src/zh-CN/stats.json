@@ -37,6 +37,16 @@
       "unrankedHint": "本周阅读满 1 分钟即可自动上榜",
       "goToLibrary": "去书库阅读",
       "empty": "本周排行榜刚刚重置，来成为第一位上榜读者吧。"
+    },
+    "shareCard": {
+      "statsButton": "生成本周阅读战报",
+      "saved": "已保存！",
+      "error": "无法生成图片",
+      "tagline": "每天读一点",
+      "weekEyebrow": "最近七天阅读",
+      "minutes": "分钟",
+      "words": "阅读 {count} 词",
+      "streak": "连续 {count} 天"
     }
   }
 }

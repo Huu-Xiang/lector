@@ -2107,6 +2107,16 @@
       "unrankedHint": "Read for at least 1 minute this week to join the leaderboard.",
       "goToLibrary": "Go to Library",
       "empty": "The weekly board just reset — be the first reader on it this week."
+    },
+    "shareCard": {
+      "statsButton": "Share weekly recap",
+      "saved": "Saved!",
+      "error": "Could not create card",
+      "tagline": "Read a little every day",
+      "weekEyebrow": "Last 7 days of reading",
+      "minutes": "min",
+      "words": "{count} words read",
+      "streak": "{count}-day streak"
     }
   },
   "chat": {
@@ -3215,6 +3225,16 @@
       }
     },
     "browseBooksHeading": "Practice with free graded books",
-    "browseBooksFor": "{language} books"
+    "browseBooksFor": "{language} books",
+    "shareCard": {
+      "vocabButton": "Share result card",
+      "saved": "Saved!",
+      "error": "Could not create card",
+      "vocabEyebrow": "{language} vocabulary size",
+      "vocabSubtitle": "estimated words",
+      "bands": "Answers by frequency band",
+      "book": "Ready to read",
+      "tagline": "Read a little every day"
+    }
   }
 }

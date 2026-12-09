@@ -2,7 +2,7 @@
 
 Native iPhone shows a count milestone for a sparse vocabulary history. The ratio bar uses Known plus Learning as its denominator; Total also includes saved new words. Wider screens retain the growth chart.
 
-On iPhone, a collapsed weekly reading leaderboard appears first, followed by four totals and the tracked vocabulary trend. Open Activity, Areas of Fluency, or Details for the other charts. Only one group stays open at a time. Its summary and help text sit below the group title in smaller type. The vocabulary test has separate results.
+On iPhone, a collapsed weekly reading leaderboard appears first, followed by four totals and the tracked vocabulary trend. Open Activity, Areas of Fluency, or Details for the other charts. Only one group stays open at a time. Its summary and help text sit below the group title in smaller type. The vocabulary test has separate results. The header can export a PNG recap of the last seven local dates when reading data exists.
 
 ## Weekly reading leaderboard
 

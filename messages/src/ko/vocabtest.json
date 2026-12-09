@@ -135,6 +135,16 @@
       }
     },
     "browseBooksHeading": "무료 수준별 원서로 연습하기",
-    "browseBooksFor": "{language} 도서"
+    "browseBooksFor": "{language} 도서",
+    "shareCard": {
+      "vocabButton": "결과 카드 공유",
+      "saved": "저장했어요!",
+      "error": "이미지를 만들 수 없습니다",
+      "vocabEyebrow": "{language} 어휘량",
+      "vocabSubtitle": "추정 어휘 수",
+      "bands": "빈도별 정답률",
+      "book": "추천 도서",
+      "tagline": "매일 조금씩 읽어요"
+    }
   }
 }

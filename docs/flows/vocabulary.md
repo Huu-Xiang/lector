@@ -118,6 +118,8 @@ Settings, Import Known Words. A plain list writes `knownWords` only. A LingQ CSV
 
 New rows have `domain IS NULL` until the classifier runs. See [stats.md](stats.md).
 
+The vocabulary test result actions can export a PNG card with the estimate, answered frequency bands, and a recommended book.
+
 ## Vocabulary test reports
 
 **App domain:** Vocabulary

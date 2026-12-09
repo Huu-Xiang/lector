@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { BarChart3, Book, BookOpen, CheckCircle, Compass, Flame } from 'lucide-react';
 import { AppLink as Link } from '@/lib/app-navigation';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import {
   getAllDailyStats,
   getAppWideActivity,
@@ -29,6 +29,7 @@ import {
   QUERY_SCOPES,
   syncAnkiReviews,
 } from '@/lib/data-layer';
+import { buildWeek, renderWeeklyRecapShareCard, shareOrDownloadCard } from '@/lib/share-card';
 import { useQueryRefresh } from '@/lib/use-query-refresh';
 import { useTabScroll } from '@/lib/tab-scroll';
 import { lectorMode } from '@/lib/api-base';
@@ -203,6 +204,9 @@ function rememberedStats(): StatsData | null {
 
 export default function StatsPage() {
   const t = useTranslations('stats');
+  const shareT = useTranslations('stats.shareCard');
+  const locale = useLocale();
+  const [shareState, setShareState] = useState<'idle' | 'busy' | 'saved' | 'error'>('idle');
   const nativeApp = useIsNativeApp();
   const format = useFormatter();
   const [view, setView] = useState<'leaderboard' | 'personal'>('leaderboard');
@@ -310,6 +314,54 @@ export default function StatsPage() {
               day: 'numeric',
             })}
           </p>
+          {stats &&
+            (() => {
+              const days = buildWeek(stats.dailyStats, stats.endDate);
+              if (!days.some((day) => day.minutes > 0 || day.words > 0)) return null;
+              return (
+                <>
+                  <Button
+                    variant="outline"
+                    disabled={shareState === 'busy'}
+                    data-testid="stats-share-recap-btn"
+                    onClick={async () => {
+                      setShareState('busy');
+                      try {
+                        const blob = await renderWeeklyRecapShareCard({
+                          locale,
+                          days,
+                          streak: stats.currentStreak,
+                          labels: {
+                            eyebrow: shareT('weekEyebrow'),
+                            subtitle: shareT('minutes'),
+                            chart: shareT('streak', { count: '{count}' }),
+                            book: shareT('words', { count: '{count}' }),
+                            tagline: shareT('tagline'),
+                          },
+                        });
+                        const result = await shareOrDownloadCard(
+                          blob,
+                          'readfox-week.png',
+                          shareT('statsButton'),
+                        );
+                        setShareState(result === 'downloaded' ? 'saved' : 'idle');
+                      } catch {
+                        setShareState('error');
+                      }
+                    }}
+                  >
+                    {shareT('statsButton')}
+                  </Button>
+                  <span aria-live="polite" className="text-sm">
+                    {shareState === 'saved'
+                      ? shareT('saved')
+                      : shareState === 'error'
+                        ? shareT('error')
+                        : ''}
+                  </span>
+                </>
+              );
+            })()}
           {!nativeApp && (
             <div
               className="inline-flex self-start rounded-xl bg-secondary p-1"

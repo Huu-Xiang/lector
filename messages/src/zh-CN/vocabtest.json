@@ -135,6 +135,16 @@
       }
     },
     "browseBooksHeading": "用免费分级原著继续练习",
-    "browseBooksFor": "{language}免费书籍"
+    "browseBooksFor": "{language}免费书籍",
+    "shareCard": {
+      "vocabButton": "分享成绩单",
+      "saved": "已保存！",
+      "error": "无法生成图片",
+      "vocabEyebrow": "{language}词汇量",
+      "vocabSubtitle": "估计词汇量",
+      "bands": "各频段答题情况",
+      "book": "推荐阅读",
+      "tagline": "每天读一点"
+    }
   }
 }

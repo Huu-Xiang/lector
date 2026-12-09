@@ -37,6 +37,16 @@
       "unrankedHint": "本週閱讀滿 1 分鐘即可自動上榜",
       "goToLibrary": "前往書庫閱讀",
       "empty": "本週排行榜剛重設，來成為第一位上榜的讀者吧。"
+    },
+    "shareCard": {
+      "statsButton": "生成本週閱讀戰報",
+      "saved": "已儲存！",
+      "error": "無法產生圖片",
+      "tagline": "每天讀一點",
+      "weekEyebrow": "最近七天閱讀",
+      "minutes": "分鐘",
+      "words": "閱讀 {count} 詞",
+      "streak": "連續 {count} 天"
     }
   }
 }

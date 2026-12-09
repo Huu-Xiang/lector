@@ -135,6 +135,16 @@
       }
     },
     "browseBooksHeading": "Practice with free graded books",
-    "browseBooksFor": "{language} books"
+    "browseBooksFor": "{language} books",
+    "shareCard": {
+      "vocabButton": "Share result card",
+      "saved": "Saved!",
+      "error": "Could not create card",
+      "vocabEyebrow": "{language} vocabulary size",
+      "vocabSubtitle": "estimated words",
+      "bands": "Answers by frequency band",
+      "book": "Ready to read",
+      "tagline": "Read a little every day"
+    }
   }
 }
