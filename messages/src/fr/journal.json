@@ -1,0 +1,286 @@
+{
+  "journal": {
+    "title": "Journal",
+    "newEntry": "Nouvelle entrée",
+    "cancel": "Annuler",
+    "placeholder": "Écrivez l’entrée du jour en {language}…",
+    "words": "{count, plural, one {# mot} other {# mots}}",
+    "draftSaved": "Brouillon enregistré",
+    "saving": "Enregistrement…",
+    "saveDraft": "Enregistrer le brouillon",
+    "correcting": "Correction…",
+    "submitForCorrection": "Soumettre pour correction",
+    "failedToSave": "Échec de l’enregistrement",
+    "correctionFailed": "Échec de la correction",
+    "deleteConfirm": "Supprimer cette entrée de journal ?",
+    "deleteFailed": "Impossible de supprimer l’entrée de journal",
+    "entries": "{count, plural, one {# entrée} other {# entrées}}",
+    "empty": "Aucune entrée de journal pour le moment",
+    "writeFirst": "Écrire votre première entrée",
+    "card": {
+      "corrections": "{count, plural, one {# correction} other {# corrections}}",
+      "perfect": "Parfait",
+      "draft": "Brouillon",
+      "deleteEntry": "Supprimer l’entrée",
+      "words": "{count, plural, one {# mot} other {# mots}}"
+    },
+    "modal": {
+      "close": "Fermer"
+    },
+    "correction": {
+      "yourText": "Votre texte",
+      "clickHint": "Cliquez sur les mots surlignés pour voir les corrections",
+      "tapHint": "Touchez les mots surlignés pour voir les corrections.",
+      "corrected": "Corrigé",
+      "summary": "{count, plural, one {# correction} other {# corrections}} :",
+      "perfect": "Parfait ! Aucune correction nécessaire."
+    },
+    "types": {
+      "grammar": "Grammaire",
+      "spelling": "Orthographe",
+      "wordChoice": "Choix de mot",
+      "wordOrder": "Ordre des mots",
+      "missingWord": "Mot manquant",
+      "extraWord": "Mot en trop"
+    }
+  },
+  "stats": {
+    "details": "Détails",
+    "title": "Statistiques",
+    "loadFailed": "Impossible de charger les statistiques",
+    "returnHome": "Retour à l’accueil",
+    "cards": {
+      "wordsKnown": "Mots connus",
+      "learning": "En cours (N1-N4)",
+      "learningSub": "Mots en cours d’apprentissage",
+      "wordsRead": "Mots lus",
+      "wordsReadSub": "Estimé selon la position de lecture",
+      "currentStreak": "Série actuelle",
+      "days": "{count, plural, one {# jour} other {# jours}}",
+      "longest": "Record : {count, plural, one {# jour} other {# jours}}"
+    },
+    "range": {
+      "d30": "30 j",
+      "d90": "90 j",
+      "y1": "1 an",
+      "all": "Tout"
+    },
+    "states": {
+      "known": "Connu",
+      "level4": "Niveau 4",
+      "level3": "Niveau 3",
+      "level2": "Niveau 2",
+      "level1": "Niveau 1",
+      "new": "Nouveau",
+      "ignored": "Ignoré"
+    },
+    "wordStates": {
+      "title": "Mots par statut"
+    },
+    "cloze": {
+      "title": "Pratique à trous",
+      "sentencesPracticed": "Phrases pratiquées",
+      "accuracy": "Précision",
+      "totalPoints": "Points totaux"
+    },
+    "mastery": {
+      "title": "Maîtrise des phrases",
+      "overall": "{percent} % au total",
+      "mastered": "{mastered} / {total} maîtrisées",
+      "due": "{count} à réviser",
+      "collections": {
+        "top500": "Top 500",
+        "top1000": "Top 1000",
+        "top2000": "Top 2000",
+        "mined": "Extraits",
+        "random": "Aléatoire"
+      }
+    },
+    "fluency": {
+      "estimatedLevel": "Estimé à partir des mots que vous connaissez, et non du niveau choisi",
+      "vsLastWeek": "{count, number} par rapport à la semaine dernière",
+      "sameAsLast": "{count, number} cette semaine (comme la semaine dernière)",
+      "progressTo": "Progression vers {level}",
+      "topLevel": "Niveau maximum atteint",
+      "wordsToNext": "{count, number} mots avant {level}",
+      "known": "Connus",
+      "learning": "En cours",
+      "levelName": {
+        "A1": "Débutant",
+        "A2": "Élémentaire",
+        "B1": "Intermédiaire",
+        "B2": "Intermédiaire avancé",
+        "C1": "Avancé",
+        "C2": "Maîtrise"
+      }
+    },
+    "heatmap": {
+      "title": "Activité",
+      "total": {
+        "actions": "{count, number} actions sur l’année écoulée",
+        "lookups": "{count, number} recherches sur l’année écoulée"
+      },
+      "count": {
+        "actions": "{count, number} actions",
+        "lookups": "{count, number} recherches"
+      },
+      "types": {
+        "lookups": "Recherches",
+        "cloze": "Textes à trous",
+        "reading": "Lecture",
+        "anki": "Anki"
+      },
+      "minutes": "{count} min",
+      "noActivity": "Aucune activité",
+      "less": "Moins",
+      "more": "Plus",
+      "activeDays": "Jours actifs :",
+      "avgPerActiveDay": "Moy. par jour actif :"
+    },
+    "anki": {
+      "title": "Révisions Anki",
+      "last90": "90 derniers jours",
+      "reviews": "Révisions",
+      "reviewDays": "Jours de révision",
+      "avgPerDay": "Moy. / jour de révision",
+      "connectTitle": "Connectez votre Anki pour voir votre historique de révisions",
+      "connectBody": "Les révisions se synchronisent automatiquement et comptent pour votre série.",
+      "connectButton": "Connecter Anki"
+    },
+    "ankiStatus": {
+      "synced": "Synchronisé",
+      "notSynced": "Non synchronisé",
+      "noteId": "ID de note Anki : {id}",
+      "pushed": "Envoyé vers Anki"
+    },
+    "radar": {
+      "fromTrackedWords": "Basé sur les mots suivis par thème.",
+      "topics": {
+        "daily_life": "Vie quotidienne",
+        "food": "Cuisine et alimentation",
+        "health": "Santé et médecine",
+        "travel": "Voyages et lieux",
+        "work": "Travail et affaires",
+        "science_tech": "Sciences et technologie",
+        "nature": "Nature et environnement",
+        "arts_culture": "Arts et culture",
+        "sport_leisure": "Sport et loisirs",
+        "society": "Société et politique"
+      },
+      "title": "Domaines de maîtrise",
+      "subtitle": "Où votre vocabulaire est le plus solide",
+      "pending": "{count, plural, one {# mot en attente de classement} other {# mots en attente de classement}}",
+      "emptyTitle": "Aucun domaine cartographié",
+      "emptySorting": "Vos mots connus sont encore en cours de classement par thème — revenez bientôt.",
+      "emptyHint": "Lisez et apprenez des mots pour découvrir vos thèmes les plus forts.",
+      "knownWords": "{count, plural, one {# mot connu} other {# mots connus}}",
+      "mastery": "Maîtrise"
+    },
+    "vocabGrowth": {
+      "trackedWords": "Basé sur vos mots enregistrés et leur niveau d’apprentissage.",
+      "noTrackedWords": "Enregistrez ou marquez des mots comme connus pour voir la tendance.",
+      "growthHint": "Continuez à lire pour voir votre courbe de progression.",
+      "title": "Évolution du vocabulaire",
+      "knownWords": "Mots connus",
+      "learning": "En cours",
+      "total": "Total",
+      "series": {
+        "known": "connus",
+        "learning": "en cours",
+        "total": "total"
+      }
+    }
+  },
+  "chat": {
+    "error": "Désolé, impossible de répondre. Vérifiez qu’un fournisseur d’IA est configuré dans les Paramètres.",
+    "open": "Ouvrir le chat",
+    "close": "Fermer le chat",
+    "tutorTitle": "Tuteur de {language}",
+    "tutorSubtitle": "Posez toute question sur le {language}",
+    "clearTitle": "Effacer la discussion",
+    "clear": "Effacer",
+    "loadingOlder": "Chargement des messages précédents…",
+    "emptyPrompt": "Posez une question sur le {language}",
+    "placeholder": "Question sur le {language}…"
+  },
+  "chrome": {
+    "theme": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
+    "nav": {
+      "expandSidebar": "Déplier la barre latérale",
+      "collapseSidebar": "Replier la barre latérale",
+      "signOut": "Se déconnecter",
+      "showEmail": "Afficher l’e-mail",
+      "hideEmail": "Masquer l’e-mail"
+    },
+    "tour": {
+      "practiceTitle": "Pratiquer plus tard",
+      "practiceBody": "Rendez-vous dans l’onglet Pratique pour réviser vos mots plus tard.",
+      "vocabTitle": "Votre vocabulaire",
+      "vocabBody": "Consultez le vocabulaire avec lequel vous avez interagi dans l’onglet Vocabulaire."
+    },
+    "loading": {
+      "app": "Chargement de Readfox",
+      "session": "Chargement de la session",
+      "subscription": "Chargement de l’abonnement",
+      "setup": "Chargement de la configuration"
+    },
+    "offline": {
+      "banner": "Vous êtes hors ligne.",
+      "openList": "Ouvrir les leçons hors ligne",
+      "rejected": "{count, plural, one {# mot enregistré n’a pas pu être synchronisé.} other {# mots enregistrés n’ont pas pu être synchronisés.}}"
+    },
+    "lockedInApp": {
+      "title": "Ce compte n’a aucun forfait actif",
+      "body": "Readfox ne peut pas s’ouvrir sur ce compte pour le moment.",
+      "signOut": "Se déconnecter"
+    },
+    "setup": {
+      "connectError": "Impossible de se connecter au serveur.",
+      "retry": "Réessayer"
+    },
+    "language": {
+      "changeFailed": "Impossible de changer de langue",
+      "wordsKnown": "Mots connus : {count}",
+      "add": "Ajouter une langue",
+      "current": "Langue : {language}",
+      "select": "Choisir la langue",
+      "search": "Rechercher une langue",
+      "noMatch": "Aucune langue trouvée",
+      "inDevelopment": "En développement"
+    },
+    "quota": {
+      "title": "IA ce mois-ci",
+      "lookups": "Traductions de mots par IA",
+      "requests": "Réponses IA détaillées",
+      "left": "{left} restants",
+      "used": "{used} sur {limit} utilisés",
+      "byok": "Utilisation de votre propre clé IA",
+      "resets": "Le compteur est réinitialisé le 1er de chaque mois.",
+      "exhausted": "Quota épuisé pour ce mois-ci",
+      "settings": "Utiliser votre propre clé dans les Paramètres",
+      "note": "Les recherches dans le dictionnaire sont gratuites et non décomptées, y compris la traduction des définitions dans votre langue.",
+      "percentUsed": "{percent} % utilisés",
+      "close": "Fermer",
+      "info": "À propos de ce quota",
+      "tip": "Touchez ce cercle pour voir combien d’IA il vous reste ce mois-ci.",
+      "tipDismiss": "Compris"
+    },
+    "skipToMain": "Aller au contenu principal",
+    "error": {
+      "title": "Une erreur s’est produite",
+      "body": "Une erreur inattendue est survenue lors du chargement de cette page.",
+      "retry": "Réessayer",
+      "backToLibrary": "Retour à la bibliothèque"
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "body": "La page que vous recherchez n’existe pas ou a été déplacée.",
+      "backToLibrary": "Retour à la bibliothèque",
+      "freeBooks": "Parcourir les livres gratuits"
+    }
+  }
+}

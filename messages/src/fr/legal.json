@@ -1,0 +1,151 @@
+{
+  "legalPages": {
+    "notice": "La version anglaise de ce document fait foi. Cette traduction est fournie à titre informatif.",
+    "privacy": {
+      "metaTitle": "Confidentialité – Readfox",
+      "title": "Politique de confidentialité",
+      "lastUpdated": "Dernière mise à jour : {date}",
+      "intro": "Readfox est un petit service indépendant. Cette page indique clairement ce que nous stockons, qui d’autre accède à vos données et ce que nous pouvons ou non voir.",
+      "store": {
+        "heading": "Ce que nous stockons",
+        "items": {
+          "account": "Votre adresse e-mail, un nom facultatif et un condensat salé de votre mot de passe.",
+          "text": "Le <strong>texte</strong> extrait des livres et articles importés (titres et chapitres). Nous ne conservons pas le fichier EPUB d’origine.",
+          "learning": "Votre vocabulaire, progression de lecture, historique de pratique, entrées de journal et paramètres.",
+          "betaSignIn": "Si vous vous connectez à Readfox Beta avec votre compte Readfox, Beta reçoit votre identifiant de compte, votre e-mail vérifié et votre nom. Beta conserve sa propre session et ses données d’étude.",
+          "vocabTestReports": "Si vous enregistrez un test de vocabulaire, nous conservons la fourchette estimée, le niveau de référence, la date et les livres suggérés dans votre compte. Vos réponses restent dans votre navigateur.",
+          "readingStats": "Votre temps de lecture et le nombre de mots lus, enregistrés dans vos statistiques.",
+          "autoSave": "Les mots que vous enregistrez sont ajoutés à votre liste. Vous pouvez aussi activer l’enregistrement automatique dans Paramètres.",
+          "timezone": "Le fuseau horaire de votre navigateur, enregistré sur votre compte pour calculer votre journée d’apprentissage, vos statistiques, vos séries et l’heure des e-mails de rappel.",
+          "reviewHistory": "Votre historique de révision : chaque réponse, son heure et la planification de la carte. Il est inclus dans l’export de données. Les comptes gratuits conservent les 5 000 dernières entrées.",
+          "usage": "Des compteurs mensuels de recherches et requêtes IA utilisées pour appliquer votre quota mensuel.",
+          "aiKey": "Si vous ajoutez votre propre clé IA, elle est chiffrée (AES-256-GCM) et n’est jamais renvoyée à votre navigateur.",
+          "session": "Un cookie de session pour rester connecté et des journaux serveur pour la sécurité et le fonctionnement du service. Les journaux d’accès web gardent l’URL, l’heure, le statut et l’adresse IP tronquée aux trois premiers segments (ex. 203.0.113.x), sans cookies ni mots de passe, et sont supprimés après 30 jours.",
+          "loginRecords": "Journaux de connexion : l’heure, l’agent utilisateur du navigateur et une adresse IP abrégée (trois premiers segments IPv4, ex. 203.0.113.0, et 48 premiers bits IPv6).",
+          "sourceCounts": "Nous comptons les visites et inscriptions par jour et par canal selon des catégories générales de page et de langue, sans identifiant de compte, IP ni référent complet. Les cookies internes rf_src et rf_product peuvent conserver le canal, le groupe de langue du navigateur, la langue d’interface et une catégorie de campagne approuvée jusqu’à 30 jours.",
+          "productAnalytics": "À l’inscription, nous associons la catégorie de source à votre compte pour mesurer l’engagement. Nous enregistrons les étapes clés (lecture, révisions, tests de vocabulaire, paiements), les erreurs et temps de réponse. Les réponses aux tests, textes lus, recherches, discussions et journaux restent dans leurs fonctions respectives. Les analyses détaillées et données de source liées au compte expirent après 90 jours ou à la suppression du compte. L’exploitant consulte des rapports agrégés conservés jusqu’à 24 mois.",
+          "feedback": "Si vous envoyez un retour, nous stockons le message et l’envoyons par e-mail à l’exploitant avec votre adresse de compte pour pouvoir répondre, ainsi que les images jointes (non stockées). Les messages stockés sont supprimés avec votre compte.",
+          "invites": "Votre code d’invitation, qui vous a invité ou qui vous avez invité (lien interne), et vos cartes de récompense.",
+          "inviteFingerprint": "Si vous gagnez une récompense de parrainage, nous conservons un condensat à sens unique avec clé de votre e-mail pendant 24 mois, même après suppression du compte, uniquement pour éviter qu’une même adresse ne reçoive la récompense deux fois.",
+          "welcomeClaim": "Lorsque vous profitez de l’offre de bienvenue, nous conservons un condensat à sens unique de votre e-mail et de son domaine, même après suppression du compte, pour limiter l’offre à une fois par boîte et quelques fois par domaine privé.",
+          "sharedWords": "Un cache partagé de traductions de mots simples, de définitions traduites, de traductions de phrases publiques (livres gratuits et Tatoeba) et de phrases d’exemple générées par IA (paire de langues, mot ou phrase publique et traduction), réutilisé pour tous les comptes sans donnée de compte ni phrase personnelle.",
+          "appData": "Cet appareil conserve les pages récentes (bibliothèque, listes de mots, statistiques) et les cinq dernières leçons ouvertes. L’app iPhone garde aussi les mots enregistrés hors ligne jusqu’à la synchronisation. La déconnexion efface ces données locales ; la suppression du compte fait de même au retour sur la page de connexion. L’audio téléchargé pour l’écoute hors ligne peut être supprimé depuis la page du livre.",
+          "pushReminder": "Dans l’app iPhone, si vous activez le rappel quotidien de révision, nous conservons le jeton push du téléphone, la langue d’interface et l’heure du rappel pour envoyer une notification par jour via Apple indiquant le nombre de cartes dues. Désactiver le rappel ou supprimer le compte efface le jeton.",
+          "weeklyLeaderboard": "Le classement hebdomadaire de lecture est visible par les lecteurs connectés et activé par défaut. Il affiche un pseudonyme de renard anonyme stable sauf si vous définissez un nom affiché. Les autres lecteurs connectés voient ce pseudonyme ou nom, vos minutes hebdomadaires, votre rang et votre langue principale apprise (jamais votre e-mail ni nom OAuth). Vous pouvez masquer votre rang sur la page Statistiques. Votre nombre de récompenses hebdomadaires est aussi visible ; nous conservons l’historique des récompenses et codes cadeaux pour les attribuer une seule fois."
+        }
+      },
+      "others": {
+        "heading": "Tiers impliqués",
+        "items": {
+          "cloudflare": "<strong>Cloudflare</strong> – DNS, vérification anti-bot Turnstile à l’inscription et stockage R2 pour les sauvegardes.",
+          "google": "<strong>Google</strong> – si vous choisissez la connexion Google, Google nous transmet votre e-mail confirmé, votre nom et votre photo de profil pour créer ou ouvrir votre compte. Si un compte existe déjà avec cet e-mail, nous les fusionnons ; s’il n’était pas vérifié, nous supprimons son mot de passe et fermons ses sessions. Nous stockons votre identifiant Google et les jetons émis, jamais votre mot de passe Google.",
+          "resend": "<strong>Resend</strong> – achemine les e-mails de vérification et de réinitialisation de mot de passe. Lorsque les e-mails produit sont activés, il envoie aussi : e-mail de bienvenue, courts rappels de lecture au début, conseil sur la révision et Anki après 10 mots enregistrés, avis de limite mensuelle d’IA atteinte, rappel de révisions dues et rappel 3 jours avant la fin d’une offre à durée fixe (paiement RMB unique ou code ; aucun rappel pour les abonnements à renouvellement automatique). Chaque e-mail inclut un lien de désabonnement. Il envoie aussi le rapport PDF lors de l’enregistrement d’un test de vocabulaire.",
+          "aiProvider": "<strong>Votre fournisseur d’IA (OpenRouter ou Anthropic)</strong> – si vous ajoutez votre propre clé et utilisez la traduction, les explications ou le chat, le texte sélectionné et son contexte proche sont envoyés au fournisseur via <em>votre</em> clé, selon sa politique de confidentialité et à vos frais.",
+          "aiBuiltIn": "<strong>Alibaba Cloud (Model Studio)</strong> – si vous utilisez le quota IA intégré de Readfox, le texte sélectionné avec son contexte est envoyé aux modèles Qwen d’Alibaba Cloud via notre espace de travail. En révision, une phrase publique ou le mot révisé peut aussi être envoyé (jamais vos phrases personnelles). Les conditions d’Alibaba Cloud s’appliquent. Pour accélérer les recherches, Readfox peut précharger quelques mots isolés du dictionnaire issus de la leçon ouverte (jamais vos notes, journal ou phrases, ni avec votre propre clé). Le serveur garde aussi des compteurs quotidiens anonymes de vitesse et de cache.",
+          "paddle": "<strong>Paddle</strong> – notre revendeur (Merchant of Record) pour les paiements par carte et PayPal. Paddle collecte vos informations de paiement et adresse de facturation selon sa propre politique. Nous recevons votre e-mail, votre offre et son statut, jamais vos numéros de carte ou de compte.",
+          "xiaodou": "<strong>Xiaodou Pay (Yuzhi AI, Shenzhen)</strong> – traite les paiements uniques en RMB via Alipay et WeChat Pay. Il reçoit le montant, le numéro de commande et l’IP publique de votre appareil. Vos identifiants Alipay ou WeChat restent chez ces services."
+        },
+        "noTrackers": "Nous n’utilisons aucun traceur publicitaire ni analytique tiers, et nous ne vendons pas vos données."
+      },
+      "operator": {
+        "heading": "Ce que l’exploitant peut et ne peut pas voir",
+        "dashboard": "Le tableau de bord d’administration affiche des statistiques de compte (date d’inscription, dernière activité, nombre de leçons et de mots, stockage utilisé) et un e-mail masqué (ex. xi***@gmail.com), ainsi que des totaux quotidiens globaux anonymes. Il n’affiche pas votre nom, n’a aucun écran pour lire le texte de vos livres ni aucune fonction « voir en tant qu’utilisateur ». L’exploitant peut révéler l’e-mail complet pour le support, une demande de suppression ou en cas d’abus ; chaque consultation est journalisée.",
+        "access": "Notez que l’exploitant conserve un accès technique au serveur et à la base de données ; nous ne pouvons donc pas garantir une impossibilité technique absolue, mais nous ne consultons pas votre contenu. Si vous nous envoyez un export pour le support, il sert uniquement à résoudre le problème puis est supprimé. Évitez d’importer des contenus que vous ne souhaitez pas voir traités par un serveur."
+      },
+      "backups": {
+        "heading": "Sauvegardes",
+        "body": "La base de données est répliquée en continu sur Cloudflare R2 avec chiffrement au repos. Les instantanés quotidiens sont en plus chiffrés avec une clé conservée hors ligne par l’exploitant et gardés 30 jours."
+      },
+      "controls": {
+        "heading": "Vos contrôles",
+        "items": {
+          "export": "<strong>Exporter :</strong> Paramètres → Données d’apprentissage → Exporter toutes les données télécharge l’ensemble de vos données.",
+          "delete": "<strong>Supprimer :</strong> Paramètres → Supprimer le compte efface votre compte et vos données du service actif. Seuls subsistent : un condensat à sens unique de votre e-mail si vous vous êtes désabonné des e-mails produit (pour ne plus vous écrire), et les condensats à sens unique de votre e-mail et domaine si vous avez reçu l’offre de bienvenue (pour la limiter à une fois par boîte). Les copies dans les sauvegardes disparaissent à l’expiration des instantanés quotidiens (jusqu’à 30 jours).",
+          "aiKey": "Vous pouvez supprimer votre clé IA à tout moment dans Paramètres."
+        }
+      },
+      "children": {
+        "heading": "Enfants",
+        "body": "Readfox ne s’adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données."
+      },
+      "contact": {
+        "heading": "Modifications et contact",
+        "body": "En cas de modification importante, nous mettrons à jour la date ci-dessus. Questions ou demandes sur vos données : <mail>privacy@readfox.app</mail>."
+      }
+    },
+    "terms": {
+      "metaTitle": "Conditions – Readfox",
+      "title": "Conditions d’utilisation",
+      "lastUpdated": "Dernière mise à jour : {date}",
+      "intro": "En créant un compte ou en utilisant Readfox, vous acceptez ces conditions. Readfox est une marque exploitée par une entreprise individuelle, désignée ci-après par « Readfox » ou « nous ».",
+      "content": {
+        "heading": "Votre contenu",
+        "body": "Vous conservez la propriété de ce que vous importez. N’importez que des textes que vous avez le droit d’utiliser pour votre étude personnelle. Vous êtes responsable de vos contenus ; nous pouvons retirer un contenu ou suspendre un compte en cas d’atteinte aux droits d’autrui ou d’abus."
+      },
+      "limits": {
+        "heading": "Limites",
+        "body": "Les quotas dépendent de votre offre, détaillée sur la page Tarifs. Les comptes gratuits peuvent stocker jusqu’à 5 Mo de texte importé, les offres payantes jusqu’à 100 Mo. L’import audio et de podcasts n’est pas proposé. Les fonctions IA utilisent soit votre propre clé (à vos frais), soit le quota mensuel de votre offre."
+      },
+      "payments": {
+        "heading": "Offres payantes, renouvellement et remboursements",
+        "body": "Vous pouvez payer en RMB via Alipay ou WeChat Pay (Xiaodou Pay). Lorsque le paiement par carte est proposé sur la page Tarifs, vous pouvez aussi payer par carte, PayPal ou Apple Pay via Paddle. Paddle.com est notre revendeur et Merchant of Record pour ces commandes : il encaisse le paiement, ajoute les taxes applicables, envoie le reçu et gère les questions de paiement selon ses conditions acheteur.",
+        "renewal": "Les offres payées en RMB couvrent une durée fixe sans renouvellement automatique. Les offres souscrites via Paddle se renouvellent chaque mois ou chaque année jusqu’à résiliation. Vous pouvez résilier à tout moment dans Paramètres → Offre : l’accès reste actif jusqu’à la fin de la période payée, sans autre prélèvement. En cas de changement de tarif, nous vous prévenons par e-mail avant application.",
+        "refunds": "Vous pouvez demander le remboursement d’un paiement en RMB dans les 24 heures suivant l’achat, une fois par compte, si vous avez utilisé 10 % ou moins du quota IA depuis le paiement. Cliquez sur Demander un remboursement dans Paramètres → Offre ou écrivez à <mail>privacy@readfox.app</mail>. Voir la <refund>Politique de remboursement</refund>. Nous pouvons refuser un remboursement en cas d’abus.",
+        "rmb": "Les paiements en RMB par Alipay ou WeChat Pay achètent une période fixe (1 ou 12 mois) via Xiaodou Pay sans renouvellement ; à l’échéance, le compte repasse en offre gratuite. Si vous rachetez la même offre avant l’échéance, la nouvelle période démarre à la fin de celle en cours."
+      },
+      "acceptableUse": {
+        "heading": "Utilisation acceptable",
+        "body": "N’attaquez pas, ne surchargez pas et ne sondez pas le service ; ne créez pas de comptes en masse, ne partagez pas votre compte et n’utilisez pas le service à des fins illégales."
+      },
+      "warranty": {
+        "heading": "Absence de garantie",
+        "body": "Le service est fourni « en l’état », sans garantie de disponibilité ni d’adéquation à un usage particulier. Les traductions proviennent de modèles d’IA et peuvent contenir des erreurs. Malgré nos sauvegardes, exportez vos données régulièrement. Dans les limites permises par la loi, nous déclinons toute responsabilité pour les pertes de données ou dommages indirects."
+      },
+      "termination": {
+        "heading": "Modifications et résiliation",
+        "body": "Nous pouvons modifier ou arrêter le service en essayant de prévenir à l’avance. Vous pouvez supprimer votre compte à tout moment."
+      },
+      "openSource": {
+        "heading": "Open source",
+        "body": "Le logiciel est publié sous licence GNU AGPL-3.0. Voir la page À propos pour le code source.",
+        "contact": "Contact : <mail>privacy@readfox.app</mail>"
+      }
+    },
+    "about": {
+      "metaTitle": "À propos – Readfox",
+      "metaDescription": "À propos de Readfox : un lecteur open source pour apprendre les langues avec de vrais livres, traduction au toucher, vocabulaire et répétition espacée.",
+      "title": "À propos de Readfox",
+      "intro": "Readfox vous permet de lire de vrais livres et articles dans la langue que vous apprenez, de traduire mots et phrases au fil de la lecture et de réviser par répétition espacée.",
+      "freeSoftware": {
+        "heading": "Open source",
+        "license": "Readfox est un logiciel open source sous licence <license>GNU Affero General Public License v3.0</license>. Il s’appuie sur <lector>Lector</lector>, un lecteur open source de heuwels et ses contributeurs, avec nos modifications.",
+        "source": "Le code source complet de la version exécutée sur ce site est disponible sur <source>{url}</source>."
+      },
+      "dataSources": {
+        "heading": "Sources de données",
+        "body": "Les banques de phrases proviennent de Tatoeba (CC BY 2.0 FR) et les dictionnaires des sources listées dans le README du dépôt, chacune sous sa propre licence.",
+        "books": "La bibliothèque inclut des textes du domaine public issus de Project Gutenberg et des éditions chinoise et coréenne de Wikisource, ainsi que des histoires espagnoles et coréennes sous licence ouverte de Storybooks Canada (Global Storybooks). Chaque titre renvoie vers sa source et sa licence.",
+        "dictionaries": "Les définitions proviennent du Wiktionary anglais via kaikki.org (CC BY-SA). Le dictionnaire anglais repose sur ECDICT de skywind3000 (licence MIT, github.com/skywind3000/ECDICT) et ses phrases d’exemple sur Tatoeba (CC BY 2.0 FR).",
+        "readingFeed": "Les articles de Découvrir proviennent de Global Voices (CC BY 3.0, globalvoices.org), Wikivoyage (CC BY-SA 3.0/4.0, wikivoyage.org), Simple English Wikipedia (CC BY-SA 4.0) et Vikidia (CC BY-SA 3.0/4.0). Chaque article indique sa licence et sa source, ajoutées lors de l’import."
+      }
+    },
+    "refunds": {
+      "metaTitle": "Politique de remboursement",
+      "title": "Politique de remboursement",
+      "intro": "Readfox propose des offres payantes augmentant votre quota mensuel d’IA. Cette page précise quand vous pouvez être remboursé.",
+      "rmbHeading": "Alipay et WeChat Pay (RMB)",
+      "rmbIntro": "Chaque paiement couvre une période fixe de 1 ou 12 mois sans renouvellement.",
+      "rule1": "Vous pouvez demander un remboursement dans les 24 heures suivant le paiement.",
+      "rule2": "Depuis le paiement, vous avez utilisé 10 % ou moins du quota mensuel d’IA de votre offre (traductions de mots et réponses détaillées comptées séparément ; la part la plus élevée prévaut, hors usage antérieur au paiement).",
+      "rule3": "Chaque compte a droit à un seul remboursement.",
+      "how": "Pour le demander, ouvrez Paramètres → Offre et cliquez sur Demander un remboursement (visible tant que vous êtes éligible), ou écrivez à <mail>privacy@readfox.app</mail>. Après vérification, le montant est remboursé sur le compte d’origine via Xiaodou Pay sous quelques jours ouvrés et votre compte repasse en offre gratuite.",
+      "after": "Passé 24 heures ou au-delà de la limite d’usage, la période n’est pas remboursée. L’offre ne se renouvelle pas, aucun autre prélèvement n’a lieu.",
+      "cardHeading": "Carte, PayPal et Apple Pay",
+      "cardBody": "Paddle.com est notre revendeur et gère ces paiements. Vous pouvez obtenir un remboursement intégral dans les 14 jours suivant un paiement (achat initial ou renouvellement). Écrivez à privacy@readfox.app avec l’e-mail de votre compte, utilisez le lien d’assistance de votre reçu Paddle ou demandez un remboursement sur paddle.net. Le remboursement met fin à l’offre immédiatement et recrédite le moyen de paiement utilisé. Passé 14 jours, la période en cours n’est pas remboursée, mais vous pouvez résilier à tout moment dans Paramètres → Offre pour éviter le renouvellement. Vos droits légaux de consommateur restent inchangés.",
+      "abuseHeading": "Abus",
+      "abuseBody": "Nous pouvons refuser un remboursement en cas d’abus manifeste, comme acheter une offre, consommer le quota et redemander un remboursement via de nouveaux comptes.",
+      "contactHeading": "Questions",
+      "contactBody": "Écrivez à <mail>privacy@readfox.app</mail>."
+    }
+  }
+}

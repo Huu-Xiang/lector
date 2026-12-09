@@ -58,7 +58,11 @@ describe('llms.txt', () => {
     expect(text).toContain('https://readfox.app/vocab-test/ko');
     expect(text).toContain('https://readfox.app/vocab-test/zh');
     expect(text).toContain('https://readfox.app/alternatives');
-    for (const prefix of ['/zh-cn', '/zh-tw', '/ja', '/ko', '/ru']) {
+    expect(text).toContain(
+      'Interface languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Russian, and French.',
+    );
+    expect(text).toContain('French (https://readfox.app/fr)');
+    for (const prefix of ['/zh-cn', '/zh-tw', '/ja', '/ko', '/ru', '/fr']) {
       expect(text).toContain(`https://readfox.app${prefix}`);
     }
   });

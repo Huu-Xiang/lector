@@ -247,43 +247,50 @@ describe('weekly recap', () => {
     database.close();
   });
 
-  test('obeys eligibility, opt-out, locale and disabled lifecycle settings', async () => {
-    const database = createSchema();
-    database.exec(`
+  test.each([
+    ['zh-CN', '你的每周阅读回顾', '上周'],
+    ['fr', 'Votre bilan de lecture hebdomadaire', 'La semaine dernière'],
+  ])(
+    'obeys eligibility, opt-out and disabled settings for %s',
+    async (locale, subject, summary) => {
+      const database = createSchema();
+      database.exec(`
       CREATE TABLE product_attribution (userId TEXT PRIMARY KEY, uiLanguage TEXT);
       CREATE TABLE redeem_campaigns (id TEXT PRIMARY KEY, name TEXT, plan TEXT, days INTEGER, perUserLimit INTEGER, totalLimit INTEGER, expiresAt TEXT, active INTEGER, createdAt TEXT);
       CREATE TABLE redeem_codes (code TEXT PRIMARY KEY, campaignId TEXT, maxUses INTEGER, uses INTEGER, createdAt TEXT);
       CREATE TABLE leaderboard_weekly_awards (weekKey TEXT, userId TEXT, rank INTEGER, minutes INTEGER, rewardDays INTEGER, redeemCode TEXT, createdAt TEXT, PRIMARY KEY (weekKey,userId));
     `);
-    for (const id of ['localized', 'hidden', 'suspended', 'unverified', 'unsubscribed']) {
-      insertUser(database, { id, email: `${id}@example.test`, verified: id !== 'unverified' });
+      for (const id of ['localized', 'hidden', 'suspended', 'unverified', 'unsubscribed']) {
+        insertUser(database, { id, email: `${id}@example.test`, verified: id !== 'unverified' });
+        database
+          .prepare('INSERT INTO dailyStats (userId,date,minutesRead) VALUES (?, ?, 20)')
+          .run(id, '2026-08-19');
+      }
       database
-        .prepare('INSERT INTO dailyStats (userId,date,minutesRead) VALUES (?, ?, 20)')
-        .run(id, '2026-08-19');
-    }
-    database
-      .prepare(
-        "INSERT INTO settings (userId,key,value) VALUES ('hidden','leaderboardVisible','false')",
-      )
-      .run();
-    database
-      .prepare("INSERT INTO admin_account_flags (userId,suspended) VALUES ('suspended',1)")
-      .run();
-    database
-      .prepare("INSERT INTO product_attribution (userId,uiLanguage) VALUES ('localized','zh-CN')")
-      .run();
-    withUnsubSecret();
-    recordUnsubscribe(database, 'unsubscribed@example.test', NOW.toISOString());
-    const inbox: EmailMessage[] = [];
-    const options = deps(database, inbox) as LifecycleDeps;
-    await sweepWeeklyRecap({ ...options, enabled: false });
-    expect(inbox).toHaveLength(0);
-    await sweepWeeklyRecap(options);
-    expect(inbox).toHaveLength(1);
-    expect(inbox[0].subject).toBe('你的每周阅读回顾');
-    expect(inbox[0].headers?.['List-Unsubscribe']).toBeTruthy();
-    database.close();
-  });
+        .prepare(
+          "INSERT INTO settings (userId,key,value) VALUES ('hidden','leaderboardVisible','false')",
+        )
+        .run();
+      database
+        .prepare("INSERT INTO admin_account_flags (userId,suspended) VALUES ('suspended',1)")
+        .run();
+      database
+        .prepare("INSERT INTO product_attribution (userId,uiLanguage) VALUES ('localized',?)")
+        .run(locale);
+      withUnsubSecret();
+      recordUnsubscribe(database, 'unsubscribed@example.test', NOW.toISOString());
+      const inbox: EmailMessage[] = [];
+      const options = deps(database, inbox) as LifecycleDeps;
+      await sweepWeeklyRecap({ ...options, enabled: false });
+      expect(inbox).toHaveLength(0);
+      await sweepWeeklyRecap(options);
+      expect(inbox).toHaveLength(1);
+      expect(inbox[0].subject).toBe(subject);
+      expect(inbox[0].text).toContain(summary);
+      expect(inbox[0].headers?.['List-Unsubscribe']).toBeTruthy();
+      database.close();
+    },
+  );
 });
 
 describe('sendWelcomeEmail', () => {

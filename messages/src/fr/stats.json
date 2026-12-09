@@ -1,0 +1,52 @@
+{
+  "stats": {
+    "leaderboard": {
+      "title": "Classement hebdomadaire de lecture",
+      "gold": "Or",
+      "silver": "Argent",
+      "bronze": "Bronze",
+      "awardCount": "{count} médailles hebdomadaires",
+      "personalTab": "Mes statistiques",
+      "leaderboardTab": "Classement hebdomadaire",
+      "expand": "Développer",
+      "collapse": "Réduire",
+      "rank": "Rang {rank}",
+      "participants": "{count} participants",
+      "topPercent": "Top {percent} %",
+      "minutesRead": "{minutes} minutes lues cette semaine",
+      "nextRank": "Lisez encore {minutes} minutes pour dépasser le rang {rank}",
+      "resets": "Réinitialisé chaque lundi (UTC)",
+      "changeName": "Modifiez votre nom affiché dans les paramètres",
+      "hide": "Masquer mon classement",
+      "hidden": "Classement hebdomadaire masqué",
+      "enable": "Activer le classement hebdomadaire",
+      "reenable": "Activer à nouveau",
+      "anonymousAlias": "Renard lecteur nº {number}",
+      "you": "Vous",
+      "top20": "Voir le top 20",
+      "neighbors": "Lecteurs proches uniquement",
+      "weeklyMinutes": "{minutes} min",
+      "loading": "Chargement du classement hebdomadaire…",
+      "loadFailed": "Impossible de charger le classement hebdomadaire.",
+      "saveFailed": "Impossible de modifier la visibilité du classement.",
+      "retry": "Réessayer",
+      "spotlight": "Lecteurs proches de vous",
+      "leaders": "Les meilleurs lecteurs de la semaine",
+      "privacy": "Votre pseudonyme de renard anonyme est affiché jusqu’à ce que vous choisissiez un nom.",
+      "unranked": "Pas encore classé cette semaine",
+      "unrankedHint": "Lisez au moins une minute cette semaine pour rejoindre le classement.",
+      "goToLibrary": "Aller à la bibliothèque",
+      "empty": "Le classement vient d’être réinitialisé : soyez le premier lecteur de la semaine."
+    },
+    "shareCard": {
+      "statsButton": "Partager le bilan hebdomadaire",
+      "saved": "Enregistré !",
+      "error": "Impossible de créer la carte",
+      "tagline": "Lire un peu chaque jour",
+      "weekEyebrow": "Lecture des 7 derniers jours",
+      "minutes": "min",
+      "words": "{count} mots lus",
+      "streak": "Série de {count} jours"
+    }
+  }
+}

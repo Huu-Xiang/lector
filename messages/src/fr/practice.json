@@ -1,0 +1,349 @@
+{
+  "practice": {
+    "saveFailed": "Impossible d’enregistrer votre réponse — vérifiez votre connexion et réessayez.",
+    "statsFailed": "Votre réponse a été enregistrée, mais la mise à jour de vos statistiques a échoué.",
+    "lookUp": "Chercher {word}",
+    "title": {
+      "cloze": "Textes à trous",
+      "dictation": "Dictée"
+    },
+    "format": {
+      "cloze": "À trous",
+      "clozeHint": "Compléter la phrase",
+      "dictation": "Dictée",
+      "dictationHint": "Écrire ce que vous entendez"
+    },
+    "setup": {
+      "reviewDue": "À réviser ({count})",
+      "due": "{count} à réviser",
+      "learnNew": "Apprendre",
+      "mastered": "{mastered}/{total} maîtrisées",
+      "sentences": "Phrases",
+      "mode": "Mode",
+      "modeType": "Saisie",
+      "modeMc": "Choix",
+      "start": "Commencer",
+      "loading": "Chargement…",
+      "sentenceBankHeading": "Exercices par banque de phrases",
+      "sentenceBankHint": "Pratiquez le vocabulaire courant par tranche de fréquence"
+    },
+    "collections": {
+      "top500": "Top 500",
+      "top1000": "500-1000",
+      "top2000": "1000-2000"
+    },
+    "round": {
+      "guidedLabel": "Première leçon guidée",
+      "guidedTitle": "Votre premier cycle d’apprentissage",
+      "back": "← Retour",
+      "threeWord": "Révision rapide",
+      "starterWords": "Mots de votre leçon de départ",
+      "loading": "Chargement des phrases…"
+    },
+    "question": {
+      "choose": "Choisissez le bon mot",
+      "fill": "Complétez le blanc",
+      "showTranslation": "Afficher la traduction",
+      "translation": "Traduction",
+      "keyChoose": "Choisir",
+      "keyListen": "Écouter",
+      "multipleChoice": "Choix multiple",
+      "multipleChoiceTitle": "Passer en choix multiple pour cette question",
+      "hintNone": "Indice (?)",
+      "hintNoneTouch": "Indice",
+      "hintLetters": "Indice ({count, plural, one {# lettre} other {# lettres}})",
+      "hintTitle": "Révéler la lettre suivante",
+      "submit": "Valider",
+      "check": "Vérifier",
+      "mastery": "Maîtrise :"
+    },
+    "complete": {
+      "title": "Série terminée !",
+      "correct": "{correct}/{total} correctes",
+      "totalPoints": "{points} points au total",
+      "changeSettings": "Modifier les réglages",
+      "playAgain": "Rejouer"
+    },
+    "onboarding": {
+      "starterLesson": "Leçon de départ",
+      "complete": {
+        "title": "Premier cycle d’apprentissage terminé",
+        "description": "Vous avez transformé des mots tirés d’une vraie lecture en exercice. C’est sur ce cycle que Readfox continuera de bâtir avec vous.",
+        "encountered": "Rencontrés",
+        "saved": "Enregistrés",
+        "score": "Score",
+        "upNext": "À suivre",
+        "tomorrow": "Demain",
+        "comeBack": "Revenez pour une autre courte lecture et une révision.",
+        "reviewHint": "Cherchez n’importe quel mot inconnu en lisant : Readfox l’enregistre. Révisez vos mots enregistrés à tout moment dans Pratique.",
+        "saving": "Enregistrement de votre progression…",
+        "saveError": "Votre série est sauvegardée, mais nous n’avons pas pu marquer l’accueil comme terminé.",
+        "trySavingAgain": "Réessayer l’enregistrement",
+        "openLibrary": "Ouvrir la bibliothèque",
+        "readNext": "Lire la leçon suivante"
+      },
+      "recovery": {
+        "title": "Vos mots à pratiquer ne sont pas encore prêts",
+        "missingWords": "Votre mini-révision nécessite un mot enregistré depuis la leçon de départ. Revenez à la leçon, enregistrez un mot, puis réessayez.",
+        "loadFailed": "Impossible de charger vos mots enregistrés. Revenez à la leçon de départ et relancez la mini-révision.",
+        "backToLesson": "Retour à la leçon de départ"
+      }
+    },
+    "wordTooltip": {
+      "tryAgain": "Veuillez réessayer."
+    },
+    "blacklist": {
+      "hidden": "Phrase masquée",
+      "undo": "Annuler",
+      "undoFailed": "Impossible d’annuler le masquage",
+      "hideFailed": "Impossible de masquer la phrase",
+      "title": "Passer et masquer cette phrase"
+    },
+    "empty": {
+      "reviewTitle": "Rien à réviser",
+      "newTitle": "Aucune nouvelle phrase",
+      "reviewBody": "Aucune phrase n’est à réviser pour le moment. Essayez d’en apprendre de nouvelles ou revenez plus tard.",
+      "newBody": "Vous avez vu toutes les phrases de cette collection. Essayez une autre collection ou révisez les phrases existantes.",
+      "back": "Retour",
+      "learnNewInstead": "Apprendre de nouvelles phrases"
+    },
+    "feedback": {
+      "correct": "Correct !",
+      "incorrect": "Incorrect",
+      "listenAgain": "Réécouter",
+      "saveWordFailed": "Impossible d’enregistrer le mot dans le vocabulaire",
+      "addToAnkiFailed": "Échec de l’ajout à Anki",
+      "lookUp": "Chercher {word}",
+      "answerRevealed": "Réponse révélée",
+      "perfect": "Parfait !",
+      "accuracy": "{percent} % correct ({correct}/{total} mots)",
+      "pointsBonus": " · +{points} points",
+      "nothingTyped": "(rien saisi)",
+      "youTyped": "Vous avez saisi",
+      "sentence": "Phrase",
+      "translation": "Traduction",
+      "masteryLevel": "Niveau de maîtrise",
+      "mastery": {
+        "level0": "Nouveau",
+        "level25": "En cours",
+        "level50": "Familier",
+        "level75": "Presque acquis",
+        "level100": "Maîtrisé"
+      },
+      "nextSentence": "Phrase suivante",
+      "nextSentenceHint": "Phrase suivante",
+      "pointsEarned": "+{points} points",
+      "yourAnswer": "Votre réponse :",
+      "correctAnswer": "Bonne réponse :",
+      "alreadyAdded": "Déjà ajouté à Anki",
+      "addToAnki": "Ajouter à Anki",
+      "adding": "Ajout…",
+      "explain": "Expliquer",
+      "explaining": "Explication…",
+      "explainFailed": "Impossible de récupérer l’explication"
+    },
+    "dictation": {
+      "prompt": "Tapez la phrase que vous entendez",
+      "replayAria": "Réécouter l’audio",
+      "speed": "Vitesse",
+      "listenAgain": "Réécouter ({count} restants)",
+      "noReplays": "Plus de réécoutes",
+      "placeholder": "Tapez ce que vous entendez…",
+      "surrenderTitle": "Révéler la phrase et continuer (compte comme une erreur)",
+      "surrender": "Abandonner",
+      "check": "Vérifier",
+      "mastery": "Maîtrise :"
+    },
+    "words": {
+      "loading": "Chargement de vos mots",
+      "loadFailed": "Impossible de charger vos mots. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer",
+      "saveFailed": "Impossible d’enregistrer votre réponse. Vérifiez votre connexion et réessayez.",
+      "undoFailed": "Impossible de modifier votre réponse. Réessayez.",
+      "back": "← Retour",
+      "left": "{count} restants",
+      "listen": "Écouter",
+      "chooseMeaning": "Choisissez le sens",
+      "fillIn": "Quel mot complète le blanc ?",
+      "typedFillIn": "Tapez le mot manquant",
+      "typedPlaceholder": "Mot manquant",
+      "check": "Vérifier",
+      "showAnswer": "Afficher la réponse",
+      "correct": "Correct",
+      "incorrect": "Pas tout à fait",
+      "next": "Suivant",
+      "wasWrong": "Je me suis trompé",
+      "nothingDue": "Rien à réviser pour le moment.",
+      "complete": "Série terminée",
+      "answered": "{count, plural, one {# mot révisé} other {# mots révisés}}",
+      "retried": "{count, plural, one {# mot à revoir} other {# mots à revoir}}",
+      "nextDue": "Prochaine révision : {time}",
+      "source": {
+        "library": "Tiré de <link>{name}</link>",
+        "tatoeba": "Tiré de <link>Tatoeba</link>",
+        "ai": "Exemple IA"
+      },
+      "stage": {
+        "new": "Nouveau",
+        "learning": "En cours",
+        "familiar": "Familier",
+        "mastered": "Maîtrisé"
+      },
+      "goal": {
+        "recognize": "Reconnaître",
+        "recognize_spell": "Reconnaître et orthographier"
+      },
+      "recognition": {
+        "reveal": "Afficher le sens",
+        "dontKnow": "Je ne sais pas",
+        "fuzzy": "Flou",
+        "know": "Je connais"
+      },
+      "entry": {
+        "title": "Mes mots",
+        "ready": "{due} à réviser, {fresh} nouveaux",
+        "open": "Réviser les mots",
+        "nothingDue": "Rien à réviser pour le moment. Prochaine révision : {time}",
+        "noWords": "Enregistrez des mots pendant vos lectures pour les retrouver ici en révision.",
+        "failed": "Impossible de charger vos mots.",
+        "goal": "Objectif : {goal}"
+      },
+      "reviewMore": "Série suivante ({count})"
+    }
+  },
+  "vocab": {
+    "states": {
+      "new": "Nouveau",
+      "level1": "Niveau 1",
+      "level2": "Niveau 2",
+      "level3": "Niveau 3",
+      "level4": "Niveau 4",
+      "known": "Connu",
+      "ignored": "Ignoré"
+    },
+    "stateTitle": {
+      "new": "Nouveau - Pas encore étudié",
+      "level1": "Niveau 1 - Tout juste commencé",
+      "level2": "Niveau 2 - En cours d’apprentissage",
+      "level3": "Niveau 3 - Familier",
+      "level4": "Niveau 4 - Presque connu",
+      "known": "Connu - Entièrement acquis",
+      "ignored": "Ignoré - Masqué de l’étude"
+    },
+    "stats": {
+      "total": "Total des mots",
+      "learning": "En cours",
+      "known": "Connus",
+      "ignored": "Ignorés"
+    },
+    "list": {
+      "phrase": "locution",
+      "confirmBulkDelete": "Voulez-vous vraiment supprimer {count} entrées de vocabulaire ?",
+      "searchPlaceholder": "Rechercher des mots, traductions ou phrases…",
+      "searchWords": "Rechercher des mots…",
+      "filter": {
+        "all": "Tout",
+        "learning": "En cours"
+      },
+      "allCollections": "Toutes les collections",
+      "exporting": "Exportation…",
+      "exportToAnki": "Exporter vers Anki ({count})",
+      "updating": "Mise à jour…",
+      "markAsKnown": "Marquer comme connu ({count})",
+      "deleting": "Suppression…",
+      "delete": "Supprimer ({count})",
+      "syncing": "Synchronisation…",
+      "syncWithAnki": "Synchroniser avec Anki",
+      "ankiTip": {
+        "title": "Configuration d’Anki",
+        "body": "Cliquez ici si vous avez besoin d’aide pour configurer Anki."
+      },
+      "results": "{filtered} sur {total} entrées",
+      "resultsSelected": "{filtered} sur {total} entrées ({selected} sélectionnée(s))",
+      "columns": {
+        "text": "Mot / Locution",
+        "translation": "Traduction",
+        "state": "Statut",
+        "source": "Source",
+        "dateAdded": "Date d’ajout",
+        "anki": "Anki"
+      },
+      "loading": "Chargement du vocabulaire…",
+      "emptyNoEntries": "Aucune entrée de vocabulaire pour le moment. Commencez à lire pour ajouter des mots !",
+      "emptyNoMatches": "Aucune entrée ne correspond à vos filtres.",
+      "exportDialog": {
+        "title": "Exporter vers Anki",
+        "description": "{count, plural, one {# mot} other {# mots}} sélectionné(s). Choisissez un type de carte.",
+        "basic": "Basique",
+        "basicDescription": "Carte recto/verso. Phrase au recto, traduction au verso.",
+        "cloze": "Texte à trous",
+        "clozeDescription": "Le mot est masqué dans la phrase ; retrouvez-le grâce au contexte.",
+        "cancel": "Annuler",
+        "confirm": "Exporter {count, plural, one {# carte} other {# cartes}}"
+      }
+    },
+    "pagination": {
+      "label": "Pagination du vocabulaire",
+      "rowsPerPage": "Lignes par page",
+      "range": "{from}–{to} sur {total}",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {current} sur {total}"
+    },
+    "detail": {
+      "confirmDelete": "Voulez-vous vraiment supprimer cette entrée de vocabulaire ?",
+      "phrase": "Locution",
+      "word": "Mot",
+      "close": "Fermer",
+      "translation": "Traduction",
+      "contextSentence": "Phrase de contexte",
+      "learningState": "Niveau d’apprentissage",
+      "added": "Ajouté :",
+      "reviewCount": "Nombre de révisions :",
+      "syncedToAnki": "Synchronisé avec Anki",
+      "noteId": "(Note n° {id})",
+      "deleting": "Suppression…",
+      "delete": "Supprimer",
+      "cancel": "Annuler",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer",
+      "edit": "Modifier",
+      "idiomaticMeaning": "Sens idiomatique",
+      "literalBreakdown": "Littéralement",
+      "usageNotes": "Usage"
+    },
+    "page": {
+      "title": "Vocabulaire",
+      "loadFailed": "Impossible de charger les données de vocabulaire",
+      "entryUpdated": "Entrée mise à jour",
+      "updateFailed": "Impossible de mettre à jour l’entrée",
+      "entryDeleted": "Entrée supprimée",
+      "deleteFailed": "Impossible de supprimer l’entrée",
+      "allSynced": "Toutes les entrées sélectionnées sont déjà synchronisées avec Anki.",
+      "cardType": {
+        "basic": "basique",
+        "cloze": "à trous"
+      },
+      "queuedPartial": "{queued, plural, one {# carte mise en file} other {# cartes mises en file}}, {failed} échouée(s) ({error})",
+      "queuedOk": "{queued, plural, one {# carte {cardType} mise en file} other {# cartes {cardType} mises en file}} — elles apparaîtront à la prochaine synchro Anki",
+      "queueFailed": "Impossible de mettre les cartes en file pour Anki",
+      "notConnected": "Anki n’est pas connecté. Vérifiez qu’Anki est ouvert avec AnkiConnect.",
+      "exported": "{count, plural, one {# carte {cardType} exportée} other {# cartes {cardType} exportées}} vers « {deck} »",
+      "exportPartial": "{count} cartes {cardType} exportées, {failed} échouée(s)",
+      "markedKnown": "{count} entrées marquées comme connues",
+      "markKnownFailed": "Impossible de marquer les entrées comme connues",
+      "synced": "{cards, plural, one {# carte Anki synchronisée} other {# cartes Anki synchronisées}} — {upgraded} mise(s) à jour.",
+      "syncedImported": "{cards, plural, one {# carte Anki synchronisée} other {# cartes Anki synchronisées}} — {upgraded} mise(s) à jour, {imported} importée(s) depuis Anki.",
+      "syncFailed": "Échec de la synchronisation avec Anki",
+      "openAnkiSetup": "Configurer Anki",
+      "addonPill": "Synchro Anki via extension",
+      "ankiTip": {
+        "title": "Configuration d’Anki",
+        "body": "Cliquez ici si vous avez besoin d’aide pour configurer Anki."
+      },
+      "checking": "Vérification de la connexion Anki…",
+      "connected": "Anki connecté",
+      "disconnected": "Anki déconnecté"
+    }
+  }
+}

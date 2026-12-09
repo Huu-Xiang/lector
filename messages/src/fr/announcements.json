@@ -1,0 +1,53 @@
+{
+  "announcements": {
+    "button": "Nouveautés",
+    "buttonUnseen": "Nouveautés, vous avez des actualités non lues",
+    "title": "Nouveautés",
+    "close": "Fermer",
+    "bannerLabel": "Nouveau",
+    "dismiss": "Ignorer",
+    "learnMore": "En savoir plus",
+    "items": {
+      "novemberUpgrades": {
+        "title": "Tests de vocabulaire français et espagnol, ListenAlong et recherche dans la bibliothèque",
+        "body": "Testez votre vocabulaire en français et en espagnol, en plus de l’anglais. Dans le lecteur, essayez la lecture audio ListenAlong, recherchez un mot dans vos livres, activez les explications de l’IA en une seule langue et conservez les sens proposés que vous avez acceptés. Les pages se chargent aussi plus vite grâce à la lecture hors ligne."
+      },
+      "readingAndVocabulary": {
+        "title": "Un test de vocabulaire plus rapide et un lecteur simplifié",
+        "body": "Obtenez une première estimation de votre vocabulaire anglais après 8 questions. Dans le lecteur, consultez les mots et enregistrez ceux que vous souhaitez réviser. Vous pouvez activer l’enregistrement automatique dans les paramètres. L’application iPhone propose aussi une navigation simplifiée, un dictionnaire plus compact et un nouveau choix d’objectif quotidien."
+      },
+      "emailReminders": {
+        "title": "À propos des rappels par e-mail",
+        "body": "Nous pouvons vous écrire lorsqu’une offre sans renouvellement automatique arrive à son terme ou lorsque des mots sont à réviser. Désactivez ces e-mails dans les paramètres ou à l’aide du lien en bas de chaque message."
+      },
+      "installApp": {
+        "title": "Utilisez Readfox comme une application sur votre téléphone",
+        "body": "Ajoutez Readfox à votre écran d’accueil et ouvrez son icône pour lire en plein écran. Les étapes figurent dans les paramètres."
+      },
+      "koreanSupport": {
+        "title": "Le coréen est disponible",
+        "body": "Vous pouvez maintenant apprendre le coréen. Il propose 8 livres gratuits et des sens dans votre langue. Ajoutez-le depuis le menu des langues."
+      },
+      "cardPayments": {
+        "title": "Les paiements par carte sont disponibles",
+        "body": "Vous pouvez maintenant vous abonner par carte et avec les autres moyens affichés au paiement, via Paddle. Alipay et WeChat Pay restent disponibles."
+      },
+      "welcomeCode": {
+        "title": "Pour les comptes existants : 15 jours de Pro gratuits avec WELCOME123",
+        "body": "Ouvrez Paramètres → Offre, choisissez « Vous avez un code ? » et saisissez WELCOME123. Vous bénéficiez de 15 jours de Pro gratuits. Valable jusqu’au 15 décembre, une fois par compte."
+      },
+      "inviteCodes": {
+        "title": "Invitez des amis et obtenez Pro gratuitement",
+        "body": "Partagez votre lien d’invitation depuis les paramètres. Lorsqu’un ami s’inscrit et commence à lire, vous recevez chacun une carte Pro de 14 jours à activer quand vous le souhaitez."
+      },
+      "skipGuide": {
+        "title": "Vous pouvez passer le guide de la première leçon",
+        "body": "La carte du guide de votre première leçon propose désormais un bouton pour passer le guide."
+      },
+      "iphoneTestFlight": {
+        "title": "Essayez Readfox sur votre iPhone",
+        "body": "Readfox est sur TestFlight. Essayez l’application iPhone et dites-nous ce qui fonctionne, ce qui vous gêne ou si vous trouvez un bug."
+      }
+    }
+  }
+}

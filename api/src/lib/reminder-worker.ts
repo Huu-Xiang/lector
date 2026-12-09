@@ -60,6 +60,7 @@ const COPY: Record<string, (count: number) => string> = {
   'zh-TW': (count) => `有 ${count} 張卡片待複習`,
   ja: (count) => `復習するカードが${count}枚あります`,
   ko: (count) => `복습할 카드가 ${count}장 있습니다`,
+  fr: (count) => `${count} ${count === 1 ? 'carte à réviser' : 'cartes à réviser'}`,
 };
 
 /** The notification text for an interface locale; an unknown locale gets English. */

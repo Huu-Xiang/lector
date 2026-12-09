@@ -11,6 +11,7 @@ export const PUBLIC_LOCALE_PREFIXES = {
   ja: 'ja',
   ko: 'ko',
   ru: 'ru',
+  fr: 'fr',
 } as const;
 
 export type PublicLocalePrefixSlug = keyof typeof PUBLIC_LOCALE_PREFIXES;
@@ -23,6 +24,7 @@ const LOCALE_TO_PREFIX: Record<string, string> = {
   ja: '/ja',
   ko: '/ko',
   ru: '/ru',
+  fr: '/fr',
 };
 
 const PUBLIC_SEO_EXACT = new Set([
