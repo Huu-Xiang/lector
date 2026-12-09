@@ -87,7 +87,7 @@ describe('alternatives', () => {
     });
   });
 
-  it.each(['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'ru'])(
+  it.each(['en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'ru', 'fr'])(
     'renders every comparison message in %s',
     (locale) => {
       const messages = JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8'));

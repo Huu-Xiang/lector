@@ -1,0 +1,207 @@
+{
+  "settings": {
+    "languageRoles": {
+      "app": "Langue de l’application",
+      "definition": "Langue des définitions",
+      "learning": "Langues étudiées",
+      "appHint": "Menus et boutons de l’application.",
+      "definitionHint": "Sens des mots et explications par IA."
+    },
+    "groups": {
+      "languages": "Langues",
+      "reading": "Lecture et entraînement",
+      "appearance": "Apparence et navigation",
+      "account": "Compte",
+      "integrations": "IA, voix et Anki",
+      "data": "Données d’apprentissage",
+      "security": "Sécurité"
+    },
+    "mobileTabs": {
+      "title": "Barre d’onglets",
+      "extra": "Onglet supplémentaire",
+      "none": "Aucun",
+      "hint": "Entraînement et Journal restent toujours accessibles dans Moi. Ce réglage s’applique à cet appareil."
+    },
+    "pageTitle": "Paramètres",
+    "practice": {
+      "title": "Entraînement",
+      "clozeHeading": "Paramètres des textes à trous",
+      "translationLabel": "Traduction",
+      "translationHint": "Masquer la traduction anglaise par défaut pendant l’entraînement. Affichez-la à tout moment avec <keys></keys>.",
+      "shown": "Affichée",
+      "hidden": "Masquée",
+      "wordReviewHeading": "Révision des mots",
+      "reviewGoalLabel": "Mode de révision",
+      "reviewGoalFailed": "Impossible d’enregistrer le mode de révision. Réessayez.",
+      "autoSaveLabel": "Enregistrer les mots recherchés",
+      "autoSaveHint": "Ajoute chaque mot recherché à votre liste au niveau 1. Vous pouvez le modifier ou le supprimer dans le tiroir.",
+      "autoSaveOn": "Activé",
+      "autoSaveOff": "Désactivé",
+      "autoSaveFailed": "Impossible d’enregistrer ce paramètre. Réessayez.",
+      "autoPronounceLabel": "Prononciation automatique au clic",
+      "autoPronounceHint": "Prononce automatiquement les mots lorsque vous cliquez dessus dans le lecteur. Désactivé par défaut ; vous pouvez toujours appuyer sur le bouton haut-parleur.",
+      "wordHighlightLabel": "Marquage des mots dans le lecteur",
+      "wordHighlightHint": "Choisissez comment le vocabulaire est mis en évidence pendant la lecture.",
+      "wordHighlightMode": {
+        "saved": "Soulignement discret des mots enregistrés",
+        "smart": "Indices intelligents pour les mots inconnus",
+        "clean": "Page vierge"
+      },
+      "wordHighlightModeHint": {
+        "saved": "Indique les mots que vous apprenez par un léger soulignement ocre discontinu qui s’estompe à mesure que vous les maîtrisez.",
+        "smart": "Des traits ocre marquent les mots enregistrés, accompagnés de discrets points ardoise pour les mots estimés au-dessus de votre niveau.",
+        "clean": "Aucun marquage dans le texte : lisez comme dans un livre imprimé."
+      },
+      "reviewGoal": {
+        "recognize": "Reconnaître",
+        "recognize_spell": "Reconnaître et orthographier"
+      },
+      "reviewGoalHint": {
+        "recognize": "Reconnaître un mot à la lecture. Choisissez les sens et identifiez les mots.",
+        "recognize_spell": "Écrire aussi le mot. Les mots familiers et maîtrisés vous demandent de les saisir ou de les écrire sous dictée."
+      },
+      "emails": {
+        "heading": "E-mails",
+        "label": "E-mails produit",
+        "hint": "E-mail de bienvenue, rappels de lecture, astuce après 10 mots enregistrés, message lorsque vous atteignez la limite d’IA gratuite, avis avant la fin d’une offre à durée déterminée et rappels de révision. Les e-mails liés au compte ne sont pas affectés : vérification, réinitialisation du mot de passe et suppression de compte restent toujours envoyés.",
+        "on": "Activés",
+        "off": "Désactivés",
+        "failed": "Impossible d’enregistrer ce paramètre. Réessayez."
+      }
+    },
+    "prose": {
+      "title": "Texte de lecture",
+      "description": "Façon dont le lecteur affiche une leçon. Réglez vos préférences sous Toutes les langues, puis ajustez une langue si son écriture demande un autre rendu. Ces paramètres restent sur cet appareil.",
+      "allLanguages": "Toutes les langues",
+      "hasOwnSettings": "a ses propres réglages",
+      "customisedNotice": "{language} a ses propres réglages. Tout ce que vous ne modifiez pas suit Toutes les langues.",
+      "inheritedNotice": "{language} suit vos réglages pour Toutes les langues. Déplacez un curseur et enregistrez pour ajuster l’un d’eux.",
+      "setFor": "· défini pour {language}",
+      "save": "Enregistrer",
+      "resetDefaults": "Rétablir les valeurs par défaut",
+      "resetLanguage": "Réinitialiser {language}",
+      "statusUnsaved": "L’aperçu ci-dessus reflète vos modifications. Enregistrez pour les appliquer au lecteur.",
+      "statusDefaults": "Valeurs par défaut : {fontSize}px, graisse {fontWeight}, approche 0 et interligne {lineHeight}.",
+      "statusResetLanguage": "La réinitialisation permet à {language} de suivre à nouveau Toutes les langues.",
+      "controls": {
+        "fontSize": {
+          "label": "Taille de police",
+          "hint": "Taille du corps du texte d’une leçon."
+        },
+        "fontWeight": {
+          "label": "Graisse de police",
+          "hint": "Épaisseur du tracé de chaque mot."
+        },
+        "letterSpacing": {
+          "label": "Approche",
+          "hint": "Espacement entre les lettres. Une valeur négative les resserre."
+        },
+        "lineHeight": {
+          "label": "Interligne",
+          "hint": "Espacement entre les lignes, en multiple de la taille de police."
+        }
+      }
+    },
+    "theme": {
+      "title": "Apparence",
+      "label": "Thème",
+      "options": {
+        "light": "clair",
+        "dark": "sombre",
+        "system": "système"
+      }
+    },
+    "tts": {
+      "title": "Synthèse vocale",
+      "noAudioNote": "{language} ne dispose pas de voix de synthèse. La prononciation étant débattue, Readfox reste silencieux.",
+      "synthesizedVoice": "Voix de synthèse",
+      "browserVoiceFree": "Voix du navigateur · Gratuit",
+      "managedAvailable": "Voix gérée disponible",
+      "usingBrowser": "Utilisation de la voix du navigateur",
+      "espeakNote": "{language} est prononcé par eSpeak NG, une voix de synthèse hébergée par Readfox — le seul moteur de synthèse vocale existant pour cette langue ({language}). Le rendu est robotique, mais chaque mot est prononcé avec précision, et il est inclus dans toutes les offres.",
+      "voiceEngine": "Moteur vocal",
+      "engineHintFree": "Les voix du navigateur sont gratuites dans toutes les offres, pour la lecture, l’entraînement et la dictée.",
+      "engineHintPaid": "Les voix gérées offrent une prononciation plus régulière ; la voix de votre navigateur reste toujours disponible.",
+      "managedVoice": "Voix gérée",
+      "browserBuiltIn": "Voix intégrée du navigateur",
+      "upsell": "Readfox lit à haute voix avec les voix de votre navigateur dans toutes les offres. <link>Voir les offres</link>.",
+      "testVoice": "Tester la voix",
+      "speechSpeed": "Vitesse de lecture",
+      "slow": "0,5x (Lent)",
+      "normal": "1,0x",
+      "fast": "1,5x (Rapide)"
+    },
+    "timezone": {
+      "title": "Fuseau horaire",
+      "description": "Les statistiques quotidiennes, séries et jours de révision changent à minuit dans ce fuseau horaire.",
+      "auto": "Auto — fuseau horaire du serveur",
+      "useDevice": "Utiliser le fuseau horaire de cet appareil ({zone})",
+      "updated": "Fuseau horaire mis à jour : {zone}",
+      "failed": "Impossible de modifier le fuseau horaire"
+    },
+    "languages": {
+      "title": "Langues",
+      "description": "Voici les langues que vous apprenez. Changez-en dans le menu des langues. Appuyer sur × la retire uniquement du menu : vos mots, textes et cartes sont conservés et reviennent dès que vous la rajoutez.",
+      "inUse": "En cours",
+      "remove": "Retirer {language}",
+      "added": "{language} ajoutée",
+      "removed": "{language} retirée",
+      "saveFailed": "Impossible d’enregistrer vos langues",
+      "addPlaceholder": "Ajouter une langue…",
+      "add": "Ajouter"
+    },
+    "knownWords": {
+      "title": "Importer des mots connus",
+      "description": "Importez les mots que vous connaissez déjà. Prend en charge les <strong>exports LingQ</strong> (avec niveaux et traductions) ou de simples listes de mots.",
+      "lingqHelp": "LingQ : Vocabulaire → Engrenage des paramètres → Exporter les LingQs → Importez le CSV ici",
+      "uploadLabel": "Importer un fichier CSV",
+      "uploadHint": "CSV avec les mots dans la première colonne, ou fichier texte brut",
+      "pasteLabel": "Ou coller des mots (un par ligne)",
+      "import": "Importer",
+      "noWords": "Aucun mot à importer.",
+      "imported": "{count, plural, one {# mot importé} other {# mots importés}} comme connu(s).",
+      "importFailed": "Échec de l’importation des mots connus",
+      "noData": "Aucune donnée trouvée dans le fichier.",
+      "noTermColumn": "Colonne « term » introuvable dans l’export LingQ.",
+      "lingqImported": "{count, plural, one {# mot importé} other {# mots importés}} depuis LingQ : {known} connu(s), {learning} en cours d’apprentissage.",
+      "fileError": "Erreur lors de l’importation du fichier : {message}",
+      "unknownError": "Erreur inconnue"
+    },
+    "export": {
+      "title": "Exporter les données",
+      "vocabCsv": "Exporter le vocabulaire (CSV)",
+      "vocabJson": "Exporter le vocabulaire (JSON)",
+      "knownWords": "Exporter les mots connus",
+      "failed": "Échec de l’exportation : {message}",
+      "unknownError": "Erreur inconnue",
+      "csvDone": "Vocabulaire exporté au format CSV.",
+      "jsonDone": "Vocabulaire exporté au format JSON.",
+      "knownDone": "{count, plural, one {# mot connu exporté} other {# mots connus exportés}}."
+    },
+    "data": {
+      "title": "Données d’apprentissage",
+      "description": "Téléchargez vos collections et leçons, votre position de lecture, votre vocabulaire, votre entraînement aux phrases, votre calendrier de révision, votre journal et vos statistiques. Les clés API et les points de terminaison des fournisseurs ne sont jamais inclus.",
+      "export": "Exporter toutes les données d’apprentissage",
+      "import": "Importer des données d’apprentissage",
+      "invalidFormat": "Format de fichier de sauvegarde invalide",
+      "importFailedShort": "Échec de l’importation",
+      "imported": "Données d’apprentissage importées",
+      "importedDetail": "{collections, plural, one {# collection} other {# collections}}, {lessons, plural, one {# leçon} other {# leçons}}, {vocab} mots de vocabulaire, {knownWords, plural, one {# mot connu} other {# mots connus}}, {clozeSentences, plural, one {# phrase à trous} other {# phrases à trous}}.",
+      "importFailed": "Échec de l’importation : {message}",
+      "unknownError": "Erreur inconnue"
+    },
+    "about": {
+      "title": "À propos",
+      "commit": "Commit",
+      "built": "Compilé le",
+      "version": "Version"
+    },
+    "readingLevel": {
+      "title": "Niveau de lecture",
+      "hint": "Les suggestions de livres dans la bibliothèque suivent ce niveau. Modifiable à tout moment.",
+      "saved": "{language} : niveau {level}",
+      "saveFailed": "Le niveau n’a pas été enregistré. Réessayez.",
+      "pickerLabel": "Niveau de lecture pour {language}"
+    }
+  }
+}

@@ -4,5 +4,6 @@
   { "code": "zh-TW", "native": "繁體中文" },
   { "code": "ja", "native": "日本語" },
   { "code": "ko", "native": "한국어" },
-  { "code": "ru", "native": "Русский" }
+  { "code": "ru", "native": "Русский" },
+  { "code": "fr", "native": "Français" }
 ]

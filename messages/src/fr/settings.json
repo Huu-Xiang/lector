@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "profile": {
+      "title": "Profil",
+      "email": "E-mail",
+      "name": "Nom affiché",
+      "anonymousAlias": "Renard lecteur nº {number}",
+      "hint": "Affiché sur votre profil et dans le classement hebdomadaire. Laissez vide pour utiliser votre pseudonyme de renard anonyme.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "loadFailed": "Impossible de charger votre profil.",
+      "saveFailed": "Impossible d’enregistrer votre nom affiché.",
+      "retry": "Réessayer",
+      "loading": "Chargement du profil…",
+      "tooLong": "Utilisez 32 caractères au maximum."
+    }
+  }
+}

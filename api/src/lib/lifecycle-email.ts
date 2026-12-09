@@ -591,6 +591,14 @@ const WEEKLY_COPY: Record<
       `Поздравляем с попаданием в тройку! Одноразовый подарочный код Pro на ${d} дней: ${c}. Используйте его сами или подарите другу.`,
     stop: 'Отписаться',
   },
+  fr: {
+    subject: 'Votre bilan de lecture hebdomadaire',
+    summary: (m, r, p) =>
+      `La semaine dernière, vous avez lu ${m} minutes et atteint le rang ${r}, devant ${p} % des lecteurs.`,
+    gift: (d, c) =>
+      `Bravo pour votre place dans les trois premiers ! Votre code cadeau Pro à usage unique pour ${d} jours est ${c}. Utilisez-le ou offrez-le à un ami.`,
+    stop: 'Se désabonner',
+  },
 };
 
 export async function sweepWeeklyRecap(deps: LifecycleDeps): Promise<LifecycleSendResult[]> {

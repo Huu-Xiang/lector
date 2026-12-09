@@ -112,6 +112,12 @@ describe('site-seo', () => {
       expect(entry.lastModified).toBeTruthy();
       expect(entry.alternates?.languages?.['x-default']).toBe(entry.url);
     }
+    const home = entries.find((e) => e.url === 'https://readfox.app');
+    expect(home?.alternates?.languages?.fr).toBe('https://readfox.app/fr');
+    const frBooks = entries.find((e) => e.url === 'https://readfox.app/books/fr');
+    expect(frBooks?.alternates?.languages?.fr).toBe('https://readfox.app/fr/books/fr');
+    const frVocab = entries.find((e) => e.url === 'https://readfox.app/vocab-test/fr');
+    expect(frVocab?.alternates?.languages?.fr).toBe('https://readfox.app/fr/vocab-test/fr');
   });
 
   it('builds public OpenGraph, Twitter, Organization, and WebSite metadata helpers', () => {
@@ -150,6 +156,15 @@ describe('site-seo', () => {
       name: 'Readfox',
       url: 'https://readfox.app/ja',
       inLanguage: 'ja',
+      publisher: { '@id': 'https://readfox.app/#organization' },
+    });
+
+    expect(buildWebsiteJsonLd('https://readfox.app/fr', 'fr')).toMatchObject({
+      '@type': 'WebSite',
+      '@id': 'https://readfox.app/#website',
+      name: 'Readfox',
+      url: 'https://readfox.app/fr',
+      inLanguage: 'fr',
       publisher: { '@id': 'https://readfox.app/#organization' },
     });
   });

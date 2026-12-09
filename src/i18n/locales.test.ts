@@ -10,7 +10,7 @@ describe('resolveLocale', () => {
 
   it('ignores an unknown cookie and reads Accept-Language by quality', () => {
     expect(resolveLocale('xx', 'fr;q=0.4,zh-Hans-CN;q=0.9,en;q=0.8')).toBe('zh-CN');
-    expect(resolveLocale(undefined, 'de,fr;q=0.5')).toBe('en');
+    expect(resolveLocale(undefined, 'de,es;q=0.5')).toBe('en');
     expect(resolveLocale(undefined, null)).toBe('en');
   });
 
@@ -22,6 +22,9 @@ describe('resolveLocale', () => {
     expect(matchLocale('en-GB')).toBe('en');
     expect(matchLocale('ja-JP')).toBe('ja');
     expect(matchLocale('ko-KR')).toBe('ko');
+    expect(matchLocale('fr')).toBe('fr');
+    expect(matchLocale('fr-FR')).toBe('fr');
+    expect(matchLocale('fr-CA')).toBe('fr');
     expect(matchLocale('')).toBeNull();
   });
 
@@ -52,5 +55,23 @@ describe('Russian locale', () => {
     expect(resolveLocale('ru', 'en-US')).toBe('ru');
     expect(resolveLocale('ja', 'ru-RU')).toBe('ja');
     expect(resolveLocale(undefined, 'ru;q=0,en;q=0.5')).toBe('en');
+  });
+});
+
+describe('French locale', () => {
+  it.each(['fr', 'fr-FR', 'fr-CA'])(
+    'maps a %s browser to French interface and native language',
+    (tag) => {
+      const locale = resolveLocale(undefined, `en;q=0.5,${tag};q=0.9`);
+      expect(locale).toBe('fr');
+      expect(nativeLanguageFromLocale(locale)).toBe('fr');
+    },
+  );
+
+  it('preserves explicit locale choices', () => {
+    expect(isUiLocale('fr')).toBe(true);
+    expect(resolveLocale('fr', 'en-US')).toBe('fr');
+    expect(resolveLocale('ja', 'fr-FR')).toBe('ja');
+    expect(resolveLocale(undefined, 'fr;q=0,en;q=0.5')).toBe('en');
   });
 });

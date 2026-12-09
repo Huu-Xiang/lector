@@ -1,0 +1,107 @@
+{
+  "plans": {
+    "freePrice": "$0",
+    "perMonth": "{price}/mois",
+    "perYear": "ou {price}/an",
+    "perYearMain": "{price}/an",
+    "annualEquivalent": "Environ {price}/mois, facturé annuellement",
+    "annualEquivalentSave": "Environ {price}/mois, facturé annuellement. Économisez {percent} %",
+    "chinaPrice": "Chine continentale : {price}/mois (Alipay)",
+    "chinaPriceYear": "Chine continentale : {price}/an (Alipay)",
+    "priceAtCheckout": "Prix affiché au paiement",
+    "getStarted": "Commencer gratuitement",
+    "features": {
+      "glosses": "Recherches illimitées dans le dictionnaire + {count, number} recherches de mots par IA par mois",
+      "glossesUnlimited": "Recherches de mots illimitées (dictionnaire + IA)*",
+      "freeLibrary": "Jusqu’à 10 collections et 200 leçons ; les livres gratuits ne comptent pas comme des leçons",
+      "byok": "Ajoutez votre propre clé IA pour en faire plus",
+      "detailed": "{count, number} traductions de phrases et explications détaillées par IA par mois",
+      "phraseWords": "Sélectionnez jusqu’à {count} mots par traduction",
+      "phraseUnlimited": "Sélectionnez un texte de toute longueur pour une traduction",
+      "moreRoom": "Jusqu’à 50 collections et 1 000 leçons",
+      "unlimitedLibrary": "Collections et leçons illimitées",
+      "byokPaid": "Utilisez votre propre clé IA pour en faire plus"
+    },
+    "current": "Offre actuelle",
+    "choose": "Choisir {plan}",
+    "cycleLabel": "Période de facturation",
+    "cycleYear": "Annuelle",
+    "cycleYearSave": "Annuelle (jusqu’à {percent} % d’économie)",
+    "cycleMonth": "Mensuelle"
+  },
+  "pricing": {
+    "metaTitle": "Tarifs – Readfox",
+    "title": "Tarifs",
+    "intro": "Commencez gratuitement. Passez à une offre supérieure pour obtenir des explications détaillées par IA et des quotas plus élevés. Résiliez à tout moment.",
+    "notes": "Les taxes applicables sont ajoutées au paiement. Les paiements sont traités par Paddle, notre revendeur. Les acheteurs en Chine continentale paient en RMB et peuvent utiliser Alipay. *Les recherches de mots illimitées sont destinées à une lecture personnelle normale et soumises à des limites contre les abus.",
+    "cardPending": "Les paiements par carte, PayPal et Apple Pay sont en cours de développement. Pour l’instant, seuls Alipay et WeChat Pay sont acceptés.",
+    "metaDescription": "Offres Readfox : Free inclut 300 recherches de mots par IA par mois. Pro offre des recherches de mots illimitées et 1 000 traductions de phrases et explications détaillées par IA par mois."
+  },
+  "checkoutPage": {
+    "opening": "Ouverture du paiement sécurisé",
+    "failed": "Impossible d’ouvrir le paiement. Revenez en arrière et réessayez.",
+    "back": "Retour aux offres"
+  },
+  "planLimits": {
+    "upgradePlus": "Passer à Pro",
+    "seePlans": "Voir les offres",
+    "addKey": "Ajouter une clé API",
+    "notNow": "Plus tard",
+    "upgradeLine": {
+      "cloud": "Pro supprime cette limite.",
+      "plus": "Pro+ supprime cette limite.",
+      "max": "Max supprime cette limite.",
+      "byok": "L’ajout de votre clé API supprime cette limite."
+    },
+    "generic": {
+      "title": "Limite de l’offre atteinte",
+      "body": "Cette action dépasse le quota de votre offre."
+    },
+    "metrics": {
+      "phraseSelectionWords": {
+        "title": "Phrase trop longue pour votre offre",
+        "body": "Votre offre limite les recherches de phrases à {limit, number} mots."
+      },
+      "journalWordsPerMonth": {
+        "title": "Limite mensuelle du journal atteinte",
+        "body": "Vous avez écrit {used, number} mots sur {limit, number} dans votre journal ce mois-ci."
+      },
+      "llmRequestsPerMonth": {
+        "title": "Quota mensuel d’IA utilisé",
+        "body": "Vous avez utilisé les {limit, number} réponses détaillées par IA de ce mois."
+      },
+      "wordGlossesPerMonth": {
+        "title": "Quota mensuel de recherches IA utilisé",
+        "body": "Vous avez utilisé les {limit, number} recherches de mots par IA de ce mois. Le dictionnaire hors ligne reste disponible."
+      },
+      "phraseTranslationsPerDay": {
+        "title": "Quota quotidien de phrases utilisé",
+        "body": "Vous avez utilisé les {limit, number} traductions de phrases du jour. Le quota est réinitialisé à minuit UTC."
+      },
+      "contextTranslationsPerDay": {
+        "title": "Quota quotidien de contexte utilisé",
+        "body": "Vous avez utilisé les {limit, number} traductions en contexte du jour. Le quota est réinitialisé à minuit UTC."
+      },
+      "ttsCharsPerMonth": {
+        "title": "Quota audio mensuel utilisé",
+        "body": "La synthèse vocale utilise la voix de votre navigateur jusqu’à la fin du mois."
+      },
+      "maxCollections": {
+        "title": "Limite de bibliothèque atteinte",
+        "body": "Votre offre permet jusqu’à {limit, number} collections."
+      },
+      "maxLessons": {
+        "title": "Limite de bibliothèque atteinte",
+        "body": "Votre offre permet jusqu’à {limit, number} leçons."
+      },
+      "maxVocabEntries": {
+        "title": "Limite de mots enregistrés atteinte",
+        "body": "Votre offre permet jusqu’à {limit, number} mots enregistrés."
+      }
+    },
+    "dialog": {
+      "plus": "Pro offre des recherches de mots illimitées et {detailed, number} traductions de phrases et explications détaillées par IA chaque mois. Vos livres gratuits et vos mots enregistrés restent inchangés.",
+      "freeReset": "Ou continuez à lire gratuitement : le quota revient le mois prochain."
+    }
+  }
+}

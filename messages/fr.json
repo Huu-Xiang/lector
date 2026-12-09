@@ -1,0 +1,3249 @@
+{
+  "alternatives": {
+    "breadcrumbHome": "Readfox",
+    "hub": {
+      "metaTitle": "Alternatives à Readfox et comparatifs : LingQ, Readlang et plus",
+      "metaDescription": "Comparez Readfox à sept outils de lecture, vidéo et langues : {books} livres gratuits classés CECR, IA contextuelle et révision FSRS, Pro dès {plusPrice}/mois.",
+      "title": "Comment Readfox se compare",
+      "intro": "Comparez Readfox à LingQ, Readlang, Migaku, Language Reactor, Beelinguapp, Duolingo et Clozemaster sur la lecture, la révision et les tarifs.",
+      "cardCta": "Voir le comparatif complet",
+      "breadcrumbAlternatives": "Alternatives"
+    },
+    "ctaBooks": "Parcourir {books} livres gratuits",
+    "ctaVocabTest": "Passer le test de vocabulaire gratuit",
+    "ctaRegister": "Créer un compte gratuit",
+    "tableHeading": "Readfox vs {competitor}",
+    "colFeature": "Fonctionnalité",
+    "whenReadfoxHeading": "Quand Readfox convient mieux",
+    "whenCompetitorHeading": "Quand {competitor} convient mieux",
+    "faqHeading": "Questions fréquentes",
+    "compareOther": "Comparer avec {competitor}",
+    "seePricing": "Voir les tarifs",
+    "browseLibrary": "Bibliothèque gratuite",
+    "rows": {
+      "price": {
+        "label": "Tarif de départ",
+        "readfox": "Gratuit : dictionnaire illimité, {freeLookups} recherches IA et {freeDetailed} explications détaillées/mois. Pro dès {plusPrice}/mois : recherches de mots illimitées (usage raisonnable) et {proDetailed} explications détaillées/mois."
+      },
+      "freeLibrary": {
+        "label": "Livres gradués intégrés",
+        "readfox": "{books} livres du domaine public classés A1–C2, premier chapitre lisible sans inscription"
+      },
+      "lookup": {
+        "label": "Recherche de mots et d’expressions",
+        "readfox": "Dictionnaire local gratuit et explications IA en contexte (langue maternelle ou cible)"
+      },
+      "review": {
+        "label": "Révision du vocabulaire",
+        "readfox": "Répétition espacée FSRS planifiée sur serveur avec phrases d’exemple réelles et export Anki"
+      },
+      "audio": {
+        "label": "Audio et suivi de lecture",
+        "readfox": "Synthèse vocale gratuite du navigateur avec suivi sur chaque leçon écrite"
+      },
+      "import": {
+        "label": "Import de contenu et de mots",
+        "readfox": "EPUB, URL web, texte brut et import direct de mots connus via CSV LingQ"
+      },
+      "offline": {
+        "label": "Mobile et hors ligne",
+        "readfox": "PWA installable avec lecteur hors ligne pour les leçons ouvertes récemment"
+      },
+      "openSource": {
+        "label": "Open source et confidentialité",
+        "readfox": "Fork open source AGPL-3.0, aucun traceur publicitaire tiers, export JSON complet"
+      }
+    },
+    "lingq": {
+      "metaTitle": "Readfox vs LingQ : alternative open source et abordable à LingQ",
+      "metaDescription": "Comparez Readfox et LingQ : {books} livres gratuits classés CECR, révision FSRS, IA contextuelle, import CSV LingQ et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à LingQ",
+      "summary": "Readfox est une alternative plus calme et moins coûteuse à LingQ pour apprendre les langues en lisant de vrais livres : {books} titres du domaine public classés CECR, répétition espacée FSRS, IA contextuelle, audio du navigateur gratuit et import CSV LingQ direct, avec offres payantes dès {plusPrice}/mois.",
+      "rows": {
+        "price": "Offre gratuite limitée ; consultez LingQ pour le tarif Premium actuel",
+        "freeLibrary": "Grande bibliothèque communautaire et mini-histoires, surtout après inscription",
+        "lookup": "Indices communautaires et dictionnaires ; fonctions IA sur offres supérieures",
+        "review": "Cartes mémoire et révision SRS liées aux statuts LingQ (1–4)",
+        "audio": "Audio humain et TTS synchronisé sur de nombreuses leçons communautaires",
+        "import": "Extension navigateur, livres numériques, import YouTube/Netflix",
+        "offline": "Applications iOS et Android natives avec téléchargement hors ligne",
+        "openSource": "Plateforme commerciale propriétaire"
+      },
+      "migrationHeading": "Importez votre vocabulaire LingQ en moins d’une minute",
+      "migrationBody": "Vous suivez déjà des milliers de mots dans LingQ ? Readfox lit directement les exports CSV LingQ en conservant vos traductions et niveaux de maîtrise 1–4.",
+      "migrationStep1": "Exportez votre liste de vocabulaire depuis LingQ au format CSV.",
+      "migrationStep2": "Ouvrez Paramètres → Import de mots connus dans Readfox et importez le CSV.",
+      "migrationStep3": "Vos mots connus et niveaux de maîtrise s’appliquent aussitôt à chaque livre ouvert.",
+      "readfoxWins": {
+        "w1": "Moins cher : l’offre gratuite inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées par mois, et Pro commence à {plusPrice}/mois.",
+        "w2": "Interface de lecture plus épurée avec {books} livres A1–C2 sélectionnés, révision FSRS et recherche de concordances dans toute la bibliothèque.",
+        "w3": "Code source ouvert AGPL, sans traceurs publicitaires, avec import CSV LingQ en une étape."
+      },
+      "competitorWins": {
+        "w1": "Prend en charge plus de 40 langues aujourd’hui, tandis que Readfox privilégie d’abord quelques bibliothèques soignées.",
+        "w2": "Propose des applications mobiles natives et un vaste catalogue de podcasts et mini-histoires audio.",
+        "w3": "Offre des extensions navigateur pour importer en un clic depuis YouTube et les sites de streaming."
+      },
+      "faq": {
+        "importQ": "Puis-je importer mes mots enregistrés et mes statuts depuis LingQ ?",
+        "importA": "Oui. Exportez votre vocabulaire LingQ en CSV et importez-le dans Readfox sous Paramètres → Import de mots connus. Readfox convertit directement les statuts LingQ dans votre liste.",
+        "freeQ": "Jusqu’où puis-je utiliser Readfox gratuitement ?",
+        "freeA": "Les comptes gratuits incluent la lecture illimitée des {books} livres gratuits, les recherches illimitées dans le dictionnaire local, {freeLookups} recherches IA et {freeDetailed} explications détaillées par mois.",
+        "booksQ": "Dois-je importer mes propres livres pour commencer ?",
+        "booksA": "Non. Readfox inclut {books} livres du domaine public classés de A1 à C2 en anglais, français, espagnol, chinois et coréen, avec le premier chapitre lisible sans inscription.",
+        "differencesQ": "Quelle est la principale différence entre Readfox et LingQ ?",
+        "differencesA": "LingQ propose un écosystème multimédia plus large et 40+ langues à un tarif plus élevé. Readfox mise sur la lecture de livres sans distraction, la révision FSRS, un prix dès {plusPrice}/mois et la transparence open source."
+      }
+    },
+    "readlang": {
+      "metaTitle": "Readfox vs Readlang : alternative avec livres gradués et révision FSRS",
+      "metaDescription": "Comparez Readfox et Readlang : {books} livres A1–C2 intégrés, révision FSRS, explications IA contextuelles, synthèse vocale et offres dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Readlang",
+      "summary": "Readfox et Readlang sont deux outils indépendants centrés sur la lecture de textes réels. Readfox ajoute {books} livres classés CECR intégrés, la répétition espacée FSRS sur serveur, la recherche de concordances et le suivi vocal du navigateur, gratuit avec Pro dès {plusPrice}/mois.",
+      "rows": {
+        "price": "Offre gratuite avec limite quotidienne d’expressions ; voir Readlang pour le tarif Premium",
+        "freeLibrary": "Textes et articles web partagés par la communauté ; sans catalogue classique A1–C2 dédié",
+        "lookup": "Traduction instantanée de mots et d’expressions avec explications IA",
+        "review": "Cartes à trous intégrées avec planification de type SM-2",
+        "audio": "Lecture TTS sur les cartes mémoire et textes web",
+        "import": "Excellente extension Web Reader Chrome/Safari, import EPUB et articles web",
+        "offline": "Application web ; pas de lecteur PWA hors ligne",
+        "openSource": "Application web indépendante propriétaire"
+      },
+      "readfoxWins": {
+        "w1": "Catalogue prêt à lire de {books} livres classés CECR avec titres et résumés localisés, et aperçu du premier chapitre sans inscription.",
+        "w2": "Révision FSRS moderne avec phrases réelles et recherche de concordances sur toute la bibliothèque.",
+        "w3": "Logiciel open source AGPL avec interface en 6 langues et offre gratuite dès le départ (Pro dès {plusPrice}/mois)."
+      },
+      "competitorWins": {
+        "w1": "L’extension Web Reader de Readlang permet de traduire n’importe quelle page web directement sur place.",
+        "w2": "Prend en charge des dizaines de langues immédiatement via des moteurs de traduction web.",
+        "w3": "Flux de travail éprouvé et minimaliste, adopté par des apprenants autonomes depuis plus de dix ans."
+      },
+      "faq": {
+        "freeQ": "Comment l’offre gratuite de Readfox se compare-t-elle à celle de Readlang ?",
+        "freeA": "Readfox inclut la lecture illimitée des {books} livres gratuits, le dictionnaire gratuit, {freeLookups} recherches IA et {freeDetailed} réponses IA détaillées par mois, avec Pro dès {plusPrice}/mois.",
+        "booksQ": "Readfox nécessite-t-il une extension de navigateur ?",
+        "booksA": "Non. Lisez directement l’un des {books} livres gradués intégrés sur ordinateur ou mobile, ou importez une URL ou un EPUB dans votre bibliothèque.",
+        "reviewQ": "En quoi la révision de vocabulaire diffère-t-elle ?",
+        "reviewA": "Readfox utilise l’algorithme de répétition espacée FSRS côté serveur avec plusieurs modes de révision, des phrases tirées de livres et de Tatoeba, et l’export Anki.",
+        "differencesQ": "Choisir Readfox ou Readlang ?",
+        "differencesA": "Choisissez Readlang si vous voulez surtout une extension Chrome pour lire des sites d’actualité dans des dizaines de langues. Choisissez Readfox pour des livres gradués, la révision FSRS, les concordances et une interface multilingue."
+      }
+    },
+    "migaku": {
+      "metaTitle": "Readfox comme alternative à Migaku",
+      "metaDescription": "Comparez Readfox et Migaku : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Migaku",
+      "summary": "Migaku excelle dans l’immersion vidéo sur Netflix et YouTube avec création de cartes Anki. Readfox est une alternative centrée sur la lecture de livres complets, avec {books} titres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Offres payantes ; voir Migaku pour les tarifs actuels",
+        "freeLibrary": "Contenu natif et outils d’immersion",
+        "lookup": "Recherches dans le navigateur sur les contenus pris en charge",
+        "review": "Cartes Migaku et intégration Anki",
+        "audio": "Immersion vidéo, dont Netflix et YouTube",
+        "import": "Extension navigateur pour les sites pris en charge",
+        "offline": "Voir Migaku pour les appareils et le mode hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Extension navigateur pour l’immersion sur Netflix et YouTube.",
+        "w2": "Créez des cartes depuis vos vidéos et utilisez Anki.",
+        "w3": "Un bon choix si la vidéo est votre support principal."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Migaku pour l’immersion vidéo et Anki ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "language-reactor": {
+      "metaTitle": "Readfox comme alternative à Language Reactor",
+      "metaDescription": "Comparez Readfox et Language Reactor : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Language Reactor",
+      "summary": "Language Reactor excelle avec les doubles sous-titres sur Netflix et YouTube. Readfox est une alternative centrée sur la lecture de livres complets, avec {books} titres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Options gratuites et payantes ; voir les tarifs actuels",
+        "freeLibrary": "Outils d’apprentissage vidéo et texte",
+        "lookup": "Dictionnaire et traduction dans les sous-titres",
+        "review": "Mots enregistrés et outils d’entraînement",
+        "audio": "Doubles sous-titres sur Netflix et YouTube",
+        "import": "Extension navigateur pour les sites pris en charge",
+        "offline": "Voir Language Reactor pour les appareils et le hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Doubles sous-titres pour Netflix et YouTube.",
+        "w2": "Étudiez avec une extension navigateur tout en regardant.",
+        "w3": "Un bon choix si la vidéo est votre support principal."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Language Reactor pour la vidéo avec doubles sous-titres ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "beelinguapp": {
+      "metaTitle": "Readfox comme alternative à Beelinguapp",
+      "metaDescription": "Comparez Readfox et Beelinguapp : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Beelinguapp",
+      "summary": "Beelinguapp propose des histoires bilingues côte à côte avec narration humaine. Readfox privilégie les livres complets, avec {books} titres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Options gratuites et payantes ; voir les tarifs actuels",
+        "freeLibrary": "Histoires bilingues dans son propre catalogue",
+        "lookup": "Traductions côte à côte",
+        "review": "Outils de vocabulaire et d’entraînement",
+        "audio": "Histoires narrées par des humains",
+        "import": "Centré sur son catalogue d’histoires",
+        "offline": "Voir Beelinguapp pour l’accès hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Lisez de courtes histoires côte à côte en deux langues.",
+        "w2": "Écoutez une narration humaine.",
+        "w3": "Un bon choix si les histoires bilingues sont votre priorité."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Beelinguapp pour des histoires bilingues narrées ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "duolingo": {
+      "metaTitle": "Readfox comme alternative à Duolingo",
+      "metaDescription": "Comparez Readfox et Duolingo : {books} livres gratuits gradués, IA contextuelle, FSRS et Pro dès {plusPrice}/mois.",
+      "title": "Readfox comme alternative à Duolingo",
+      "summary": "Duolingo excelle dans les leçons ludiques pour débutants et les séries quotidiennes. Readfox offre une approche complémentaire centrée sur la lecture, avec {books} livres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Options gratuites et payantes ; voir les tarifs actuels",
+        "freeLibrary": "Parcours structurés et histoires selon la langue",
+        "lookup": "Traductions intégrées aux leçons",
+        "review": "Exercices ludiques et pratique",
+        "audio": "Audio dans les leçons",
+        "import": "Centré sur ses propres cours",
+        "offline": "Voir Duolingo pour l’accès hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Une lecture sereine et {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour son explication IA en contexte.",
+        "w3": "Dictionnaire gratuit ; Pro dès {plusPrice}/mois inclut recherches illimitées (usage raisonnable) et révision FSRS."
+      },
+      "competitorWins": {
+        "w1": "Courtes leçons de débutant et cours structurés.",
+        "w2": "Exercices ludiques et séries quotidiennes.",
+        "w3": "Un bon choix si les exercices quotidiens guidés sont votre priorité."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez les {books} livres gratuits avec dictionnaire illimité ; chaque mois inclut {freeLookups} recherches IA et {freeDetailed} explications détaillées.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez un EPUB ou un article, ou commencez avec la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "Readfox planifie la révision des mots enregistrés avec FSRS.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Duolingo pour des leçons ludiques de débutant ; choisissez Readfox pour la lecture de livres et l’aide contextuelle."
+      }
+    },
+    "clozemaster": {
+      "metaTitle": "Alternative à Clozemaster : Readfox",
+      "metaDescription": "Comparez Clozemaster et Readfox : {books} livres gratuits, IA et FSRS. Pro dès {plusPrice}/mois.",
+      "title": "Alternative à Clozemaster : Readfox",
+      "summary": "Clozemaster entraîne aux phrases à trous dans 50+ langues avec points et séries. Readfox propose {books} livres gratuits classés CECR, IA contextuelle et révision FSRS.",
+      "rows": {
+        "price": "Gratuit ; Pro offre une pratique illimitée",
+        "freeLibrary": "Collections de phrases et lecture à trous",
+        "lookup": "Traductions et explications IA",
+        "review": "Révision espacée de phrases",
+        "audio": "Pratique orale et compréhension",
+        "import": "Pro importe du texte pour la lecture à trous",
+        "offline": "Pro offre la pratique mobile hors ligne",
+        "openSource": "Produit commercial"
+      },
+      "readfoxWins": {
+        "w1": "Lisez {books} livres gratuits classés CECR.",
+        "w2": "Importez des EPUB et articles ; touchez un mot pour l’IA contextuelle.",
+        "w3": "Pro dès {plusPrice}/mois : recherches illimitées (usage raisonnable) et {proDetailed} explications IA détaillées par mois."
+      },
+      "competitorWins": {
+        "w1": "Exercices rapides de vocabulaire à trous.",
+        "w2": "50+ langues, points et séries.",
+        "w3": "Révision espacée et écoute ; Pro ajoute le hors ligne et l’import de textes à trous."
+      },
+      "faq": {
+        "freeQ": "Readfox est-il gratuit ?",
+        "freeA": "Oui. Lisez {books} livres gratuits ; profitez de {freeLookups} recherches IA et {freeDetailed} explications détaillées par mois.",
+        "booksQ": "Puis-je lire mes propres livres ?",
+        "booksA": "Oui. Importez des EPUB ou articles, ou lisez la bibliothèque gratuite.",
+        "reviewQ": "Comment fonctionne la révision ?",
+        "reviewA": "FSRS planifie les révisions des mots enregistrés sur le serveur.",
+        "differencesQ": "Lequel choisir ?",
+        "differencesA": "Choisissez Clozemaster pour des exercices rapides de phrases ou Readfox pour les livres et l’aide contextuelle."
+      }
+    }
+  },
+  "announcements": {
+    "button": "Nouveautés",
+    "buttonUnseen": "Nouveautés, vous avez des actualités non lues",
+    "title": "Nouveautés",
+    "close": "Fermer",
+    "bannerLabel": "Nouveau",
+    "dismiss": "Ignorer",
+    "learnMore": "En savoir plus",
+    "items": {
+      "novemberUpgrades": {
+        "title": "Tests de vocabulaire français et espagnol, ListenAlong et recherche dans la bibliothèque",
+        "body": "Testez votre vocabulaire en français et en espagnol, en plus de l’anglais. Dans le lecteur, essayez la lecture audio ListenAlong, recherchez un mot dans vos livres, activez les explications de l’IA en une seule langue et conservez les sens proposés que vous avez acceptés. Les pages se chargent aussi plus vite grâce à la lecture hors ligne."
+      },
+      "readingAndVocabulary": {
+        "title": "Un test de vocabulaire plus rapide et un lecteur simplifié",
+        "body": "Obtenez une première estimation de votre vocabulaire anglais après 8 questions. Dans le lecteur, consultez les mots et enregistrez ceux que vous souhaitez réviser. Vous pouvez activer l’enregistrement automatique dans les paramètres. L’application iPhone propose aussi une navigation simplifiée, un dictionnaire plus compact et un nouveau choix d’objectif quotidien."
+      },
+      "emailReminders": {
+        "title": "À propos des rappels par e-mail",
+        "body": "Nous pouvons vous écrire lorsqu’une offre sans renouvellement automatique arrive à son terme ou lorsque des mots sont à réviser. Désactivez ces e-mails dans les paramètres ou à l’aide du lien en bas de chaque message."
+      },
+      "installApp": {
+        "title": "Utilisez Readfox comme une application sur votre téléphone",
+        "body": "Ajoutez Readfox à votre écran d’accueil et ouvrez son icône pour lire en plein écran. Les étapes figurent dans les paramètres."
+      },
+      "koreanSupport": {
+        "title": "Le coréen est disponible",
+        "body": "Vous pouvez maintenant apprendre le coréen. Il propose 8 livres gratuits et des sens dans votre langue. Ajoutez-le depuis le menu des langues."
+      },
+      "cardPayments": {
+        "title": "Les paiements par carte sont disponibles",
+        "body": "Vous pouvez maintenant vous abonner par carte et avec les autres moyens affichés au paiement, via Paddle. Alipay et WeChat Pay restent disponibles."
+      },
+      "welcomeCode": {
+        "title": "Pour les comptes existants : 15 jours de Pro gratuits avec WELCOME123",
+        "body": "Ouvrez Paramètres → Offre, choisissez « Vous avez un code ? » et saisissez WELCOME123. Vous bénéficiez de 15 jours de Pro gratuits. Valable jusqu’au 15 décembre, une fois par compte."
+      },
+      "inviteCodes": {
+        "title": "Invitez des amis et obtenez Pro gratuitement",
+        "body": "Partagez votre lien d’invitation depuis les paramètres. Lorsqu’un ami s’inscrit et commence à lire, vous recevez chacun une carte Pro de 14 jours à activer quand vous le souhaitez."
+      },
+      "skipGuide": {
+        "title": "Vous pouvez passer le guide de la première leçon",
+        "body": "La carte du guide de votre première leçon propose désormais un bouton pour passer le guide."
+      },
+      "iphoneTestFlight": {
+        "title": "Essayez Readfox sur votre iPhone",
+        "body": "Readfox est sur TestFlight. Essayez l’application iPhone et dites-nous ce qui fonctionne, ce qui vous gêne ou si vous trouvez un bug."
+      }
+    }
+  },
+  "share": {
+    "working": "Ajout de l’article…",
+    "errorTitle": "Impossible d’ajouter l’article",
+    "retry": "Réessayer",
+    "library": "Aller à la bibliothèque",
+    "invalid": "Ce lien ne peut pas être importé."
+  },
+  "betaNotice": {
+    "message": "Ce site de test utilise une version en cours de développement.",
+    "productionLink": "Site officiel : readfox.app"
+  },
+  "common": {
+    "appName": "Readfox",
+    "tagline": "Apprenez une langue en lisant"
+  },
+  "uiLanguage": {
+    "label": "Langue de l’interface",
+    "title": "Langue de l’interface",
+    "description": "Langue des boutons, menus, titres de livres et descriptions. Les traductions et explications utilisent la langue de traduction ci-dessous.",
+    "alsoNative": "Utiliser aussi {language} pour les traductions et les titres de livres ?",
+    "alsoNativeYes": "Changer",
+    "alsoNativeNo": "Conserver",
+    "alsoNativeDone": "Langue de traduction modifiée",
+    "alsoNativeFailed": "Impossible de modifier la langue de traduction"
+  },
+  "legal": {
+    "nav": "Mentions légales",
+    "pricing": "Tarifs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "about": "À propos",
+    "source": "Code source",
+    "refunds": "Remboursements",
+    "freeBooks": "Livres gratuits",
+    "alternatives": "Alternatives",
+    "back": "Retour",
+    "contact": "Contact"
+  },
+  "nav": {
+    "me": "Moi",
+    "upgrade": "Passer à Pro",
+    "library": "Bibliothèque",
+    "practice": "Pratique",
+    "journal": "Journal",
+    "vocab": "Vocabulaire",
+    "stats": "Statistiques",
+    "settings": "Paramètres",
+    "back": "Retour",
+    "reviewReady": "{count, plural, one {# mot} other {# mots}} à réviser",
+    "discover": "Découvrir"
+  },
+  "auth": {
+    "welcome": {
+      "title": "Apprenez une langue grâce aux histoires",
+      "description": "Lisez de vrais livres. Touchez un mot pour voir son sens dans la phrase.",
+      "inContext": "Dans cette phrase",
+      "gloss": "Replié sous son corps."
+    },
+    "loadingAuth": "Chargement de l’authentification",
+    "login": {
+      "title": "Connexion",
+      "deleted": "Votre compte et toutes ses données ont été supprimés définitivement.",
+      "unverified": "<b>{email}</b> n’a pas encore été vérifié. Consultez votre boîte de réception pour le lien.",
+      "resend": "Renvoyer l’e-mail de vérification",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "github": "Continuer avec GitHub",
+      "noAccount": "Pas encore de compte ?",
+      "create": "Créer un compte",
+      "errInvalid": "E-mail ou mot de passe incorrect.",
+      "errFailed": "Échec de la connexion.",
+      "errResend": "Impossible de renvoyer l’e-mail.",
+      "resent": "E-mail de vérification envoyé — vérifiez votre boîte de réception."
+    },
+    "register": {
+      "title": "Créer votre compte",
+      "name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "passwordHint": "8 caractères minimum avec au moins une lettre et un chiffre.",
+      "submit": "Créer un compte",
+      "submitting": "Création du compte…",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter",
+      "errFailed": "Échec de l’inscription.",
+      "checkTitle": "Vérifiez votre boîte de réception",
+      "checkBody": "Nous avons envoyé un lien de vérification à <b>{email}</b>. Cliquez dessus pour activer votre compte, puis connectez-vous.",
+      "goSignIn": "Aller à la connexion",
+      "checkHint": "Aucun e-mail après une minute ? Vérifiez vos spams ou renvoyez le lien. Il reste valable 3 jours.",
+      "resend": "Renvoyer l’e-mail de vérification",
+      "resent": "E-mail de vérification envoyé — vérifiez votre boîte de réception.",
+      "errResend": "Impossible de renvoyer l’e-mail.",
+      "orEmail": "ou s’inscrire par e-mail",
+      "confirmPassword": "Confirmer le mot de passe",
+      "errMismatch": "Les deux mots de passe ne correspondent pas.",
+      "errWeak": "Choisissez un mot de passe plus sûr : au moins 8 caractères, avec une lettre et un chiffre.",
+      "matches": "Les mots de passe correspondent",
+      "errEmailDisposable": "Les adresses e-mail jetables ne sont pas autorisées. Utilisez votre adresse habituelle.",
+      "errEmailAlias": "Un compte utilise déjà cette adresse e-mail sous une autre forme. Connectez-vous avec cette adresse.",
+      "invite": "Code d’invitation ou cadeau",
+      "inviteOptional": "(facultatif)",
+      "inviteRequired": "(requis)",
+      "inviteHint": "Le code d’invitation d’un ami ou un code reçu.",
+      "errInviteRequired": "Un code d’invitation valide est requis pour s’inscrire."
+    },
+    "reset": {
+      "expiredTitle": "Lien expiré",
+      "expiredBody": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau ci-dessous.",
+      "requestNew": "Demander un nouveau lien",
+      "checkTitle": "Vérifiez votre boîte de réception",
+      "checkBody": "Si un compte existe pour <b>{email}</b>, un lien de réinitialisation vient d’être envoyé.",
+      "backToSignIn": "Retour à la connexion",
+      "title": "Réinitialiser votre mot de passe",
+      "intro": "Saisissez l’adresse e-mail de votre compte pour recevoir un lien de réinitialisation.",
+      "email": "E-mail",
+      "send": "Envoyer le lien",
+      "sending": "Envoi…",
+      "errRequest": "Impossible de demander la réinitialisation.",
+      "newTitle": "Choisir un nouveau mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "passwordHint": "8 caractères minimum avec au moins une lettre et un chiffre.",
+      "setNew": "Enregistrer le mot de passe",
+      "updating": "Mise à jour…",
+      "errReset": "Impossible de réinitialiser le mot de passe.",
+      "updated": "Mot de passe mis à jour — connectez-vous avec le nouveau.",
+      "confirmPassword": "Confirmer le mot de passe",
+      "errMismatch": "Les deux mots de passe ne correspondent pas.",
+      "errWeak": "Choisissez un mot de passe plus sûr : au moins 8 caractères, avec une lettre et un chiffre."
+    },
+    "twoFactor": {
+      "title": "Authentification à deux facteurs",
+      "introBackup": "Saisissez l’un de vos codes de secours. Chaque code est à usage unique.",
+      "introTotp": "Saisissez le code à 6 chiffres de votre application d’authentification.",
+      "labelBackup": "Code de secours",
+      "labelTotp": "Code de vérification",
+      "placeholderBackup": "ex. abcde-fghij",
+      "trust": "Faire confiance à cet appareil pendant 30 jours",
+      "verify": "Vérifier",
+      "verifying": "Vérification…",
+      "useTotp": "Utiliser plutôt un code d’application",
+      "useBackup": "Utiliser plutôt un code de secours",
+      "backToSignIn": "Retour à la connexion",
+      "errExpired": "Cette tentative de connexion a expiré — saisissez à nouveau votre mot de passe.",
+      "errLocked": "Trop d’essais échoués — patientez un peu puis reconnectez-vous.",
+      "errBackup": "Ce code de secours n’a pas fonctionné.",
+      "errTotp": "Ce code n’a pas fonctionné — essayez le code actuel."
+    },
+    "passwordMeter": {
+      "weak": "Faible",
+      "fair": "Moyen",
+      "strong": "Fort",
+      "rules": {
+        "length": "Au moins 8 caractères",
+        "letter": "Contient une lettre",
+        "digit": "Contient un chiffre"
+      }
+    },
+    "oauth": {
+      "returnToApp": "Retourner à Readfox",
+      "continue": "Continuer avec {provider}",
+      "errCancelled": "La connexion a été annulée. Vous pouvez réessayer.",
+      "errNotLinked": "Un compte utilise déjà cette adresse, mais le fournisseur ne l’a pas confirmée. Connectez-vous avec votre adresse e-mail et votre mot de passe.",
+      "errInviteRequired": "Un code d’invitation valide est nécessaire pour s’inscrire. Saisissez-le sur la page d’inscription, puis réessayez.",
+      "errEmailAlias": "Un compte utilise déjà cette adresse sous une autre forme. Connectez-vous avec cette adresse.",
+      "errEmailDisposable": "Les adresses e-mail temporaires ne sont pas acceptées. Utilisez votre adresse habituelle.",
+      "errTwoFactor": "La vérification en deux étapes est activée pour ce compte. Connectez-vous avec votre adresse e-mail et votre mot de passe.",
+      "errFailed": "La connexion a échoué. Réessayez."
+    },
+    "native": {
+      "continue": "Continuer dans votre navigateur",
+      "description": "Connectez-vous et gérez votre compte dans le navigateur du système. Une connexion Internet est nécessaire."
+    }
+  },
+  "setup": {
+    "badge": "Votre première séance de lecture",
+    "welcome": "Bienvenue sur Readfox",
+    "intro": "Indiquez juste le nécessaire pour choisir une première leçon utile. Chaque réponse est facultative.",
+    "chooseLanguage": "2. Choisissez une langue à apprendre",
+    "learn": "Apprendre : {name}",
+    "showMore": "Afficher {count} langues supplémentaires",
+    "personalise": "Votre niveau",
+    "personaliseHint": "Nous l’utilisons pour afficher d’abord les livres gratuits adaptés.",
+    "optional": "Facultatif",
+    "level": "Niveau de lecture",
+    "ready": "Prêt pour votre premier texte ?",
+    "readyHint": "Le guide reste intégré à une vraie leçon de départ et peut être quitté à tout moment.",
+    "pendingBook": "Vous commencerez par « {title} », le livre choisi.",
+    "startBook": "Commencer « {title} »",
+    "skip": "Aller à la bibliothèque",
+    "preparing": "Préparation de la leçon…",
+    "start": "Commencer la leçon guidée",
+    "errSave": "Impossible d’enregistrer votre configuration",
+    "levelHint": "Vous pourrez le modifier plus tard dans Livres gratuits.",
+    "nativeTitle": "1. Votre langue",
+    "nativeHint": "Les traductions et explications utilisent cette langue.",
+    "interests": "Vos centres d’intérêt",
+    "interestsHint": "Facultatif — nous ajouterons des articles récents sur ces thèmes dans Livres gratuits.",
+    "interest": {
+      "news": "Actualités",
+      "travel": "Voyage",
+      "science": "Sciences",
+      "literature": "Littérature"
+    },
+    "inDevelopment": "En développement",
+    "showMoreSoon": "Afficher {count} langues en développement",
+    "recommendBadge": "Sélectionné pour vous",
+    "recommendTitle": "Choisissez votre première lecture",
+    "recommendIntro": "Selon votre niveau ({level}) et vos goûts. Choisissez un titre pour être guidé lors de votre première lecture.",
+    "recommendBack": "Modifier mes réponses",
+    "recommendSkip": "Parcourir la bibliothèque",
+    "stepProgress": "Étape {current} sur {total}",
+    "continue": "Continuer",
+    "back": "Retour aux langues",
+    "step1Ready": "Ensuite : niveau et objectif quotidien",
+    "step1ReadyHint": "Tout est facultatif — ou passez directement à votre bibliothèque.",
+    "step2Title": "Adaptez votre première leçon",
+    "step2Intro": "Chaque choix ici est facultatif. Vous pourrez tout modifier dans Paramètres."
+  },
+  "landing": {
+    "metaTitle": "Readfox – lisez de vrais livres dans la langue que vous apprenez",
+    "metaDescription": "Importez un livre ou collez un texte, touchez un mot pour sa traduction instantanée et révisez par répétition espacée. Gratuit et open source.",
+    "signIn": "Connexion",
+    "freeBooks": "Livres gratuits",
+    "getStarted": "Commencer gratuitement",
+    "heroTitle": "Lisez de vrais livres dans la langue que vous apprenez",
+    "heroBody": "Readfox transforme la lecture en apprentissage. Touchez n’importe quel mot pour sa traduction, enrichissez votre vocabulaire et révisez par répétition espacée.",
+    "languagesNow": "Disponible :",
+    "languagesSoon": "{count} autres langues en développement",
+    "languagesUi": "Interface : {ui} · Sens et explications : {count} langues (modifiable dans Paramètres)",
+    "createAccount": "Créer un compte gratuit",
+    "demo": {
+      "label": "Démo interactive de lecture",
+      "panelLabel": "Explication",
+      "hintFine": "Cliquez sur un mot ou glissez sur une phrase.",
+      "hintCoarse": "Touchez un mot ou maintenez et glissez sur une phrase.",
+      "stepWord": "À vous : touchez le mot surligné.",
+      "stepContext": "Touchez maintenant « En contexte » pour voir le sens dans cette phrase.",
+      "stepDragFine": "Dernière étape : maintenez et glissez sur la phrase.",
+      "stepDragCoarse": "Dernière étape : appui long, puis glissez sur la phrase.",
+      "done": "Voilà comment fonctionne la lecture. Vous pouvez toucher d’autres mots.",
+      "pause": "Pause",
+      "replay": "Rejouer",
+      "startFree": "Commencer gratuitement",
+      "inContext": "En contexte",
+      "usage": "Usage",
+      "idiom": "Expression"
+    },
+    "howTitle": "Comment ça marche",
+    "features": {
+      "read": {
+        "title": "Lisez ce que vous aimez",
+        "body": "Importez un EPUB ou collez un texte. Vos propres livres deviennent vos leçons."
+      },
+      "tap": {
+        "title": "Touchez un mot, comprenez-le",
+        "body": "Traductions et explications en contexte via un quota mensuel inclus. Les offres payantes acceptent aussi votre propre clé IA."
+      },
+      "vocab": {
+        "title": "Enregistrez les mots à pratiquer",
+        "body": "Ajoutez un mot à votre liste avec la phrase où vous l’avez rencontré."
+      },
+      "srs": {
+        "title": "Répétition espacée",
+        "body": "Révisez vos mots au bon moment pour les retenir durablement."
+      },
+      "write": {
+        "title": "Écrivez et recevez des retours",
+        "body": "Tenez un journal dans votre langue cible et faites-le corriger."
+      }
+    },
+    "openTitle": "Open source, et vos lectures restent à vous",
+    "openBody": "Readfox est un logiciel open source (AGPL-3.0) basé sur le lecteur open source Lector. Les fonctions IA incluent un quota mensuel. Aucun traceur publicitaire ni analytique tiers. Lire la <privacy>politique de confidentialité</privacy>.",
+    "pricing": "Tarifs",
+    "vocabTest": "Incertain de votre niveau d’anglais ? Passez le test de vocabulaire gratuit de 2 min →",
+    "quickDemo": {
+      "badge": "Essayez de toucher un mot",
+      "hint": "Touchez un mot surligné pour voir son sens instantané — sans inscription.",
+      "cta": "Lire des livres entiers gratuitement"
+    }
+  },
+  "settings": {
+    "nativeLanguage": {
+      "title": "Langue de traduction",
+      "description": "Les sens des mots, explications, réponses du tuteur et retours du journal sont rédigés dans cette langue. Elle peut différer de la langue d’interface (ex. interface en chinois, explications en français). Le dictionnaire intégré reste en anglais.",
+      "saved": "Langue enregistrée",
+      "errSave": "Impossible d’enregistrer votre langue",
+      "useBrowser": "Utiliser la langue de mon navigateur",
+      "sameAsLearning": "Vous apprenez déjà {language}. Choisissez une autre langue de traduction pour obtenir des explications utiles."
+    },
+    "languagePrefs": {
+      "title": "Langues d’interface et de traduction",
+      "hint": "Ce sont deux choix distincts. Vous pouvez par exemple utiliser une interface en français et lire les explications en anglais tout en apprenant l’espagnol."
+    },
+    "monolingual": {
+      "title": "Explications dans la langue cible",
+      "description": "Explique les mots et expressions consultés dans la langue lue, adaptés à votre niveau, plutôt que de les traduire dans votre langue maternelle.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "failed": "Impossible de mettre à jour les explications en langue cible"
+    },
+    "profile": {
+      "title": "Profil",
+      "email": "E-mail",
+      "name": "Nom affiché",
+      "anonymousAlias": "Renard lecteur nº {number}",
+      "hint": "Affiché sur votre profil et dans le classement hebdomadaire. Laissez vide pour utiliser votre pseudonyme de renard anonyme.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "loadFailed": "Impossible de charger votre profil.",
+      "saveFailed": "Impossible d’enregistrer votre nom affiché.",
+      "retry": "Réessayer",
+      "loading": "Chargement du profil…",
+      "tooLong": "Utilisez 32 caractères au maximum."
+    },
+    "languageRoles": {
+      "app": "Langue de l’application",
+      "definition": "Langue des définitions",
+      "learning": "Langues étudiées",
+      "appHint": "Menus et boutons de l’application.",
+      "definitionHint": "Sens des mots et explications par IA."
+    },
+    "groups": {
+      "languages": "Langues",
+      "reading": "Lecture et entraînement",
+      "appearance": "Apparence et navigation",
+      "account": "Compte",
+      "integrations": "IA, voix et Anki",
+      "data": "Données d’apprentissage",
+      "security": "Sécurité"
+    },
+    "mobileTabs": {
+      "title": "Barre d’onglets",
+      "extra": "Onglet supplémentaire",
+      "none": "Aucun",
+      "hint": "Entraînement et Journal restent toujours accessibles dans Moi. Ce réglage s’applique à cet appareil."
+    },
+    "pageTitle": "Paramètres",
+    "practice": {
+      "title": "Entraînement",
+      "clozeHeading": "Paramètres des textes à trous",
+      "translationLabel": "Traduction",
+      "translationHint": "Masquer la traduction anglaise par défaut pendant l’entraînement. Affichez-la à tout moment avec <keys></keys>.",
+      "shown": "Affichée",
+      "hidden": "Masquée",
+      "wordReviewHeading": "Révision des mots",
+      "reviewGoalLabel": "Mode de révision",
+      "reviewGoalFailed": "Impossible d’enregistrer le mode de révision. Réessayez.",
+      "autoSaveLabel": "Enregistrer les mots recherchés",
+      "autoSaveHint": "Ajoute chaque mot recherché à votre liste au niveau 1. Vous pouvez le modifier ou le supprimer dans le tiroir.",
+      "autoSaveOn": "Activé",
+      "autoSaveOff": "Désactivé",
+      "autoSaveFailed": "Impossible d’enregistrer ce paramètre. Réessayez.",
+      "autoPronounceLabel": "Prononciation automatique au clic",
+      "autoPronounceHint": "Prononce automatiquement les mots lorsque vous cliquez dessus dans le lecteur. Désactivé par défaut ; vous pouvez toujours appuyer sur le bouton haut-parleur.",
+      "wordHighlightLabel": "Marquage des mots dans le lecteur",
+      "wordHighlightHint": "Choisissez comment le vocabulaire est mis en évidence pendant la lecture.",
+      "wordHighlightMode": {
+        "saved": "Soulignement discret des mots enregistrés",
+        "smart": "Indices intelligents pour les mots inconnus",
+        "clean": "Page vierge"
+      },
+      "wordHighlightModeHint": {
+        "saved": "Indique les mots que vous apprenez par un léger soulignement ocre discontinu qui s’estompe à mesure que vous les maîtrisez.",
+        "smart": "Des traits ocre marquent les mots enregistrés, accompagnés de discrets points ardoise pour les mots estimés au-dessus de votre niveau.",
+        "clean": "Aucun marquage dans le texte : lisez comme dans un livre imprimé."
+      },
+      "reviewGoal": {
+        "recognize": "Reconnaître",
+        "recognize_spell": "Reconnaître et orthographier"
+      },
+      "reviewGoalHint": {
+        "recognize": "Reconnaître un mot à la lecture. Choisissez les sens et identifiez les mots.",
+        "recognize_spell": "Écrire aussi le mot. Les mots familiers et maîtrisés vous demandent de les saisir ou de les écrire sous dictée."
+      },
+      "emails": {
+        "heading": "E-mails",
+        "label": "E-mails produit",
+        "hint": "E-mail de bienvenue, rappels de lecture, astuce après 10 mots enregistrés, message lorsque vous atteignez la limite d’IA gratuite, avis avant la fin d’une offre à durée déterminée et rappels de révision. Les e-mails liés au compte ne sont pas affectés : vérification, réinitialisation du mot de passe et suppression de compte restent toujours envoyés.",
+        "on": "Activés",
+        "off": "Désactivés",
+        "failed": "Impossible d’enregistrer ce paramètre. Réessayez."
+      }
+    },
+    "prose": {
+      "title": "Texte de lecture",
+      "description": "Façon dont le lecteur affiche une leçon. Réglez vos préférences sous Toutes les langues, puis ajustez une langue si son écriture demande un autre rendu. Ces paramètres restent sur cet appareil.",
+      "allLanguages": "Toutes les langues",
+      "hasOwnSettings": "a ses propres réglages",
+      "customisedNotice": "{language} a ses propres réglages. Tout ce que vous ne modifiez pas suit Toutes les langues.",
+      "inheritedNotice": "{language} suit vos réglages pour Toutes les langues. Déplacez un curseur et enregistrez pour ajuster l’un d’eux.",
+      "setFor": "· défini pour {language}",
+      "save": "Enregistrer",
+      "resetDefaults": "Rétablir les valeurs par défaut",
+      "resetLanguage": "Réinitialiser {language}",
+      "statusUnsaved": "L’aperçu ci-dessus reflète vos modifications. Enregistrez pour les appliquer au lecteur.",
+      "statusDefaults": "Valeurs par défaut : {fontSize}px, graisse {fontWeight}, approche 0 et interligne {lineHeight}.",
+      "statusResetLanguage": "La réinitialisation permet à {language} de suivre à nouveau Toutes les langues.",
+      "controls": {
+        "fontSize": {
+          "label": "Taille de police",
+          "hint": "Taille du corps du texte d’une leçon."
+        },
+        "fontWeight": {
+          "label": "Graisse de police",
+          "hint": "Épaisseur du tracé de chaque mot."
+        },
+        "letterSpacing": {
+          "label": "Approche",
+          "hint": "Espacement entre les lettres. Une valeur négative les resserre."
+        },
+        "lineHeight": {
+          "label": "Interligne",
+          "hint": "Espacement entre les lignes, en multiple de la taille de police."
+        }
+      }
+    },
+    "theme": {
+      "title": "Apparence",
+      "label": "Thème",
+      "options": {
+        "light": "clair",
+        "dark": "sombre",
+        "system": "système"
+      }
+    },
+    "tts": {
+      "title": "Synthèse vocale",
+      "noAudioNote": "{language} ne dispose pas de voix de synthèse. La prononciation étant débattue, Readfox reste silencieux.",
+      "synthesizedVoice": "Voix de synthèse",
+      "browserVoiceFree": "Voix du navigateur · Gratuit",
+      "managedAvailable": "Voix gérée disponible",
+      "usingBrowser": "Utilisation de la voix du navigateur",
+      "espeakNote": "{language} est prononcé par eSpeak NG, une voix de synthèse hébergée par Readfox — le seul moteur de synthèse vocale existant pour cette langue ({language}). Le rendu est robotique, mais chaque mot est prononcé avec précision, et il est inclus dans toutes les offres.",
+      "voiceEngine": "Moteur vocal",
+      "engineHintFree": "Les voix du navigateur sont gratuites dans toutes les offres, pour la lecture, l’entraînement et la dictée.",
+      "engineHintPaid": "Les voix gérées offrent une prononciation plus régulière ; la voix de votre navigateur reste toujours disponible.",
+      "managedVoice": "Voix gérée",
+      "browserBuiltIn": "Voix intégrée du navigateur",
+      "upsell": "Readfox lit à haute voix avec les voix de votre navigateur dans toutes les offres. <link>Voir les offres</link>.",
+      "testVoice": "Tester la voix",
+      "speechSpeed": "Vitesse de lecture",
+      "slow": "0,5x (Lent)",
+      "normal": "1,0x",
+      "fast": "1,5x (Rapide)"
+    },
+    "timezone": {
+      "title": "Fuseau horaire",
+      "description": "Les statistiques quotidiennes, séries et jours de révision changent à minuit dans ce fuseau horaire.",
+      "auto": "Auto — fuseau horaire du serveur",
+      "useDevice": "Utiliser le fuseau horaire de cet appareil ({zone})",
+      "updated": "Fuseau horaire mis à jour : {zone}",
+      "failed": "Impossible de modifier le fuseau horaire"
+    },
+    "languages": {
+      "title": "Langues",
+      "description": "Voici les langues que vous apprenez. Changez-en dans le menu des langues. Appuyer sur × la retire uniquement du menu : vos mots, textes et cartes sont conservés et reviennent dès que vous la rajoutez.",
+      "inUse": "En cours",
+      "remove": "Retirer {language}",
+      "added": "{language} ajoutée",
+      "removed": "{language} retirée",
+      "saveFailed": "Impossible d’enregistrer vos langues",
+      "addPlaceholder": "Ajouter une langue…",
+      "add": "Ajouter"
+    },
+    "knownWords": {
+      "title": "Importer des mots connus",
+      "description": "Importez les mots que vous connaissez déjà. Prend en charge les <strong>exports LingQ</strong> (avec niveaux et traductions) ou de simples listes de mots.",
+      "lingqHelp": "LingQ : Vocabulaire → Engrenage des paramètres → Exporter les LingQs → Importez le CSV ici",
+      "uploadLabel": "Importer un fichier CSV",
+      "uploadHint": "CSV avec les mots dans la première colonne, ou fichier texte brut",
+      "pasteLabel": "Ou coller des mots (un par ligne)",
+      "import": "Importer",
+      "noWords": "Aucun mot à importer.",
+      "imported": "{count, plural, one {# mot importé} other {# mots importés}} comme connu(s).",
+      "importFailed": "Échec de l’importation des mots connus",
+      "noData": "Aucune donnée trouvée dans le fichier.",
+      "noTermColumn": "Colonne « term » introuvable dans l’export LingQ.",
+      "lingqImported": "{count, plural, one {# mot importé} other {# mots importés}} depuis LingQ : {known} connu(s), {learning} en cours d’apprentissage.",
+      "fileError": "Erreur lors de l’importation du fichier : {message}",
+      "unknownError": "Erreur inconnue"
+    },
+    "export": {
+      "title": "Exporter les données",
+      "vocabCsv": "Exporter le vocabulaire (CSV)",
+      "vocabJson": "Exporter le vocabulaire (JSON)",
+      "knownWords": "Exporter les mots connus",
+      "failed": "Échec de l’exportation : {message}",
+      "unknownError": "Erreur inconnue",
+      "csvDone": "Vocabulaire exporté au format CSV.",
+      "jsonDone": "Vocabulaire exporté au format JSON.",
+      "knownDone": "{count, plural, one {# mot connu exporté} other {# mots connus exportés}}."
+    },
+    "data": {
+      "title": "Données d’apprentissage",
+      "description": "Téléchargez vos collections et leçons, votre position de lecture, votre vocabulaire, votre entraînement aux phrases, votre calendrier de révision, votre journal et vos statistiques. Les clés API et les points de terminaison des fournisseurs ne sont jamais inclus.",
+      "export": "Exporter toutes les données d’apprentissage",
+      "import": "Importer des données d’apprentissage",
+      "invalidFormat": "Format de fichier de sauvegarde invalide",
+      "importFailedShort": "Échec de l’importation",
+      "imported": "Données d’apprentissage importées",
+      "importedDetail": "{collections, plural, one {# collection} other {# collections}}, {lessons, plural, one {# leçon} other {# leçons}}, {vocab} mots de vocabulaire, {knownWords, plural, one {# mot connu} other {# mots connus}}, {clozeSentences, plural, one {# phrase à trous} other {# phrases à trous}}.",
+      "importFailed": "Échec de l’importation : {message}",
+      "unknownError": "Erreur inconnue"
+    },
+    "about": {
+      "title": "À propos",
+      "commit": "Commit",
+      "built": "Compilé le",
+      "version": "Version"
+    },
+    "readingLevel": {
+      "title": "Niveau de lecture",
+      "hint": "Les suggestions de livres dans la bibliothèque suivent ce niveau. Modifiable à tout moment.",
+      "saved": "{language} : niveau {level}",
+      "saveFailed": "Le niveau n’a pas été enregistré. Réessayez.",
+      "pickerLabel": "Niveau de lecture pour {language}"
+    },
+    "plan": {
+      "labels": {
+        "free": "Free",
+        "cloud": "Pro",
+        "plus": "Pro+",
+        "max": "Max",
+        "unlimited": "Illimité"
+      },
+      "cycle": {
+        "year": "annuelle",
+        "month": "mensuelle"
+      },
+      "unlimited": "illimité",
+      "priceLabel": "{plan} — {cycle}",
+      "errors": {
+        "pastDue": "Mettez à jour votre moyen de paiement dans Paddle avant de changer d’offre.",
+        "ambiguous": "Paddle a trouvé plusieurs abonnements actifs. Ouvrez la gestion de la facturation pour résoudre le problème.",
+        "alreadyCurrent": "C’est déjà votre offre actuelle.",
+        "generic": "Paddle n’a pas pu finaliser cette opération de facturation. Veuillez réessayer."
+      },
+      "toast": {
+        "updated": "Votre abonnement Paddle a été mis à jour",
+        "accepted": "Paddle a accepté la modification. Mise à jour de votre offre…"
+      },
+      "heading": "Offre Readfox",
+      "currentWithCycle": "{plan} (facturation {cycle}) est actif sur ce compte.",
+      "current": "{plan} est actif sur ce compte.",
+      "loading": "Chargement de votre offre…",
+      "ownKey": "Clé IA personnelle",
+      "lapsed": "Votre abonnement payant a pris fin et votre compte est passé à Free. Vos textes, mots enregistrés, liens Anki, historique et exports sont toujours là.",
+      "freeIntro": "Free inclut tout le cycle de lecture : textes de départ et importés, recherches tenant compte des expressions, vocabulaire enregistré, entraînement et données portables.",
+      "libraryAllowance": "Quota de bibliothèque : {collections} collections, {lessons} leçons et {words} mots de journal par mois. Vos données existantes ne sont jamais supprimées à la fin d’une offre payante.",
+      "fairUse": "Des garde-fous généreux d’usage raisonnable s’appliquent aux textes individuels exceptionnellement volumineux et à l’accumulation massive de données enregistrées. Ils ne suppriment pas vos données d’apprentissage et ne bloquent pas les exports.",
+      "byokActive": "Votre propre clé IA est active : les traductions et les actions IA avancées utilisent votre fournisseur au lieu du quota géré par Readfox. Les limites gratuites de bibliothèque et de journal restent applicables, et l’audio continue d’utiliser la voix de votre navigateur.",
+      "managedAllowance": "Quota IA mensuel : {glosses} recherches de mots absents du dictionnaire et {detailed} réponses IA détaillées. Les recherches dans le dictionnaire et les voix du navigateur sont gratuites.",
+      "comparePlans": "Comparer les offres payantes",
+      "openingPaddle": "Ouverture de Paddle…",
+      "billingHistory": "Historique de facturation",
+      "manageBilling": "Gérer la facturation",
+      "paidIntro": "Votre offre inclut des quotas IA plus élevés. Vous pouvez exporter vos données à tout moment.",
+      "pendingAccepted": "Paddle a accepté votre passage à {price}. Cette page se mettra à jour dès réception du webhook signé.",
+      "paddleHandles": "Paddle gère les moyens de paiement, les factures et la résiliation en toute sécurité.",
+      "changePlan": "Changer d’offre",
+      "changeIntro": "Vous utilisez actuellement {plan} avec une facturation {cycle}. Sélectionnez une autre offre ci-dessous. Vérifiez le calcul des taxes et du prorata établi par Paddle avant de confirmer.",
+      "choosePlanAria": "Choisir une nouvelle offre",
+      "choosePlanOption": "Choisir une nouvelle offre…",
+      "calculating": "Calcul en cours…",
+      "reviewChange": "Vérifier le changement",
+      "changeTo": "Passer à {price}",
+      "prorationImmediate": "L’offre change immédiatement et Paddle applique le montant ou le crédit au prorata dès maintenant.",
+      "prorationNextInvoice": "L’offre change immédiatement et Paddle applique l’ajustement au prorata sur votre prochaine facture.",
+      "dueNow": "Dû maintenant",
+      "noImmediateCharge": "Aucun débit immédiat",
+      "nextInvoice": "Prochaine facture",
+      "calculatedAtRenewal": "Calculé au renouvellement",
+      "regularRenewal": "Renouvellement normal",
+      "unavailable": "Indisponible",
+      "applying": "Application…",
+      "confirmPaddle": "Confirmer avec Paddle",
+      "cancel": "Annuler",
+      "changesUnavailable": "Le changement d’offre est indisponible pendant que Paddle traite cet abonnement. Utilisez la gestion de la facturation pour mettre à jour votre moyen de paiement ou vérifier son statut.",
+      "grantUntil": "{plan} est payé jusqu’au {date}. Ensuite, le compte repasse à Free ; rien n’est facturé automatiquement.",
+      "renew": "Renouveler"
+    },
+    "byok": {
+      "loadFailed": "Impossible de charger les paramètres BYOK",
+      "enableFailed": "Impossible d’activer BYOK",
+      "disableFailed": "Impossible de désactiver BYOK",
+      "keyActive": "Votre clé {provider} est active",
+      "reverted": "Retour au quota IA géré par Readfox",
+      "heading": "Apporter votre propre clé IA",
+      "active": "Active",
+      "introFree": "Free inclut un petit quota mensuel d’IA. Avec Pro et les offres supérieures, vous pouvez aussi utiliser votre propre clé OpenRouter ou Anthropic.",
+      "introPaid": "Utilisez votre propre compte OpenRouter ou Anthropic pour les traductions, explications, corrections du journal et discussions au lieu du quota IA géré.",
+      "introTail": "Votre clé est stockée chiffrée et ne sera plus jamais affichée.",
+      "compareCloud": "Vous préférez que Readfox fournisse l’IA pour vous ? <link>Comparer les offres</link>.",
+      "notConfigured": "BYOK n’est pas encore configuré sur ce déploiement.",
+      "provider": "Fournisseur",
+      "evalNote": "Les modèles évalués sont classés selon le score COMET en afrikaans dans <link>l’évaluation reproductible de traduction de Readfox</link>. Les écarts inférieurs à environ 1,5 point sont statistiquement équivalents ; Flash Lite est l’option économique par défaut non évaluée.",
+      "model": "Modèle",
+      "replaceKey": "Remplacer la clé ou le modèle",
+      "useManaged": "Utiliser le quota géré",
+      "apiKeyLabel": "Clé API {provider}",
+      "leaveBlank": "(laissez vide pour la conserver)",
+      "saving": "Enregistrement…",
+      "saveChanges": "Enregistrer les modifications",
+      "validateEnable": "Valider et activer",
+      "cancel": "Annuler",
+      "validates": "Readfox valide la clé auprès de {provider} avant de l’enregistrer. Les erreurs du fournisseur n’incluent jamais votre clé.",
+      "protectedTitle": "Comment votre clé API est protégée",
+      "protectedEncryption": "Les clés sont chiffrées avant d’atteindre la base de données via AES-256-GCM avec un nonce aléatoire unique. Les données d’authentification lient chaque texte chiffré à votre compte et au fournisseur choisi, empêchant tout déplacement vers un autre compte.",
+      "protectedStorage": "La clé qui chiffre les clés API stockées est conservée séparément de la base de données sur notre serveur. Votre clé API est en écriture seule : Readfox ne la renvoie jamais au navigateur, ne l’inclut pas dans un export et ne consigne pas ses détails.",
+      "protectedOpenSource": "Readfox est open source : vous pouvez vérifier comment les identifiants sont chiffrés, stockés et sélectionnés lors des requêtes. <link>Consulter l’implémentation</link>.",
+      "loading": "Chargement…",
+      "paidOnly": "L’utilisation de votre propre clé IA est incluse dans Pro et les offres supérieures. <link>Voir les offres</link>."
+    },
+    "llm": {
+      "fetchStatusFailed": "Impossible de récupérer l’état du LLM",
+      "saveFailed": "Impossible d’enregistrer le paramètre",
+      "statusError": "État {status}",
+      "noModels": "Aucun modèle signalé par ce point de terminaison — saisissez plutôt le nom du modèle.",
+      "fetchModelsFailed": "Impossible de récupérer les modèles",
+      "unreachable": "Impossible de joindre le serveur",
+      "heading": "Fournisseur d’IA",
+      "connected": "Connecté",
+      "notConnected": "Non connecté",
+      "checking": "Vérification...",
+      "refresh": "Actualiser",
+      "intro": "Choisissez le moteur des traductions. Anthropic utilise l’IA cloud pour une qualité maximale. Local et auto-hébergé couvre tout serveur compatible OpenAI — Ollama, LM Studio, Apfel, vLLM et similaires — avec un point de terminaison, une clé API optionnelle et un nom de modèle.",
+      "provider": "Fournisseur",
+      "providerAnthropic": "Anthropic (cloud)",
+      "providerOpenai": "Local / auto-hébergé (compatible OpenAI)",
+      "authMethod": "Méthode d’authentification",
+      "apiKey": "Clé API",
+      "oauthToken": "Jeton OAuth",
+      "bothConfigured": "Les deux identifiants sont configurés. Choisissez lequel utiliser — la connexion sera testée automatiquement.",
+      "getKeyFrom": "Obtenez votre clé API sur <link>console.anthropic.com</link>",
+      "configured": "Configuré",
+      "replace": "Remplacer",
+      "clear": "Effacer",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "or": "ou",
+      "oauthPlan": "(Offre Pro/Team)",
+      "oauthHelp": "Utilise les crédits de votre abonnement Claude Pro ou Team. Exécutez <code>claude setup-token</code> pour obtenir un jeton. Remarque : démarrage initial plus lent qu’avec une clé API.",
+      "preset": "Préréglage",
+      "presetCustom": "Serveur personnalisé / autre compatible OpenAI",
+      "presetHelp": "Un raccourci qui remplit le point de terminaison ci-dessous. Vous pourrez le modifier ensuite.",
+      "endpoint": "Point de terminaison",
+      "endpointHelp": "URL de base de votre serveur — l’application ajoute <code>/v1</code>. L’appel se fait côté serveur, donc localhost fonctionne même si Readfox est hébergé ailleurs.",
+      "apiKeyOptional": "Clé API (optionnelle)",
+      "apiKeyPlaceholder": "laisser vide pour les serveurs locaux sans authentification",
+      "apiKeyHelp": "Envoyée comme jeton Bearer depuis le serveur (jamais exposée au navigateur après enregistrement). Nécessaire uniquement pour les serveurs derrière un proxy inverse, dans le cloud ou authentifiés.",
+      "model": "Modèle",
+      "fetchingModels": "Récupération des modèles…",
+      "modelPlaceholder": "Saisissez un nom de modèle ou récupérez la liste",
+      "fetching": "Récupération...",
+      "fetchModels": "Récupérer les modèles",
+      "modelHelp": "Choisissez dans la liste récupérée (des serveurs comme LM Studio et Ollama la publient via <code>/v1/models</code>) ou saisissez simplement le nom de n’importe quel modèle accepté par votre serveur."
+    },
+    "anki": {
+      "addonIntro": "L’extension synchronise directement depuis Anki et fonctionne donc quel que soit l’endroit où Readfox est exécuté : les mots ajoutés à la file deviennent des cartes à la prochaine ouverture d’Anki, et vos résultats de révision reviennent automatiquement.",
+      "addonStep1": "Créez un jeton API dans <strong>Jetons API</strong> ci-dessous, avec la portée <code>anki</code>.",
+      "addonStep2": "Installez l’extension depuis <link>anki-addon dans le dépôt Lector</link> (Anki Desktop 2.1.50+).",
+      "addonStep3": "Dans Anki, ouvrez Outils → Extensions → Lector Sync → Config et définissez <code>api_url</code> sur l’adresse ci-dessous et <code>api_token</code> sur votre jeton.",
+      "apiUrl": "URL de l’API",
+      "addonMobile": "AnkiDroid et AnkiMobile ne peuvent pas exécuter d’extensions — synchronisez sur ordinateur et AnkiWeb transmettra les résultats à vos appareils.",
+      "saveTransportFailed": "Impossible d’enregistrer le mode de synchronisation Anki",
+      "connectFailed": "Impossible de se connecter à Anki. Vérifiez qu’Anki est ouvert avec AnkiConnect installé.",
+      "heading": "Intégration Anki",
+      "connected": "Connecté",
+      "notConnected": "Non connecté",
+      "checking": "Vérification...",
+      "refresh": "Actualiser",
+      "connection": "Connexion",
+      "connectionHelp": "AnkiConnect contacte Anki sur cet ordinateur depuis le navigateur. L’extension synchronise depuis l’intérieur d’Anki — utilisez-la lorsque Readfox est servi en HTTPS ou exécuté sur une autre machine.",
+      "transportAnkiConnect": "AnkiConnect (navigateur)",
+      "transportAddon": "Extension Lector Sync",
+      "ankiConnectUrl": "URL AnkiConnect",
+      "urlHint": "Astuce : utilisez l’IP Tailscale pour un Anki distant (par ex. http://100.x.x.x:8765)",
+      "saveUrlFailed": "Impossible d’enregistrer l’URL Anki",
+      "vocabDeck": "Paquet de vocabulaire",
+      "vocabDeckHelp": "Paquet pour les cartes basiques issues du vocabulaire du lecteur",
+      "deckName": "Nom du paquet",
+      "clozeDeck": "Paquet d’entraînement à trous",
+      "clozeDeckHelp": "Paquet pour les cartes à trous issues du mode d’entraînement",
+      "clozeDeckName": "Nom du paquet à trous",
+      "defaultCardType": "Type de carte par défaut",
+      "cardTypeHelp": "Basique affiche recto/verso ; Texte à trous crée des cartes à compléter",
+      "basic": "Basique",
+      "cloze": "Texte à trous",
+      "comingSoon": "En développement",
+      "comingSoonBody": "La synchronisation Anki arrive bientôt. Les mots enregistrés deviendront des cartes Anki, et vos révisions seront synchronisées en retour. En attendant, révisez vos mots enregistrés sur la page Entraînement."
+    },
+    "twoFactor": {
+      "actions": {
+        "enable": {
+          "title": "Confirmez votre mot de passe pour configurer l’authentification à deux facteurs",
+          "cta": "Continuer"
+        },
+        "disable": {
+          "title": "Confirmez votre mot de passe pour désactiver l’authentification à deux facteurs",
+          "cta": "Désactiver"
+        },
+        "regenerate": {
+          "title": "Confirmez votre mot de passe pour remplacer vos codes de secours",
+          "cta": "Générer de nouveaux codes"
+        }
+      },
+      "wrongPassword": "Mot de passe incorrect.",
+      "startFailed": "Impossible de démarrer la configuration.",
+      "disableFailed": "Impossible de désactiver la 2FA.",
+      "generateFailed": "Impossible de générer les codes.",
+      "toastOff": "L’authentification à deux facteurs est désactivée.",
+      "toastOn": "L’authentification à deux facteurs est activée.",
+      "toastNewCodes": "Nouveaux codes de secours générés — les anciens ne fonctionnent plus.",
+      "codeMismatch": "Ce code ne correspond pas — scannez le code QR et essayez le code actuel.",
+      "codesCopied": "Codes de secours copiés dans le presse-papiers",
+      "heading": "Authentification à deux facteurs",
+      "enable": "Activer la 2FA",
+      "intro": "Protégez votre compte avec des codes à usage unique provenant d’une application d’authentification (Google Authenticator, 1Password, Authy…) en plus de votre mot de passe.",
+      "statusOn": "L’authentification à deux facteurs est activée. La connexion demande un code de votre application d’authentification.",
+      "statusOff": "L’authentification à deux facteurs est désactivée.",
+      "working": "Traitement…",
+      "cancel": "Annuler",
+      "step1": "1. Scannez ce code QR avec votre application d’authentification",
+      "cantScan": "Impossible de scanner ? Saisissez cette clé manuellement :",
+      "step2": "2. Saisissez le code à 6 chiffres affiché actuellement par l’application",
+      "verifying": "Vérification…",
+      "verifyActivate": "Vérifier et activer",
+      "saveCodes": "Enregistrez ces codes de secours en lieu sûr — chacun permet de vous connecter une fois si vous perdez votre application d’authentification, et ils ne seront plus affichés.",
+      "copy": "Copier",
+      "savedCodes": "J’ai enregistré ces codes",
+      "newCodes": "Nouveaux codes de secours",
+      "turnOff": "Désactiver la 2FA"
+    },
+    "apiTokens": {
+      "fetchFailed": "Impossible de récupérer les jetons API",
+      "copied": "Jeton copié dans le presse-papiers",
+      "heading": "Jetons API",
+      "generate": "Générer un jeton",
+      "intro": "Créez des jetons d’accès personnels pour la CLI ou l’API. Les jetons sont limités à des permissions précises.",
+      "copyNow": "Copiez ce jeton maintenant — il ne sera plus affiché.",
+      "copy": "Copier",
+      "saved": "J’ai enregistré ce jeton",
+      "tokenName": "Nom du jeton",
+      "tokenNamePlaceholder": "par ex. CLI, Automatisation, Script de sauvegarde",
+      "scopes": "Portées",
+      "scopeLabels": {
+        "all": "Accès complet",
+        "collectionsRead": "Collections (lecture)",
+        "collectionsWrite": "Collections (écriture)",
+        "vocabRead": "Vocabulaire (lecture)",
+        "vocabWrite": "Vocabulaire (écriture)",
+        "statsRead": "Statistiques (lecture)",
+        "statsWrite": "Statistiques (écriture)",
+        "settingsRead": "Paramètres (lecture)",
+        "settingsWrite": "Paramètres (écriture)",
+        "dataExport": "Exportation des données",
+        "dataImport": "Importation des données",
+        "chatRead": "Discussion / LLM (lecture)",
+        "chatWrite": "Discussion / LLM (écriture)",
+        "ankiRead": "Synchro Anki (lecture)",
+        "ankiWrite": "Synchro Anki (écriture)"
+      },
+      "nameRequired": "Le nom du jeton est requis",
+      "scopeRequired": "Sélectionnez au moins une portée",
+      "createFailed": "Impossible de créer le jeton",
+      "create": "Créer le jeton",
+      "cancel": "Annuler",
+      "created": "Créé le {date}",
+      "lastUsed": "Dernière utilisation le {date}",
+      "neverUsed": "Jamais utilisé",
+      "revokeConfirm": "Révoquer le jeton « {name} » ? Cette action est irréversible.",
+      "revokeFailed": "Impossible de révoquer le jeton",
+      "revoke": "Révoquer",
+      "empty": "Aucun jeton créé pour le moment. Générez-en un pour utiliser la CLI ou accéder à l’API à distance."
+    },
+    "deleteAccount": {
+      "startFailed": "Impossible de lancer la suppression du compte. Veuillez réessayer.",
+      "heading": "Supprimer le compte",
+      "intro": "Supprime définitivement votre compte et <strong>toutes</strong> vos données — livres, vocabulaire, progression aux textes à trous, entrées de journal, historique de discussion et paramètres. Cette action est irréversible et distincte de l’exportation d’une sauvegarde ci-dessus.",
+      "billingWarning": "Si vous avez un abonnement payant, résiliez-le d’abord : la suppression de votre compte ici n’annule <strong>pas</strong> la facturation (les paiements sont gérés par Paddle, notre revendeur officiel — le lien de gestion d’abonnement figure dans vos reçus Paddle par e-mail).",
+      "sent": "Vérifiez vos e-mails et ouvrez le lien que nous venons d’envoyer <strong>dans ce navigateur</strong> pour supprimer définitivement votre compte. Le lien expire dans 24 heures.",
+      "start": "Supprimer le compte…",
+      "typeToConfirm": "Saisissez <mono>{phrase}</mono> pour confirmer",
+      "sending": "Envoi…",
+      "confirm": "Supprimer mon compte",
+      "cancel": "Annuler"
+    },
+    "redeem": {
+      "open": "Vous avez un code ? Utilisez-le",
+      "placeholder": "Code cadeau",
+      "submit": "Valider",
+      "redeeming": "Validation…",
+      "success": "Code activé : {plan} jusqu’au {date}.",
+      "stored": "Enregistré comme carte {plan} ({days} jours). Votre offre actuelle reste inchangée. Retrouvez-la sous Vos cartes et utilisez-la avant le {date}.",
+      "errors": {
+        "invalid_code": "Ce code n’est pas valide.",
+        "expired": "Ce code a expiré.",
+        "used_up": "Ce code a déjà été entièrement utilisé.",
+        "already_redeemed": "Vous avez déjà profité de cette offre.",
+        "email_not_verified": "Vérifiez d’abord votre adresse e-mail.",
+        "too_many_attempts": "Trop de codes erronés. Réessayez dans {minutes} min.",
+        "generic": "Impossible d’utiliser ce code. Réessayez plus tard."
+      },
+      "attemptsLeft": "{count, plural, one {# essai restant.} other {# essais restants.}}"
+    },
+    "invite": {
+      "title": "Inviter des amis",
+      "intro": "Partagez votre lien. Lorsqu’un ami s’inscrit et commence à lire, vous recevez tous les deux une carte Pro de {days} jours. Vous pouvez gagner jusqu’à {max} cartes de cette façon.",
+      "linkLabel": "Votre lien d’invitation",
+      "copy": "Copier le lien",
+      "copied": "Lien copié.",
+      "stats": "{invited} invités · {rewarded} récompensés",
+      "joinedPending": "Vous avez rejoint via une invitation. Votre carte arrivera après quelques minutes de lecture ou 3 mots enregistrés.",
+      "joinedDone": "Vous avez rejoint via une invitation. Votre carte figure dans Vos cartes ci-dessous.",
+      "cardsTitle": "Vos cartes",
+      "cardsEmpty": "Aucune carte pour le moment.",
+      "card": "Carte {plan} · {days} jours",
+      "cardUntil": "À utiliser avant le {date}.",
+      "activate": "Activer",
+      "activating": "Activation…",
+      "activated": "Carte activée : {plan} jusqu’au {date}.",
+      "haveCode": "Vous avez le code d’invitation d’un ami ?",
+      "codePlaceholder": "Code d’invitation",
+      "codeSubmit": "Utiliser le code",
+      "claimed": "Code d’invitation accepté.",
+      "errors": {
+        "invalid_code": "Ce code d’invitation n’est pas valide.",
+        "self_invite": "Vous ne pouvez pas utiliser votre propre code d’invitation.",
+        "already_attached": "Vous avez déjà utilisé un code d’invitation.",
+        "window_closed": "Les codes d’invitation ne peuvent être ajoutés que durant les 7 premiers jours après l’inscription.",
+        "used_up": "Ce code d’invitation n’a plus de places disponibles.",
+        "email_used": "Cette adresse e-mail a déjà reçu une récompense d’invitation.",
+        "too_many_attempts": "Trop de codes erronés. Réessayez dans {minutes} min.",
+        "not_found": "Cette carte est introuvable.",
+        "already_used": "Cette carte a déjà été utilisée.",
+        "expired": "Cette carte a expiré.",
+        "higher_plan_active": "Votre offre actuelle est supérieure à cette carte. Utilisez-la une fois votre offre terminée.",
+        "subscription_active": "Vous avez un abonnement qui se renouvelle automatiquement. Utilisez cette carte après son terme.",
+        "generic": "Une erreur s’est produite. Réessayez plus tard."
+      },
+      "attemptsLeft": "{count, plural, one {# essai restant.} other {# essais restants.}}"
+    },
+    "installApp": {
+      "title": "Ajouter Readfox à l’écran d’accueil",
+      "body": "Ouvrez-le ensuite depuis son icône, en plein écran comme une application, sans saisir l’adresse.",
+      "install": "Ajouter à l’écran d’accueil",
+      "desktop": "Ouvrez readfox.app dans le navigateur de votre téléphone, connectez-vous et revenez ici pour voir les étapes.",
+      "steps": {
+        "ios1": "Ouvrez readfox.app dans Safari.",
+        "ios2": "Appuyez sur le bouton Partager (un carré avec une flèche vers le haut).",
+        "ios3": "Choisissez « Sur l’écran d’accueil », puis appuyez sur « Ajouter ».",
+        "wechat1": "WeChat ne permet pas l’ajout. Appuyez sur « ··· » en haut à droite et choisissez « Ouvrir dans le navigateur ».",
+        "wechat2": "Ouvrez les Paramètres dans le navigateur et suivez les étapes indiquées.",
+        "android1": "Appuyez sur le menu du navigateur (généralement ⋮ en haut à droite).",
+        "android2": "Choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application »."
+      }
+    },
+    "reminder": {
+      "title": "Rappel quotidien de révision",
+      "body": "Recevez une notification par jour lorsque vous avez des cartes à réviser. Désactivé tant que vous ne l’activez pas.",
+      "toggle": "Me le rappeler chaque jour",
+      "timeLabel": "Heure du rappel",
+      "timeHint": "L’heure suit votre fuseau horaire configuré.",
+      "saved": "Rappel enregistré",
+      "off": "Rappel désactivé",
+      "denied": "Les notifications sont désactivées pour Readfox. Activez-les dans l’app Réglages d’iOS, puis réessayez.",
+      "failed": "Impossible de définir le rappel. Veuillez réessayer."
+    }
+  },
+  "welcomeOffer": {
+    "body": "Nouveau ici ? Vérifiez votre e-mail et profitez de <b>15 jours de Pro offerts</b> jusqu’au 15 décembre. Sans code.",
+    "signUp": "S’inscrire"
+  },
+  "plans": {
+    "freePrice": "$0",
+    "perMonth": "{price}/mois",
+    "perYear": "ou {price}/an",
+    "perYearMain": "{price}/an",
+    "annualEquivalent": "Environ {price}/mois, facturé annuellement",
+    "annualEquivalentSave": "Environ {price}/mois, facturé annuellement. Économisez {percent} %",
+    "chinaPrice": "Chine continentale : {price}/mois (Alipay)",
+    "chinaPriceYear": "Chine continentale : {price}/an (Alipay)",
+    "priceAtCheckout": "Prix affiché au paiement",
+    "getStarted": "Commencer gratuitement",
+    "features": {
+      "glosses": "Recherches illimitées dans le dictionnaire + {count, number} recherches de mots par IA par mois",
+      "glossesUnlimited": "Recherches de mots illimitées (dictionnaire + IA)*",
+      "freeLibrary": "Jusqu’à 10 collections et 200 leçons ; les livres gratuits ne comptent pas comme des leçons",
+      "byok": "Ajoutez votre propre clé IA pour en faire plus",
+      "detailed": "{count, number} traductions de phrases et explications détaillées par IA par mois",
+      "phraseWords": "Sélectionnez jusqu’à {count} mots par traduction",
+      "phraseUnlimited": "Sélectionnez un texte de toute longueur pour une traduction",
+      "moreRoom": "Jusqu’à 50 collections et 1 000 leçons",
+      "unlimitedLibrary": "Collections et leçons illimitées",
+      "byokPaid": "Utilisez votre propre clé IA pour en faire plus"
+    },
+    "current": "Offre actuelle",
+    "choose": "Choisir {plan}",
+    "cycleLabel": "Période de facturation",
+    "cycleYear": "Annuelle",
+    "cycleYearSave": "Annuelle (jusqu’à {percent} % d’économie)",
+    "cycleMonth": "Mensuelle"
+  },
+  "pricing": {
+    "metaTitle": "Tarifs – Readfox",
+    "title": "Tarifs",
+    "intro": "Commencez gratuitement. Passez à une offre supérieure pour obtenir des explications détaillées par IA et des quotas plus élevés. Résiliez à tout moment.",
+    "notes": "Les taxes applicables sont ajoutées au paiement. Les paiements sont traités par Paddle, notre revendeur. Les acheteurs en Chine continentale paient en RMB et peuvent utiliser Alipay. *Les recherches de mots illimitées sont destinées à une lecture personnelle normale et soumises à des limites contre les abus.",
+    "cardPending": "Les paiements par carte, PayPal et Apple Pay sont en cours de développement. Pour l’instant, seuls Alipay et WeChat Pay sont acceptés.",
+    "metaDescription": "Offres Readfox : Free inclut 300 recherches de mots par IA par mois. Pro offre des recherches de mots illimitées et 1 000 traductions de phrases et explications détaillées par IA par mois."
+  },
+  "checkoutPage": {
+    "opening": "Ouverture du paiement sécurisé",
+    "failed": "Impossible d’ouvrir le paiement. Revenez en arrière et réessayez.",
+    "back": "Retour aux offres"
+  },
+  "planLimits": {
+    "upgradePlus": "Passer à Pro",
+    "seePlans": "Voir les offres",
+    "addKey": "Ajouter une clé API",
+    "notNow": "Plus tard",
+    "upgradeLine": {
+      "cloud": "Pro supprime cette limite.",
+      "plus": "Pro+ supprime cette limite.",
+      "max": "Max supprime cette limite.",
+      "byok": "L’ajout de votre clé API supprime cette limite."
+    },
+    "generic": {
+      "title": "Limite de l’offre atteinte",
+      "body": "Cette action dépasse le quota de votre offre."
+    },
+    "metrics": {
+      "phraseSelectionWords": {
+        "title": "Phrase trop longue pour votre offre",
+        "body": "Votre offre limite les recherches de phrases à {limit, number} mots."
+      },
+      "journalWordsPerMonth": {
+        "title": "Limite mensuelle du journal atteinte",
+        "body": "Vous avez écrit {used, number} mots sur {limit, number} dans votre journal ce mois-ci."
+      },
+      "llmRequestsPerMonth": {
+        "title": "Quota mensuel d’IA utilisé",
+        "body": "Vous avez utilisé les {limit, number} réponses détaillées par IA de ce mois."
+      },
+      "wordGlossesPerMonth": {
+        "title": "Quota mensuel de recherches IA utilisé",
+        "body": "Vous avez utilisé les {limit, number} recherches de mots par IA de ce mois. Le dictionnaire hors ligne reste disponible."
+      },
+      "phraseTranslationsPerDay": {
+        "title": "Quota quotidien de phrases utilisé",
+        "body": "Vous avez utilisé les {limit, number} traductions de phrases du jour. Le quota est réinitialisé à minuit UTC."
+      },
+      "contextTranslationsPerDay": {
+        "title": "Quota quotidien de contexte utilisé",
+        "body": "Vous avez utilisé les {limit, number} traductions en contexte du jour. Le quota est réinitialisé à minuit UTC."
+      },
+      "ttsCharsPerMonth": {
+        "title": "Quota audio mensuel utilisé",
+        "body": "La synthèse vocale utilise la voix de votre navigateur jusqu’à la fin du mois."
+      },
+      "maxCollections": {
+        "title": "Limite de bibliothèque atteinte",
+        "body": "Votre offre permet jusqu’à {limit, number} collections."
+      },
+      "maxLessons": {
+        "title": "Limite de bibliothèque atteinte",
+        "body": "Votre offre permet jusqu’à {limit, number} leçons."
+      },
+      "maxVocabEntries": {
+        "title": "Limite de mots enregistrés atteinte",
+        "body": "Votre offre permet jusqu’à {limit, number} mots enregistrés."
+      }
+    },
+    "dialog": {
+      "plus": "Pro offre des recherches de mots illimitées et {detailed, number} traductions de phrases et explications détaillées par IA chaque mois. Vos livres gratuits et vos mots enregistrés restent inchangés.",
+      "freeReset": "Ou continuez à lire gratuitement : le quota revient le mois prochain."
+    }
+  },
+  "feedback": {
+    "nav": "Commentaires",
+    "title": "Commentaires",
+    "intro": "Signalez un problème ou proposez une amélioration. Nous lisons tous les messages.",
+    "messageLabel": "Votre message",
+    "placeholder": "Décrivez le problème ou votre idée. Vous pouvez coller des captures d’écran ici.",
+    "placeholderTouch": "Racontez ce qui s’est passé ou partagez une idée.",
+    "counter": "{count} / {max}",
+    "addImage": "Ajouter une image",
+    "removeImage": "Supprimer l’image {name}",
+    "imagesHint": "Jusqu’à {count} images de {size} Mo chacune. PNG, JPEG, WebP ou GIF.",
+    "replyTo": "Nous vous répondrons à {email}.",
+    "send": "Envoyer",
+    "sending": "Envoi en cours…",
+    "successTitle": "Merci, nous avons reçu votre message. Nous vous répondrons par e-mail.",
+    "sendAnother": "Envoyer un autre message",
+    "errors": {
+      "empty": "Écrivez d’abord un message.",
+      "tooLong": "Le message est trop long.",
+      "tooManyImages": "Vous pouvez ajouter jusqu’à {count} images.",
+      "imageTooLarge": "Une image dépasse {size} Mo.",
+      "imageType": "Utilisez une image PNG, JPEG, WebP ou GIF.",
+      "tooLarge": "Le message et les images sont trop volumineux.",
+      "rateLimited": "Vous avez envoyé beaucoup de messages. Réessayez plus tard.",
+      "failed": "Impossible d’envoyer le message. Réessayez plus tard."
+    },
+    "wechat": {
+      "summary": "Vous préférez WeChat ?",
+      "body": "Une question, une idée ou une traduction incorrecte ? Scannez le code pour m’ajouter sur WeChat. Je développe Readfox. Indiquez « Readfox » dans votre demande d’ajout.",
+      "alt": "Code QR WeChat du créateur de Readfox"
+    },
+    "emailContact": "Une question ou un commentaire ? Écrivez-nous à"
+  },
+  "library": {
+    "freeBooks": {
+      "button": "Livres gratuits",
+      "title": "Livres gratuits",
+      "close": "Fermer",
+      "intro": "Livres et histoires en {language}, du plus facile au plus difficile. En ajouter un le copie dans votre bibliothèque. Niveaux indicatifs.",
+      "loading": "Chargement…",
+      "errLoad": "Impossible de charger les livres gratuits.",
+      "none": "Aucun livre gratuit en {language} pour le moment.",
+      "size": "{words} mots, {lessons} leçons",
+      "add": "Ajouter",
+      "adding": "Ajout…",
+      "addedLabel": "Ajouté",
+      "added": "{title} ajouté à votre bibliothèque",
+      "errAdd": "Impossible d’ajouter le livre",
+      "tab": {
+        "books": "Livres",
+        "news": "Actualités",
+        "travel": "Voyage",
+        "science": "Sciences"
+      },
+      "feedIntro": "Articles récents ({interest}) en {language}. En ajouter un le copie dans votre bibliothèque avec sa source.",
+      "feedLoading": "Chargement…",
+      "feedErrLoad": "Impossible de charger ces articles.",
+      "feedNone": "Aucun article pour le moment — revenez bientôt.",
+      "feedSize": "{words} mots",
+      "feedAdd": "Ajouter",
+      "feedAdding": "Ajout…",
+      "feedAddedLabel": "Ajouté",
+      "feedAdded": "{title} ajouté à votre bibliothèque",
+      "feedErrAdd": "Impossible d’ajouter l’article",
+      "feedSource": "Source : {source} · {license}",
+      "search": "Rechercher par titre ou auteur",
+      "sortLabel": "Trier les livres",
+      "sortDefault": "Ordre suggéré",
+      "sortShort": "Plus courts d’abord",
+      "sortLong": "Plus longs d’abord",
+      "noMatch": "Aucun livre ne correspond à « {query} ».",
+      "readingHours": "environ {hours} h",
+      "readingMinutes": "environ {minutes} min",
+      "categoryFilter": "Catégorie",
+      "noMatchFilters": "Aucun livre ne correspond à ces filtres.",
+      "categories": {
+        "novel": "Romans",
+        "adventure": "Aventure, policier et SF",
+        "children": "Livres jeunesse",
+        "stories": "Nouvelles et contes",
+        "poetry": "Poésie et théâtre",
+        "philosophy": "Philosophie et pensée",
+        "nonfiction": "Essais et mémoires",
+        "reader": "Lectures débutants"
+      },
+      "categoryAll": "Tout",
+      "filters": "Filtres"
+    },
+    "empty": {
+      "browseBooks": "Parcourir les livres gratuits",
+      "title": "Aucun livre dans votre bibliothèque",
+      "description": "Importez un livre (EPUB ou Markdown) pour commencer à apprendre. Votre vocabulaire et votre progression seront suivis au fil de votre lecture.",
+      "importBook": "Importer un livre",
+      "addStarter": "Ajouter le contenu de départ",
+      "adding": "Ajout…"
+    },
+    "starterBlurb": "Un court parcours pour vos mille premiers mots, dans l’ordre le plus utile.",
+    "common": {
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "saving": "Enregistrement…",
+      "back": "Retour",
+      "delete": "Supprimer",
+      "title": "Titre",
+      "authorSource": "Auteur / Source",
+      "saveToLibrary": "Enregistrer dans la bibliothèque",
+      "tryAgain": "Réessayer",
+      "text": "Texte",
+      "words": "{count, plural, one {# mot} other {# mots}}"
+    },
+    "errors": {
+      "createGroup": "Impossible de créer le groupe",
+      "renameGroup": "Impossible de renommer le groupe",
+      "deleteGroup": "Impossible de supprimer le groupe",
+      "reorderCollections": "Impossible de réorganiser les collections",
+      "importAudio": "Échec de l’importation du fichier audio.",
+      "importFile": "Échec de l’importation. Vérifiez qu’il s’agit d’un fichier valide.",
+      "deleteCollection": "Impossible de supprimer la collection",
+      "updateCollection": "Impossible de mettre à jour la collection",
+      "deleteLesson": "Impossible de supprimer la leçon",
+      "updateLesson": "Impossible de mettre à jour la leçon",
+      "reorderLessons": "Impossible de réorganiser les leçons",
+      "retryTranscription": "Impossible de relancer la transcription"
+    },
+    "page": {
+      "title": "Votre bibliothèque",
+      "loading": "Chargement de la bibliothèque",
+      "newGroup": "Nouveau groupe",
+      "groupNamePlaceholder": "Nom du groupe",
+      "addGroup": "Ajouter",
+      "ungrouped": "Sans groupe",
+      "selectFile": "Veuillez sélectionner un fichier EPUB ou Markdown",
+      "audioUploaded": "« {title} » importé — transcription lancée",
+      "audioMinutes": " (~{minutes} min d’audio ; la transcription prend généralement quelques minutes)"
+    },
+    "group": {
+      "expand": "Développer {name}",
+      "collapse": "Réduire {name}",
+      "items": "{count, plural, one {# élément} other {# éléments}}",
+      "newCollection": "Nouvelle collection",
+      "rename": "Renommer",
+      "delete": "Supprimer",
+      "renamePrompt": "Renommer le groupe :",
+      "deleteConfirm": "Supprimer le groupe « {name} » ? Les collections de ce groupe ne seront plus classées."
+    },
+    "onboarding": {
+      "title": "Poursuivez votre premier cycle d’apprentissage",
+      "practiceReady": "Vos trois mots enregistrés sont prêts pour une révision rapide.",
+      "resumeLesson": "Reprenez {title} là où vous vous êtes arrêté.",
+      "fallbackLesson": "votre leçon de départ",
+      "resume": "Reprendre"
+    },
+    "addTile": {
+      "placeholder": "Titre de la collection",
+      "create": "Créer"
+    },
+    "card": {
+      "coverAlt": "Couverture de {title}",
+      "details": "Détails de « {title} »",
+      "complete": "{percent} % terminé",
+      "notStarted": "Non commencé",
+      "lessons": "{count, plural, one {# leçon} other {# leçons}}",
+      "dragToReorder": "Glisser pour réorganiser {title}",
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "daysAgo": "Il y a {count, plural, one {# jour} other {# jours}}",
+      "weeksAgo": "Il y a {count, plural, one {# semaine} other {# semaines}}",
+      "monthsAgo": "Il y a {count, plural, one {# mois} other {# mois}}"
+    },
+    "import": {
+      "label": "Importer",
+      "importing": "Importation…",
+      "addTo": "Ajouter à",
+      "ungrouped": "Bibliothèque (sans groupe)",
+      "comingSoon": "Bientôt disponible",
+      "options": {
+        "file": "Importer un fichier",
+        "audio": "Importer un audio",
+        "url": "Importer depuis une URL",
+        "youtube": "Transcription YouTube",
+        "paste": "Coller du texte"
+      }
+    },
+    "paste": {
+      "title": "Coller du texte",
+      "titlePlaceholder": "Titre de l’article ou du texte",
+      "optional": "Facultatif",
+      "textPlaceholder": "Collez votre texte en {language} ici…"
+    },
+    "web": {
+      "title": "Importer depuis le Web",
+      "urlLabel": "URL de l’article",
+      "extract": "Extraire",
+      "extracting": "Extraction…",
+      "help": "Collez l’URL d’un article de presse ou de blog en {language}. Son contenu sera extrait et ajouté à votre bibliothèque.",
+      "contentPreview": "Aperçu du contenu",
+      "fromSite": "de {site}",
+      "saveFailed": "Échec de l’enregistrement de l’article.",
+      "extractFailed": "Impossible d’extraire l’article",
+      "networkError": "Erreur réseau. Vérifiez votre connexion."
+    },
+    "youtube": {
+      "title": "Importer une transcription YouTube",
+      "urlLabel": "URL de la vidéo YouTube",
+      "find": "Chercher les sous-titres",
+      "finding": "Recherche…",
+      "help": "Importe la transcription disponible d’une vidéo sous forme de leçon avec horodatages cliquables. La vidéo n’est jamais téléchargée ni hébergée — cliquer sur une ligne ouvre YouTube à ce moment précis.",
+      "chooseTrack": "Choisir une piste de sous-titres",
+      "auto": "Générés automatiquement",
+      "creator": "Sous-titres du créateur",
+      "importing": "Importation de la transcription « {language} »…",
+      "note": "Les sous-titres générés automatiquement peuvent contenir des erreurs de reconnaissance. Vous pourrez modifier le texte après l’importation.",
+      "importFailed": "Impossible d’importer la transcription."
+    },
+    "lessonForm": {
+      "add": "Ajouter une leçon",
+      "edit": "Modifier la leçon",
+      "create": "Créer la leçon",
+      "save": "Enregistrer",
+      "titlePlaceholder": "Titre de la leçon",
+      "textPlaceholder": "Texte de la leçon. Markdown pris en charge."
+    },
+    "collection": {
+      "back": "Bibliothèque",
+      "loading": "Chargement de la collection",
+      "actions": "Actions du livre",
+      "editDetails": "Modifier les détails de la collection",
+      "lessonsCount": "{count, plural, one {# leçon} other {# leçons}}",
+      "completed": "{count} terminées",
+      "group": "Groupe :",
+      "none": "Aucun",
+      "newGroupOption": "+ Nouveau groupe…",
+      "newGroupPrompt": "Nom du nouveau groupe :",
+      "continueReading": "Continuer la lecture",
+      "deleteConfirm": "Supprimer cette collection et toutes ses leçons ?",
+      "deleteLessonConfirm": "Supprimer « {title} » ?",
+      "addLesson": "Ajouter une leçon",
+      "form": {
+        "title": "Modifier la collection",
+        "titlePlaceholder": "Titre de la collection",
+        "author": "Auteur",
+        "authorPlaceholder": "Auteur",
+        "save": "Enregistrer"
+      },
+      "row": {
+        "read": "Lire",
+        "reread": "Relire",
+        "continue": "Continuer",
+        "transcribing": "Transcription…",
+        "transcriptionFailed": "Échec de la transcription",
+        "retryTranscription": "Relancer la transcription",
+        "edit": "Modifier la leçon",
+        "delete": "Supprimer la leçon",
+        "actions": "Actions de la leçon",
+        "moveUp": "Monter",
+        "moveDown": "Descendre",
+        "dragToReorder": "Glisser pour réorganiser {title}"
+      },
+      "offline": {
+        "download": "Télécharger hors ligne",
+        "downloading": "Téléchargement {done}/{total}…",
+        "downloaded": "Téléchargé · Supprimer le cache",
+        "failed": "Impossible de mettre à jour le livre hors ligne. Veuillez réessayer.",
+        "audioDownload": "Télécharger l’audio du livre",
+        "audioDownloading": "Audio {done}/{total}…",
+        "audioRemove": "Cache audio · Supprimer",
+        "audioFailed": "Impossible de télécharger l’audio du livre. Vérifiez votre connexion et votre quota vocal.",
+        "audioCancel": "Annuler"
+      }
+    },
+    "view": {
+      "label": "Affichage de la bibliothèque",
+      "grid": "Vue grille",
+      "list": "Vue liste"
+    },
+    "search": {
+      "placeholder": "Rechercher des mots dans votre bibliothèque…",
+      "ariaLabel": "Rechercher dans votre bibliothèque",
+      "clear": "Effacer la recherche",
+      "scopeLabel": "Portée de la recherche",
+      "allLibrary": "Toute la bibliothèque",
+      "ungrouped": "Sans groupe",
+      "searching": "Recherche…",
+      "error": "Impossible de rechercher dans votre bibliothèque.",
+      "retry": "Réessayer",
+      "noResults": "Aucune phrase contenant « {query} ».",
+      "searchAllLibrary": "Rechercher dans toute la bibliothèque",
+      "resultCount": "{count, plural, one {# résultat} other {# résultats}}",
+      "truncated": "Affichage des {count} premiers résultats"
+    },
+    "discover": {
+      "title": "Découvrir",
+      "daily": "Articles du jour",
+      "books": "Livres gratuits",
+      "empty": "Trouvez votre prochain livre dans Découvrir",
+      "articleSearch": "Rechercher des articles ou des sources",
+      "noMatches": "Aucun contenu correspondant.",
+      "clearFilters": "Effacer les filtres",
+      "loadMore": "Charger plus ({count} restants)"
+    }
+  },
+  "readingLevel": {
+    "names": {
+      "A1": "Débutant",
+      "A2": "Élémentaire",
+      "B1": "Intermédiaire",
+      "B2": "Intermédiaire avancé",
+      "C1": "Avancé",
+      "C2": "Maîtrise"
+    },
+    "exam": {
+      "ielts": "IELTS {score}",
+      "toefl": "TOEFL iBT {score}",
+      "delf": "DELF {score}",
+      "dalf": "DALF {score}",
+      "hsk": "HSK {score}",
+      "topik": "TOPIK {score}",
+      "juniorHigh": "Collège",
+      "zhongkao": "Zhongkao",
+      "gaokao": "Gaokao",
+      "cet4": "CET-4",
+      "cet6": "CET-6",
+      "tem8": "TEM-8"
+    },
+    "approx": "Les équivalences d’examen sont purement indicatives.",
+    "notSure": "Je ne sais pas",
+    "all": "Tous niveaux",
+    "yours": "Votre niveau",
+    "original": "Titre original : {title}"
+  },
+  "recommend": {
+    "booksTitle": "Livres à votre niveau",
+    "articlesTitle": "Articles récents susceptibles de vous plaire",
+    "interest": {
+      "news": "Actualités",
+      "travel": "Voyage",
+      "science": "Sciences"
+    },
+    "original": "Titre original : {title}",
+    "words": "{words} mots",
+    "harder": "un peu plus difficile que votre niveau",
+    "start": "Commencer à lire",
+    "starting": "Ouverture…",
+    "loading": "Recherche de suggestions…",
+    "errStart": "Impossible d’ouvrir ce titre. Essayez-en un autre.",
+    "empty": "Aucune suggestion pour l’instant. Parcourez les livres gratuits.",
+    "homeTitle": "Sélectionné pour vous",
+    "homeHint": "Livres et articles gratuits pour commencer.",
+    "homeHintLevel": "Adapté à votre niveau, {level}.",
+    "more": "Plus de livres gratuits",
+    "collapse": "Replier cette section",
+    "expand": "Afficher cette section",
+    "changeLevel": "Changer de niveau",
+    "setLevel": "Définir mon niveau",
+    "levelPickerLabel": "Votre niveau de lecture",
+    "levelSaveFailed": "Niveau non enregistré. Réessayez."
+  },
+  "bookLink": {
+    "view": "Voir sur {site}",
+    "site": {
+      "douban": "Douban",
+      "goodreads": "Goodreads",
+      "babelio": "Babelio",
+      "booklog": "Booklog",
+      "aladin": "Aladin"
+    }
+  },
+  "newLanguage": {
+    "title": "Commencer : {language}",
+    "intro": "Indiquez votre niveau en {language} et vos goûts de lecture pour obtenir une première suggestion. Cela prend une minute.",
+    "submit": "Voir les suggestions",
+    "later": "Plus tard",
+    "close": "Fermer",
+    "pickIntro": "Choisissez un titre pour commencer."
+  },
+  "descriptions": {
+    "toggle": "Afficher les descriptions"
+  },
+  "publicBooks": {
+    "indexTitle": "Livres gratuits dans la langue que vous apprenez",
+    "indexMetaDescription": "{count} classiques en anglais, français, espagnol, chinois et coréen, classés de A1 à C2. Lisez gratuitement sur Readfox et touchez un mot pour son sens.",
+    "indexIntro": "Parcourez des livres, histoires et sélections gratuits par niveau CECR. Ouvrez un titre pour l’aperçu ; dans le lecteur Readfox, touchez un mot pour voir son sens.",
+    "bookCount": "{count} livres",
+    "level": "Niveau {level}",
+    "byAuthor": "par {author}",
+    "readingHours": "Environ {hours} h de lecture",
+    "readingMinutes": "Environ {minutes} min de lecture",
+    "lessons": "{count, plural, one {# leçon} other {# leçons}}",
+    "opening": "Aperçu du chapitre 1",
+    "readFree": "Lire gratuitement sur Readfox",
+    "ctaNote": "Touchez un mot pour son sens dans votre langue. Enregistrez les nouveaux mots et révisez-les plus tard.",
+    "source": "Source : <link>{source}</link>. {license}.",
+    "coverAlt": "Couverture de {title}",
+    "coverCredit": "Couverture : <link>{credit}</link>.",
+    "moreAtLevel": "Plus de livres en {language} niveau {level}",
+    "allBooks": "Tous les livres gratuits",
+    "readWholeChapter": "Lire tout le chapitre 1",
+    "tryRead": "Lire le chapitre 1 gratuitement, sans inscription",
+    "hardWordsTitle": "Mots difficiles de ce livre",
+    "hardWordsNote": "Les {count} mots les plus fréquents dans ce livre qui sont rares en {language} courant. Dans Readfox, touchez-en un pour voir son sens.",
+    "chapterTitle": "{title} : chapitre 1",
+    "readMetaTitle": "Lire {title} chapitre 1 gratuit en {language} | Readfox",
+    "readMetaDescription": "Lisez le premier chapitre de {title} de {author} gratuitement, sans compte. Niveau {level}.",
+    "continueTitle": "Ça vous plaît ? Continuez la lecture",
+    "continueBody": "Inscrivez-vous gratuitement pour lire les {count} leçons, toucher chaque mot pour son sens et réviser votre vocabulaire.",
+    "continueCta": "S’inscrire gratuitement et continuer",
+    "singleLessonTitle": "Relire avec l’aide au vocabulaire",
+    "singleLessonCta": "S’inscrire gratuitement pour ouvrir dans le lecteur",
+    "backToBook": "À propos de ce livre",
+    "levelTitle": "Livres en {language} niveau {level}",
+    "levelIntro": "{count, plural, one {# titre gratuit en {language}} other {# titres gratuits en {language}}} au niveau CECR {level}.",
+    "levelMetaDescription": "Livres gratuits en {language} niveau CECR {level} : {titles}. Lisez sur Readfox et touchez un mot pour son sens.",
+    "authorsTitle": "Livres en {language} par auteur",
+    "authorsMetaDescription": "Parcourez {count} auteurs de livres gratuits en {language} sur Readfox, de {first} à {last}.",
+    "authorTitle": "{author} : livres gratuits en {language}",
+    "authorIntro": "Lisez {count} titres de {author} gratuitement sur Readfox.",
+    "authorMetaDescription": "Lisez {count} livres de {author} gratuitement en {language} : {titles}.",
+    "browseLevels": "Par niveau",
+    "browseAuthors": "Par auteur",
+    "bookMetaTitle": "Lire {title} gratuit en ligne – {language} {level} avec dictionnaire | Readfox",
+    "bookMetaTitleShort": "Lire {title} gratuit – {language} {level} | Readfox",
+    "bookMetaDescription": "Lisez {title} de {author} gratuitement en ligne. {language} {level} : touchez un mot pour son sens.",
+    "levelMetaTitle": "Livres gratuits en {language} {level} à lire en ligne | Readfox",
+    "levelAbout": {
+      "A1": "A1 est la première étape du CECR. Les textes en {language} utilisent des phrases courtes et des mots du quotidien. Attendez-vous à chercher beaucoup de mots au début : lisez quelques pages à la fois.",
+      "A2": "A2 est le niveau élémentaire. Vous connaissez les bases du {language} et suivez des histoires simples. Les textes emploient des mots courants et des phrases claires.",
+      "B1": "B1 est le niveau intermédiaire. Vous suivez l’intrigue principale en {language} sans aide. Attendez-vous à des phrases plus longues et ne cherchez que les mots utiles.",
+      "B2": "B2 est le niveau intermédiaire avancé. Vous lisez la plupart des récits et articles en {language} avec aisance. Touchez un mot quand un passage vous ralentit.",
+      "C1": "C1 est le niveau avancé. Vous lisez de longs textes en {language} et saisissez l’implicite. Attendez-vous à un style littéraire, des mots rares et des phrases complexes.",
+      "C2": "C2 est le sommet du CECR. Ces livres en {language} sont les plus exigeants de Readfox : textes littéraires et philosophiques classiques au lexique dense."
+    },
+    "easierLevel": "Plus facile",
+    "harderLevel": "Plus difficile",
+    "otherLevels": "Autres niveaux",
+    "bookDetail": "{author} · {lessons, plural, one {# leçon} other {# leçons}}",
+    "languageBooks": "Livres en {language}",
+    "languageTitle": "Livres gratuits en {language} par niveau",
+    "languageIntro": "{count, plural, one {# titre gratuit en {language}} other {# titres gratuits en {language}}} du niveau {first} au {last}. Aperçu gratuit ; dans le lecteur Readfox, touchez un mot pour voir son sens.",
+    "languageMetaTitle": "Livres gratuits en {language}, {first}–{last} | Readfox",
+    "languageMetaDescription": "Lisez {count} livres gratuits en {language} en ligne, niveaux {first} à {last}, dont {titles}. Touchez un mot pour son sens.",
+    "featuredTitle": "Par où commencer en {language} ({level})",
+    "featuredIntro": "Testez les premières pages gratuitement dans votre navigateur. Dans Readfox, touchez les mots inconnus pour voir leur sens.",
+    "featuredStart": "Commencer ici",
+    "featuredReadingTime": "Environ {minutes} min pour l’aperçu",
+    "featuredRead": "Lire l’aperçu gratuit",
+    "featuredReasons": {
+      "contes-du-lundi": "Commencez par « La Dernière Classe ». Un écolier raconte à la première personne et le cadre de la classe aide quand le lexique ancien est nouveau.",
+      "lettres-de-mon-moulin": "« Installation » s’ouvre avec des lapins et un vieux moulin. Le décor concret aide à suivre la scène tout en découvrant le vocabulaire champêtre.",
+      "la-petite-fadette": "Idéal pour un récit plus long. Le début suit une famille de fermiers avec un lexique rural et des phrases plus amples.",
+      "an-elementary-spanish-reader": "Une poule croit que le ciel s’effondre. Phrases courtes, présent et dialogues répétés rendent le début facile à suivre.",
+      "lecturas-faciles": "Commencez par la fable du père, du fils et de l’âne. L’action visuelle aide à pratiquer les verbes courants au passé.",
+      "the-wonderful-wizard-of-oz": "Commencez avec Dorothy et le cyclone. Une intrigue connue et des descriptions concrètes aident à avancer malgré les mots nouveaux.",
+      "daddy-long-legs": "Lisez de l’anglais quotidien en milieu scolaire. Le récit s’ouvre sur le jour d’inspection avant de passer aux lettres sur l’université.",
+      "a-little-princess": "Suivez l’arrivée de Sara dans un pensionnat londonien. Les dialogues ouvrent la porte au récit et la prose enrichit le vocabulaire.",
+      "gushi-xin-dubo": "Les premières leçons racontent de courtes anecdotes historiques. L’enchaînement est clair, avec quelques noms et mots anciens à consulter.",
+      "yi-jian-xiao-shi": "Un voyageur se souvient d’un petit incident de rue. Un seul narrateur et une action claire en font une bonne première nouvelle.",
+      "cong-cong": "Se laver les mains, manger, regarder le soleil descendre : des mots familiers guident cette courte réflexion sur le temps.",
+      "rulin-waishi": "Commencez par l’ouverture de ce roman Qing. Il pose l’univers du livre avec un vocabulaire classique et des phrases longues.",
+      "bei-ying": "Suivez un père et son fils dans une gare. Les gestes concrets aident à passer quelques expressions plus anciennes.",
+      "tu-he-mao": "Une famille élève deux lapins et observe un chat. L’action est parlante et les phrases plus longues élèvent le niveau.",
+      "dongbaekkkot": "La querelle d’un garçon avec sa voisine fait avancer le récit. Les dialogues donnent des indices face au dialecte.",
+      "unsu-joeun-nal": "Suivez un tireur de pousse-pousse sous la pluie en ville. Les arrêts répétés aident à suivre malgré le lexique ancien.",
+      "chilchildan-bimil": "L’histoire débute au cirque avec frère et sœur. Dialogues et mystère clair aident à suivre un récit plus long par étapes.",
+      "jindallaekkot": "Lisez quelques poèmes à la fois. Images et tournures répétées soutiennent la lecture même face au style poétique.",
+      "mannyeon-syeocheu": "Commencez par les blagues de l’écolier. Les dialogues en classe sont accessibles avant que le récit ne passe à un incendie et à un geste généreux.",
+      "gohyang": "Une conversation dans un train mène à un souvenir du pays natal. Ce cadre court aide à suivre malgré le dialecte."
+    },
+    "previewHint": "Touchez un mot pour un aperçu — inscrivez-vous gratuitement pour l’IA contextuelle et la répétition espacée.",
+    "previewUnglossed": "Créez un compte gratuit pour obtenir des traductions IA instantanées en contexte pour chaque mot de ce livre.",
+    "claimTitle": "Ajouter ce livre à votre bibliothèque",
+    "claimBody": "Nous changerons votre langue active et ouvrirons le chapitre 1 aussitôt.",
+    "claimConfirm": "Ajouter et commencer à lire",
+    "claimAdding": "Ouverture du livre…",
+    "claimBack": "Retour à la bibliothèque",
+    "difficultyTitle": "Difficulté de lecture et vocabulaire",
+    "vocab95Label": "95 % de compréhension (à l’aise avec dictionnaire)",
+    "vocab98Label": "98 % de compréhension (lecture fluide)",
+    "vocabFamilies": "~{count} familles de mots",
+    "examEquivalentsLabel": "Équivalences d’examen approximatives"
+  },
+  "dailyGoal": {
+    "editor": {
+      "type": "Type d’objectif",
+      "kind": {
+        "minutes": "Lecture",
+        "reviews": "Révision"
+      },
+      "target": {
+        "minutes": "Minutes de lecture",
+        "reviews": "Mots à réviser"
+      },
+      "unit": {
+        "minutes": "min",
+        "reviews": "mots"
+      },
+      "save": "Enregistrer",
+      "pace": {
+        "easy": "Facile",
+        "steady": "Régulier",
+        "focused": "Soutenu",
+        "intense": "Intense"
+      },
+      "inputHint": "Cliquez sur le nombre pour saisir un objectif précis.",
+      "saved": "Enregistré",
+      "adjusting": "Modification…"
+    },
+    "label": "Série de {count, plural, one {# jour} other {# jours}}. Aujourd’hui : {amount}",
+    "amount": {
+      "minutes": "{done}/{target} min",
+      "reviews": "{done}/{target} mots"
+    },
+    "metToast": "Objectif quotidien atteint ! Série : {count, plural, one {# jour} other {# jours}}",
+    "doneToday": "Objectif du jour atteint",
+    "todayProgress": "Aujourd’hui : {amount}",
+    "streakLine": "Série : {count, plural, one {# jour} other {# jours}}",
+    "longestLine": "Record : {count, plural, one {# jour} other {# jours}}",
+    "changeGoal": "Objectif quotidien",
+    "preset": {
+      "minutes": "Lire {count} minutes",
+      "reviews": "Réviser {count} mots"
+    },
+    "saveFailed": "Impossible d’enregistrer l’objectif",
+    "setupTitle": "Objectif quotidien",
+    "setupHint": "Atteignez-le chaque jour pour prolonger votre série. Vous pourrez le modifier plus tard.",
+    "settingsLabel": "Objectif quotidien",
+    "settingsHint": "Une journée compte dans votre série lorsque vous atteignez cet objectif."
+  },
+  "nativeBundle": {
+    "offlineReading": "Lecture hors ligne",
+    "readStarter": "Lire un premier chapitre",
+    "recoveryTitle": "Application locale indisponible",
+    "recoveryBody": "La configuration locale est absente ou invalide. Réinstallez l’application ou réessayez.",
+    "offlineTitle": "Leçons hors ligne",
+    "offlineEmpty": "Aucune leçon n’est encore enregistrée sur ce téléphone.",
+    "back": "Retour",
+    "saveWord": "Enregistrer le mot",
+    "saved": "Enregistré. Il sera synchronisé lors de la connexion.",
+    "needsConnection": "Une connexion est nécessaire pour afficher les sens.",
+    "tryOnline": "Retourner à l’application",
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "signInNeedsConnection": "Une connexion Internet est nécessaire pour se connecter."
+  },
+  "journal": {
+    "title": "Journal",
+    "newEntry": "Nouvelle entrée",
+    "cancel": "Annuler",
+    "placeholder": "Écrivez l’entrée du jour en {language}…",
+    "words": "{count, plural, one {# mot} other {# mots}}",
+    "draftSaved": "Brouillon enregistré",
+    "saving": "Enregistrement…",
+    "saveDraft": "Enregistrer le brouillon",
+    "correcting": "Correction…",
+    "submitForCorrection": "Soumettre pour correction",
+    "failedToSave": "Échec de l’enregistrement",
+    "correctionFailed": "Échec de la correction",
+    "deleteConfirm": "Supprimer cette entrée de journal ?",
+    "deleteFailed": "Impossible de supprimer l’entrée de journal",
+    "entries": "{count, plural, one {# entrée} other {# entrées}}",
+    "empty": "Aucune entrée de journal pour le moment",
+    "writeFirst": "Écrire votre première entrée",
+    "card": {
+      "corrections": "{count, plural, one {# correction} other {# corrections}}",
+      "perfect": "Parfait",
+      "draft": "Brouillon",
+      "deleteEntry": "Supprimer l’entrée",
+      "words": "{count, plural, one {# mot} other {# mots}}"
+    },
+    "modal": {
+      "close": "Fermer"
+    },
+    "correction": {
+      "yourText": "Votre texte",
+      "clickHint": "Cliquez sur les mots surlignés pour voir les corrections",
+      "tapHint": "Touchez les mots surlignés pour voir les corrections.",
+      "corrected": "Corrigé",
+      "summary": "{count, plural, one {# correction} other {# corrections}} :",
+      "perfect": "Parfait ! Aucune correction nécessaire."
+    },
+    "types": {
+      "grammar": "Grammaire",
+      "spelling": "Orthographe",
+      "wordChoice": "Choix de mot",
+      "wordOrder": "Ordre des mots",
+      "missingWord": "Mot manquant",
+      "extraWord": "Mot en trop"
+    }
+  },
+  "stats": {
+    "details": "Détails",
+    "title": "Statistiques",
+    "loadFailed": "Impossible de charger les statistiques",
+    "returnHome": "Retour à l’accueil",
+    "cards": {
+      "wordsKnown": "Mots connus",
+      "learning": "En cours (N1-N4)",
+      "learningSub": "Mots en cours d’apprentissage",
+      "wordsRead": "Mots lus",
+      "wordsReadSub": "Estimé selon la position de lecture",
+      "currentStreak": "Série actuelle",
+      "days": "{count, plural, one {# jour} other {# jours}}",
+      "longest": "Record : {count, plural, one {# jour} other {# jours}}"
+    },
+    "range": {
+      "d30": "30 j",
+      "d90": "90 j",
+      "y1": "1 an",
+      "all": "Tout"
+    },
+    "states": {
+      "known": "Connu",
+      "level4": "Niveau 4",
+      "level3": "Niveau 3",
+      "level2": "Niveau 2",
+      "level1": "Niveau 1",
+      "new": "Nouveau",
+      "ignored": "Ignoré"
+    },
+    "wordStates": {
+      "title": "Mots par statut"
+    },
+    "cloze": {
+      "title": "Pratique à trous",
+      "sentencesPracticed": "Phrases pratiquées",
+      "accuracy": "Précision",
+      "totalPoints": "Points totaux"
+    },
+    "mastery": {
+      "title": "Maîtrise des phrases",
+      "overall": "{percent} % au total",
+      "mastered": "{mastered} / {total} maîtrisées",
+      "due": "{count} à réviser",
+      "collections": {
+        "top500": "Top 500",
+        "top1000": "Top 1000",
+        "top2000": "Top 2000",
+        "mined": "Extraits",
+        "random": "Aléatoire"
+      }
+    },
+    "fluency": {
+      "estimatedLevel": "Estimé à partir des mots que vous connaissez, et non du niveau choisi",
+      "vsLastWeek": "{count, number} par rapport à la semaine dernière",
+      "sameAsLast": "{count, number} cette semaine (comme la semaine dernière)",
+      "progressTo": "Progression vers {level}",
+      "topLevel": "Niveau maximum atteint",
+      "wordsToNext": "{count, number} mots avant {level}",
+      "known": "Connus",
+      "learning": "En cours",
+      "levelName": {
+        "A1": "Débutant",
+        "A2": "Élémentaire",
+        "B1": "Intermédiaire",
+        "B2": "Intermédiaire avancé",
+        "C1": "Avancé",
+        "C2": "Maîtrise"
+      }
+    },
+    "heatmap": {
+      "title": "Activité",
+      "total": {
+        "actions": "{count, number} actions sur l’année écoulée",
+        "lookups": "{count, number} recherches sur l’année écoulée"
+      },
+      "count": {
+        "actions": "{count, number} actions",
+        "lookups": "{count, number} recherches"
+      },
+      "types": {
+        "lookups": "Recherches",
+        "cloze": "Textes à trous",
+        "reading": "Lecture",
+        "anki": "Anki"
+      },
+      "minutes": "{count} min",
+      "noActivity": "Aucune activité",
+      "less": "Moins",
+      "more": "Plus",
+      "activeDays": "Jours actifs :",
+      "avgPerActiveDay": "Moy. par jour actif :"
+    },
+    "anki": {
+      "title": "Révisions Anki",
+      "last90": "90 derniers jours",
+      "reviews": "Révisions",
+      "reviewDays": "Jours de révision",
+      "avgPerDay": "Moy. / jour de révision",
+      "connectTitle": "Connectez votre Anki pour voir votre historique de révisions",
+      "connectBody": "Les révisions se synchronisent automatiquement et comptent pour votre série.",
+      "connectButton": "Connecter Anki"
+    },
+    "ankiStatus": {
+      "synced": "Synchronisé",
+      "notSynced": "Non synchronisé",
+      "noteId": "ID de note Anki : {id}",
+      "pushed": "Envoyé vers Anki"
+    },
+    "radar": {
+      "fromTrackedWords": "Basé sur les mots suivis par thème.",
+      "topics": {
+        "daily_life": "Vie quotidienne",
+        "food": "Cuisine et alimentation",
+        "health": "Santé et médecine",
+        "travel": "Voyages et lieux",
+        "work": "Travail et affaires",
+        "science_tech": "Sciences et technologie",
+        "nature": "Nature et environnement",
+        "arts_culture": "Arts et culture",
+        "sport_leisure": "Sport et loisirs",
+        "society": "Société et politique"
+      },
+      "title": "Domaines de maîtrise",
+      "subtitle": "Où votre vocabulaire est le plus solide",
+      "pending": "{count, plural, one {# mot en attente de classement} other {# mots en attente de classement}}",
+      "emptyTitle": "Aucun domaine cartographié",
+      "emptySorting": "Vos mots connus sont encore en cours de classement par thème — revenez bientôt.",
+      "emptyHint": "Lisez et apprenez des mots pour découvrir vos thèmes les plus forts.",
+      "knownWords": "{count, plural, one {# mot connu} other {# mots connus}}",
+      "mastery": "Maîtrise"
+    },
+    "vocabGrowth": {
+      "trackedWords": "Basé sur vos mots enregistrés et leur niveau d’apprentissage.",
+      "noTrackedWords": "Enregistrez ou marquez des mots comme connus pour voir la tendance.",
+      "growthHint": "Continuez à lire pour voir votre courbe de progression.",
+      "title": "Évolution du vocabulaire",
+      "knownWords": "Mots connus",
+      "learning": "En cours",
+      "total": "Total",
+      "series": {
+        "known": "connus",
+        "learning": "en cours",
+        "total": "total"
+      }
+    },
+    "leaderboard": {
+      "title": "Classement hebdomadaire de lecture",
+      "gold": "Or",
+      "silver": "Argent",
+      "bronze": "Bronze",
+      "awardCount": "{count} médailles hebdomadaires",
+      "personalTab": "Mes statistiques",
+      "leaderboardTab": "Classement hebdomadaire",
+      "expand": "Développer",
+      "collapse": "Réduire",
+      "rank": "Rang {rank}",
+      "participants": "{count} participants",
+      "topPercent": "Top {percent} %",
+      "minutesRead": "{minutes} minutes lues cette semaine",
+      "nextRank": "Lisez encore {minutes} minutes pour dépasser le rang {rank}",
+      "resets": "Réinitialisé chaque lundi (UTC)",
+      "changeName": "Modifiez votre nom affiché dans les paramètres",
+      "hide": "Masquer mon classement",
+      "hidden": "Classement hebdomadaire masqué",
+      "enable": "Activer le classement hebdomadaire",
+      "reenable": "Activer à nouveau",
+      "anonymousAlias": "Renard lecteur nº {number}",
+      "you": "Vous",
+      "top20": "Voir le top 20",
+      "neighbors": "Lecteurs proches uniquement",
+      "weeklyMinutes": "{minutes} min",
+      "loading": "Chargement du classement hebdomadaire…",
+      "loadFailed": "Impossible de charger le classement hebdomadaire.",
+      "saveFailed": "Impossible de modifier la visibilité du classement.",
+      "retry": "Réessayer",
+      "spotlight": "Lecteurs proches de vous",
+      "leaders": "Les meilleurs lecteurs de la semaine",
+      "privacy": "Votre pseudonyme de renard anonyme est affiché jusqu’à ce que vous choisissiez un nom.",
+      "unranked": "Pas encore classé cette semaine",
+      "unrankedHint": "Lisez au moins une minute cette semaine pour rejoindre le classement.",
+      "goToLibrary": "Aller à la bibliothèque",
+      "empty": "Le classement vient d’être réinitialisé : soyez le premier lecteur de la semaine."
+    },
+    "shareCard": {
+      "statsButton": "Partager le bilan hebdomadaire",
+      "saved": "Enregistré !",
+      "error": "Impossible de créer la carte",
+      "tagline": "Lire un peu chaque jour",
+      "weekEyebrow": "Lecture des 7 derniers jours",
+      "minutes": "min",
+      "words": "{count} mots lus",
+      "streak": "Série de {count} jours"
+    }
+  },
+  "chat": {
+    "error": "Désolé, impossible de répondre. Vérifiez qu’un fournisseur d’IA est configuré dans les Paramètres.",
+    "open": "Ouvrir le chat",
+    "close": "Fermer le chat",
+    "tutorTitle": "Tuteur de {language}",
+    "tutorSubtitle": "Posez toute question sur le {language}",
+    "clearTitle": "Effacer la discussion",
+    "clear": "Effacer",
+    "loadingOlder": "Chargement des messages précédents…",
+    "emptyPrompt": "Posez une question sur le {language}",
+    "placeholder": "Question sur le {language}…"
+  },
+  "chrome": {
+    "theme": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
+    "nav": {
+      "expandSidebar": "Déplier la barre latérale",
+      "collapseSidebar": "Replier la barre latérale",
+      "signOut": "Se déconnecter",
+      "showEmail": "Afficher l’e-mail",
+      "hideEmail": "Masquer l’e-mail"
+    },
+    "tour": {
+      "practiceTitle": "Pratiquer plus tard",
+      "practiceBody": "Rendez-vous dans l’onglet Pratique pour réviser vos mots plus tard.",
+      "vocabTitle": "Votre vocabulaire",
+      "vocabBody": "Consultez le vocabulaire avec lequel vous avez interagi dans l’onglet Vocabulaire."
+    },
+    "loading": {
+      "app": "Chargement de Readfox",
+      "session": "Chargement de la session",
+      "subscription": "Chargement de l’abonnement",
+      "setup": "Chargement de la configuration"
+    },
+    "offline": {
+      "banner": "Vous êtes hors ligne.",
+      "openList": "Ouvrir les leçons hors ligne",
+      "rejected": "{count, plural, one {# mot enregistré n’a pas pu être synchronisé.} other {# mots enregistrés n’ont pas pu être synchronisés.}}"
+    },
+    "lockedInApp": {
+      "title": "Ce compte n’a aucun forfait actif",
+      "body": "Readfox ne peut pas s’ouvrir sur ce compte pour le moment.",
+      "signOut": "Se déconnecter"
+    },
+    "setup": {
+      "connectError": "Impossible de se connecter au serveur.",
+      "retry": "Réessayer"
+    },
+    "language": {
+      "changeFailed": "Impossible de changer de langue",
+      "wordsKnown": "Mots connus : {count}",
+      "add": "Ajouter une langue",
+      "current": "Langue : {language}",
+      "select": "Choisir la langue",
+      "search": "Rechercher une langue",
+      "noMatch": "Aucune langue trouvée",
+      "inDevelopment": "En développement"
+    },
+    "quota": {
+      "title": "IA ce mois-ci",
+      "lookups": "Traductions de mots par IA",
+      "requests": "Réponses IA détaillées",
+      "left": "{left} restants",
+      "used": "{used} sur {limit} utilisés",
+      "byok": "Utilisation de votre propre clé IA",
+      "resets": "Le compteur est réinitialisé le 1er de chaque mois.",
+      "exhausted": "Quota épuisé pour ce mois-ci",
+      "settings": "Utiliser votre propre clé dans les Paramètres",
+      "note": "Les recherches dans le dictionnaire sont gratuites et non décomptées, y compris la traduction des définitions dans votre langue.",
+      "percentUsed": "{percent} % utilisés",
+      "close": "Fermer",
+      "info": "À propos de ce quota",
+      "tip": "Touchez ce cercle pour voir combien d’IA il vous reste ce mois-ci.",
+      "tipDismiss": "Compris"
+    },
+    "skipToMain": "Aller au contenu principal",
+    "error": {
+      "title": "Une erreur s’est produite",
+      "body": "Une erreur inattendue est survenue lors du chargement de cette page.",
+      "retry": "Réessayer",
+      "backToLibrary": "Retour à la bibliothèque"
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "body": "La page que vous recherchez n’existe pas ou a été déplacée.",
+      "backToLibrary": "Retour à la bibliothèque",
+      "freeBooks": "Parcourir les livres gratuits"
+    }
+  },
+  "legalPages": {
+    "notice": "La version anglaise de ce document fait foi. Cette traduction est fournie à titre informatif.",
+    "privacy": {
+      "metaTitle": "Confidentialité – Readfox",
+      "title": "Politique de confidentialité",
+      "lastUpdated": "Dernière mise à jour : {date}",
+      "intro": "Readfox est un petit service indépendant. Cette page indique clairement ce que nous stockons, qui d’autre accède à vos données et ce que nous pouvons ou non voir.",
+      "store": {
+        "heading": "Ce que nous stockons",
+        "items": {
+          "account": "Votre adresse e-mail, un nom facultatif et un condensat salé de votre mot de passe.",
+          "text": "Le <strong>texte</strong> extrait des livres et articles importés (titres et chapitres). Nous ne conservons pas le fichier EPUB d’origine.",
+          "learning": "Votre vocabulaire, progression de lecture, historique de pratique, entrées de journal et paramètres.",
+          "betaSignIn": "Si vous vous connectez à Readfox Beta avec votre compte Readfox, Beta reçoit votre identifiant de compte, votre e-mail vérifié et votre nom. Beta conserve sa propre session et ses données d’étude.",
+          "vocabTestReports": "Si vous enregistrez un test de vocabulaire, nous conservons la fourchette estimée, le niveau de référence, la date et les livres suggérés dans votre compte. Vos réponses restent dans votre navigateur.",
+          "readingStats": "Votre temps de lecture et le nombre de mots lus, enregistrés dans vos statistiques.",
+          "autoSave": "Les mots que vous enregistrez sont ajoutés à votre liste. Vous pouvez aussi activer l’enregistrement automatique dans Paramètres.",
+          "timezone": "Le fuseau horaire de votre navigateur, enregistré sur votre compte pour calculer votre journée d’apprentissage, vos statistiques, vos séries et l’heure des e-mails de rappel.",
+          "reviewHistory": "Votre historique de révision : chaque réponse, son heure et la planification de la carte. Il est inclus dans l’export de données. Les comptes gratuits conservent les 5 000 dernières entrées.",
+          "usage": "Des compteurs mensuels de recherches et requêtes IA utilisées pour appliquer votre quota mensuel.",
+          "aiKey": "Si vous ajoutez votre propre clé IA, elle est chiffrée (AES-256-GCM) et n’est jamais renvoyée à votre navigateur.",
+          "session": "Un cookie de session pour rester connecté et des journaux serveur pour la sécurité et le fonctionnement du service. Les journaux d’accès web gardent l’URL, l’heure, le statut et l’adresse IP tronquée aux trois premiers segments (ex. 203.0.113.x), sans cookies ni mots de passe, et sont supprimés après 30 jours.",
+          "loginRecords": "Journaux de connexion : l’heure, l’agent utilisateur du navigateur et une adresse IP abrégée (trois premiers segments IPv4, ex. 203.0.113.0, et 48 premiers bits IPv6).",
+          "sourceCounts": "Nous comptons les visites et inscriptions par jour et par canal selon des catégories générales de page et de langue, sans identifiant de compte, IP ni référent complet. Les cookies internes rf_src et rf_product peuvent conserver le canal, le groupe de langue du navigateur, la langue d’interface et une catégorie de campagne approuvée jusqu’à 30 jours.",
+          "productAnalytics": "À l’inscription, nous associons la catégorie de source à votre compte pour mesurer l’engagement. Nous enregistrons les étapes clés (lecture, révisions, tests de vocabulaire, paiements), les erreurs et temps de réponse. Les réponses aux tests, textes lus, recherches, discussions et journaux restent dans leurs fonctions respectives. Les analyses détaillées et données de source liées au compte expirent après 90 jours ou à la suppression du compte. L’exploitant consulte des rapports agrégés conservés jusqu’à 24 mois.",
+          "feedback": "Si vous envoyez un retour, nous stockons le message et l’envoyons par e-mail à l’exploitant avec votre adresse de compte pour pouvoir répondre, ainsi que les images jointes (non stockées). Les messages stockés sont supprimés avec votre compte.",
+          "invites": "Votre code d’invitation, qui vous a invité ou qui vous avez invité (lien interne), et vos cartes de récompense.",
+          "inviteFingerprint": "Si vous gagnez une récompense de parrainage, nous conservons un condensat à sens unique avec clé de votre e-mail pendant 24 mois, même après suppression du compte, uniquement pour éviter qu’une même adresse ne reçoive la récompense deux fois.",
+          "welcomeClaim": "Lorsque vous profitez de l’offre de bienvenue, nous conservons un condensat à sens unique de votre e-mail et de son domaine, même après suppression du compte, pour limiter l’offre à une fois par boîte et quelques fois par domaine privé.",
+          "sharedWords": "Un cache partagé de traductions de mots simples, de définitions traduites, de traductions de phrases publiques (livres gratuits et Tatoeba) et de phrases d’exemple générées par IA (paire de langues, mot ou phrase publique et traduction), réutilisé pour tous les comptes sans donnée de compte ni phrase personnelle.",
+          "appData": "Cet appareil conserve les pages récentes (bibliothèque, listes de mots, statistiques) et les cinq dernières leçons ouvertes. L’app iPhone garde aussi les mots enregistrés hors ligne jusqu’à la synchronisation. La déconnexion efface ces données locales ; la suppression du compte fait de même au retour sur la page de connexion. L’audio téléchargé pour l’écoute hors ligne peut être supprimé depuis la page du livre.",
+          "pushReminder": "Dans l’app iPhone, si vous activez le rappel quotidien de révision, nous conservons le jeton push du téléphone, la langue d’interface et l’heure du rappel pour envoyer une notification par jour via Apple indiquant le nombre de cartes dues. Désactiver le rappel ou supprimer le compte efface le jeton.",
+          "weeklyLeaderboard": "Le classement hebdomadaire de lecture est visible par les lecteurs connectés et activé par défaut. Il affiche un pseudonyme de renard anonyme stable sauf si vous définissez un nom affiché. Les autres lecteurs connectés voient ce pseudonyme ou nom, vos minutes hebdomadaires, votre rang et votre langue principale apprise (jamais votre e-mail ni nom OAuth). Vous pouvez masquer votre rang sur la page Statistiques. Votre nombre de récompenses hebdomadaires est aussi visible ; nous conservons l’historique des récompenses et codes cadeaux pour les attribuer une seule fois."
+        }
+      },
+      "others": {
+        "heading": "Tiers impliqués",
+        "items": {
+          "cloudflare": "<strong>Cloudflare</strong> – DNS, vérification anti-bot Turnstile à l’inscription et stockage R2 pour les sauvegardes.",
+          "google": "<strong>Google</strong> – si vous choisissez la connexion Google, Google nous transmet votre e-mail confirmé, votre nom et votre photo de profil pour créer ou ouvrir votre compte. Si un compte existe déjà avec cet e-mail, nous les fusionnons ; s’il n’était pas vérifié, nous supprimons son mot de passe et fermons ses sessions. Nous stockons votre identifiant Google et les jetons émis, jamais votre mot de passe Google.",
+          "resend": "<strong>Resend</strong> – achemine les e-mails de vérification et de réinitialisation de mot de passe. Lorsque les e-mails produit sont activés, il envoie aussi : e-mail de bienvenue, courts rappels de lecture au début, conseil sur la révision et Anki après 10 mots enregistrés, avis de limite mensuelle d’IA atteinte, rappel de révisions dues et rappel 3 jours avant la fin d’une offre à durée fixe (paiement RMB unique ou code ; aucun rappel pour les abonnements à renouvellement automatique). Chaque e-mail inclut un lien de désabonnement. Il envoie aussi le rapport PDF lors de l’enregistrement d’un test de vocabulaire.",
+          "aiProvider": "<strong>Votre fournisseur d’IA (OpenRouter ou Anthropic)</strong> – si vous ajoutez votre propre clé et utilisez la traduction, les explications ou le chat, le texte sélectionné et son contexte proche sont envoyés au fournisseur via <em>votre</em> clé, selon sa politique de confidentialité et à vos frais.",
+          "aiBuiltIn": "<strong>Alibaba Cloud (Model Studio)</strong> – si vous utilisez le quota IA intégré de Readfox, le texte sélectionné avec son contexte est envoyé aux modèles Qwen d’Alibaba Cloud via notre espace de travail. En révision, une phrase publique ou le mot révisé peut aussi être envoyé (jamais vos phrases personnelles). Les conditions d’Alibaba Cloud s’appliquent. Pour accélérer les recherches, Readfox peut précharger quelques mots isolés du dictionnaire issus de la leçon ouverte (jamais vos notes, journal ou phrases, ni avec votre propre clé). Le serveur garde aussi des compteurs quotidiens anonymes de vitesse et de cache.",
+          "paddle": "<strong>Paddle</strong> – notre revendeur (Merchant of Record) pour les paiements par carte et PayPal. Paddle collecte vos informations de paiement et adresse de facturation selon sa propre politique. Nous recevons votre e-mail, votre offre et son statut, jamais vos numéros de carte ou de compte.",
+          "xiaodou": "<strong>Xiaodou Pay (Yuzhi AI, Shenzhen)</strong> – traite les paiements uniques en RMB via Alipay et WeChat Pay. Il reçoit le montant, le numéro de commande et l’IP publique de votre appareil. Vos identifiants Alipay ou WeChat restent chez ces services."
+        },
+        "noTrackers": "Nous n’utilisons aucun traceur publicitaire ni analytique tiers, et nous ne vendons pas vos données."
+      },
+      "operator": {
+        "heading": "Ce que l’exploitant peut et ne peut pas voir",
+        "dashboard": "Le tableau de bord d’administration affiche des statistiques de compte (date d’inscription, dernière activité, nombre de leçons et de mots, stockage utilisé) et un e-mail masqué (ex. xi***@gmail.com), ainsi que des totaux quotidiens globaux anonymes. Il n’affiche pas votre nom, n’a aucun écran pour lire le texte de vos livres ni aucune fonction « voir en tant qu’utilisateur ». L’exploitant peut révéler l’e-mail complet pour le support, une demande de suppression ou en cas d’abus ; chaque consultation est journalisée.",
+        "access": "Notez que l’exploitant conserve un accès technique au serveur et à la base de données ; nous ne pouvons donc pas garantir une impossibilité technique absolue, mais nous ne consultons pas votre contenu. Si vous nous envoyez un export pour le support, il sert uniquement à résoudre le problème puis est supprimé. Évitez d’importer des contenus que vous ne souhaitez pas voir traités par un serveur."
+      },
+      "backups": {
+        "heading": "Sauvegardes",
+        "body": "La base de données est répliquée en continu sur Cloudflare R2 avec chiffrement au repos. Les instantanés quotidiens sont en plus chiffrés avec une clé conservée hors ligne par l’exploitant et gardés 30 jours."
+      },
+      "controls": {
+        "heading": "Vos contrôles",
+        "items": {
+          "export": "<strong>Exporter :</strong> Paramètres → Données d’apprentissage → Exporter toutes les données télécharge l’ensemble de vos données.",
+          "delete": "<strong>Supprimer :</strong> Paramètres → Supprimer le compte efface votre compte et vos données du service actif. Seuls subsistent : un condensat à sens unique de votre e-mail si vous vous êtes désabonné des e-mails produit (pour ne plus vous écrire), et les condensats à sens unique de votre e-mail et domaine si vous avez reçu l’offre de bienvenue (pour la limiter à une fois par boîte). Les copies dans les sauvegardes disparaissent à l’expiration des instantanés quotidiens (jusqu’à 30 jours).",
+          "aiKey": "Vous pouvez supprimer votre clé IA à tout moment dans Paramètres."
+        }
+      },
+      "children": {
+        "heading": "Enfants",
+        "body": "Readfox ne s’adresse pas aux enfants de moins de 13 ans et ne collecte pas sciemment leurs données."
+      },
+      "contact": {
+        "heading": "Modifications et contact",
+        "body": "En cas de modification importante, nous mettrons à jour la date ci-dessus. Questions ou demandes sur vos données : <mail>privacy@readfox.app</mail>."
+      }
+    },
+    "terms": {
+      "metaTitle": "Conditions – Readfox",
+      "title": "Conditions d’utilisation",
+      "lastUpdated": "Dernière mise à jour : {date}",
+      "intro": "En créant un compte ou en utilisant Readfox, vous acceptez ces conditions. Readfox est une marque exploitée par une entreprise individuelle, désignée ci-après par « Readfox » ou « nous ».",
+      "content": {
+        "heading": "Votre contenu",
+        "body": "Vous conservez la propriété de ce que vous importez. N’importez que des textes que vous avez le droit d’utiliser pour votre étude personnelle. Vous êtes responsable de vos contenus ; nous pouvons retirer un contenu ou suspendre un compte en cas d’atteinte aux droits d’autrui ou d’abus."
+      },
+      "limits": {
+        "heading": "Limites",
+        "body": "Les quotas dépendent de votre offre, détaillée sur la page Tarifs. Les comptes gratuits peuvent stocker jusqu’à 5 Mo de texte importé, les offres payantes jusqu’à 100 Mo. L’import audio et de podcasts n’est pas proposé. Les fonctions IA utilisent soit votre propre clé (à vos frais), soit le quota mensuel de votre offre."
+      },
+      "payments": {
+        "heading": "Offres payantes, renouvellement et remboursements",
+        "body": "Vous pouvez payer en RMB via Alipay ou WeChat Pay (Xiaodou Pay). Lorsque le paiement par carte est proposé sur la page Tarifs, vous pouvez aussi payer par carte, PayPal ou Apple Pay via Paddle. Paddle.com est notre revendeur et Merchant of Record pour ces commandes : il encaisse le paiement, ajoute les taxes applicables, envoie le reçu et gère les questions de paiement selon ses conditions acheteur.",
+        "renewal": "Les offres payées en RMB couvrent une durée fixe sans renouvellement automatique. Les offres souscrites via Paddle se renouvellent chaque mois ou chaque année jusqu’à résiliation. Vous pouvez résilier à tout moment dans Paramètres → Offre : l’accès reste actif jusqu’à la fin de la période payée, sans autre prélèvement. En cas de changement de tarif, nous vous prévenons par e-mail avant application.",
+        "refunds": "Vous pouvez demander le remboursement d’un paiement en RMB dans les 24 heures suivant l’achat, une fois par compte, si vous avez utilisé 10 % ou moins du quota IA depuis le paiement. Cliquez sur Demander un remboursement dans Paramètres → Offre ou écrivez à <mail>privacy@readfox.app</mail>. Voir la <refund>Politique de remboursement</refund>. Nous pouvons refuser un remboursement en cas d’abus.",
+        "rmb": "Les paiements en RMB par Alipay ou WeChat Pay achètent une période fixe (1 ou 12 mois) via Xiaodou Pay sans renouvellement ; à l’échéance, le compte repasse en offre gratuite. Si vous rachetez la même offre avant l’échéance, la nouvelle période démarre à la fin de celle en cours."
+      },
+      "acceptableUse": {
+        "heading": "Utilisation acceptable",
+        "body": "N’attaquez pas, ne surchargez pas et ne sondez pas le service ; ne créez pas de comptes en masse, ne partagez pas votre compte et n’utilisez pas le service à des fins illégales."
+      },
+      "warranty": {
+        "heading": "Absence de garantie",
+        "body": "Le service est fourni « en l’état », sans garantie de disponibilité ni d’adéquation à un usage particulier. Les traductions proviennent de modèles d’IA et peuvent contenir des erreurs. Malgré nos sauvegardes, exportez vos données régulièrement. Dans les limites permises par la loi, nous déclinons toute responsabilité pour les pertes de données ou dommages indirects."
+      },
+      "termination": {
+        "heading": "Modifications et résiliation",
+        "body": "Nous pouvons modifier ou arrêter le service en essayant de prévenir à l’avance. Vous pouvez supprimer votre compte à tout moment."
+      },
+      "openSource": {
+        "heading": "Open source",
+        "body": "Le logiciel est publié sous licence GNU AGPL-3.0. Voir la page À propos pour le code source.",
+        "contact": "Contact : <mail>privacy@readfox.app</mail>"
+      }
+    },
+    "about": {
+      "metaTitle": "À propos – Readfox",
+      "metaDescription": "À propos de Readfox : un lecteur open source pour apprendre les langues avec de vrais livres, traduction au toucher, vocabulaire et répétition espacée.",
+      "title": "À propos de Readfox",
+      "intro": "Readfox vous permet de lire de vrais livres et articles dans la langue que vous apprenez, de traduire mots et phrases au fil de la lecture et de réviser par répétition espacée.",
+      "freeSoftware": {
+        "heading": "Open source",
+        "license": "Readfox est un logiciel open source sous licence <license>GNU Affero General Public License v3.0</license>. Il s’appuie sur <lector>Lector</lector>, un lecteur open source de heuwels et ses contributeurs, avec nos modifications.",
+        "source": "Le code source complet de la version exécutée sur ce site est disponible sur <source>{url}</source>."
+      },
+      "dataSources": {
+        "heading": "Sources de données",
+        "body": "Les banques de phrases proviennent de Tatoeba (CC BY 2.0 FR) et les dictionnaires des sources listées dans le README du dépôt, chacune sous sa propre licence.",
+        "books": "La bibliothèque inclut des textes du domaine public issus de Project Gutenberg et des éditions chinoise et coréenne de Wikisource, ainsi que des histoires espagnoles et coréennes sous licence ouverte de Storybooks Canada (Global Storybooks). Chaque titre renvoie vers sa source et sa licence.",
+        "dictionaries": "Les définitions proviennent du Wiktionary anglais via kaikki.org (CC BY-SA). Le dictionnaire anglais repose sur ECDICT de skywind3000 (licence MIT, github.com/skywind3000/ECDICT) et ses phrases d’exemple sur Tatoeba (CC BY 2.0 FR).",
+        "readingFeed": "Les articles de Découvrir proviennent de Global Voices (CC BY 3.0, globalvoices.org), Wikivoyage (CC BY-SA 3.0/4.0, wikivoyage.org), Simple English Wikipedia (CC BY-SA 4.0) et Vikidia (CC BY-SA 3.0/4.0). Chaque article indique sa licence et sa source, ajoutées lors de l’import."
+      }
+    },
+    "refunds": {
+      "metaTitle": "Politique de remboursement",
+      "title": "Politique de remboursement",
+      "intro": "Readfox propose des offres payantes augmentant votre quota mensuel d’IA. Cette page précise quand vous pouvez être remboursé.",
+      "rmbHeading": "Alipay et WeChat Pay (RMB)",
+      "rmbIntro": "Chaque paiement couvre une période fixe de 1 ou 12 mois sans renouvellement.",
+      "rule1": "Vous pouvez demander un remboursement dans les 24 heures suivant le paiement.",
+      "rule2": "Depuis le paiement, vous avez utilisé 10 % ou moins du quota mensuel d’IA de votre offre (traductions de mots et réponses détaillées comptées séparément ; la part la plus élevée prévaut, hors usage antérieur au paiement).",
+      "rule3": "Chaque compte a droit à un seul remboursement.",
+      "how": "Pour le demander, ouvrez Paramètres → Offre et cliquez sur Demander un remboursement (visible tant que vous êtes éligible), ou écrivez à <mail>privacy@readfox.app</mail>. Après vérification, le montant est remboursé sur le compte d’origine via Xiaodou Pay sous quelques jours ouvrés et votre compte repasse en offre gratuite.",
+      "after": "Passé 24 heures ou au-delà de la limite d’usage, la période n’est pas remboursée. L’offre ne se renouvelle pas, aucun autre prélèvement n’a lieu.",
+      "cardHeading": "Carte, PayPal et Apple Pay",
+      "cardBody": "Paddle.com est notre revendeur et gère ces paiements. Vous pouvez obtenir un remboursement intégral dans les 14 jours suivant un paiement (achat initial ou renouvellement). Écrivez à privacy@readfox.app avec l’e-mail de votre compte, utilisez le lien d’assistance de votre reçu Paddle ou demandez un remboursement sur paddle.net. Le remboursement met fin à l’offre immédiatement et recrédite le moyen de paiement utilisé. Passé 14 jours, la période en cours n’est pas remboursée, mais vous pouvez résilier à tout moment dans Paramètres → Offre pour éviter le renouvellement. Vos droits légaux de consommateur restent inchangés.",
+      "abuseHeading": "Abus",
+      "abuseBody": "Nous pouvons refuser un remboursement en cas d’abus manifeste, comme acheter une offre, consommer le quota et redemander un remboursement via de nouveaux comptes.",
+      "contactHeading": "Questions",
+      "contactBody": "Écrivez à <mail>privacy@readfox.app</mail>."
+    }
+  },
+  "practice": {
+    "saveFailed": "Impossible d’enregistrer votre réponse — vérifiez votre connexion et réessayez.",
+    "statsFailed": "Votre réponse a été enregistrée, mais la mise à jour de vos statistiques a échoué.",
+    "lookUp": "Chercher {word}",
+    "title": {
+      "cloze": "Textes à trous",
+      "dictation": "Dictée"
+    },
+    "format": {
+      "cloze": "À trous",
+      "clozeHint": "Compléter la phrase",
+      "dictation": "Dictée",
+      "dictationHint": "Écrire ce que vous entendez"
+    },
+    "setup": {
+      "reviewDue": "À réviser ({count})",
+      "due": "{count} à réviser",
+      "learnNew": "Apprendre",
+      "mastered": "{mastered}/{total} maîtrisées",
+      "sentences": "Phrases",
+      "mode": "Mode",
+      "modeType": "Saisie",
+      "modeMc": "Choix",
+      "start": "Commencer",
+      "loading": "Chargement…",
+      "sentenceBankHeading": "Exercices par banque de phrases",
+      "sentenceBankHint": "Pratiquez le vocabulaire courant par tranche de fréquence"
+    },
+    "collections": {
+      "top500": "Top 500",
+      "top1000": "500-1000",
+      "top2000": "1000-2000"
+    },
+    "round": {
+      "guidedLabel": "Première leçon guidée",
+      "guidedTitle": "Votre premier cycle d’apprentissage",
+      "back": "← Retour",
+      "threeWord": "Révision rapide",
+      "starterWords": "Mots de votre leçon de départ",
+      "loading": "Chargement des phrases…"
+    },
+    "question": {
+      "choose": "Choisissez le bon mot",
+      "fill": "Complétez le blanc",
+      "showTranslation": "Afficher la traduction",
+      "translation": "Traduction",
+      "keyChoose": "Choisir",
+      "keyListen": "Écouter",
+      "multipleChoice": "Choix multiple",
+      "multipleChoiceTitle": "Passer en choix multiple pour cette question",
+      "hintNone": "Indice (?)",
+      "hintNoneTouch": "Indice",
+      "hintLetters": "Indice ({count, plural, one {# lettre} other {# lettres}})",
+      "hintTitle": "Révéler la lettre suivante",
+      "submit": "Valider",
+      "check": "Vérifier",
+      "mastery": "Maîtrise :"
+    },
+    "complete": {
+      "title": "Série terminée !",
+      "correct": "{correct}/{total} correctes",
+      "totalPoints": "{points} points au total",
+      "changeSettings": "Modifier les réglages",
+      "playAgain": "Rejouer"
+    },
+    "onboarding": {
+      "starterLesson": "Leçon de départ",
+      "complete": {
+        "title": "Premier cycle d’apprentissage terminé",
+        "description": "Vous avez transformé des mots tirés d’une vraie lecture en exercice. C’est sur ce cycle que Readfox continuera de bâtir avec vous.",
+        "encountered": "Rencontrés",
+        "saved": "Enregistrés",
+        "score": "Score",
+        "upNext": "À suivre",
+        "tomorrow": "Demain",
+        "comeBack": "Revenez pour une autre courte lecture et une révision.",
+        "reviewHint": "Cherchez n’importe quel mot inconnu en lisant : Readfox l’enregistre. Révisez vos mots enregistrés à tout moment dans Pratique.",
+        "saving": "Enregistrement de votre progression…",
+        "saveError": "Votre série est sauvegardée, mais nous n’avons pas pu marquer l’accueil comme terminé.",
+        "trySavingAgain": "Réessayer l’enregistrement",
+        "openLibrary": "Ouvrir la bibliothèque",
+        "readNext": "Lire la leçon suivante"
+      },
+      "recovery": {
+        "title": "Vos mots à pratiquer ne sont pas encore prêts",
+        "missingWords": "Votre mini-révision nécessite un mot enregistré depuis la leçon de départ. Revenez à la leçon, enregistrez un mot, puis réessayez.",
+        "loadFailed": "Impossible de charger vos mots enregistrés. Revenez à la leçon de départ et relancez la mini-révision.",
+        "backToLesson": "Retour à la leçon de départ"
+      }
+    },
+    "wordTooltip": {
+      "tryAgain": "Veuillez réessayer."
+    },
+    "blacklist": {
+      "hidden": "Phrase masquée",
+      "undo": "Annuler",
+      "undoFailed": "Impossible d’annuler le masquage",
+      "hideFailed": "Impossible de masquer la phrase",
+      "title": "Passer et masquer cette phrase"
+    },
+    "empty": {
+      "reviewTitle": "Rien à réviser",
+      "newTitle": "Aucune nouvelle phrase",
+      "reviewBody": "Aucune phrase n’est à réviser pour le moment. Essayez d’en apprendre de nouvelles ou revenez plus tard.",
+      "newBody": "Vous avez vu toutes les phrases de cette collection. Essayez une autre collection ou révisez les phrases existantes.",
+      "back": "Retour",
+      "learnNewInstead": "Apprendre de nouvelles phrases"
+    },
+    "feedback": {
+      "correct": "Correct !",
+      "incorrect": "Incorrect",
+      "listenAgain": "Réécouter",
+      "saveWordFailed": "Impossible d’enregistrer le mot dans le vocabulaire",
+      "addToAnkiFailed": "Échec de l’ajout à Anki",
+      "lookUp": "Chercher {word}",
+      "answerRevealed": "Réponse révélée",
+      "perfect": "Parfait !",
+      "accuracy": "{percent} % correct ({correct}/{total} mots)",
+      "pointsBonus": " · +{points} points",
+      "nothingTyped": "(rien saisi)",
+      "youTyped": "Vous avez saisi",
+      "sentence": "Phrase",
+      "translation": "Traduction",
+      "masteryLevel": "Niveau de maîtrise",
+      "mastery": {
+        "level0": "Nouveau",
+        "level25": "En cours",
+        "level50": "Familier",
+        "level75": "Presque acquis",
+        "level100": "Maîtrisé"
+      },
+      "nextSentence": "Phrase suivante",
+      "nextSentenceHint": "Phrase suivante",
+      "pointsEarned": "+{points} points",
+      "yourAnswer": "Votre réponse :",
+      "correctAnswer": "Bonne réponse :",
+      "alreadyAdded": "Déjà ajouté à Anki",
+      "addToAnki": "Ajouter à Anki",
+      "adding": "Ajout…",
+      "explain": "Expliquer",
+      "explaining": "Explication…",
+      "explainFailed": "Impossible de récupérer l’explication"
+    },
+    "dictation": {
+      "prompt": "Tapez la phrase que vous entendez",
+      "replayAria": "Réécouter l’audio",
+      "speed": "Vitesse",
+      "listenAgain": "Réécouter ({count} restants)",
+      "noReplays": "Plus de réécoutes",
+      "placeholder": "Tapez ce que vous entendez…",
+      "surrenderTitle": "Révéler la phrase et continuer (compte comme une erreur)",
+      "surrender": "Abandonner",
+      "check": "Vérifier",
+      "mastery": "Maîtrise :"
+    },
+    "words": {
+      "loading": "Chargement de vos mots",
+      "loadFailed": "Impossible de charger vos mots. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer",
+      "saveFailed": "Impossible d’enregistrer votre réponse. Vérifiez votre connexion et réessayez.",
+      "undoFailed": "Impossible de modifier votre réponse. Réessayez.",
+      "back": "← Retour",
+      "left": "{count} restants",
+      "listen": "Écouter",
+      "chooseMeaning": "Choisissez le sens",
+      "fillIn": "Quel mot complète le blanc ?",
+      "typedFillIn": "Tapez le mot manquant",
+      "typedPlaceholder": "Mot manquant",
+      "check": "Vérifier",
+      "showAnswer": "Afficher la réponse",
+      "correct": "Correct",
+      "incorrect": "Pas tout à fait",
+      "next": "Suivant",
+      "wasWrong": "Je me suis trompé",
+      "nothingDue": "Rien à réviser pour le moment.",
+      "complete": "Série terminée",
+      "answered": "{count, plural, one {# mot révisé} other {# mots révisés}}",
+      "retried": "{count, plural, one {# mot à revoir} other {# mots à revoir}}",
+      "nextDue": "Prochaine révision : {time}",
+      "source": {
+        "library": "Tiré de <link>{name}</link>",
+        "tatoeba": "Tiré de <link>Tatoeba</link>",
+        "ai": "Exemple IA"
+      },
+      "stage": {
+        "new": "Nouveau",
+        "learning": "En cours",
+        "familiar": "Familier",
+        "mastered": "Maîtrisé"
+      },
+      "goal": {
+        "recognize": "Reconnaître",
+        "recognize_spell": "Reconnaître et orthographier"
+      },
+      "recognition": {
+        "reveal": "Afficher le sens",
+        "dontKnow": "Je ne sais pas",
+        "fuzzy": "Flou",
+        "know": "Je connais"
+      },
+      "entry": {
+        "title": "Mes mots",
+        "ready": "{due} à réviser, {fresh} nouveaux",
+        "open": "Réviser les mots",
+        "nothingDue": "Rien à réviser pour le moment. Prochaine révision : {time}",
+        "noWords": "Enregistrez des mots pendant vos lectures pour les retrouver ici en révision.",
+        "failed": "Impossible de charger vos mots.",
+        "goal": "Objectif : {goal}"
+      },
+      "reviewMore": "Série suivante ({count})"
+    }
+  },
+  "vocab": {
+    "states": {
+      "new": "Nouveau",
+      "level1": "Niveau 1",
+      "level2": "Niveau 2",
+      "level3": "Niveau 3",
+      "level4": "Niveau 4",
+      "known": "Connu",
+      "ignored": "Ignoré"
+    },
+    "stateTitle": {
+      "new": "Nouveau - Pas encore étudié",
+      "level1": "Niveau 1 - Tout juste commencé",
+      "level2": "Niveau 2 - En cours d’apprentissage",
+      "level3": "Niveau 3 - Familier",
+      "level4": "Niveau 4 - Presque connu",
+      "known": "Connu - Entièrement acquis",
+      "ignored": "Ignoré - Masqué de l’étude"
+    },
+    "stats": {
+      "total": "Total des mots",
+      "learning": "En cours",
+      "known": "Connus",
+      "ignored": "Ignorés"
+    },
+    "list": {
+      "phrase": "locution",
+      "confirmBulkDelete": "Voulez-vous vraiment supprimer {count} entrées de vocabulaire ?",
+      "searchPlaceholder": "Rechercher des mots, traductions ou phrases…",
+      "searchWords": "Rechercher des mots…",
+      "filter": {
+        "all": "Tout",
+        "learning": "En cours"
+      },
+      "allCollections": "Toutes les collections",
+      "exporting": "Exportation…",
+      "exportToAnki": "Exporter vers Anki ({count})",
+      "updating": "Mise à jour…",
+      "markAsKnown": "Marquer comme connu ({count})",
+      "deleting": "Suppression…",
+      "delete": "Supprimer ({count})",
+      "syncing": "Synchronisation…",
+      "syncWithAnki": "Synchroniser avec Anki",
+      "ankiTip": {
+        "title": "Configuration d’Anki",
+        "body": "Cliquez ici si vous avez besoin d’aide pour configurer Anki."
+      },
+      "results": "{filtered} sur {total} entrées",
+      "resultsSelected": "{filtered} sur {total} entrées ({selected} sélectionnée(s))",
+      "columns": {
+        "text": "Mot / Locution",
+        "translation": "Traduction",
+        "state": "Statut",
+        "source": "Source",
+        "dateAdded": "Date d’ajout",
+        "anki": "Anki"
+      },
+      "loading": "Chargement du vocabulaire…",
+      "emptyNoEntries": "Aucune entrée de vocabulaire pour le moment. Commencez à lire pour ajouter des mots !",
+      "emptyNoMatches": "Aucune entrée ne correspond à vos filtres.",
+      "exportDialog": {
+        "title": "Exporter vers Anki",
+        "description": "{count, plural, one {# mot} other {# mots}} sélectionné(s). Choisissez un type de carte.",
+        "basic": "Basique",
+        "basicDescription": "Carte recto/verso. Phrase au recto, traduction au verso.",
+        "cloze": "Texte à trous",
+        "clozeDescription": "Le mot est masqué dans la phrase ; retrouvez-le grâce au contexte.",
+        "cancel": "Annuler",
+        "confirm": "Exporter {count, plural, one {# carte} other {# cartes}}"
+      }
+    },
+    "pagination": {
+      "label": "Pagination du vocabulaire",
+      "rowsPerPage": "Lignes par page",
+      "range": "{from}–{to} sur {total}",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {current} sur {total}"
+    },
+    "detail": {
+      "confirmDelete": "Voulez-vous vraiment supprimer cette entrée de vocabulaire ?",
+      "phrase": "Locution",
+      "word": "Mot",
+      "close": "Fermer",
+      "translation": "Traduction",
+      "contextSentence": "Phrase de contexte",
+      "learningState": "Niveau d’apprentissage",
+      "added": "Ajouté :",
+      "reviewCount": "Nombre de révisions :",
+      "syncedToAnki": "Synchronisé avec Anki",
+      "noteId": "(Note n° {id})",
+      "deleting": "Suppression…",
+      "delete": "Supprimer",
+      "cancel": "Annuler",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer",
+      "edit": "Modifier",
+      "idiomaticMeaning": "Sens idiomatique",
+      "literalBreakdown": "Littéralement",
+      "usageNotes": "Usage"
+    },
+    "page": {
+      "title": "Vocabulaire",
+      "loadFailed": "Impossible de charger les données de vocabulaire",
+      "entryUpdated": "Entrée mise à jour",
+      "updateFailed": "Impossible de mettre à jour l’entrée",
+      "entryDeleted": "Entrée supprimée",
+      "deleteFailed": "Impossible de supprimer l’entrée",
+      "allSynced": "Toutes les entrées sélectionnées sont déjà synchronisées avec Anki.",
+      "cardType": {
+        "basic": "basique",
+        "cloze": "à trous"
+      },
+      "queuedPartial": "{queued, plural, one {# carte mise en file} other {# cartes mises en file}}, {failed} échouée(s) ({error})",
+      "queuedOk": "{queued, plural, one {# carte {cardType} mise en file} other {# cartes {cardType} mises en file}} — elles apparaîtront à la prochaine synchro Anki",
+      "queueFailed": "Impossible de mettre les cartes en file pour Anki",
+      "notConnected": "Anki n’est pas connecté. Vérifiez qu’Anki est ouvert avec AnkiConnect.",
+      "exported": "{count, plural, one {# carte {cardType} exportée} other {# cartes {cardType} exportées}} vers « {deck} »",
+      "exportPartial": "{count} cartes {cardType} exportées, {failed} échouée(s)",
+      "markedKnown": "{count} entrées marquées comme connues",
+      "markKnownFailed": "Impossible de marquer les entrées comme connues",
+      "synced": "{cards, plural, one {# carte Anki synchronisée} other {# cartes Anki synchronisées}} — {upgraded} mise(s) à jour.",
+      "syncedImported": "{cards, plural, one {# carte Anki synchronisée} other {# cartes Anki synchronisées}} — {upgraded} mise(s) à jour, {imported} importée(s) depuis Anki.",
+      "syncFailed": "Échec de la synchronisation avec Anki",
+      "openAnkiSetup": "Configurer Anki",
+      "addonPill": "Synchro Anki via extension",
+      "ankiTip": {
+        "title": "Configuration d’Anki",
+        "body": "Cliquez ici si vous avez besoin d’aide pour configurer Anki."
+      },
+      "checking": "Vérification de la connexion Anki…",
+      "connected": "Anki connecté",
+      "disconnected": "Anki déconnecté"
+    }
+  },
+  "reader": {
+    "aiNotice": {
+      "title": "Votre texte est envoyé à un service d’IA",
+      "body": "Lorsque vous cherchez une expression, demandez une explication, traduisez une phrase ou discutez avec le tuteur, le texte sélectionné ainsi qu’un peu de contexte environnant sont envoyés aux modèles Qwen d’Alibaba Cloud, ou au fournisseur d’IA dont vous avez ajouté la clé, afin de générer la réponse. Les recherches dans le dictionnaire n’utilisent pas l’IA. La page de confidentialité contient tous les détails.",
+      "agree": "J’accepte",
+      "decline": "Pas maintenant"
+    },
+    "page": {
+      "analyticsDifficulty": "Difficulté de lecture",
+      "analyticsTooEasy": "Trop facile",
+      "analyticsJustRight": "Adapté",
+      "analyticsTooHard": "Trop difficile",
+      "readingSection": "Section {number}",
+      "lessonNotFound": "Leçon introuvable",
+      "loadFailed": "Impossible de charger la leçon",
+      "retryFailed": "Impossible de relancer la transcription",
+      "phraseFailed": "Échec de la traduction de l’expression. Vérifiez votre fournisseur d’IA dans les paramètres.",
+      "wordFailed": "Échec de la traduction du mot. Vérifiez votre fournisseur d’IA dans les paramètres.",
+      "contextFailed": "Impossible d’obtenir la traduction contextuelle.",
+      "aiDeclined": "Le service d’IA a refusé ce passage. Essayez une autre phrase ou une sélection plus courte.",
+      "retranslateFailed": "Échec de la retraduction",
+      "saveFailed": "Impossible d’enregistrer le mot — vérifiez votre connexion et réessayez.",
+      "saveFailedShort": "Impossible d’enregistrer le mot — vérifiez votre connexion.",
+      "knownFailed": "Impossible de marquer le mot comme connu — vérifiez votre connexion.",
+      "ignoreFailed": "Impossible d’ignorer le mot — vérifiez votre connexion.",
+      "levelFailed": "Impossible de définir le niveau du mot — vérifiez votre connexion.",
+      "onboardingWordAdded": "« {word} » ajouté. Votre révision est prête.",
+      "miniReviewFailed": "Impossible de lancer la mini-révision. Veuillez réessayer.",
+      "onboardingSkipFailed": "Impossible de passer le guide. Veuillez réessayer.",
+      "copied": "Copié",
+      "loading": "Chargement de la leçon…",
+      "goToLibrary": "Aller à la bibliothèque",
+      "backToLibrary": "Retour à la bibliothèque",
+      "transcribing": "Transcription audio en cours…",
+      "transcribingBody": "« {title} » est en cours de transcription en arrière-plan. Cela prend généralement quelques minutes ; la leçon s’ouvrira automatiquement dès qu’elle sera prête.",
+      "transcriptionFailed": "Échec de la transcription",
+      "retry": "Réessayer",
+      "listenAlong": "Écouter en lisant",
+      "askTutorPromptWithSentence": "Explique « {word} » dans cette phrase : « {sentence} »",
+      "askTutorPromptWord": "Explique « {word} » et comment il s’utilise.",
+      "chapterEndTitle": "Fin du chapitre",
+      "chapterEndSummary": "{remaining, plural, one {# mot non touché} other {# mots non touchés}} · {saved, plural, one {# enregistré} other {# enregistrés}}",
+      "chapterEndAllClear": "Tous les mots traités · {saved, plural, one {# enregistré} other {# enregistrés}}",
+      "markRemainingKnown": "Marquer le reste comme connu ({count})",
+      "markedRemainingKnown": "{count, plural, one {# mot marqué comme connu} other {# mots marqués comme connus}}",
+      "undoMarkRemaining": "Annuler",
+      "reviewChapterWords": "Réviser les mots enregistrés ({count})",
+      "displayMenu": "Affichage de lecture et audio",
+      "wordMarking": "Marquage des mots",
+      "markingMode": {
+        "saved": "Soulignement des mots enregistrés",
+        "smart": "Indices intelligents des mots inconnus",
+        "clean": "Papier vierge"
+      },
+      "markingModeHint": {
+        "saved": "De fins soulignements ocre discontinus marquent les mots que vous apprenez et s’estompent à mesure qu’ils deviennent familiers.",
+        "smart": "Des traits ocre marquent les mots enregistrés ; de discrets points gris signalent les mots peu familiers.",
+        "clean": "Texte brut sans aucun marquage de mots."
+      },
+      "audioSection": "Prononciation",
+      "autoPronounce": "Prononciation automatique au clic",
+      "autoPronounceTouch": "Prononciation automatique au toucher",
+      "autoPronounceHint": "Désactivé par défaut. Touchez l’icône haut-parleur à tout moment pour entendre un mot.",
+      "settingSaveFailed": "Impossible d’enregistrer ce réglage. Réessayez."
+    },
+    "markdown": {
+      "saveFailed": "Échec de l’enregistrement",
+      "back": "Retour",
+      "cancel": "Annuler",
+      "saving": "Enregistrement…",
+      "saveChanges": "Enregistrer",
+      "pronunciation": "Prononciation : {mode}",
+      "annotation": {
+        "off": "Désactivé",
+        "learning": "Mots en cours",
+        "all": "Tous les mots"
+      },
+      "editText": "Modifier le texte",
+      "editHint": "Markdown pris en charge. Le statut du vocabulaire est lié à chaque mot, vos modifications ne réinitialisent donc pas votre progression.",
+      "captionsAuto": "Sous-titres générés automatiquement",
+      "captionsCreator": "Sous-titres du créateur",
+      "openOnYouTube": "Ouvrir sur YouTube",
+      "playFromHere": "Lire à partir d’ici",
+      "playFrom": "Lire à partir de {time}",
+      "openLink": "Ouvrir le lien d’origine dans un nouvel onglet",
+      "jumpHighlight": "Résultat de recherche",
+      "jumpHighlightQuery": "Résultat pour « {query} »",
+      "dismissHighlight": "Masquer le surlignage"
+    },
+    "drawer": {
+      "wordDefinition": "Définition du mot",
+      "definitionOf": "Définition de {word}",
+      "clickToLookUp": "Cliquez sur un mot pour le consulter.",
+      "state": {
+        "new": "Nouveau",
+        "level1": "Niveau 1",
+        "level2": "Niveau 2",
+        "level3": "Niveau 3",
+        "level4": "Niveau 4",
+        "known": "Connu",
+        "ignored": "Ignoré"
+      },
+      "hearPronunciation": "Écouter la prononciation",
+      "sourceAiInContext": "IA · en contexte",
+      "sourceAiSaved": "IA · enregistré",
+      "sourceSaved": "enregistré",
+      "sourceLearned": "appris",
+      "sourceOnDevice": "hors ligne",
+      "sourceAi": "IA",
+      "close": "Fermer",
+      "closeEsc": "Fermer (Échap)",
+      "lookingUp": "Recherche…",
+      "dictionaryDetails": "Détails du dictionnaire",
+      "showDictionary": "Afficher le dictionnaire ({count})",
+      "noDefinition": "Aucune définition trouvée.",
+      "backToDefinition": "Retour à la définition",
+      "moreActions": "Plus d’actions",
+      "expandSheet": "Agrandir la définition",
+      "collapseSheet": "Réduire la définition",
+      "saveWord": "Ajouter au vocabulaire",
+      "wordSaved": "Ajouté au vocabulaire",
+      "undoSave": "Annuler",
+      "repeatLookup": "Vous avez déjà consulté ce mot.",
+      "originalDefinition": "Définition d’origine",
+      "contextHeading": "Dans cette phrase",
+      "contextRetry": "Réessayer l’explication en contexte",
+      "inContextTitle": "Traduire avec l’IA selon le contexte de la phrase",
+      "inContext": "En contexte",
+      "askingAi": "Demande à l’IA…",
+      "enrichTitle": "Ajouter API, étymologie, tous les sens et formes associées",
+      "enrich": "Enrichir",
+      "enriching": "Enrichissement…",
+      "idiomaticMeaning": "Sens idiomatique",
+      "literally": "Littéralement",
+      "usage": "Usage",
+      "etymology": "Étymologie",
+      "relatedForms": "Formes associées",
+      "showFewer": "Afficher moins",
+      "showAll": "Tout afficher ({count})",
+      "hearSentence": "Écouter la phrase",
+      "onboardingAdded": "Ajouté à votre première révision",
+      "onboardingChoose": "Sélectionnez Ajouter au vocabulaire pour enregistrer ce mot.",
+      "onboardingReady": "{count}/{target} prêts",
+      "saveAtLevel": "Enregistrer au niveau {level}",
+      "levelTitle": "Niveau {level}",
+      "levelCaption": "1 Nouveau · 2 En cours · 3 Familier · 4 Maîtrisé",
+      "markKnownTitle": "Marquer comme connu (K)",
+      "known": "✓ Connu",
+      "ignoreTitle": "Ignorer (X)",
+      "ignore": "✕ Ignorer",
+      "retranslateTitle": "Forcer une nouvelle recherche IA (ignore le dictionnaire)",
+      "retranslate": "Retraduire avec l’IA",
+      "findInLibrary": "Chercher dans la bibliothèque",
+      "findInLibraryTitle": "Rechercher dans votre bibliothèque les phrases contenant ce mot",
+      "ankiAdded": "✓ Ajouté à Anki",
+      "ankiAdding": "Ajout…",
+      "ankiError": "Erreur Anki — réessayer",
+      "ankiAdd": "Ajouter à Anki",
+      "clozeAdd": "Ajouter à Anki en texte à trous",
+      "clozePick": "Choisissez un mot à masquer :",
+      "clozeSent": "✓ Envoyé à Anki",
+      "clozeSending": "Envoi…",
+      "clozeError": "Erreur — réessayer",
+      "clozeSend": "Envoyer à Anki",
+      "cancel": "Annuler",
+      "lookUp": "Chercher {word}",
+      "announce": {
+        "lookingUp": "Recherche de {word}.",
+        "lookupFailed": "Échec de la recherche pour {word}. {error}",
+        "definitionLoaded": "Définition chargée pour {word}.",
+        "noDefinitionFound": "Aucune définition trouvée pour {word}."
+      },
+      "examples": "Exemples",
+      "englishDefinitions": "Définitions en anglais",
+      "oxford3000": "Oxford 3000",
+      "collinsTitle": "Collins : {stars} étoiles sur 5",
+      "frequencyRank": "Fréquence nº {rank}",
+      "tags": {
+        "zk": "Zhongkao",
+        "gk": "Gaokao",
+        "ky": "Kaoyan",
+        "cet4": "CET-4",
+        "cet6": "CET-6",
+        "toefl": "TOEFL",
+        "ielts": "IELTS",
+        "gre": "GRE"
+      },
+      "lemma": {
+        "formOf": "forme de",
+        "derivedFrom": "dérivé de",
+        "pastParticiple": "participe passé de",
+        "repetition": "répétition de",
+        "abstractNoun": "nom abstrait issu de",
+        "diminutive": "diminutif de",
+        "nominalization": "nominalisation de",
+        "adverbial": "forme adverbiale de",
+        "plural": "pluriel de",
+        "presentTense": "présent de",
+        "pastTense": "passé de",
+        "futureTense": "futur de",
+        "conditional": "conditionnel de",
+        "imperative": "impératif de",
+        "compound": "composé se terminant par",
+        "related": "lié à",
+        "ending": "(+{ending})"
+      },
+      "pos": {
+        "noun": "nom",
+        "verb": "verbe",
+        "adj": "adj",
+        "adv": "adv",
+        "pron": "pron",
+        "prep": "prép",
+        "postp": "postp",
+        "conj": "conj",
+        "intj": "interj",
+        "num": "num",
+        "det": "dét",
+        "article": "article",
+        "particle": "particule",
+        "phrase": "locution",
+        "name": "nom propre",
+        "prefix": "préfixe",
+        "suffix": "suffixe",
+        "affix": "affixe",
+        "root": "racine",
+        "counter": "classificateur",
+        "proverb": "proverbe",
+        "contraction": "contraction",
+        "character": "caractère",
+        "symbol": "symbole",
+        "punct": "ponct",
+        "abbrev": "abrév"
+      },
+      "explainSentence": "Analyser la phrase",
+      "explainSentenceRetry": "Réessayer l’analyse de phrase",
+      "explainingSentence": "Analyse en cours…",
+      "sentenceBreakdownHeading": "Analyse de la phrase",
+      "askTutor": "Demander au tuteur"
+    },
+    "onboardingTip": {
+      "dismiss": "Fermer l’astuce d’accueil"
+    },
+    "youtube": {
+      "playerTitle": "Lecteur vidéo YouTube"
+    },
+    "wordCell": {
+      "lookUp": "Chercher {text}"
+    },
+    "coach": {
+      "ariaLabel": "Première leçon guidée",
+      "skip": "Passer le guide",
+      "startPractice": "Réviser votre mot →",
+      "lookup": {
+        "title": "Touchez un mot que vous ne connaissez pas",
+        "body": "Chaque mot de la leçon peut être consulté. Touchez ou cliquez sur un mot pour voir son sens ici.",
+        "bodyAutoSave": "Chaque mot de la leçon peut être consulté. Touchez ou cliquez sur un mot pour voir son sens. Readfox l’enregistre pour vos révisions."
+      },
+      "save": {
+        "title": "Enregistrez ce mot pour le réviser",
+        "body": "Sélectionnez Ajouter au vocabulaire dans le panneau de définition. Le mot rejoindra votre liste de révision."
+      },
+      "practice": {
+        "title": "Votre mot est prêt à être révisé",
+        "body": "Essayez une courte révision de 10 secondes sur votre mot enregistré."
+      },
+      "step": "Étape {step} sur {total}"
+    },
+    "listen": {
+      "back": "Retour",
+      "readAsText": "Lire en texte",
+      "mode": {
+        "continuous": "continu",
+        "shadow": "répétition"
+      },
+      "sentenceProgress": "Phrase {current} sur {total}",
+      "seek": "Aller à",
+      "playbackSpeed": "Vitesse de lecture",
+      "previousSentence": "Phrase précédente",
+      "backSeconds": "Reculer de {seconds} secondes",
+      "forwardSeconds": "Avancer de {seconds} secondes",
+      "pause": "Pause",
+      "play": "Lecture",
+      "repeatSentence": "Répéter la phrase",
+      "nextSentence": "Phrase suivante",
+      "noVoiceAvailable": "Aucune voix de navigateur pour le {language} n’a été trouvée sur cet appareil. Installez-en une dans les réglages système pour écouter la lecture.",
+      "speechError": "Impossible de lire l’audio. Touchez Lecture pour réessayer.",
+      "speechStalled": "La synthèse vocale du navigateur s’est interrompue. Touchez Lecture pour reprendre.",
+      "voiceGender": "Voix",
+      "femaleVoice": "Féminine",
+      "maleVoice": "Masculine"
+    }
+  },
+  "subscribe": {
+    "checkoutFailed": "Impossible de lancer le paiement. Veuillez réessayer dans un instant.",
+    "title": {
+      "suspended": "Votre compte est suspendu",
+      "lapsedFree": "Vous êtes maintenant sur Readfox Free",
+      "lapsed": "Votre abonnement est terminé",
+      "free": "Choisissez comment vous voulez apprendre",
+      "paid": "S’abonner à Readfox"
+    },
+    "body": {
+      "suspended": "L’accès à l’application est suspendu. Vous pouvez toujours exporter vos données d’apprentissage ou vous déconnecter ci-dessous.",
+      "lapsedFree": "Vos textes, votre vocabulaire, vos liens Anki et votre historique d’apprentissage sont intacts. Continuez avec Free ou renouvelez pour obtenir des quotas IA plus élevés.",
+      "lapsed": "Tout ce que vous avez construit est en sécurité et exactement tel que vous l’avez laissé — renouvelez pour reprendre là où vous en étiez.",
+      "free": "Free offre un cycle complet de lecture avec 50 réponses IA détaillées chaque mois. Passez à une offre supérieure quand vous souhaitez des quotas plus importants.",
+      "paid": "Readfox est un service payant. Vous préférez gratuit ? Readfox est open source et auto-hébergeable."
+    },
+    "loadingPlans": "Chargement des offres d’abonnement",
+    "unavailable": "Le paiement est momentanément indisponible — veuillez réessayer un peu plus tard. Votre compte et vos données ne sont pas affectés.",
+    "suspendedHelp": "Si vous pensez qu’il s’agit d’une erreur, contactez l’assistance. Aucune donnée d’apprentissage n’a été supprimée.",
+    "promoReady": "Le code <strong>{promo}</strong> est prêt. Nous l’appliquerons lorsque vous continuerez, et le total remisé s’affichera au paiement.",
+    "promoUnknown": "Le code <strong>{promo}</strong> n’est pas valide ou a expiré. Toutes les offres ci-dessous restent disponibles à leur tarif habituel.",
+    "activating": "Paiement reçu — activation de votre compte…",
+    "slow": "Paiement reçu. L’activation prend plus de temps que d’habitude — cette page continue de vérifier, ou revenez dans quelques minutes.",
+    "freeName": "Free",
+    "currentPlan": "Offre actuelle",
+    "forever": "pour toujours",
+    "freeTagline": "Lisez, recherchez des mots, enregistrez ce que vous apprenez et emportez vos données.",
+    "freeFeatures": {
+      "export": "Exportez vos données d’apprentissage à tout moment"
+    },
+    "continueFree": "Continuer avec Free",
+    "checkoutYear": "Passer au paiement — {price}/an",
+    "subscribeYear": "S’abonner à l’année — {price}/an",
+    "checkoutMonth": "Passer au paiement — {price}/mois",
+    "subscribeMonth": "S’abonner — {price}/mois",
+    "orMonth": "ou {price}/mois",
+    "orYear": "ou {price}/an — économisez environ 20 %",
+    "selected": "Sélectionnée",
+    "perMonth": "/mois",
+    "annualNote": "{price}/an, économisez {percent} %",
+    "annualNoteNoSave": "{price}/an",
+    "openingCheckoutLabel": "Ouverture du paiement",
+    "openingCheckout": "Ouverture du paiement…",
+    "exportData": "Exporter mes données",
+    "signOut": "Se déconnecter",
+    "subscribeYearNoPrice": "S’abonner à l’année",
+    "orYearNoPrice": "ou payer à l’année — économisez environ 20 %",
+    "subscribeMonthNoPrice": "S’abonner au mois",
+    "orMonthNoPrice": "ou payer au mois",
+    "back": "Retour à l’application",
+    "methodCn": "Alipay / WeChat Pay (RMB, paiement unique)",
+    "methodCard": "Carte / PayPal / Apple Pay (renouvellement automatique)",
+    "channelAlipay": "Alipay",
+    "channelWechat": "WeChat Pay",
+    "cnNote": "Paiement unique sans renouvellement automatique. Renouvelez avant l’échéance et la durée s’ajoute.",
+    "cnYearNote": "12 mois pour {price}, environ 20 % d’économie",
+    "cnHigherPlan": "Votre offre actuelle est supérieure à celle-ci ; vous ne pouvez donc pas acheter une offre inférieure maintenant.",
+    "cnSubscriptionActive": "Vous avez déjà un abonnement à renouvellement automatique. Résiliez-le d’abord dans Paramètres → Offre.",
+    "cnNotPaid": "Ce paiement n’a pas été finalisé.",
+    "cnChecking": "Vérification de cette commande auprès du prestataire de paiement…",
+    "cnWaitingTitle": "En attente de votre paiement",
+    "cnWaitingBody": "La page de paiement s’est ouverte dans un nouvel onglet. Réglez-y votre commande ; cette page se met à jour automatiquement. Si vous fermez cet onglet sans payer, rien n’est débité.",
+    "cnReopen": "Rouvrir la page de paiement",
+    "cnUnpaidTitle": "Cette commande n’est pas encore payée",
+    "cnUnpaidBody": "Si vous avez payé, patientez quelques secondes et vérifiez à nouveau. Si vous avez changé d’avis, annulez : rien n’est débité.",
+    "cnResume": "Continuer vers le paiement",
+    "cnRecheck": "J’ai payé, vérifier à nouveau",
+    "cnCancel": "Annuler la commande",
+    "cnPaidTitle": "Bienvenue sur {plan} ! Votre paiement a bien été effectué.",
+    "cnPaidUntil": "{plan} est valable jusqu’au {date}.",
+    "cnPaidStart": "Commencer à lire",
+    "grantActive": "Offre actuelle : {plan}, valable jusqu’au {date}.",
+    "cnBuyMonth": "1 mois · {price}",
+    "cnBuyYear": "12 mois · {price}",
+    "cardPending": "Les paiements par carte et PayPal sont en développement. Pour l’instant, vous pouvez payer avec Alipay ou WeChat Pay."
+  },
+  "refund": {
+    "title": "Demander un remboursement",
+    "rules": "Votre offre {plan} a été achetée en RMB. Vous pouvez demander un remboursement jusqu’au {deadline} si vous n’avez pas utilisé plus de 10 % du quota d’IA de l’offre depuis votre paiement. Chaque compte a droit à un remboursement. Le montant est reversé sur le compte utilisé pour le paiement, et votre offre repasse à Free.",
+    "request": "Demander un remboursement",
+    "confirm": "Votre offre prend fin dès l’approbation du remboursement. Voulez-vous envoyer la demande ?",
+    "submit": "Envoyer la demande",
+    "cancel": "Annuler",
+    "pending": "Votre demande a été envoyée. Nous allons la vérifier et procéder au remboursement.",
+    "usedTooMuch": "Vous avez utilisé {percent} % du quota depuis votre paiement, ce qui dépasse la limite de 10 % ; cette commande ne peut donc pas être remboursée.",
+    "submitted": "Demande envoyée",
+    "notAllowed": "Cette commande ne peut pas être remboursée maintenant",
+    "failed": "Impossible d’envoyer la demande"
+  },
+  "vocabTest": {
+    "title": "Test gratuit de vocabulaire anglais",
+    "metaTitle": "Test gratuit de vocabulaire anglais : combien de mots connaissez-vous ?",
+    "metaDescription": "Passez le test gratuit de vocabulaire anglais en 2 minutes et consultez tous vos résultats sans compte. Enregistrez votre résultat et obtenez un PDF avec un compte gratuit.",
+    "langTitle": "Test gratuit de vocabulaire : {language}",
+    "langMetaTitle": "Test gratuit de vocabulaire : {language} — combien de mots connaissez-vous ?",
+    "langMetaDescription": "Passez le test gratuit de vocabulaire en {language} en 2 minutes, sans compte, découvrez votre niveau CECR (A1–C2) et trouvez des livres gratuits adaptés.",
+    "langIntroLead": "Découvrez combien de mots en {language} vous connaissez et recevez des recommandations de livres adaptés à votre niveau.",
+    "langBooksLink": "Vous hésitez sur votre niveau ? Testez votre vocabulaire en {language} en 2 minutes",
+    "currentLevelFor": "Votre niveau actuel en {language} : {level}",
+    "noLevelYetFor": "Vous n’avez pas encore défini de niveau en {language}.",
+    "switchLabel": "Langue du test",
+    "initialEstimate": "Première estimation : {count, number} mots",
+    "estimateChange": "Estimation {change}",
+    "introLead": "Découvrez combien de mots anglais vous connaissez et recevez des recommandations de livres adaptés à votre niveau.",
+    "introFacts": "Gratuit · Sans compte · Premier résultat après 8 questions",
+    "resultReady": "Résultat disponible",
+    "resultMilestone": "Résultats après {count, number}",
+    "answerBreakdown": "Correct : {right} · Incertain : {unsure} · Incorrect : {wrong}",
+    "intro": "Un mot anglais apparaît à la fois, avec trois sens et « Aucun de ces choix ». Choisissez le bon sens ou appuyez sur « Je ne sais pas » si vous ne connaissez pas le mot : deviner réduit la précision. Après chaque réponse, vous voyez si elle est correcte, puis le mot suivant apparaît automatiquement. Les trois premiers mots sont de difficulté moyenne. Ensuite, les mots sont choisis autour de votre niveau estimé. Après 8 mots, vous pouvez voir votre résultat ; plus vous répondez, plus la fourchette est précise. Le test couvre les 40 000 mots les plus fréquents. Vos réponses ne sont pas stockées sur notre serveur. Votre dernier résultat reste dans ce navigateur pendant 30 jours. Ce navigateur mémorise aussi les mots proposés afin que votre prochain test utilise de nouveaux mots.",
+    "start": "Commencer le test",
+    "resultHeading": "Votre résultat",
+    "estimate": "Environ {count, number} ± {margin, number} mots",
+    "level": "Environ {level}",
+    "explain": "Il s’agit d’une estimation. Les mots d’une même famille, comme « help », « helps » et « helped », comptent pour un seul mot.",
+    "retake": "Refaire le test",
+    "missedTitle": "Mots que vous ne connaissez peut-être pas encore",
+    "missedHint": "Vous avez répondu incorrectement ou choisi « Je ne sais pas ». Le bon sens est affiché.",
+    "booksTitle": "Des livres pour vous",
+    "booksIntro": "Des livres gratuits adaptés à votre niveau.",
+    "coverage": "Vous pouvez lire environ {percent} % des mots",
+    "bookLevel": "Niveau {level}",
+    "browse": "Parcourir tous les livres gratuits",
+    "useLevel": "Utiliser {level} et poursuivre la configuration",
+    "credit": "Données : {source}",
+    "booksLink": "Vous hésitez sur votre niveau ? Testez votre vocabulaire anglais en 2 minutes",
+    "setupLink": "Vous hésitez ? Passez le test de vocabulaire en 2 minutes",
+    "setupNote": "Selon votre test de vocabulaire : environ {count, number} mots",
+    "lastResult": "Votre dernier résultat : environ {count, number} mots",
+    "testHeading": "Test de vocabulaire",
+    "dontKnowHint": "Ne devinez pas. En cas de doute, appuyez sur « Je ne sais pas » pour garder un résultat précis.",
+    "keysHint": "Clavier : 1 à 4 pour choisir (4 signifie « Aucun de ces choix »), 0 si vous ne savez pas, toute touche pour continuer",
+    "seeResult": "Voir mon résultat",
+    "seeResultAfter": "Résultat après {count, plural, one {# mot supplémentaire} other {# mots supplémentaires}}",
+    "answered": "{count, plural, one {# réponse} other {# réponses}}",
+    "liveWaiting": "Encore {count, plural, one {# mot} other {# mots}} avant la première estimation",
+    "liveEstimate": "Actuellement : environ {count, number} ± {margin, number} mots",
+    "liveCapped": "Actuellement : plus de 30 000 mots",
+    "precision": "Précision : {level}",
+    "precisionLevel": {
+      "low": "faible",
+      "medium": "moyenne",
+      "high": "élevée"
+    },
+    "precisionHint": "Davantage de réponses peuvent réduire la fourchette.",
+    "enough": "La précision est suffisante. Vous pouvez voir votre résultat.",
+    "estimateCapped": "Plus de 30 000 mots",
+    "precisionResult": "Précision : {level} ({count, plural, one {# mot} other {# mots}} répondu)",
+    "continue": "Répondre à plus de questions pour affiner la fourchette",
+    "chooseMeaning": "Quel sens est correct ?",
+    "notSure": "Je ne sais pas",
+    "guessingTitle": "Conseil : moins deviner améliore le résultat",
+    "guessingBody": "Beaucoup de vos réponses étaient incorrectes, ce qui indique généralement que vous avez deviné. Le score tient déjà compte de la chance, mais choisir « Je ne sais pas » pour un mot inconnu réduit la fourchette.",
+    "liveRange": "Actuellement : de {low, number} à {high, number} mots",
+    "estimateRange": "De 0 à {high, number} mots",
+    "noneOfAbove": "Aucun de ces choix",
+    "feedbackRight": "Correct",
+    "feedbackWrong": "Pas tout à fait. La bonne réponse est indiquée.",
+    "feedbackUnsure": "La bonne réponse est indiquée.",
+    "trueMeaning": "Le mot signifie",
+    "skipHint": "Appuyez n’importe où pour continuer",
+    "announceRight": "Correct.",
+    "announceWrong": "Incorrect. {word} signifie {meaning}.",
+    "announceUnsure": "{word} signifie {meaning}.",
+    "loading": "Chargement des mots…",
+    "retryStart": "Réessayer",
+    "loadError": "La liste de mots n’a pas pu être chargée. Vérifiez votre connexion et réessayez.",
+    "takeTest": "Tester mon vocabulaire (2 min)",
+    "navLink": "Test de vocabulaire",
+    "currentLevel": "Votre niveau actuel en anglais : {level}",
+    "noLevelYet": "Vous n’avez pas encore défini de niveau en anglais.",
+    "saveLevel": "Définir {level} comme mon niveau",
+    "levelSaved": "Votre niveau est {level}. Les livres proposés en tiennent compte.",
+    "saveLevelFailed": "Le niveau n’a pas été enregistré. Réessayez.",
+    "backToLibrary": "Voir les livres adaptés à mon niveau",
+    "faq": {
+      "title": "Questions sur le test",
+      "howQ": "Comment fonctionne le test de vocabulaire ?",
+      "howA": "Un mot anglais apparaît à la fois. Choisissez son sens parmi trois options ou « Aucun de ces choix ». Les trois premiers mots sont de difficulté moyenne. Ensuite, les mots sont choisis autour de votre niveau estimé. Votre résultat est disponible après 8 mots.",
+      "accuracyQ": "Quelle est la précision du résultat ?",
+      "accuracyA": "Le résultat est une fourchette, pas un nombre unique. Plus vous répondez, plus la fourchette est précise. Les mots d’une même famille comptent pour un seul mot : « help », « helps » et « helped » en sont un exemple. Choisir « Je ne sais pas » au lieu de deviner préserve la précision.",
+      "freeQ": "Le test est-il gratuit ? Faut-il un compte ?",
+      "freeA": "Vous pouvez passer le test gratuit et consulter tous vos résultats sans compte. Un compte Readfox gratuit est nécessaire uniquement pour enregistrer votre résultat et le recevoir par e-mail au format PDF.",
+      "langFreeA": "Vous pouvez passer le test gratuit et consulter tous vos résultats sans compte. Un compte Readfox gratuit permet d’enregistrer votre niveau CECR pour obtenir des recommandations de livres.",
+      "levelQ": "Que signifie mon niveau pour la lecture ?",
+      "levelA": "Votre vocabulaire correspond à un niveau CECR de A1 à C2. Le test propose des livres gratuits dont vous connaissez déjà environ 95 % des mots, seuil à partir duquel la lecture devient confortable."
+    },
+    "report": {
+      "save": "Enregistrer et recevoir un PDF par e-mail",
+      "signInToSave": "Connectez-vous ou inscrivez-vous pour enregistrer votre résultat",
+      "saving": "Enregistrement de votre résultat…",
+      "saved": "Résultat enregistré",
+      "authPrompt": "Connectez-vous ou créez un compte gratuit pour enregistrer ce résultat et recevoir un PDF par e-mail.",
+      "login": "Se connecter",
+      "register": "Créer un compte gratuit",
+      "storageError": "Ce navigateur n’a pas pu conserver le résultat pour la connexion. Autorisez le stockage du navigateur et réessayez.",
+      "saveError": "Impossible de terminer l’enregistrement de ce résultat. Réessayez.",
+      "unverified": "Vérifiez l’adresse e-mail de votre compte avant d’enregistrer ce résultat.",
+      "resumeTitle": "Terminer l’enregistrement de votre résultat de vocabulaire",
+      "draftMissing": "Ce brouillon est introuvable ou a expiré. Retournez au test ou consultez l’historique de vos rapports.",
+      "verificationError": "Le lien e-mail n’a pas pu être vérifié. Reconnectez-vous pour continuer.",
+      "wrongAccount": "Ce résultat a été préparé pour un autre compte.",
+      "switchAccount": "Changer de compte",
+      "confirmEmail": "Enregistrer ce résultat et envoyer le PDF à {email} ?",
+      "history": "Historique des tests de vocabulaire",
+      "loading": "Chargement de vos résultats…",
+      "loadError": "Impossible de charger vos rapports. Réessayez.",
+      "empty": "Vous n’avez pas encore de test de vocabulaire enregistré.",
+      "back": "Retour au test de vocabulaire",
+      "loadMore": "Afficher plus",
+      "reload": "Réessayer",
+      "unavailable": "L’historique des tests de vocabulaire est disponible sur Readfox avec un compte gratuit.",
+      "retry": "Renvoyer l’e-mail",
+      "retrying": "Nouvelle tentative d’envoi…",
+      "retryError": "Impossible de réessayer l’envoi de l’e-mail. Votre résultat est toujours enregistré.",
+      "status": {
+        "pending": "L’e-mail est en attente d’envoi.",
+        "sending": "L’e-mail est en cours d’envoi.",
+        "sent": "Le service de messagerie a accepté le PDF.",
+        "failed": "L’e-mail contenant le PDF n’a pas pu être envoyé. Votre résultat est toujours enregistré.",
+        "unknown": "Impossible de confirmer l’envoi de l’e-mail. Consultez votre boîte de réception ou réessayez.",
+        "held": "Impossible de confirmer l’envoi de l’e-mail. Consultez votre boîte de réception.",
+        "restored": "Ce résultat a été restauré depuis votre sauvegarde."
+      }
+    },
+    "browseBooksHeading": "Entraînez-vous avec des livres gratuits classés par niveau",
+    "browseBooksFor": "Livres en {language}",
+    "shareCard": {
+      "vocabButton": "Partager la carte de résultat",
+      "saved": "Enregistré !",
+      "error": "Impossible de créer la carte",
+      "vocabEyebrow": "Taille du vocabulaire en {language}",
+      "vocabSubtitle": "mots estimés",
+      "bands": "Réponses par tranche de fréquence",
+      "book": "Prêt à lire",
+      "tagline": "Lire un peu chaque jour"
+    }
+  }
+}
