@@ -241,13 +241,18 @@ app.get('/streak', (c) => {
     today,
   );
   const todayRows = rows.filter((row) => row.date === today);
+  const goalProgressByKind = {
+    minutes: goalAmount(todayRows, 'minutes'),
+    reviews: goalAmount(todayRows, 'reviews'),
+  };
 
   return c.json({
     streak: current,
     longest,
     practicedToday: activeDateSet(todayRows).has(today),
     goal,
-    goalProgress: goalAmount(todayRows, goal.kind),
+    goalProgress: goalProgressByKind[goal.kind],
+    goalProgressByKind,
     goalMetToday: activeToday,
   });
 });

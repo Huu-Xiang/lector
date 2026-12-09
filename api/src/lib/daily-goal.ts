@@ -12,8 +12,8 @@ export const DEFAULT_DAILY_GOAL: DailyGoal = { kind: 'minutes', target: 5 };
 
 /** Inclusive target bounds per kind. */
 export const DAILY_GOAL_LIMITS: Record<DailyGoalKind, [number, number]> = {
-  minutes: [1, 120],
-  reviews: [1, 200],
+  minutes: [1, 500],
+  reviews: [1, 999],
 };
 
 export function parseDailyGoal(value: unknown): DailyGoal | null {

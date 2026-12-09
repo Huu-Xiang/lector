@@ -27,10 +27,24 @@ describe('parseDailyGoal', () => {
     });
   });
 
+  test('accepts every integer in both ranges and rejects invalid targets', () => {
+    for (const [kind, max] of [
+      ['minutes', 500],
+      ['reviews', 999],
+    ] as const) {
+      for (let target = 1; target <= max; target++) {
+        expect(parseDailyGoal({ kind, target })).toEqual({ kind, target });
+      }
+      for (const target of [-1, 0, max + 1, 1.5, NaN, Infinity, '5', null]) {
+        expect(parseDailyGoal({ kind, target })).toBeNull();
+      }
+    }
+  });
+
   test('rejects other kinds, fractions and values out of bounds', () => {
     expect(parseDailyGoal({ kind: 'pages', target: 5 })).toBeNull();
     expect(parseDailyGoal({ kind: 'minutes', target: 0 })).toBeNull();
-    expect(parseDailyGoal({ kind: 'minutes', target: 121 })).toBeNull();
+    expect(parseDailyGoal({ kind: 'minutes', target: 501 })).toBeNull();
     expect(parseDailyGoal({ kind: 'minutes', target: 2.5 })).toBeNull();
     expect(parseDailyGoal('minutes:5')).toBeNull();
     expect(parseDailyGoal(null)).toBeNull();

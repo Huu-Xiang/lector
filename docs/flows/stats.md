@@ -37,7 +37,7 @@ flowchart TD
 | Ping | `api/src/lib/study-session.ts` | `recordStudySessionPing` |
 | Ping route | `api/src/routes/study-ping.ts` | `GET /`, `POST /` |
 
-A day counts toward the streak when the daily goal is met (`dailyGoal`: reading minutes or words reviewed; default 5 minutes). Days before `goalStreakSince` count with any lookup, practice or reading minute. The iPhone goal editor lets you choose Reading or Review, then scroll or tap to select minutes or words. Saving updates the same daily goal. Do not compute a streak on a page.
+A day counts toward the streak when the daily goal is met (`dailyGoal`: reading minutes or words reviewed; default 5 minutes). Days before `goalStreakSince` count with any lookup, practice or reading minute. The daily goal editor on web and iPhone uses Reading and Review tabs, a logarithmic slider, quick ticks and a numeric input. Targets are integers: 1–500 minutes or 1–999 words. Dragging previews the goal; releasing, a keyboard commit, a quick tick or input blur saves it. Settings opens the same editor. The streak response includes both app-wide progress amounts so switching units previews the correct count. Failed writes restore the saved goal and offer a retry. Do not compute a streak on a page.
 
 The reader writes `minutesRead` from its visible activity clock. Readfox also reports aggregate reading starts, progress and completions separately from daily stats. A restored position can establish the progress baseline. Effective reading requires visible, recent interaction and a full active minute.
 

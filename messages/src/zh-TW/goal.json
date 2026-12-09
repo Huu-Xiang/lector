@@ -3,8 +3,8 @@
     "editor": {
       "type": "目標類型",
       "kind": {
-        "minutes": "閱讀",
-        "reviews": "複習"
+        "minutes": "閱讀時長",
+        "reviews": "複習詞彙"
       },
       "target": {
         "minutes": "閱讀時間",
@@ -14,7 +14,16 @@
         "minutes": "分鐘",
         "reviews": "個單字"
       },
-      "save": "儲存"
+      "save": "儲存",
+      "pace": {
+        "easy": "輕鬆",
+        "steady": "穩健",
+        "focused": "衝刺",
+        "intense": "硬核"
+      },
+      "inputHint": "點擊數字，精確設定目標。",
+      "saved": "已儲存",
+      "adjusting": "調整中…"
     },
     "label": "連續 {count} 天。今天：{amount}",
     "amount": {

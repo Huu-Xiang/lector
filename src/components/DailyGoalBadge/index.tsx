@@ -4,28 +4,10 @@ import { Flame } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { getStreak, peekStreak, QUERY_SCOPES, setDailyGoal } from '@/lib/data-layer';
-import { useIsNativeApp } from '@/lib/native-app';
+import { getStreak, peekStreak, QUERY_SCOPES } from '@/lib/data-layer';
 import DailyGoalEditor from '@/components/DailyGoalEditor';
 import { useQueryRefresh } from '@/lib/use-query-refresh';
-import {
-  DAILY_GOAL_PRESETS,
-  DAILY_STATS_EVENT,
-  goalFromKey,
-  goalKey,
-  type DailyGoal,
-  type StreakStatus,
-} from '@/lib/daily-goal';
+import { DAILY_STATS_EVENT, displayedGoalStatus, type StreakStatus } from '@/lib/daily-goal';
 
 const RING_RADIUS = 8;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
@@ -59,8 +41,8 @@ function ProgressRing({ fraction, met }: { fraction: number; met: boolean }) {
 /** Streak and today's goal progress; the menu shows the details and changes the goal. */
 export default function DailyGoalBadge({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('dailyGoal');
-  const nativeApp = useIsNativeApp();
   const [status, setStatus] = useState<StreakStatus | null>(() => peekStreak() ?? null);
+  const [preview, setPreview] = useState<StreakStatus | null>(null);
   const [celebrating, setCelebrating] = useState(false);
   const [failed, setFailed] = useState(false);
   const metBefore = useRef<boolean | null>(null);
@@ -97,24 +79,9 @@ export default function DailyGoalBadge({ compact = false }: { compact?: boolean 
       />
     );
   }
-  const { goal, goalProgress, goalMetToday, streak, longest } = status;
+  const { goal, goalProgress, goalMetToday, streak } = displayedGoalStatus(status, preview);
   const shown = Math.min(goalProgress, goal.target);
   const amount = t(`amount.${goal.kind}`, { done: shown, target: goal.target });
-
-  const changeGoal = async (key: string) => {
-    const next = goalFromKey(key);
-    if (!next) return;
-    const previous = status;
-    // A new goal must not read as "just met" and fire the celebration.
-    metBefore.current = null;
-    setStatus({ ...status, goal: next });
-    try {
-      await setDailyGoal(next);
-    } catch {
-      setStatus(previous);
-      toast.error(t('saveFailed'));
-    }
-  };
 
   const badgeProps = {
     'data-testid': 'daily-goal-badge',
@@ -138,50 +105,19 @@ export default function DailyGoalBadge({ compact = false }: { compact?: boolean 
     </>
   );
 
-  if (nativeApp) {
-    return (
-      <DailyGoalEditor
-        showProgress
-        trigger={
-          <button type="button" {...badgeProps}>
-            {badgeContent}
-          </button>
-        }
-        onSaveStart={() => {
-          metBefore.current = null;
-        }}
-      />
-    );
-  }
-
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger {...badgeProps}>{badgeContent}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64" data-testid="daily-goal-menu">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="text-sm text-foreground">
-            {goalMetToday ? t('doneToday') : t('todayProgress', { amount })}
-          </DropdownMenuLabel>
-          <p className="px-2 pb-1 text-xs text-muted-foreground">
-            {t('streakLine', { count: streak })} · {t('longestLine', { count: longest })}
-          </p>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>{t('changeGoal')}</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={goalKey(goal)} onValueChange={changeGoal}>
-            {DAILY_GOAL_PRESETS.map((preset: DailyGoal) => (
-              <DropdownMenuRadioItem
-                key={goalKey(preset)}
-                value={goalKey(preset)}
-                data-testid={`daily-goal-option-${goalKey(preset).replace(':', '-')}`}
-              >
-                {t(`preset.${preset.kind}`, { count: preset.target })}
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <DailyGoalEditor
+      showProgress
+      trigger={
+        <button type="button" {...badgeProps}>
+          {badgeContent}
+        </button>
+      }
+      onPreview={setPreview}
+      onStatus={setStatus}
+      onSaveStart={() => {
+        metBefore.current = null;
+      }}
+    />
   );
 }

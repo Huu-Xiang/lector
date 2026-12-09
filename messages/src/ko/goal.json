@@ -14,7 +14,16 @@
         "minutes": "분",
         "reviews": "개"
       },
-      "save": "저장"
+      "save": "저장",
+      "pace": {
+        "easy": "가볍게",
+        "steady": "꾸준히",
+        "focused": "집중해서",
+        "intense": "강도 높게"
+      },
+      "inputHint": "숫자를 눌러 목표를 직접 입력하세요.",
+      "saved": "저장됨",
+      "adjusting": "조정 중…"
     },
     "label": "연속 {count}일. 오늘: {amount}",
     "amount": {

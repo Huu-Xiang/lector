@@ -1829,8 +1829,8 @@
     "editor": {
       "type": "目标类型",
       "kind": {
-        "minutes": "阅读",
-        "reviews": "复习"
+        "minutes": "阅读时长",
+        "reviews": "复习词汇"
       },
       "target": {
         "minutes": "阅读时长",
@@ -1840,7 +1840,16 @@
         "minutes": "分钟",
         "reviews": "个词"
       },
-      "save": "保存"
+      "save": "保存",
+      "pace": {
+        "easy": "轻松",
+        "steady": "稳健",
+        "focused": "冲刺",
+        "intense": "硬核"
+      },
+      "inputHint": "点击数字，精确设置目标。",
+      "saved": "已保存",
+      "adjusting": "调整中…"
     },
     "label": "连续 {count} 天。今天：{amount}",
     "amount": {

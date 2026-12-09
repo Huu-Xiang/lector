@@ -93,8 +93,22 @@ describe('stats /streak', () => {
         practicedToday: true,
         goal: { kind: 'minutes', target: 10 },
         goalProgress: 4,
+        goalProgressByKind: { minutes: 4, reviews: 0 },
         goalMetToday: false,
       });
+    });
+
+    test('returns both progress amounts summed across languages', async () => {
+      const today = getTodayDate(LOCAL_USER_ID);
+      db.prepare(
+        'INSERT INTO dailyStats (date, language, minutesRead, clozePracticed) VALUES (?, ?, ?, ?)',
+      ).run(today, 'af', 4, 7);
+      db.prepare(
+        'INSERT INTO dailyStats (date, language, minutesRead, clozePracticed) VALUES (?, ?, ?, ?)',
+      ).run(today, 'de', 3, 5);
+      const body = await (await app.request('/streak?language=af')).json();
+      expect(body.goalProgressByKind).toEqual({ minutes: 7, reviews: 12 });
+      expect(body.goalProgress).toBe(7);
     });
 
     test('uses five minutes of reading when no goal is set', async () => {

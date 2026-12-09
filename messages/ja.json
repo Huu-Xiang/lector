@@ -1840,7 +1840,16 @@
         "minutes": "分",
         "reviews": "語"
       },
-      "save": "保存"
+      "save": "保存",
+      "pace": {
+        "easy": "気軽に",
+        "steady": "着実に",
+        "focused": "集中して",
+        "intense": "本格的に"
+      },
+      "inputHint": "数字をタップして目標を入力できます。",
+      "saved": "保存しました",
+      "adjusting": "調整中…"
     },
     "label": "連続 {count} 日。今日：{amount}",
     "amount": {

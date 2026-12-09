@@ -11,6 +11,7 @@ const { buildUserExport } = await import('../lib/user-export');
 // fetch targets that receive stored credentials.
 
 const TEST_KEYS = [
+  'dailyGoal',
   'timezone',
   'openaiUrl',
   'openaiApiKey',
@@ -44,9 +45,9 @@ function putKey(key: string, value: unknown) {
 }
 
 function storedValue(key: string): string | undefined {
-  const row = db.prepare("SELECT value FROM settings WHERE userId = 'local' AND key = ?").get(key) as
-    | { value: string }
-    | undefined;
+  const row = db
+    .prepare("SELECT value FROM settings WHERE userId = 'local' AND key = ?")
+    .get(key) as { value: string } | undefined;
   return row?.value;
 }
 
@@ -68,6 +69,40 @@ describe('settings write validation (#233)', () => {
     expect(storedValue('aiNoticeAcceptedAt')).toBe(JSON.stringify(at));
     const read = await app.request('/aiNoticeAcceptedAt');
     expect(await read.json()).toBe(at);
+  });
+
+  test('round-trips custom goals through per-key and bulk writes', async () => {
+    for (const [kind, max] of [
+      ['minutes', 500],
+      ['reviews', 999],
+    ] as const) {
+      for (const target of [1, 45, max]) {
+        const goal = { kind, target };
+        expect((await putKey('dailyGoal', goal)).status).toBe(200);
+        expect(await (await app.request('/dailyGoal')).json()).toEqual(goal);
+        expect((await putBulk({ dailyGoal: goal })).status).toBe(200);
+        expect(JSON.parse(storedValue('dailyGoal')!)).toEqual(goal);
+      }
+    }
+  });
+
+  test('invalid goals return 400 without changing any setting', async () => {
+    const saved = { kind: 'minutes', target: 120 };
+    await putKey('dailyGoal', saved);
+    for (const [kind, max] of [
+      ['minutes', 500],
+      ['reviews', 999],
+    ] as const) {
+      for (const target of [-1, 0, max + 1, 1.5, NaN, Infinity, null, '5']) {
+        const goal = { kind, target };
+        const response = await putKey('dailyGoal', goal);
+        expect(response.status).toBe(400);
+        expect(await response.json()).toHaveProperty('error');
+        expect((await putBulk({ timezone: 'UTC', dailyGoal: goal })).status).toBe(400);
+        expect(storedValue('dailyGoal')).toBe(JSON.stringify(saved));
+        expect(storedValue('timezone')).toBeUndefined();
+      }
+    }
   });
 
   test('unknown key → 400 (per-key)', async () => {

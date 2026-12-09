@@ -65,7 +65,10 @@ describe('dailyGoal setting', () => {
   test('accepts a minutes or reviews goal and rejects anything else', () => {
     expect(validateSettingWrite('dailyGoal', { kind: 'minutes', target: 10 })).toBeNull();
     expect(validateSettingWrite('dailyGoal', { kind: 'reviews', target: 20 })).toBeNull();
-    expect(validateSettingWrite('dailyGoal', { kind: 'minutes', target: 500 })).not.toBeNull();
+    expect(validateSettingWrite('dailyGoal', { kind: 'minutes', target: 500 })).toBeNull();
+    expect(validateSettingWrite('dailyGoal', { kind: 'reviews', target: 999 })).toBeNull();
+    expect(validateSettingWrite('dailyGoal', { kind: 'minutes', target: 501 })).not.toBeNull();
+    expect(validateSettingWrite('dailyGoal', { kind: 'reviews', target: 1000 })).not.toBeNull();
     expect(validateSettingWrite('dailyGoal', 'minutes')).not.toBeNull();
   });
 });

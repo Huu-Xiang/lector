@@ -260,3 +260,21 @@ describe('api/openapi.json', () => {
     expect(readFileSync(path, 'utf8')).toBe(`${JSON.stringify(document, null, 2)}\n`);
   });
 });
+
+test('daily goal schema documents each kind and its inclusive integer bounds', () => {
+  const bulk = operations['PUT /api/settings'].requestBody!.schema.properties as Record<
+    string,
+    JsonRecord
+  >;
+  const variants = bulk.dailyGoal.oneOf as JsonRecord[];
+  expect(variants).toEqual(
+    ['minutes', 'reviews'].map((kind) => ({
+      type: 'object',
+      properties: {
+        kind: { const: kind },
+        target: { type: 'integer', minimum: 1, maximum: kind === 'minutes' ? 500 : 999 },
+      },
+      required: ['kind', 'target'],
+    })),
+  );
+});

@@ -371,7 +371,7 @@
   N("flow:daily-stats", "flow", "Daily stats", {
     domain: "stats",
     md: "stats.md#daily-stats",
-    summary: "PUT /api/stats/today from the client. Dictionary and translate routes stamp sessionStartedAt.",
+    summary: "PUT /api/stats/today from the client. Daily goals accept 1–500 minutes or 1–999 words; the shared web/iPhone slider previews without writes and saves on commit. Dictionary and translate routes stamp sessionStartedAt.",
     steps: ["fn:incrementDailyStat", "route:stats-today", "fn:recordStudySessionPing", "table:dailyStats"],
   });
   N("flow:fluency-radar", "flow", "Fluency radar", {

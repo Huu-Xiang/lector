@@ -16,7 +16,7 @@
  * `Authorization: Bearer` header to openaiUrl), so a poisoned URL exfiltrates
  * the key on the next LLM call.
  */
-import { parseDailyGoal } from './daily-goal';
+import { DAILY_GOAL_LIMITS, parseDailyGoal } from './daily-goal';
 import { isNativeLanguageCode, isValidLanguageCode, LANGUAGES } from './languages';
 
 export const SENSITIVE_KEYS = new Set([
@@ -172,7 +172,7 @@ export function validateSettingWrite(key: string, value: unknown): string | null
     }
   }
   if (key === 'dailyGoal' && !parseDailyGoal(value)) {
-    return "dailyGoal must be { kind: 'minutes' (1-120) or 'reviews' (1-200), target }";
+    return `dailyGoal must be { kind: 'minutes' (${DAILY_GOAL_LIMITS.minutes.join('-')}) or 'reviews' (${DAILY_GOAL_LIMITS.reviews.join('-')}), target }`;
   }
   if (key === 'reviewGoal' && (typeof value !== 'string' || !REVIEW_GOALS.has(value))) {
     return "reviewGoal must be 'recognize' or 'recognize_spell'";

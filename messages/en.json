@@ -1840,7 +1840,16 @@
         "minutes": "min",
         "reviews": "words"
       },
-      "save": "Save"
+      "save": "Save",
+      "pace": {
+        "easy": "Easy",
+        "steady": "Steady",
+        "focused": "Focused",
+        "intense": "Intense"
+      },
+      "inputHint": "Click the number to enter an exact goal.",
+      "saved": "Saved",
+      "adjusting": "Adjusting…"
     },
     "label": "Streak {count, plural, one {# day} other {# days}}. Today: {amount}",
     "amount": {

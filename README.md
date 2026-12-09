@@ -32,6 +32,9 @@ The Readfox iOS app can bundle its interface, six display languages, book covers
 and two public first chapters for offline launch. Account data and AI still need
 the Readfox API. See [iOS build instructions](ios-app/README.md).
 
+Set a daily goal of 1–500 reading minutes or 1–999 reviewed words.
+Use the slider or enter an exact number in the library or Settings.
+
 A local dictionary covers common words with no API key.
 
 Optional local models run through the bundled Ollama service.

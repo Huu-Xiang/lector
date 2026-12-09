@@ -9544,6 +9544,46 @@
               "schema": {
                 "type": "object",
                 "description": "Setting name to value. Only the listed names are accepted.",
+                "properties": {
+                  "dailyGoal": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "minutes"
+                          },
+                          "target": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 500
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "target"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "const": "reviews"
+                          },
+                          "target": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 999
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "target"
+                        ]
+                      }
+                    ]
+                  }
+                },
                 "propertyNames": {
                   "enum": [
                     "targetLanguage",
@@ -9807,6 +9847,7 @@
       "put": {
         "operationId": "putApiSettingsByKey",
         "summary": "Write one setting",
+        "description": "dailyGoal accepts an integer target: minutes 1–500 or reviews 1–999. Invalid goals return 400.",
         "tags": [
           "Settings"
         ],
@@ -10623,23 +10664,62 @@
                       "description": "Any study activity today."
                     },
                     "goal": {
-                      "type": "object",
-                      "properties": {
-                        "kind": {
-                          "type": "string",
-                          "enum": [
-                            "minutes",
-                            "reviews"
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "const": "minutes"
+                            },
+                            "target": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 500
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "target"
                           ]
                         },
-                        "target": {
-                          "type": "integer"
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "const": "reviews"
+                            },
+                            "target": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 999
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "target"
+                          ]
                         }
-                      }
+                      ]
                     },
                     "goalProgress": {
                       "type": "integer",
                       "description": "Today's amount toward the goal."
+                    },
+                    "goalProgressByKind": {
+                      "type": "object",
+                      "properties": {
+                        "minutes": {
+                          "type": "integer"
+                        },
+                        "reviews": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "minutes",
+                        "reviews"
+                      ],
+                      "description": "Today across all languages, for goal previews."
                     },
                     "goalMetToday": {
                       "type": "boolean"

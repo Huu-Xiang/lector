@@ -12,6 +12,7 @@
 
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { DAILY_GOAL_LIMITS } from '../daily-goal';
 
 /** A JSON Schema fragment. Kept loose on purpose — OpenAPI 3.1 takes any valid schema. */
 export type JsonSchema = Record<string, unknown>;
@@ -831,6 +832,21 @@ export const schemas: Record<string, JsonSchema> = {
     },
     required: ['format', 'version', 'exportedAt'],
   },
+};
+
+const dailyGoalSchema: JsonSchema = {
+  oneOf: (['minutes', 'reviews'] as const).map((kind) => ({
+    type: 'object',
+    properties: {
+      kind: { const: kind },
+      target: {
+        type: 'integer',
+        minimum: DAILY_GOAL_LIMITS[kind][0],
+        maximum: DAILY_GOAL_LIMITS[kind][1],
+      },
+    },
+    required: ['kind', 'target'],
+  })),
 };
 
 const ref = (name: string): JsonSchema => ({ $ref: `#/components/schemas/${name}` });
@@ -2718,14 +2734,14 @@ const statsOps: Record<string, OperationDoc> = {
             streak: { type: 'integer', description: 'Days in the current streak.' },
             longest: { type: 'integer' },
             practicedToday: { type: 'boolean', description: 'Any study activity today.' },
-            goal: {
-              type: 'object',
-              properties: {
-                kind: { type: 'string', enum: ['minutes', 'reviews'] },
-                target: { type: 'integer' },
-              },
-            },
+            goal: dailyGoalSchema,
             goalProgress: { type: 'integer', description: "Today's amount toward the goal." },
+            goalProgressByKind: {
+              type: 'object',
+              properties: { minutes: { type: 'integer' }, reviews: { type: 'integer' } },
+              required: ['minutes', 'reviews'],
+              description: 'Today across all languages, for goal previews.',
+            },
             goalMetToday: { type: 'boolean' },
           },
         },
@@ -3057,6 +3073,7 @@ const settingsOps: Record<string, OperationDoc> = {
       schema: {
         type: 'object',
         description: 'Setting name to value. Only the listed names are accepted.',
+        properties: { dailyGoal: dailyGoalSchema },
         propertyNames: { enum: SETTING_KEYS },
       },
     },
@@ -3076,6 +3093,8 @@ const settingsOps: Record<string, OperationDoc> = {
   },
   'PUT /api/settings/{key}': {
     summary: 'Write one setting',
+    description:
+      'dailyGoal accepts an integer target: minutes 1–500 or reviews 1–999. Invalid goals return 400.',
     tag: 'Settings',
     pathParams: { key: 'Setting name.' },
     requestBody: {
