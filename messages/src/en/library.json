@@ -92,7 +92,10 @@
         "url": "Import from URL",
         "youtube": "YouTube Transcript",
         "paste": "Paste Text"
-      }
+      },
+      "audiobookFree": "VIP includes fast audiobooks for your imported books, with female or male voices. Listen as each chapter is ready.",
+      "audiobookPaid": "VIP fast audiobooks included. Choose a female or male voice after import.",
+      "audiobookUpgrade": "See plans"
     },
     "paste": {
       "title": "Paste Text",
@@ -212,6 +215,29 @@
       "noMatches": "No matching content.",
       "clearFilters": "Clear filters",
       "loadMore": "Load more ({count} remaining)"
+    },
+    "audiobook": {
+      "title": "Audiobook",
+      "description": "Turn this book into audio, one chapter at a time.",
+      "vipLane": "VIP Fast",
+      "freeLane": "Free queue",
+      "upgradeCopy": "Upgrade for faster audiobooks with female or male voices.",
+      "upgradeLink": "See plans",
+      "voice": "Voice",
+      "female": "Female",
+      "male": "Male",
+      "generate": "Generate audiobook",
+      "regenerate": "Regenerate audiobook",
+      "progress": "{completed} of {total} chapters ready",
+      "queue": "Queue #{position}",
+      "listenNow": "Ready chapters can be played while the rest generate.",
+      "cancel": "Cancel",
+      "failed": "Audiobook generation failed. Please try again.",
+      "limit": "You already have an audiobook in the free queue. Cancel it or wait until it finishes.",
+      "error": "Could not load or update the audiobook. Please try again.",
+      "readyHeading": "Listen to a chapter",
+      "paidLane": "Paid queue",
+      "retry": "Retry"
     }
   }
 }

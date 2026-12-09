@@ -20,7 +20,8 @@
       "phraseUnlimited": "한 번의 번역에 길이 제한 없이 선택할 수 있어요",
       "moreRoom": "컬렉션 최대 50개, 레슨 최대 1,000개",
       "unlimitedLibrary": "컬렉션과 레슨 무제한",
-      "byokPaid": "더 필요하면 내 AI 키를 사용하세요"
+      "byokPaid": "더 필요하면 내 AI 키를 사용하세요",
+      "audiobook": "가져온 책의 빠른 오디오북: 여성 또는 남성 음성을 선택하고 장별로 듣기"
     },
     "current": "현재 플랜",
     "choose": "{plan} 선택",

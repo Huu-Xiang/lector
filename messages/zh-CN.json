@@ -1261,7 +1261,8 @@
       "phraseUnlimited": "一次翻译的文字长度不限",
       "moreRoom": "最多 50 个合集、1,000 篇课文",
       "unlimitedLibrary": "合集和课文数量不限",
-      "byokPaid": "想用更多时，可以添加自己的 AI 密钥"
+      "byokPaid": "想用更多时，可以添加自己的 AI 密钥",
+      "audiobook": "为导入的书快速生成有声书：可选女声或男声，逐章边生成边听"
     },
     "current": "当前套餐",
     "choose": "选择 {plan}",
@@ -1526,7 +1527,10 @@
         "url": "从网址导入",
         "youtube": "YouTube 字幕",
         "paste": "粘贴文本"
-      }
+      },
+      "audiobookFree": "VIP 可为导入的书快速生成有声书，选择女声或男声，逐章边生成边听。",
+      "audiobookPaid": "已包含 VIP 极速有声书，导入后可选择女声或男声。",
+      "audiobookUpgrade": "查看套餐"
     },
     "paste": {
       "title": "粘贴文本",
@@ -1646,6 +1650,29 @@
       "noMatches": "没有匹配的内容",
       "clearFilters": "清除筛选",
       "loadMore": "加载更多（剩余 {count} 篇）"
+    },
+    "audiobook": {
+      "title": "有声书",
+      "description": "逐章将这本书生成有声书。",
+      "vipLane": "VIP 极速",
+      "freeLane": "免费队列",
+      "upgradeCopy": "升级后可更快生成有声书，并选择女声或男声。",
+      "upgradeLink": "查看套餐",
+      "voice": "声音",
+      "female": "女声",
+      "male": "男声",
+      "generate": "生成有声书",
+      "regenerate": "重新生成有声书",
+      "progress": "已完成 {completed}/{total} 章",
+      "queue": "排队第 {position} 位",
+      "listenNow": "已完成的章节可以立即收听，其余章节继续生成。",
+      "cancel": "取消",
+      "failed": "有声书生成失败，请重试。",
+      "limit": "免费队列已有一本有声书，请先取消或等待完成。",
+      "error": "无法加载或更新有声书，请重试。",
+      "readyHeading": "收听章节",
+      "paidLane": "付费队列",
+      "retry": "重试"
     }
   },
   "readingLevel": {

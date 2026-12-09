@@ -92,7 +92,10 @@
         "url": "Importer depuis une URL",
         "youtube": "Transcription YouTube",
         "paste": "Coller du texte"
-      }
+      },
+      "audiobookFree": "VIP crée rapidement des livres audio à partir de vos livres importés, avec une voix féminine ou masculine. Écoutez chaque chapitre dès qu’il est prêt.",
+      "audiobookPaid": "Livres audio rapides VIP inclus. Choisissez une voix après l’importation.",
+      "audiobookUpgrade": "Voir les offres"
     },
     "paste": {
       "title": "Coller du texte",
@@ -212,6 +215,29 @@
       "noMatches": "Aucun contenu correspondant.",
       "clearFilters": "Effacer les filtres",
       "loadMore": "Charger plus ({count} restants)"
+    },
+    "audiobook": {
+      "title": "Livre audio",
+      "description": "Créez le livre audio chapitre par chapitre.",
+      "vipLane": "VIP rapide",
+      "freeLane": "File gratuite",
+      "upgradeCopy": "Passez à une offre payante pour créer plus vite avec une voix féminine ou masculine.",
+      "upgradeLink": "Voir les offres",
+      "voice": "Voix",
+      "female": "Féminine",
+      "male": "Masculine",
+      "generate": "Créer le livre audio",
+      "regenerate": "Recréer le livre audio",
+      "progress": "{completed} chapitres prêts sur {total}",
+      "queue": "Position dans la file : {position}",
+      "listenNow": "Écoutez les chapitres prêts pendant la création des autres.",
+      "cancel": "Annuler",
+      "failed": "La création a échoué. Veuillez réessayer.",
+      "limit": "Un autre livre est déjà dans la file gratuite. Annulez-le ou attendez la fin.",
+      "error": "Impossible de charger ou de modifier le livre audio. Veuillez réessayer.",
+      "readyHeading": "Écouter un chapitre",
+      "paidLane": "File payante",
+      "retry": "Réessayer"
     }
   }
 }

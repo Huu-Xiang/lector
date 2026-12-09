@@ -21,7 +21,129 @@ import { deleteAudioFile } from '../lib/audio-files';
 import { EXCERPT_SOURCE_CHARS, lessonExcerpt, librarySectionNumber } from '../lib/lesson-excerpt';
 import { librarySectionCandidates, withLibraryCover } from '../lib/library-content';
 
+import { audiobookEndpoint, kickAudiobookWorker, type AudiobookJob } from '../lib/audiobook-worker';
+
 const app = new Hono();
+
+function audiobookCollection(id: string, userId: string) {
+  return db
+    .query('SELECT id, language FROM collections WHERE id = ? AND userId = ?')
+    .get(id, userId) as { id: string; language: string } | null;
+}
+function audiobookInfo(userId: string, collectionId: string) {
+  const job = db
+    .query(
+      'SELECT * FROM audiobook_jobs WHERE userId = ? AND collectionId = ? ORDER BY updatedAt DESC, rowid DESC LIMIT 1',
+    )
+    .get(userId, collectionId) as AudiobookJob | null;
+  const isVip = entitlements.resolveEntitlements(userId).plan !== 'free';
+  const queuePosition =
+    job?.status === 'queued'
+      ? (
+          db
+            .query(
+              "SELECT COUNT(*) AS n FROM audiobook_jobs WHERE tier = ? AND status = 'queued' AND (createdAt < ? OR (createdAt = ? AND rowid <= (SELECT rowid FROM audiobook_jobs WHERE id = ?)))",
+            )
+            .get(job.tier, job.createdAt, job.createdAt, job.id) as { n: number }
+        ).n
+      : null;
+  const readyChapters = (
+    db
+      .query(
+        'SELECT COUNT(*) AS n FROM lessons WHERE userId = ? AND collectionId = ? AND audioPath IS NOT NULL',
+      )
+      .get(userId, collectionId) as { n: number }
+  ).n;
+  return {
+    job,
+    queuePosition,
+    isVip,
+    vipFastLaneAvailable: Boolean(process.env.VIP_TTS_URL?.trim()),
+    readyChapters,
+  };
+}
+app.get('/:id/audiobook', (c) => {
+  const userId = getCurrentUserId(c);
+  const id = c.req.param('id');
+  if (!audiobookCollection(id, userId)) return c.json({ error: 'Collection not found' }, 404);
+  return c.json(audiobookInfo(userId, id));
+});
+app.post('/:id/audiobook', async (c) => {
+  const userId = getCurrentUserId(c);
+  const id = c.req.param('id');
+  const collection = audiobookCollection(id, userId);
+  if (!collection || id.startsWith(`library-${collection.language}-`))
+    return c.json({ error: 'Collection not found' }, 404);
+  const body = await c.req.json().catch(() => null);
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    (body.voiceGender !== undefined && body.voiceGender !== 'female' && body.voiceGender !== 'male')
+  )
+    return c.json({ error: 'Invalid voice gender' }, 400);
+  const tier = entitlements.resolveEntitlements(userId).plan !== 'free' ? 'vip' : 'free';
+  const result = db.transaction(() => {
+    const existing = db
+      .query(
+        "SELECT * FROM audiobook_jobs WHERE userId = ? AND collectionId = ? AND status IN ('queued', 'processing') ORDER BY createdAt DESC LIMIT 1",
+      )
+      .get(userId, id) as AudiobookJob | null;
+    if (existing) return 'existing';
+    if (!audiobookEndpoint(tier)) return 'unavailable';
+    if (
+      tier === 'free' &&
+      db
+        .query(
+          "SELECT id FROM audiobook_jobs WHERE userId = ? AND collectionId != ? AND status IN ('queued', 'processing') LIMIT 1",
+        )
+        .get(userId, id)
+    )
+      return 'limit';
+    const count = (
+      db
+        .query(
+          'SELECT COUNT(*) AS n FROM lessons WHERE userId = ? AND collectionId = ? AND language = ?',
+        )
+        .get(userId, id, collection.language) as { n: number }
+    ).n;
+    const now = new Date().toISOString();
+    db.query(
+      "INSERT INTO audiobook_jobs (id,userId,collectionId,language,tier,voiceGender,status,totalChapters,createdAt,updatedAt) VALUES (?,?,?,?,?,?,'queued',?,?,?)",
+    ).run(
+      randomUUID(),
+      userId,
+      id,
+      collection.language,
+      tier,
+      body.voiceGender ?? 'female',
+      count,
+      now,
+      now,
+    );
+    return 'created';
+  })();
+  if (result === 'unavailable') return c.json({ error: 'TTS service unavailable' }, 503);
+  if (result === 'limit')
+    return c.json(
+      { error: 'Only one free audiobook job can run at a time', code: 'FREE_AUDIOBOOK_LIMIT' },
+      409,
+    );
+  const info = audiobookInfo(userId, id);
+  if (result === 'created') {
+    kickAudiobookWorker();
+    return c.json(info, 201);
+  }
+  return c.json(info, 200);
+});
+app.delete('/:id/audiobook', (c) => {
+  const userId = getCurrentUserId(c);
+  const id = c.req.param('id');
+  if (!audiobookCollection(id, userId)) return c.json({ error: 'Collection not found' }, 404);
+  db.query(
+    "UPDATE audiobook_jobs SET status = 'cancelled', currentLessonId = NULL, updatedAt = ? WHERE userId = ? AND collectionId = ? AND status IN ('queued', 'processing')",
+  ).run(new Date().toISOString(), userId, id);
+  return c.json({ ok: true, job: audiobookInfo(userId, id).job });
+});
 
 // GET /api/collections
 app.get('/', (c) => {
@@ -280,6 +402,7 @@ app.delete('/:id', (c) => {
            )
          )`,
     ).run(userId, id, id, userId, lang);
+    db.prepare('DELETE FROM audiobook_jobs WHERE collectionId = ? AND userId = ?').run(id, userId);
     db.prepare('DELETE FROM image_assets WHERE collectionId = ? AND userId = ?').run(id, userId);
     db.prepare('DELETE FROM lessons WHERE collectionId = ? AND userId = ? AND language = ?').run(
       id,
@@ -305,7 +428,7 @@ app.get('/:id/lessons', (c) => {
       `
     SELECT id, collectionId, title, sortOrder, progress_scrollPosition,
       progress_percentComplete, wordCount, createdAt, lastReadAt,
-      audioDurationMs, transcriptionStatus, transcriptionError,
+      audioDurationMs, transcriptionStatus, transcriptionError, (audioPath IS NOT NULL) AS hasAudio,
       substr(textContent, 1, ${EXCERPT_SOURCE_CHARS}) as opening
     FROM lessons
     WHERE collectionId = ? AND userId = ?

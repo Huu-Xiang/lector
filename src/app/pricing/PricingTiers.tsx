@@ -117,6 +117,7 @@ export default function PricingTiers({ initialPrices }: { initialPrices: PlanPri
             ? t('features.phraseWords', { count: allowance.phraseWords })
             : t('features.phraseUnlimited'),
           t('features.unlimitedLibrary'),
+          t('features.audiobook'),
           t('features.byokPaid'),
         ],
       };

@@ -1261,7 +1261,8 @@
       "phraseUnlimited": "一次翻譯的文字長度不限",
       "moreRoom": "最多 50 個合集、1,000 篇課文",
       "unlimitedLibrary": "合集和課文數量不限",
-      "byokPaid": "想用更多時，可以新增自己的 AI 金鑰"
+      "byokPaid": "想用更多時，可以新增自己的 AI 金鑰",
+      "audiobook": "為匯入的書快速製作有聲書：可選女聲或男聲，逐章邊製作邊聽"
     },
     "current": "目前方案",
     "choose": "選擇 {plan}",
@@ -1526,7 +1527,10 @@
         "url": "從網址匯入",
         "youtube": "YouTube 字幕",
         "paste": "貼上文字"
-      }
+      },
+      "audiobookFree": "VIP 可為匯入的書快速製作有聲書，選擇女聲或男聲，逐章邊製作邊聽。",
+      "audiobookPaid": "已包含 VIP 快速有聲書，匯入後可選擇女聲或男聲。",
+      "audiobookUpgrade": "查看方案"
     },
     "paste": {
       "title": "貼上文字",
@@ -1646,6 +1650,29 @@
       "noMatches": "沒有符合的內容",
       "clearFilters": "清除篩選",
       "loadMore": "載入更多（剩餘 {count} 篇）"
+    },
+    "audiobook": {
+      "title": "有聲書",
+      "description": "逐章將這本書製作成有聲書。",
+      "vipLane": "VIP 快速",
+      "freeLane": "免費佇列",
+      "upgradeCopy": "升級即可更快製作有聲書，並選擇女聲或男聲。",
+      "upgradeLink": "查看方案",
+      "voice": "聲音",
+      "female": "女聲",
+      "male": "男聲",
+      "generate": "製作有聲書",
+      "regenerate": "重新製作有聲書",
+      "progress": "已完成 {completed}/{total} 章",
+      "queue": "佇列第 {position} 位",
+      "listenNow": "已完成的章節可立即收聽，其餘章節會繼續製作。",
+      "cancel": "取消",
+      "failed": "有聲書製作失敗，請重試。",
+      "limit": "免費佇列已有一本有聲書，請先取消或等待完成。",
+      "error": "無法載入或更新有聲書，請重試。",
+      "readyHeading": "收聽章節",
+      "paidLane": "付費佇列",
+      "retry": "重試"
     }
   },
   "readingLevel": {

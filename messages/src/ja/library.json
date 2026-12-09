@@ -92,7 +92,10 @@
         "url": "URL から取り込む",
         "youtube": "YouTube の文字起こし",
         "paste": "テキストを貼り付け"
-      }
+      },
+      "audiobookFree": "VIP では、インポートした本を女性・男性の声で高速生成し、完成した章から聴けます。",
+      "audiobookPaid": "VIP の高速音声に対応。インポート後に女性・男性の声を選べます。",
+      "audiobookUpgrade": "プランを見る"
     },
     "paste": {
       "title": "テキストを貼り付け",
@@ -212,6 +215,29 @@
       "noMatches": "一致するコンテンツがありません。",
       "clearFilters": "絞り込みを解除",
       "loadMore": "もっと見る（残り {count} 件）"
+    },
+    "audiobook": {
+      "title": "オーディオブック",
+      "description": "この本を章ごとに音声にします。",
+      "vipLane": "VIP 高速",
+      "freeLane": "無料キュー",
+      "upgradeCopy": "アップグレードすると、女性・男性の声でより速く作成できます。",
+      "upgradeLink": "プランを見る",
+      "voice": "音声",
+      "female": "女性",
+      "male": "男性",
+      "generate": "音声を生成",
+      "regenerate": "音声を再生成",
+      "progress": "{total} 章中 {completed} 章が完成",
+      "queue": "待ち順 {position} 番",
+      "listenNow": "残りの章を生成中でも、完成した章から聴けます。",
+      "cancel": "キャンセル",
+      "failed": "音声を生成できませんでした。もう一度お試しください。",
+      "limit": "無料キューにはすでに別の本があります。キャンセルするか、完了までお待ちください。",
+      "error": "音声の状態を取得または更新できませんでした。もう一度お試しください。",
+      "readyHeading": "章を聴く",
+      "paidLane": "有料キュー",
+      "retry": "再試行"
     }
   }
 }

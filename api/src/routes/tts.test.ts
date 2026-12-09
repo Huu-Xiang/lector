@@ -1,10 +1,11 @@
 import '../test-guard';
-import { afterAll, afterEach, beforeEach, describe, expect, test } from 'bun:test';
+import { afterAll, afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { db } from '../db';
 import { getLanguageConfig } from '../lib/languages';
 import { resetTtsCache } from '../lib/tts-cache';
+import { entitlements } from '../lib/entitlements';
 import app, { isServerTtsConfigured, resolveOpenAiVoice } from './tts';
 
 const originalFetch = globalThis.fetch;
@@ -14,6 +15,8 @@ const TTS_ENV_KEYS = [
   'TTS_PROVIDER',
   'TTS_URL',
   'TTS_API_KEY',
+  'VIP_TTS_URL',
+  'VIP_TTS_API_KEY',
   'TTS_MODEL',
   'TTS_VOICE',
   'TTS_VOICES',
@@ -358,6 +361,43 @@ describe('OpenAI-compatible TTS provider (TTS_PROVIDER=openai)', () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+
+  test('routes paid users to VIP and free users or unconfigured VIP to the default', async () => {
+    process.env.TTS_PROVIDER = 'openai';
+    process.env.TTS_URL = 'http://default-tts';
+    process.env.VIP_TTS_URL = 'http://vip-tts';
+    process.env.VIP_TTS_API_KEY = 'vip-secret';
+    const original = entitlements.resolveEntitlements('local');
+    const plan = spyOn(entitlements, 'resolveEntitlements');
+    const requests: Request[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push(new Request(input, init));
+      return mp3Response(ID3_MP3, 'audio/mpeg');
+    }) as typeof fetch;
+    try {
+      plan.mockReturnValue({ ...original, plan: 'cloud' });
+      process.env.TTS_PROVIDER = 'google';
+      expect(
+        (await postTts({ text: 'paid text', language: 'en', voiceGender: 'male' })).status,
+      ).toBe(200);
+      expect(requests[0].url).toBe('http://vip-tts/v1/audio/speech');
+      expect(requests[0].headers.get('authorization')).toBe('Bearer vip-secret');
+      expect((await requests[0].json()).voice).toBe('en:male');
+
+      plan.mockReturnValue({ ...original, plan: 'free' });
+      process.env.TTS_PROVIDER = 'openai';
+      expect((await postTts({ text: 'free text', language: 'en' })).status).toBe(200);
+      expect(requests[1].url).toBe('http://default-tts/v1/audio/speech');
+      expect(requests[1].headers.has('authorization')).toBe(false);
+
+      plan.mockReturnValue({ ...original, plan: 'cloud' });
+      delete process.env.VIP_TTS_URL;
+      expect((await postTts({ text: 'fallback text', language: 'en' })).status).toBe(200);
+      expect(requests[2].url).toBe('http://default-tts/v1/audio/speech');
+    } finally {
+      plan.mockRestore();
+    }
+  });
 
   test('AE7: keyless local server posts to <TTS_URL>/v1/audio/speech, validates MP3, caches, and isolates from Google', async () => {
     delete process.env.GOOGLE_CLOUD_API_KEY;
@@ -740,6 +780,28 @@ describe('isServerTtsConfigured', () => {
 });
 
 describe('voice gender and availability', () => {
+  test('status exposes a configured VIP provider only to entitled users', async () => {
+    delete process.env.GOOGLE_CLOUD_API_KEY;
+    process.env.VIP_TTS_URL = 'https://vip.example';
+    const original = entitlements.resolveEntitlements('local');
+    const plan = spyOn(entitlements, 'resolveEntitlements');
+    try {
+      plan.mockReturnValue({ ...original, plan: 'cloud' });
+      expect(await (await app.request('/status')).json()).toEqual({
+        configured: true,
+        provider: 'openai',
+        supportsGender: true,
+      });
+      plan.mockReturnValue({ ...original, plan: 'free' });
+      expect((await (await app.request('/status')).json()).configured).toBe(false);
+      plan.mockReturnValue({ ...original, plan: 'cloud' });
+      process.env.VIP_TTS_URL = 'invalid';
+      expect((await (await app.request('/status')).json()).configured).toBe(false);
+    } finally {
+      plan.mockRestore();
+    }
+  });
+
   test('status reports configured, unconfigured and invalid providers', async () => {
     expect(await (await app.request('/status')).json()).toEqual({
       configured: true,

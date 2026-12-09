@@ -43,6 +43,11 @@ services:
       - OPENAI_COMPAT_MODEL=${OPENAI_COMPAT_MODEL:-llama3.1:8b}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - CLAUDE_OAUTH_TOKEN=${CLAUDE_OAUTH_TOKEN:-}
+      - TTS_PROVIDER=${TTS_PROVIDER:-}
+      - TTS_URL=${TTS_URL:-}
+      - TTS_API_KEY=${TTS_API_KEY:-}
+      - VIP_TTS_URL=${VIP_TTS_URL:-}
+      - VIP_TTS_API_KEY=${VIP_TTS_API_KEY:-}
       # Background word→domain classifier that feeds the fluency radar. The
       # code gate defaults OFF (so tests never fire LLM calls), so deployments
       # must opt in — without this the radar reads "pending classification"

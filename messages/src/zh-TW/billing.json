@@ -20,7 +20,8 @@
       "phraseUnlimited": "一次翻譯的文字長度不限",
       "moreRoom": "最多 50 個合集、1,000 篇課文",
       "unlimitedLibrary": "合集和課文數量不限",
-      "byokPaid": "想用更多時，可以新增自己的 AI 金鑰"
+      "byokPaid": "想用更多時，可以新增自己的 AI 金鑰",
+      "audiobook": "為匯入的書快速製作有聲書：可選女聲或男聲，逐章邊製作邊聽"
     },
     "current": "目前方案",
     "choose": "選擇 {plan}",
