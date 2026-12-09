@@ -56,7 +56,7 @@ test('downloads book audio, plays offline, changes gender and clears cache', asy
     ).toBe(true);
     await page.goto(`/read/${fixture.lessonId}`);
     await page.getByTestId('listen-along-toggle').click();
-    await expect(page.getByTestId('listen-voice-gender')).toHaveText('Female');
+    await expect(page.getByTestId('listen-voice-gender')).toHaveText('Voice');
     await page.getByTestId('listen-mode-shadow').click();
     await context.setOffline(true);
     await page.getByTestId('listen-play-pause').click();
@@ -65,7 +65,27 @@ test('downloads book audio, plays offline, changes gender and clears cache', asy
     expect(requests).toHaveLength(3);
     await context.setOffline(false);
     await page.getByTestId('listen-voice-gender').click();
-    await expect(page.getByTestId('listen-voice-gender')).toHaveText('Male');
+    await expect(page.getByRole('button', { name: 'Female', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.getByRole('button', { name: 'Play Male preview' }).click();
+    await expect(page.getByRole('button', { name: 'Stop Male preview' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.getByRole('button', { name: 'Male', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Male', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.keyboard.press('Escape');
+    await page.getByTestId('listen-voice-gender').click();
+    await expect(page.getByRole('button', { name: 'Play Male preview' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await page.keyboard.press('Escape');
     await expect
       .poll(() => requests.filter((request) => request.voiceGender === 'male').length)
       .toBe(3);

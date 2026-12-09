@@ -557,6 +557,7 @@
   N("file:vocab-test-delivery", "file", "Vocabulary report email", { path: "api/src/lib/vocab-test-report-delivery.ts", domain: "vocabulary" });
   N("file:vocab-page", "file", "Vocab page", { path: "src/app/vocab/page.tsx", domain: "vocabulary", summary: "The English vocabulary header links to the vocabulary size test. On iPhone, grouped vocabulary rows open details, with optional selection for bulk actions; AnkiConnect is not probed in the native app." });
   N("file:known-words-import", "file", "KnownWordsImport", { path: "src/app/settings/components/KnownWordsImport/index.tsx", domain: "vocabulary" });
+  N("file:voice-popover", "file", "VoicePopover", { path: "src/components/ListenAlong/VoicePopover.tsx", domain: "listen" });
   N("file:listen-along", "file", "ListenAlong", { path: "src/components/ListenAlong/index.tsx", domain: "listen" });
   N("file:youtube-player", "file", "YouTubePlayer", { path: "src/components/YouTubePlayer/index.tsx", domain: "listen" });
   N("file:anki-client", "file", "anki.ts", { path: "src/lib/anki.ts", domain: "anki" });
@@ -777,6 +778,7 @@
 
   N("route:collections-list", "route", "GET /api/collections", { path: "api/src/routes/collections.ts" });
   N("route:audiobook", "route", "GET/POST/DELETE /api/collections/:id/audiobook", { path: "api/src/routes/collections.ts", domain: "library" });
+  N("file:audiobook-perk", "file", "ProAudiobookPerkStrip", { path: "src/components/ProAudiobookPerkStrip.tsx", domain: "library" });
   N("file:audiobook-panel", "file", "AudiobookPanel.tsx", { path: "src/app/(app)/collection/components/AudiobookPanel.tsx", domain: "library" });
   N("route:collections-get", "route", "GET /api/collections/:id", { path: "api/src/routes/collections.ts" });
   N("route:collection-lessons", "route", "GET /api/collections/:id/lessons", { path: "api/src/routes/collections.ts" });
@@ -1059,6 +1061,9 @@
   edge("route:import-epub", "table:lessons", "writes");
   edge("flow:import", "fn:createStandaloneLesson", "calls");
   edge("fn:createStandaloneLesson", "file:data-layer", "in");
+  edge("file:paste-import", "file:audiobook-perk", "renders");
+  edge("file:web-import", "file:audiobook-perk", "renders");
+  edge("file:youtube-import", "file:audiobook-perk", "renders");
   edge("file:paste-import", "fn:createStandaloneLesson", "calls");
   edge("file:web-import", "route:extract-url", "http");
   edge("route:extract-url", "file:route-extract", "in");
@@ -1353,6 +1358,7 @@
   edge("fn:speak", "route:tts-post", "http");
   edge("route:tts-post", "file:route-tts", "in");
   edge("flow:listen-along", "file:listen-along", "starts");
+  edge("file:listen-along", "file:voice-popover", "renders");
   edge("file:listen-along", "route:lessons-segments", "http");
   edge("file:listen-along", "route:lessons-audio", "http");
   edge("route:lessons-segments", "table:transcript_segments", "reads");

@@ -28,7 +28,10 @@
     "cycleLabel": "Период оплаты",
     "cycleYear": "За год",
     "cycleYearSave": "За год (экономия до {percent}%)",
-    "cycleMonth": "За месяц"
+    "cycleMonth": "За месяц",
+    "audiobookPerkLabel": "ПРЕИМУЩЕСТВО PRO · ВКЛЮЧЕНО",
+    "audiobookPerkTitle": "Быстрые аудиокниги для ваших книг бесплатно",
+    "audiobookPerkDetail": "Выразительные женский и мужской голоса · По главам (~1 мин/глава) · Без доплаты"
   },
   "pricing": {
     "metaTitle": "Тарифы — Readfox",

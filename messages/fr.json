@@ -1269,7 +1269,10 @@
     "cycleLabel": "Période de facturation",
     "cycleYear": "Annuelle",
     "cycleYearSave": "Annuelle (jusqu’à {percent} % d’économie)",
-    "cycleMonth": "Mensuelle"
+    "cycleMonth": "Mensuelle",
+    "audiobookPerkLabel": "AVANTAGE PRO · INCLUS",
+    "audiobookPerkTitle": "Livres audio rapides inclus pour vos livres",
+    "audiobookPerkDetail": "Voix studio féminines et masculines expressives · Chapitre par chapitre (~1 min/chapitre) · Sans frais supplémentaires"
   },
   "pricing": {
     "metaTitle": "Tarifs – Readfox",
@@ -1672,7 +1675,19 @@
       "error": "Impossible de charger ou de modifier le livre audio. Veuillez réessayer.",
       "readyHeading": "Écouter un chapitre",
       "paidLane": "File payante",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "perkCopy": "Transformez vos livres en livres audio expressifs : Pro génère rapidement des voix féminines et masculines, chapitre par chapitre, sans frais supplémentaires.",
+      "perkLink": "Voir les avantages Pro",
+      "perkIncluded": "Livre audio rapide Pro inclus",
+      "fastComparison": "GPU rapide Pro · ~1 min/chapitre (inclus)",
+      "freeComparison": "File gratuite · ~40 min/chapitre",
+      "activeBadge": "Actif",
+      "standardVoice": "Standard (gratuit)",
+      "studioVoice": "Studio Neural",
+      "playPreview": "Écouter la voix {voice}",
+      "stopPreview": "Arrêter la voix {voice}",
+      "voiceUpgrade": "Pro inclut des livres audio rapides pour vos livres sans frais supplémentaires.",
+      "voiceActive": "Voix studio rapides Pro actives"
     }
   },
   "readingLevel": {

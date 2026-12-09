@@ -126,35 +126,36 @@ export default function AudiobookPanel({
       aria-labelledby="audiobook-heading"
       data-testid="audiobook-panel"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2
-            id="audiobook-heading"
-            className="flex items-center gap-2 font-semibold text-foreground"
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2
+          id="audiobook-heading"
+          className="flex items-center gap-2 font-semibold text-balance text-foreground"
+        >
+          <Headphones className="size-5 text-primary" aria-hidden />
+          {t('title')}
+        </h2>
+        <p className="text-sm text-muted-foreground">{t('description')}</p>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+        <span className="rounded-full border border-primary/25 bg-card px-3 py-1.5 font-medium text-foreground">
+          {t('fastComparison')}
+          {status?.isVip && status.vipFastLaneAvailable ? ` · ${t('activeBadge')}` : ''}
+        </span>
+        <span className="rounded-full border border-border bg-background px-3 py-1.5 text-foreground">
+          {t('freeComparison')}
+        </span>
+        {status && !status.isVip && (
+          <Link
+            href="/pricing"
+            className="inline-flex min-h-11 items-center font-semibold text-primary underline"
           >
-            <Headphones className="size-5 text-primary" aria-hidden />
-            {t('title')}
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">{t('description')}</p>
-        </div>
-        {status && (
-          <span className="rounded-full border border-primary/25 bg-background px-3 py-1 text-xs font-semibold text-primary">
-            {status.isVip
-              ? status.vipFastLaneAvailable
-                ? t('vipLane')
-                : t('paidLane')
-              : t('freeLane')}
-          </span>
+            {t('upgradeLink')} →
+          </Link>
+        )}
+        {status?.isVip && !status.vipFastLaneAvailable && (
+          <span className="text-sm text-foreground">{t('paidLane')}</span>
         )}
       </div>
-      {status && !status.isVip && (
-        <p className="mt-3 text-sm text-muted-foreground">
-          {t('upgradeCopy')}{' '}
-          <Link href="/pricing" className="font-semibold text-primary underline">
-            {t('upgradeLink')}
-          </Link>
-        </p>
-      )}
       {status && !active && (
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <fieldset>

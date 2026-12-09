@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles, UserRound, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button, buttonVariants } from '@/components/ui/button';
+import ProAudiobookPerkStrip from '@/components/ProAudiobookPerkStrip';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import {
   getActiveLanguage,
@@ -224,6 +225,9 @@ export default function YouTubeImportModal({
             </Button>
           </div>
         )}
+        <div className="px-6 pb-4">
+          <ProAudiobookPerkStrip />
+        </div>
       </DialogContent>
     </Dialog>
   );

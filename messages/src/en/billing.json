@@ -28,7 +28,10 @@
     "cycleLabel": "Billing period",
     "cycleYear": "Yearly",
     "cycleYearSave": "Yearly (save up to {percent}%)",
-    "cycleMonth": "Monthly"
+    "cycleMonth": "Monthly",
+    "audiobookPerkLabel": "PRO PERK · INCLUDED FREE",
+    "audiobookPerkTitle": "Free Fast Audiobooks for Your Books",
+    "audiobookPerkDetail": "Expressive male and female studio voices · Ready chapter by chapter (~1 min/ch) · $0 extra"
   },
   "pricing": {
     "metaTitle": "Pricing – Readfox",

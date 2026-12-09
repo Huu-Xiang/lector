@@ -237,7 +237,19 @@
       "error": "오디오북을 불러오거나 업데이트하지 못했습니다. 다시 시도해 주세요.",
       "readyHeading": "장 듣기",
       "paidLane": "유료 대기열",
-      "retry": "다시 시도"
+      "retry": "다시 시도",
+      "perkCopy": "책을 생동감 있는 오디오북으로 바꾸세요. Pro는 추가 비용 없이 남녀 음성을 챕터별로 빠르게 생성합니다.",
+      "perkLink": "Pro 혜택 보기",
+      "perkIncluded": "Pro 고속 오디오북 포함",
+      "fastComparison": "Pro 고속 GPU · 약 1분/장 (Pro 포함)",
+      "freeComparison": "무료 대기열 · 약 40분/장",
+      "activeBadge": "사용 중",
+      "standardVoice": "표준 (무료)",
+      "studioVoice": "스튜디오 신경망 음성",
+      "playPreview": "{voice} 미리 듣기 재생",
+      "stopPreview": "{voice} 미리 듣기 중지",
+      "voiceUpgrade": "Pro에는 책을 위한 고속 오디오북이 추가 비용 없이 포함됩니다.",
+      "voiceActive": "Pro 고속 스튜디오 음성 사용 중"
     }
   }
 }

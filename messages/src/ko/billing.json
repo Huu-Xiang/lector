@@ -28,7 +28,10 @@
     "cycleLabel": "결제 주기",
     "cycleYear": "연간",
     "cycleYearSave": "연간 (최대 {percent}% 절약)",
-    "cycleMonth": "월간"
+    "cycleMonth": "월간",
+    "audiobookPerkLabel": "PRO 혜택 · 무료 포함",
+    "audiobookPerkTitle": "내 책을 위한 무료 고속 오디오북",
+    "audiobookPerkDetail": "표현력 풍부한 남녀 스튜디오 음성 · 챕터별 생성 (약 1분/장) · 추가 비용 없음"
   },
   "pricing": {
     "metaTitle": "요금 – Readfox",
