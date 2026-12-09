@@ -97,6 +97,7 @@ If you do not want to run a server, use the hosted app at [app.lector.dev](https
   - a YouTube transcript (coming soon on readfox.app and Readfox Beta)
   - a podcast
 
+- **Library search.** Search your books by title, author, or text. Filter results by group and open a book or passage.
 - **Cloze practice.** Frequency-ordered sentences. Choose an answer from a list, or type the missing word. Spaced repetition (SRS) with mastery levels.
 - **Word review.** Each saved word becomes a review card. The card asks one of three questions: choose the meaning, a recognition card (Know, Fuzzy or Don't know), or a fill-in on the sentence you saved. An optional spelling goal also asks you to type the word. Fill-in cards show real example sentences with their source: a library book, Tatoeba, or an AI example. FSRS schedules the cards on the server. The card stage matches the word level in the reader.
 - **Vocabulary.** Save words as you read. Track known and learning states. Save phrases as well as single words.

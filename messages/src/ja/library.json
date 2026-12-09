@@ -187,7 +187,7 @@
       "list": "リスト表示"
     },
     "search": {
-      "placeholder": "ライブラリ内の単語を検索…",
+      "placeholder": "タイトル・著者・本文を検索…",
       "ariaLabel": "ライブラリを検索",
       "clear": "検索をクリア",
       "scopeLabel": "検索範囲",
@@ -196,10 +196,12 @@
       "searching": "検索中…",
       "error": "ライブラリを検索できませんでした。",
       "retry": "もう一度試す",
-      "noResults": "「{query}」に一致する文が見つかりません。",
+      "noResults": "「{query}」の結果はありません。",
       "searchAllLibrary": "すべてのライブラリを検索",
       "resultCount": "{count} 件の一致",
-      "truncated": "最初の {count} 件を表示中"
+      "truncated": "最初の {count} 件を表示中",
+      "books": "本",
+      "passages": "本文"
     },
     "discover": {
       "title": "見つける",

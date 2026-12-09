@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { LoaderCircle, Search, X } from 'lucide-react';
 import {
   searchLessons,
+  type Collection,
   type CollectionGroup,
   type LessonSearchMatch,
   type LessonSearchResponse,
@@ -14,6 +15,8 @@ import { buildConcordanceJumpHref, stashConcordanceJump } from '@/lib/concordanc
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import TargetText from '@/components/TargetText';
+import BookResults from './BookResults';
+import { matchBooks } from './match-books';
 
 const SEARCH_DEBOUNCE_MS = 250;
 const MAX_QUERY_LENGTH = 200;
@@ -30,6 +33,8 @@ function formatTimestampMs(startMs: number): string {
 export interface LibrarySearchProps {
   activeLanguage: string;
   groups: CollectionGroup[];
+  collections: Collection[];
+  inline?: boolean;
   hasUngrouped: boolean;
   onActiveChange?: (active: boolean) => void;
 }
@@ -37,6 +42,8 @@ export interface LibrarySearchProps {
 export default function LibrarySearch({
   activeLanguage,
   groups,
+  collections,
+  inline = false,
   hasUngrouped,
   onActiveChange,
 }: LibrarySearchProps) {
@@ -131,6 +138,7 @@ export default function LibrarySearch({
 
     const requestId = ++requestIdRef.current;
     setIsSearching(true);
+    setResult(null);
     setError(null);
 
     const timer = window.setTimeout(() => {
@@ -191,10 +199,13 @@ export default function LibrarySearch({
   );
 
   const showScopeSelector = groups.length > 0;
+  const books = isActive ? matchBooks(collections, trimmed, effectiveScope) : [];
 
   return (
-    <section className="mb-4 sm:mb-6" data-testid="library-search">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+    <section className={inline ? 'contents' : 'mb-4 sm:mb-6'} data-testid="library-search">
+      <div
+        className={`flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center ${inline ? 'sm:col-start-1 sm:row-start-1' : ''}`}
+      >
         <div className="relative flex-1">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -258,7 +269,11 @@ export default function LibrarySearch({
       </div>
 
       {isActive && (
-        <div className="mt-4 space-y-3" data-testid="library-search-results">
+        <div
+          className={`mt-4 space-y-3 ${inline ? 'sm:col-span-2 sm:row-start-3' : ''}`}
+          data-testid="library-search-results"
+        >
+          <BookResults books={books} label={t('books')} />
           {isSearching && (
             <div
               className="flex items-center gap-2 text-sm text-muted-foreground"
@@ -289,32 +304,37 @@ export default function LibrarySearch({
             </div>
           )}
 
-          {!isSearching && !error && result && result.matches.length === 0 && (
-            <div
-              data-testid="library-search-empty"
-              className="panel flex flex-col items-center justify-center gap-3 px-4 py-8 text-center"
-            >
-              <p className="text-sm text-muted-foreground">
-                {t('noResults', { query: result.query || trimmed })}
-              </p>
-              {effectiveScope && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    immediateNextRef.current = true;
-                    setScope('');
-                  }}
-                >
-                  {t('searchAllLibrary')}
-                </Button>
-              )}
-            </div>
-          )}
+          {!isSearching &&
+            !error &&
+            result &&
+            result.matches.length === 0 &&
+            books.length === 0 && (
+              <div
+                data-testid="library-search-empty"
+                className="panel flex flex-col items-center justify-center gap-3 px-4 py-8 text-center"
+              >
+                <p className="text-sm text-muted-foreground">
+                  {t('noResults', { query: result.query || trimmed })}
+                </p>
+                {effectiveScope && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      immediateNextRef.current = true;
+                      setScope('');
+                    }}
+                  >
+                    {t('searchAllLibrary')}
+                  </Button>
+                )}
+              </div>
+            )}
 
           {result && result.matches.length > 0 && (
             <>
+              <h2 className="text-sm font-semibold">{t('passages')}</h2>
               <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
                 <span data-testid="library-search-count">
                   {t('resultCount', { count: result.matches.length })}

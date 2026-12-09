@@ -600,14 +600,29 @@ export default function Home() {
       </PageHeader>
       <div
         id="library-search-panel"
-        className={minimalLibrary && !searchOpen && !isSearchActive ? 'hidden' : undefined}
+        className={
+          minimalLibrary && !searchOpen && !isSearchActive
+            ? 'hidden'
+            : !nativeApp
+              ? 'mb-4 grid gap-2 sm:mb-6 sm:grid-cols-[minmax(0,1fr)_auto]'
+              : undefined
+        }
       >
         <LibrarySearch
           activeLanguage={activeLanguage}
           groups={visibleGroups}
+          collections={collections}
+          inline={!nativeApp}
           hasUngrouped={ungrouped.length > 0}
           onActiveChange={setIsSearchActive}
         />
+        {!nativeApp && !isSearchActive && !isLoading && (
+          <HomeRecommendations
+            language={activeLanguage}
+            defaultOpen={collections.length < 3}
+            inline
+          />
+        )}
       </div>
       {!minimalLibrary &&
         !isSearchActive &&
@@ -707,7 +722,9 @@ export default function Home() {
 
           {!minimalLibrary &&
             !isSearchActive &&
-            (!nativeApp || (collections.length === 0 && !hasGroups)) && (
+            nativeApp &&
+            collections.length === 0 &&
+            !hasGroups && (
               <HomeRecommendations language={activeLanguage} defaultOpen={collections.length < 3} />
             )}
 

@@ -1621,7 +1621,7 @@
       "list": "Vue liste"
     },
     "search": {
-      "placeholder": "Rechercher des mots dans votre bibliothèque…",
+      "placeholder": "Rechercher un titre, un auteur ou un texte…",
       "ariaLabel": "Rechercher dans votre bibliothèque",
       "clear": "Effacer la recherche",
       "scopeLabel": "Portée de la recherche",
@@ -1630,10 +1630,12 @@
       "searching": "Recherche…",
       "error": "Impossible de rechercher dans votre bibliothèque.",
       "retry": "Réessayer",
-      "noResults": "Aucune phrase contenant « {query} ».",
+      "noResults": "Aucun résultat pour « {query} ».",
       "searchAllLibrary": "Rechercher dans toute la bibliothèque",
       "resultCount": "{count, plural, one {# résultat} other {# résultats}}",
-      "truncated": "Affichage des {count} premiers résultats"
+      "truncated": "Affichage des {count} premiers résultats",
+      "books": "Livres",
+      "passages": "Passages"
     },
     "discover": {
       "title": "Découvrir",
