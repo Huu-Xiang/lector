@@ -44,20 +44,14 @@
 
 .preview {
   grid-area: preview;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 29% minmax(0, 1fr);
-  align-items: end;
-  min-block-size: clamp(12rem, 30svh, 17rem);
-  padding: 1.25rem 0.875rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
-  border-radius: 1.5rem;
-  background: radial-gradient(
-    ellipse at 20% 25%,
-    color-mix(in srgb, var(--primary) 19%, var(--card)),
-    color-mix(in srgb, var(--primary) 7%, var(--card)) 72%
-  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+.demoCard {
+  max-inline-size: 100%;
 }
 
 .cover {
@@ -207,9 +201,7 @@
   }
 
   .preview {
-    align-self: stretch;
-    min-block-size: 22rem;
-    padding: 2rem 1.5rem 2rem 1.25rem;
+    align-self: center;
   }
 
   .cover {

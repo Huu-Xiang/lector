@@ -22,9 +22,10 @@ import { bindVocabReportEmail } from '@/lib/vocab-report-draft';
 import { meetsRules } from '@/lib/password-strength';
 import { readPendingInvite, writePendingInvite } from '@/lib/pending-invite';
 import { parseBookRef, writePendingBook } from '@/lib/pending-book';
-import { useInviteRequired, useOidcLogin } from '@/lib/use-env';
+import { useAppleLogin, useInviteRequired, useOidcLogin } from '@/lib/use-env';
 import WelcomeOfferNote from '@/components/WelcomeOfferNote';
 import OidcSignInButton from '@/components/OidcSignInButton';
+import AppleSignInButton from '@/components/AppleSignInButton';
 import { useOAuthErrorToast } from '@/lib/use-oauth-error';
 import { useIsNativeApp } from '@/lib/native-app';
 
@@ -61,9 +62,10 @@ function RegisterForm() {
   const [resending, setResending] = useState(false);
   const [resendWait, setResendWait] = useState(false);
   const oidcLogin = useOidcLogin();
+  const appleLogin = useAppleLogin();
   // With required invites the provider button stays under the invite field it reads.
   const inApp = useIsNativeApp();
-  const oidcFirst = oidcLogin && !inviteRequired && !inApp;
+  const oidcFirst = (oidcLogin || appleLogin) && !inviteRequired && !inApp;
 
   /* eslint-disable react-hooks/set-state-in-effect -- restore a code saved before a reload */
   useEffect(() => {
@@ -196,6 +198,12 @@ function RegisterForm() {
             inviteCode={invite.trim()}
             testId="register-oidc"
           />
+          <AppleSignInButton
+            destination={destination}
+            errorPath="/register"
+            inviteCode={invite.trim()}
+            testId="register-apple"
+          />
           <div
             className="flex items-center gap-3 text-xs text-muted-foreground"
             data-testid="register-or-email"
@@ -310,12 +318,20 @@ function RegisterForm() {
       </Button>
 
       {!oidcFirst && (
-        <OidcSignInButton
-          destination={destination}
-          errorPath="/register"
-          inviteCode={invite.trim()}
-          testId="register-oidc"
-        />
+        <>
+          <OidcSignInButton
+            destination={destination}
+            errorPath="/register"
+            inviteCode={invite.trim()}
+            testId="register-oidc"
+          />
+          <AppleSignInButton
+            destination={destination}
+            errorPath="/register"
+            inviteCode={invite.trim()}
+            testId="register-apple"
+          />
+        </>
       )}
 
       <p className="text-center text-sm text-muted-foreground">

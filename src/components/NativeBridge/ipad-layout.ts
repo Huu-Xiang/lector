@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { isNativeApp } from '@/lib/native-app';
 
 // Keep this breakpoint in step with the iPad rules in globals.css.
-const REGULAR_WINDOW = '(min-width: 48rem)';
+const REGULAR_WINDOW = '(min-width: 768px)';
 
 export function isIPadApp() {
   return (
@@ -25,10 +25,6 @@ export function iosAppearance(userAgent: string): 'classic' | 'modern' | 'glass'
   return 'classic';
 }
 
-export function supportsIPadTopTabs(appearance: ReturnType<typeof iosAppearance>) {
-  return appearance !== 'classic';
-}
-
 const subscribe = (change: () => void) => {
   const query = window.matchMedia(REGULAR_WINDOW);
   query.addEventListener('change', change);
@@ -43,6 +39,10 @@ export function useRegularIPadWindow() {
   );
 }
 
-export function useIPadTopTabs() {
-  return useRegularIPadWindow() && supportsIPadTopTabs(iosAppearance(navigator.userAgent));
+export function useRegularNativeWindow() {
+  return useSyncExternalStore(
+    subscribe,
+    () => isNativeApp() && window.matchMedia(REGULAR_WINDOW).matches,
+    () => false,
+  );
 }

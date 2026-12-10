@@ -1124,4 +1124,37 @@ describe('Google sign-in through the OIDC path', () => {
       }),
     );
   });
+
+  test('Sign in with Apple configures socialProviders.apple and trusts appleid.apple.com', async () => {
+    const appleDb = new Database(':memory:');
+    const engine = createAuthEngine({
+      database: appleDb,
+      baseURL: BASE,
+      secret: 'test-secret-000000000000000000000000',
+      trustedOrigins: [BASE],
+      apple: {
+        clientId: 'app.readfox.web',
+        clientSecret: 'apple-test-secret',
+        appBundleIdentifier: 'app.readfox.ios',
+      },
+    });
+    expect(engine.options.trustedOrigins).toContain('https://appleid.apple.com');
+    expect(engine.options.socialProviders?.apple).toEqual({
+      clientId: 'app.readfox.web',
+      clientSecret: 'apple-test-secret',
+      appBundleIdentifier: 'app.readfox.ios',
+    });
+    await runAuthMigrations(engine);
+    const appleApp = new Hono();
+    appleApp.on(['POST', 'GET'], '/api/auth/*', (c) => engine.handler(c.req.raw));
+    const res = await appleApp.request(`${BASE}/api/auth/sign-in/social`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ provider: 'apple', callbackURL: `${BASE}/` }),
+    });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { url?: string };
+    expect(body.url).toContain('https://appleid.apple.com/auth/authorize');
+    expect(body.url).toContain('client_id=app.readfox.web');
+  });
 });

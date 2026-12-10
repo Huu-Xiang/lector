@@ -4,7 +4,7 @@ import { Suspense, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { AppLink as Link } from '@/lib/app-navigation';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import styles from '@/app/(auth)/welcome/welcome.module.css';
 import { buttonVariants } from '@/components/ui/button';
@@ -14,6 +14,8 @@ import { readStartupLessons } from '@/lib/native-startup';
 import { nativeGeneration, subscribeNativeAccount } from '@/lib/native-session';
 import type { OfflineLesson } from '@/lib/offline/store';
 import UiLanguageSelect from '@/i18n/UiLanguageSelect';
+import LandingDemo from '@/components/landing-demo/LandingDemo';
+import { demoSetFor } from '@/components/landing-demo/demo-language';
 
 export default function WelcomePage() {
   return (
@@ -27,6 +29,7 @@ function Welcome() {
   const t = useTranslations('auth');
   const common = useTranslations('common');
   const native = useTranslations('nativeBundle');
+  const locale = useLocale();
   const [cached, setCached] = useState<OfflineLesson[]>([]);
   useEffect(() => {
     let stopped = false;
@@ -77,27 +80,12 @@ function Welcome() {
       </div>
 
       <div className={styles.preview}>
-        <Image
-          src="/library-covers/en/a-little-princess.webp"
-          alt=""
-          width={480}
-          height={640}
-          loading="eager"
-          sizes="(min-width: 768px) 210px, 150px"
-          className={styles.cover}
+        <LandingDemo
+          initialSet={demoSetFor([locale])}
+          fromCookie
+          hideCta
+          className={styles.demoCard}
         />
-        <div className={styles.sample}>
-          <p className={styles.bookTitle} lang="en">
-            A Little Princess
-          </p>
-          <blockquote lang="en">
-            She sat with her feet <mark>tucked</mark> under her…
-          </blockquote>
-          <div className={styles.gloss}>
-            <span>{t('welcome.inContext')}</span>
-            <p>{t('welcome.gloss')}</p>
-          </div>
-        </div>
       </div>
 
       <div className={styles.actions}>

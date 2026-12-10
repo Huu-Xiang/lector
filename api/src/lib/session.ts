@@ -62,6 +62,8 @@ export function makeSessionMiddleware(authRequired: boolean, engine: () => AuthE
     // Anonymous visit counter: the caller has no account yet.
     if (c.req.path === '/api/source-count' || c.req.path === '/api/product-analytics/public')
       return next();
+    // Free sample chapter word/phrase lookup on public /books pages.
+    if (c.req.path === '/api/public-gloss') return next();
 
     // Per-user PAT (#218): defer to the PAT middleware mounted right after
     // this one — it authenticates the token and resolves its tenant.

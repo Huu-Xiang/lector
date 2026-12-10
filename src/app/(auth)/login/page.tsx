@@ -19,6 +19,7 @@ import { authClient } from '@/lib/auth-client';
 import { authHref, sanitizeAuthReturnPath } from '@/lib/auth-return';
 import { bindVocabReportEmail } from '@/lib/vocab-report-draft';
 import OidcSignInButton from '@/components/OidcSignInButton';
+import AppleSignInButton from '@/components/AppleSignInButton';
 import { readPendingInvite } from '@/lib/pending-invite';
 import { useOAuthErrorToast } from '@/lib/use-oauth-error';
 import { useGithubLogin } from '@/lib/use-env';
@@ -229,6 +230,13 @@ function LoginForm() {
         errorPath="/login"
         inviteCode={readPendingInvite()}
         testId="login-oidc"
+      />
+
+      <AppleSignInButton
+        destination={destination}
+        errorPath="/login"
+        inviteCode={readPendingInvite()}
+        testId="login-apple"
       />
 
       <p className="text-center text-sm text-muted-foreground">

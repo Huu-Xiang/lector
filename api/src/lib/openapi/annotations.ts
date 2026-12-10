@@ -3732,6 +3732,12 @@ const internalOps: Record<string, OperationDoc> = {
     tag: 'Service',
     auth: 'none',
   },
+  'POST /api/public-gloss': {
+    summary: 'Look up a word or phrase in a public sample chapter',
+    description: 'Public. Verified against chapter 1 text and cached in SQLite.',
+    tag: 'Dictionary',
+    auth: 'none',
+  },
   'GET /api/billing/status': {
     summary: 'Read the subscription state and the prices',
     tag: 'Service',

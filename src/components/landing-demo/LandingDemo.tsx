@@ -14,6 +14,9 @@ interface Props {
   initialSet: DemoSetId;
   /** The visitor chose an interface language, so the browser languages are not consulted. */
   fromCookie: boolean;
+  /** Hide the internal "Start reading free" CTA when the host page provides its own actions. */
+  hideCta?: boolean;
+  className?: string;
 }
 
 const subscribeNever = () => () => {};
@@ -24,16 +27,29 @@ function subscribeCoarse(onChange: () => void) {
   return () => query.removeEventListener('change', onChange);
 }
 
-export default function LandingDemo({ initialSet, fromCookie }: Props) {
+export default function LandingDemo({
+  initialSet,
+  fromCookie,
+  hideCta = false,
+  className = '',
+}: Props) {
   const setId = useSyncExternalStore(
     subscribeNever,
     () => (fromCookie ? initialSet : demoSetFor(navigator.languages)),
     () => initialSet,
   );
-  return <DemoCard key={setId} setId={setId} />;
+  return <DemoCard key={setId} setId={setId} hideCta={hideCta} className={className} />;
 }
 
-function DemoCard({ setId }: { setId: DemoSetId }) {
+function DemoCard({
+  setId,
+  hideCta,
+  className,
+}: {
+  setId: DemoSetId;
+  hideCta: boolean;
+  className: string;
+}) {
   const t = useTranslations('landing.demo');
   const set = DEMO_SETS[setId];
   const sentences = SENTENCES[set.learn];
@@ -145,7 +161,7 @@ function DemoCard({ setId }: { setId: DemoSetId }) {
       data-testid="landing-demo"
       data-set={setId}
       data-phase={view.phase}
-      className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm"
+      className={`relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm ${className}`}
     >
       <div ref={sentencesRef} className="select-none">
         {sentences.map((sentence, si) => (
@@ -224,7 +240,7 @@ function DemoCard({ setId }: { setId: DemoSetId }) {
         >
           {running ? t('pause') : t('replay')}
         </button>
-        {view.phase === 'done' && (
+        {!hideCta && view.phase === 'done' && (
           <Link
             href="/register"
             data-testid="demo-start-free"

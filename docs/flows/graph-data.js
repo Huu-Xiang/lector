@@ -574,7 +574,7 @@
   N("file:app-navigation", "file", "App navigation", { path: "src/lib/app-navigation.tsx", domain: "auth", summary: "Web keeps semantic Next routes. Local reader and collection IDs map to finite query routes, with canonical paths for native chrome." });
   edge("domain:auth", "file:ios-client-root", "contains");
   edge("file:ios-client-root", "file:app-navigation", "uses");
-  N("file:layout", "file", "Root layout", { path: "src/app/layout.tsx", domain: "auth", summary: "Mounts the app chrome and root-scoped hosted CJK font variables. iPad defaults to Library, Discover, Statistics, Practice, and Me, with native Liquid Glass tabs in regular iPadOS 26 windows." });
+  N("file:layout", "file", "Root layout", { path: "src/app/layout.tsx", domain: "auth", summary: "Mounts the app chrome and root-scoped hosted CJK font variables. Native windows at least 768px wide use a safe-area-aware sidebar; compact windows retain bottom tabs. OIDC login and purchase links are hidden in the native app." });
   N("file:auth-guard", "file", "AuthGuard", { path: "src/components/AuthGuard/index.tsx", domain: "auth" });
   N("file:billing-guard", "file", "BillingGuard", { path: "src/components/BillingGuard/index.tsx", domain: "billing" });
   N("file:beta-login-page", "file", "Readfox beta login continuation", { path: "src/app/(auth)/beta-login/BetaLogin.tsx", domain: "auth" });

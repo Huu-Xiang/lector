@@ -30,6 +30,7 @@ import { recordProductEvent, recordProductSignup } from './product-analytics';
 import { isSuspended } from './account-flags';
 import { nativeAuthHandoff } from './native-auth';
 import { Sentry } from './sentry';
+import { appleFromEnv, type AppleAuthConfig } from './apple-secret';
 import {
   readfoxBetaClient,
   readfoxBetaProvider,
@@ -168,6 +169,7 @@ export interface AuthEngineOptions {
    * `<baseURL>/api/auth/oauth2/callback/oidc`.
    */
   oidc?: OidcOptions;
+  apple?: AppleAuthConfig;
   betaIssuerLoginOrigin?: string;
   betaConsumer?: boolean;
   /**
@@ -277,15 +279,23 @@ export function createAuthEngine(opts: AuthEngineOptions) {
       }),
     );
   }
-  const mergesSameEmail = opts.oidc ? isGoogleIssuer(opts.oidc.issuer) : false;
+  const mergesSameEmail = Boolean(
+    (opts.oidc && isGoogleIssuer(opts.oidc.issuer)) || opts.apple,
+  );
+  const trustedOrigins =
+    opts.apple && !opts.trustedOrigins.includes('https://appleid.apple.com')
+      ? [...opts.trustedOrigins, 'https://appleid.apple.com']
+      : opts.trustedOrigins;
   return betterAuth({
     database: opts.database,
     baseURL: opts.baseURL,
     basePath: '/api/auth',
     secret: opts.secret,
-    trustedOrigins: opts.trustedOrigins,
+    trustedOrigins,
     // The default error page lives on the API; a cancelled or refused provider login lands on /login.
-    ...(opts.oidc ? { onAPIError: { errorURL: `${new URL(opts.baseURL).origin}/login` } } : {}),
+    ...(opts.oidc || opts.apple
+      ? { onAPIError: { errorURL: `${new URL(opts.baseURL).origin}/login` } }
+      : {}),
     // A Google login with a verified email joins the account that has the same address, also
     // when that account never verified it; dropUnverifiedPassword then cuts the old password.
     account: {
@@ -499,7 +509,10 @@ export function createAuthEngine(opts: AuthEngineOptions) {
         },
       },
     },
-    socialProviders: opts.github ? { github: opts.github } : {},
+    socialProviders: {
+      ...(opts.github ? { github: opts.github } : {}),
+      ...(opts.apple ? { apple: opts.apple } : {}),
+    },
     plugins,
   });
 }
@@ -626,6 +639,7 @@ export function getAuthEngine(): AuthEngine {
     trustedOrigins: resolveTrustedOrigins(),
     github: githubFromEnv(),
     oidc: oidcFromEnv(),
+    apple: appleFromEnv(),
     betaIssuerLoginOrigin: process.env.READFOX_BETA_ISSUER_LOGIN_ORIGIN,
     betaConsumer: process.env.READFOX_BETA_CONSUMER === '1',
     turnstileSecretKey: process.env.TURNSTILE_SECRET_KEY || undefined,

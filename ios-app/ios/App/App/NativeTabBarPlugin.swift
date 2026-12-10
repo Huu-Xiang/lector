@@ -26,7 +26,7 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
     /// What the page asked for; the keyboard hides the bar on top of that.
     private var wanted = true
     private var keyboardUp = false
-    private var visible = true
+    private var visible = false
     private let feedback = UISelectionFeedbackGenerator()
 
     /// Matches `--primary` in globals.css, light and dark.
@@ -262,7 +262,10 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
             bar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             bar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
+        bar.isHidden = true
+        bar.alpha = 0
         tabBar = bar
+        updateVisibility()
         return bar
     }
 
@@ -281,12 +284,17 @@ public class NativeTabBarPlugin: CAPPlugin, CAPBridgedPlugin, UITabBarDelegate {
         }
     }
 
+    func updateForWindowSize() {
+        updateVisibility()
+    }
+
     private func updateVisibility() {
-        let show = wanted && !keyboardUp
-        guard let bar = tabBar, show != visible else { return }
+        let regularWindow = (bridge?.webView?.bounds.width ?? 0) >= 768
+        let show = wanted && !keyboardUp && !regularWindow
+        guard let bar = tabBar, show != visible || (regularWindow && !bar.isHidden) else { return }
         visible = show
         if show { bar.isHidden = false }
-        if UIAccessibility.isReduceMotionEnabled {
+        if regularWindow || UIAccessibility.isReduceMotionEnabled {
             bar.layer.removeAllAnimations()
             bar.transform = .identity
             bar.alpha = show ? 1 : 0

@@ -3,6 +3,7 @@ import type { AnchorHTMLAttributes } from 'react';
 import { beforeEach, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
+  native: false,
   collapsed: false,
   pathname: '/settings',
   language: 'en',
@@ -19,7 +20,7 @@ vi.mock('@/lib/app-navigation', () => ({
     return <a {...props} />;
   },
 }));
-vi.mock('@/lib/native-app', () => ({ useIsNativeApp: () => false }));
+vi.mock('@/lib/native-app', () => ({ useIsNativeApp: () => state.native, haptic: vi.fn() }));
 vi.mock('@/lib/use-env', () => ({ useLectorMode: () => 'cloud' }));
 vi.mock('@/utils/hooks', () => ({
   useSidebarCollapsed: () => ({ collapsed: state.collapsed, setCollapsed: vi.fn() }),
@@ -48,7 +49,7 @@ vi.mock('./components/AiQuota', () => ({ default: () => null }));
 vi.mock('./components/AppName', () => ({ default: () => null }));
 vi.mock('./components/AccountMenu', () => ({ default: () => null }));
 vi.mock('./components/NativeTopBar', () => ({ default: () => null }));
-vi.mock('./components/UpgradeLink', () => ({ default: () => null }));
+vi.mock('./components/UpgradeLink', () => ({ default: () => <a href="/subscribe">Upgrade</a> }));
 vi.mock('./components/SidebarCollapseButton', () => ({ default: () => null }));
 vi.mock('./components/AdminNavLink', () => ({ default: () => <a href="/admin">Admin</a> }));
 
@@ -57,6 +58,7 @@ import { navLinks } from './constants';
 import VocabTestNavLink from './components/VocabTestNavLink';
 
 beforeEach(() => {
+  state.native = false;
   state.collapsed = false;
   state.pathname = '/settings';
   state.language = 'en';
@@ -109,4 +111,14 @@ it('renders a labeled vocabulary test action for English learners', () => {
 
 it('retains the Settings title in the shared native navigation metadata', () => {
   expect(navLinks.find((link) => link.href === '/settings')?.labelKey).toBe('settings');
+});
+
+it('hides web purchase links in the native sidebar while retaining web upgrades', () => {
+  expect(renderToStaticMarkup(<NavHeader />)).toContain('href="/subscribe"');
+  state.native = true;
+  const html = renderToStaticMarkup(<NavHeader />);
+  const aside = html.match(/<aside[\s\S]*?<\/aside>/)![0];
+  expect(aside).not.toMatch(/href="\/(subscribe|pricing|checkout|install)/);
+  expect(aside).toContain('href="/settings"');
+  expect(aside).toContain('native-sidebar-chat');
 });

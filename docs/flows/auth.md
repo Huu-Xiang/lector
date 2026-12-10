@@ -166,3 +166,5 @@ The API dispatches native access before PAT lookup, with a separate method/path 
 ## Local iOS bundle
 
 `ios-app/web/ClientRoot.tsx` renders local welcome, public starter reading, or an account-scoped offline entry before network bootstrap. Native Keychain identity receipts authorize presentation only. The online subtree keeps AuthGuard, BillingGuard, SetupGuard, and AI consent. `src/lib/app-navigation.tsx` maps reader and collection URLs to finite exported routes. Native links use the same mapping; hosted auth callbacks keep HTTPS destinations. `offline.json` v1 and queued vocabulary IDs remain compatible.
+
+Native login and registration hide OIDC providers, including Google and beta sign-in. Email login remains available. The Swift authentication plugins remain registered for existing device-session flows.

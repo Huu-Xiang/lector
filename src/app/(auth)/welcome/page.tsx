@@ -6,12 +6,14 @@ import { Suspense, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
 import styles from './welcome.module.css';
 import { buttonVariants } from '@/components/ui/button';
 import { authHref, sanitizeAuthReturnPath } from '@/lib/auth-return';
 import { cn } from '@/lib/utils';
+import LandingDemo from '@/components/landing-demo/LandingDemo';
+import { demoSetFor } from '@/components/landing-demo/demo-language';
 
 export default function WelcomePage() {
   return (
@@ -24,6 +26,7 @@ export default function WelcomePage() {
 function Welcome() {
   const t = useTranslations('auth');
   const common = useTranslations('common');
+  const locale = useLocale();
   const router = useRouter();
   const params = useSearchParams();
   const next = sanitizeAuthReturnPath(params.get('next'));
@@ -46,27 +49,12 @@ function Welcome() {
       </div>
 
       <div className={styles.preview}>
-        <Image
-          src="/library-covers/en/a-little-princess.webp"
-          alt=""
-          width={480}
-          height={640}
-          loading="eager"
-          sizes="(min-width: 768px) 210px, 150px"
-          className={styles.cover}
+        <LandingDemo
+          initialSet={demoSetFor([locale])}
+          fromCookie
+          hideCta
+          className={styles.demoCard}
         />
-        <div className={styles.sample}>
-          <p className={styles.bookTitle} lang="en">
-            A Little Princess
-          </p>
-          <blockquote lang="en">
-            She sat with her feet <mark>tucked</mark> under her…
-          </blockquote>
-          <div className={styles.gloss}>
-            <span>{t('welcome.inContext')}</span>
-            <p>{t('welcome.gloss')}</p>
-          </div>
-        </div>
       </div>
 
       <div className={styles.actions}>

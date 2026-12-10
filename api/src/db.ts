@@ -443,6 +443,16 @@ function getDb(): Database {
       code TEXT NOT NULL,
       createdAt TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS public_chapter_gloss_cache (
+      language TEXT NOT NULL,
+      slug TEXT NOT NULL,
+      targetLocale TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      normalizedText TEXT NOT NULL,
+      payload TEXT NOT NULL,
+      createdAt TEXT NOT NULL,
+      PRIMARY KEY (language, slug, targetLocale, kind, normalizedText)
+    );
 
     -- Readfox invites. invite_codes: one personal code per user. invites: who
     -- invited whom; inviteeId becomes NULL when the invitee deletes the account,

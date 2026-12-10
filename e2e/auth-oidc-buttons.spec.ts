@@ -94,14 +94,14 @@ test.describe('provider button on the sign-in and register pages', () => {
       await expect(create).toBeInViewport({ ratio: 1 });
     });
 
-    test('offers Readfox Beta sign-in in the app', async ({ page }) => {
+    test('hides Readfox Beta provider sign-in in the app', async ({ page }) => {
       await useCloudEnv(page, {
         OIDC_LOGIN: '1',
         OIDC_PROVIDER_NAME: 'Readfox',
         READFOX_BETA_CONSUMER: '1',
       });
       await page.goto('/login');
-      await expect(page.getByTestId('login-oidc')).toHaveText('Continue with Readfox');
+      await expect(page.getByTestId('login-oidc')).toHaveCount(0);
     });
   });
 

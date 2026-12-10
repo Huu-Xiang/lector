@@ -2,17 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AppLink as Link } from '@/lib/app-navigation';
-import {
-  BookOpen,
-  ChartBar,
-  ChevronLeft,
-  Clipboard,
-  Compass,
-  MessageCircle,
-  Pencil,
-  Settings,
-  UserRound,
-} from 'lucide-react';
+import { ChevronLeft, MessageCircle, Settings } from 'lucide-react';
 import { useAppPathname as usePathname, useAppRouter as useRouter } from '@/lib/app-navigation';
 import { useTranslations } from 'next-intl';
 import LanguageSelector from '@/components/LanguageSelector';
@@ -24,22 +14,12 @@ import {
   nativeTabs,
   selectedNativeTab,
 } from '@/components/NativeBridge/tab-bar';
-import { isBareRoute } from '@/lib/api-base';
 import { isIPadApp } from '@/components/NativeBridge/ipad-layout';
 import { useTabPreference } from '@/components/NativeBridge/use-tab-preference';
 import { navLinks } from '../../constants';
 import AccountMenu from '../AccountMenu';
 import { CHAT_TOGGLE_EVENT } from '@/components/ChatWidget/constants';
 import { useNativeDrillAction } from '@/lib/native-drill';
-
-const tabletIcons = {
-  '/': BookOpen,
-  '/discover': Compass,
-  '/stats': ChartBar,
-  '/journal': Pencil,
-  '/practice': Clipboard,
-  '/me': UserRound,
-} as const;
 
 /**
  * The iOS-style bar shown instead of the web top bar inside the app. At rest it has no
@@ -110,26 +90,6 @@ export default function NativeTopBar() {
         >
           {titled ? tNav(titled.labelKey) : ''}
         </span>
-        {!isBareRoute(pathname) && (
-          <nav className="ipad-tabs" data-testid="ipad-tabs">
-            {nativeTabs(extra).map(({ href, labelKey }) => {
-              const Icon = tabletIcons[href];
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  replace
-                  scroll={href === ME_TAB.href}
-                  aria-current={selected === href ? 'location' : undefined}
-                  onClick={() => void haptic()}
-                >
-                  <Icon className="size-4 shrink-0" aria-hidden />
-                  <span>{tNav(labelKey)}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        )}
         <div className="flex items-center justify-end gap-1">
           <WhatsNew variant="topbar" />
           {!usesAppTabs && <AccountMenu compact />}

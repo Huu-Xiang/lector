@@ -16,7 +16,7 @@ import { useLectorMode } from '@/lib/use-env';
 import { SETTINGS_KEYS } from '@/app/(app)/settings/constants';
 import OfflineSync from './OfflineSync';
 import NativeTabBarSync from './NativeTabBarSync';
-import { iosAppearance, isIPadApp, supportsIPadTopTabs } from './ipad-layout';
+import { iosAppearance, isIPadApp } from './ipad-layout';
 import ReviewWidgetSync from './ReviewWidgetSync';
 import NativeRefreshSync from './NativeRefreshSync';
 
@@ -34,7 +34,6 @@ export default function NativeBridge() {
     const appearance = iosAppearance(navigator.userAgent);
     root.dataset.iosAppearance = appearance;
     root.toggleAttribute('data-ipad-app', ipad);
-    root.toggleAttribute('data-ipad-top-tabs', ipad && supportsIPadTopTabs(appearance));
     // Next rewrites the viewport tag on every route change, so keep `viewport-fit=cover` on it.
     const keepViewportFit = () => {
       const viewport = document.querySelector('meta[name="viewport"]');

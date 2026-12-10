@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { useIsNativeApp } from '@/lib/native-app';
+import { haptic, useIsNativeApp } from '@/lib/native-app';
 import { useTabPreference } from '@/components/NativeBridge/use-tab-preference';
 import { hasOwnHeader, nativeTabs, selectedNativeTab } from '@/components/NativeBridge/tab-bar';
 import { useAppPathname as usePathname } from '@/lib/app-navigation';
@@ -27,7 +27,8 @@ import AdminNavLink from './components/AdminNavLink';
 import UpgradeLink from './components/UpgradeLink';
 import FeedbackNavLink from './components/FeedbackNavLink';
 import { AppLink } from '@/lib/app-navigation';
-import { Settings } from 'lucide-react';
+import { MessageCircle, Settings } from 'lucide-react';
+import { CHAT_TOGGLE_EVENT } from '@/components/ChatWidget/constants';
 import { buttonVariants } from '@/components/ui/button';
 import SidebarCollapseButton from './components/SidebarCollapseButton';
 import PendingInvite from '@/components/PendingInvite';
@@ -41,6 +42,7 @@ export default function NavHeader() {
   const bottomLinks = nativeTabs(inApp ? extra : 'none');
   const selected = selectedNativeTab(pathname, inApp ? extra : 'none');
   const tNav = useTranslations('nav');
+  const tChat = useTranslations('chat');
   const tTour = useTranslations('chrome.tour');
   const postOnboardingTour = usePostOnboardingTour();
   const { collapsed, setCollapsed } = useSidebarCollapsed();
@@ -110,7 +112,7 @@ export default function NavHeader() {
           )}
         >
           <AppName hideName={collapsed} />
-          <UpgradeLink iconOnly={collapsed} />
+          {!inApp && <UpgradeLink iconOnly={collapsed} />}
         </div>
 
         <div className="shrink-0 border-b border-border pb-2">
@@ -166,6 +168,21 @@ export default function NavHeader() {
           >
             <Settings className="size-5" aria-hidden />
           </AppLink>
+          {inApp && (
+            <button
+              type="button"
+              aria-label={tChat('open')}
+              title={tChat('open')}
+              data-testid="native-sidebar-chat"
+              onClick={() => {
+                void haptic();
+                window.dispatchEvent(new Event(CHAT_TOGGLE_EVENT));
+              }}
+              className={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}
+            >
+              <MessageCircle className="size-5" aria-hidden />
+            </button>
+          )}
           <WhatsNew variant="sidebar" collapsed />
           <FeedbackNavLink iconOnly />
         </div>

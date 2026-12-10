@@ -107,6 +107,7 @@ export default async function ChapterPage({ params }: Props) {
 
       <PublicChapterReader
         language={language}
+        slug={slug}
         paragraphs={firstChapter(book)}
         hardWords={book.hardWords}
         registerHref={registerHref}

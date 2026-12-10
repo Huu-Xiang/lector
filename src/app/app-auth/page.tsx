@@ -26,7 +26,7 @@ function StartAuthentication() {
   const [failed, setFailed] = useState(false);
   const validIntent =
     transport !== 'device-v1' ||
-    ['login', 'register', 'reset', 'oidc', 'mfa', 'delete'].includes(intent);
+    ['login', 'register', 'reset', 'oidc', 'apple', 'mfa', 'delete'].includes(intent);
 
   useEffect(() => {
     if (cancelled) return;
@@ -41,6 +41,19 @@ function StartAuthentication() {
       void authClient
         .signOut()
         .then(() => window.location.replace(authHref(route, next)))
+        .catch(() => setFailed(true));
+      return;
+    }
+    if (intent === 'apple') {
+      void authClient.signIn
+        .social({
+          provider: 'apple',
+          callbackURL: `${origin}/app-auth/complete?${new URLSearchParams({ challenge, ...(transport === 'device-v1' ? { transport, intent } : {}) })}`,
+          errorCallbackURL: `${origin}/app-auth?error=sign-in`,
+        })
+        .then(({ error }) => {
+          if (error) setFailed(true);
+        })
         .catch(() => setFailed(true));
       return;
     }

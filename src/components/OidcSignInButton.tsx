@@ -1,18 +1,11 @@
 'use client';
 
-import { isLocalNative, authenticateNative } from '@/lib/native-session';
-
-import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { authClient } from '@/lib/auth-client';
-import {
-  hasNativeAuthentication,
-  openNativeAuthentication,
-  useIsNativeApp,
-} from '@/lib/native-app';
+import { useIsNativeApp } from '@/lib/native-app';
 import { writePendingInvite } from '@/lib/pending-invite';
-import { useOidcLogin, useOidcProviderName, useReadfoxBeta } from '@/lib/use-env';
+import { useOidcLogin, useOidcProviderName } from '@/lib/use-env';
 
 /** Starts the login with providerId 'oidc'; a refused login returns to `errorPath`. */
 export default function OidcSignInButton({
@@ -30,62 +23,9 @@ export default function OidcSignInButton({
   const enabled = useOidcLogin();
   const provider = useOidcProviderName();
   const inApp = useIsNativeApp();
-  const betaLogin = useReadfoxBeta();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
-  const native =
-    testId === 'login-oidc' &&
-    inApp &&
-    hasNativeAuthentication() &&
-    (betaLogin || provider === 'Google');
-  if (!enabled || (inApp && !native && !betaLogin)) return null;
+  if (!enabled || inApp) return null;
 
   async function start() {
-    if (isLocalNative()) {
-      setBusy(true);
-      setError(false);
-      try {
-        if (await authenticateNative('oidc')) window.location.replace(destination);
-      } catch {
-        setError(true);
-      } finally {
-        setBusy(false);
-      }
-      return;
-    }
-    if (native) {
-      setBusy(true);
-      setError(false);
-      try {
-        const hex = (bytes: Uint8Array) =>
-          Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-        const verifier = hex(crypto.getRandomValues(new Uint8Array(32)));
-        const challenge = hex(
-          new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))),
-        );
-        const url = new URL('/app-auth', window.location.origin);
-        url.searchParams.set('challenge', challenge);
-        const code = await openNativeAuthentication(url.href);
-        if (!code) return;
-        const response = await fetch('/api/auth/native-auth/redeem', {
-          method: 'POST',
-          body: '{}',
-          credentials: 'same-origin',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-readfox-auth-code': code,
-            'x-readfox-auth-verifier': verifier,
-          },
-        });
-        if (!response.ok) throw new Error('Could not complete sign-in');
-        window.location.replace(destination);
-      } catch {
-        setError(true);
-      } finally {
-        setBusy(false);
-      }
-      return;
-    }
     if (inviteCode) writePendingInvite(inviteCode);
     await authClient.signIn.oauth2({
       providerId: 'oidc',
@@ -95,27 +35,11 @@ export default function OidcSignInButton({
     });
   }
 
-  const label = native ? 'Google' : provider;
   return (
-    <>
-      <Button
-        disabled={busy}
-        aria-busy={busy}
-        type="button"
-        variant="outline"
-        className="w-full"
-        onClick={start}
-        data-testid={testId}
-      >
-        {label === 'Google' && <GoogleMark />}
-        {t('continue', { provider: label })}
-      </Button>
-      {error && (
-        <p role="alert" className="text-sm text-destructive">
-          {t('errFailed')}
-        </p>
-      )}
-    </>
+    <Button type="button" variant="outline" className="w-full" onClick={start} data-testid={testId}>
+      {provider === 'Google' && <GoogleMark />}
+      {t('continue', { provider })}
+    </Button>
   );
 }
 

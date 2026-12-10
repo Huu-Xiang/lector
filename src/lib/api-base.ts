@@ -61,6 +61,8 @@ declare global {
       INVITE_REQUIRED?: string;
       /** '1' when the API has a BYO OIDC provider configured (#218). */
       OIDC_LOGIN?: string;
+      /** '1' when the API has Sign in with Apple configured. */
+      APPLE_LOGIN?: string;
       READFOX_BETA_CONSUMER?: string;
       YOUTUBE_IMPORT_PENDING?: string;
       /** Label for the OIDC sign-in button (e.g. "Authentik"); default "SSO". */

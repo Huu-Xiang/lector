@@ -6,9 +6,10 @@ import os.signpost
 
 /// The storyboard's root view controller. Registers the app's own plugins and turns on the edge swipe back.
 class MainViewController: CAPBridgeViewController {
+    private let nativeTabBar = NativeTabBarPlugin()
     override func capacitorDidLoad() {
         os_signpost(.event, log: ReadfoxLaunch.log, name: "BridgeReady")
-        bridge?.registerPluginInstance(NativeTabBarPlugin())
+        bridge?.registerPluginInstance(nativeTabBar)
         bridge?.registerPluginInstance(ReviewWidgetPlugin())
         bridge?.registerPluginInstance(NativeMediaControlsPlugin())
         bridge?.registerPluginInstance(NativeRefreshPlugin())
@@ -25,6 +26,11 @@ class MainViewController: CAPBridgeViewController {
                 .compactMap { $0 }
                 .joined(separator: " ")
         return configuration
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        nativeTabBar.updateForWindowSize()
     }
 
     override func viewDidLoad() {
