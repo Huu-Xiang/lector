@@ -288,3 +288,7 @@ imports. The privacy policy describes the provider transfer and private storage.
 The reader header opens the original-page dialog with page selection and zoom.
 Cropped figures open the same dialog. Native route policy permits these endpoints;
 private image requests use `apiFetch` and temporary object URLs for bearer auth.
+
+## Browser import
+
+URL import upgrades arXiv abstract/PDF links to full HTML when available and falls back to the abstract. The Chrome Clipper posts rendered HTML or selected text to `POST /api/extract-url/clip`. Preview stores nothing; save atomically reserves collection, lesson and storage allowances and creates private user-owned rows. Extension CORS is scoped to this endpoint; cookie requests require the clipper header for extension origins.

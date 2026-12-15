@@ -105,7 +105,7 @@ Use this feature only for material you have the right to digitize.
 
   - an EPUB file
   - a Markdown file
-  - a web article
+  - a web article (arXiv links try the full HTML paper, then fall back to the abstract)
   - pasted text
   - a YouTube transcript (coming soon on readfox.app and Readfox Beta)
   - a podcast
@@ -119,6 +119,7 @@ Use this feature only for material you have the right to digitize.
 - **Readfox Beta sign-in.** Use your existing Readfox account on a beta site configured by the operator. Each site keeps its own reading and study data.
 - **Vocabulary test.** Free, public tests are available for English at `/vocab-test`, French, Spanish, Korean, and Chinese. The English test offers Russian answer choices and feedback for the Russian interface. Each test estimates your vocabulary size, gives a level from A1 to C2, and suggests free books you can read. A first result is available after eight questions. The first three words are of medium difficulty, then the test adapts. The English test uses the same pool of 6,000 words in both interface languages. The browser remembers which words it asked, so a retake uses new words. You can see the full result without an account. With a free Readfox account, you can save an English test result to your history and get a PDF by email. You can also set your reading level separately. Book picks follow that level. Share a result as a PNG card.
 - **English books for Russian speakers.** Choose Русский at `/books/en` to browse Russian book titles and descriptions. Setup offers English as the first choice. Book picks follow your reading level, or start at A1 if you are not sure. The books stay in English.
+- **Chrome Clipper.** Save rendered articles or selected text privately with the [Chrome, Edge and Brave extension](extensions/chrome-clipper/README.md). It supports Readfox and custom HTTPS servers.
 - **Anki.** The [Lector Sync add-on](https://ankiweb.net/shared/info/1098736891) on AnkiWeb is the recommended integration. The add-on code is `1098736891`. Cloud mode and a remote HTTPS self-host always use it. A local self-host can instead push cards to AnkiConnect on the computer that runs Anki. Reviews in Anki can update mastery in Lector.
 - **Tutor and journal.** Ask grammar questions in plain language. Write in the target language. The tutor returns corrections. Use the Claude API or a local model.
 - **Listen.** Optional text-to-speech (TTS). ListenAlong uses server speech with female and male voices and a browser voice fallback. Generate audiobooks for imported books with female or male voices and play each chapter as it is ready. Download book audio for offline listening. Playback speed changes use the saved audio. YouTube captions stay timestamped. A podcast upload can become a transcript and a listen-along lesson.

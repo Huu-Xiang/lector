@@ -113,7 +113,8 @@
       "fromSite": "from {site}",
       "saveFailed": "Failed to save article.",
       "extractFailed": "Failed to extract article",
-      "networkError": "Network error. Check your connection."
+      "networkError": "Network error. Check your connection.",
+      "clipperHint": "arXiv links import full HTML papers when available. For subscriber articles you can access in Chrome, use the Readfox Chrome Clipper."
     },
     "youtube": {
       "title": "Import YouTube Transcript",

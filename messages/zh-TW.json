@@ -1551,7 +1551,8 @@
       "fromSite": "來自 {site}",
       "saveFailed": "儲存文章失敗。",
       "extractFailed": "擷取文章失敗",
-      "networkError": "網路錯誤，請檢查網路連線。"
+      "networkError": "網路錯誤，請檢查網路連線。",
+      "clipperHint": "arXiv 連結會優先匯入完整 HTML 論文。已在 Chrome 登入的訂閱文章可用 Readfox Chrome Clipper 匯入。"
     },
     "youtube": {
       "title": "匯入 YouTube 字幕",

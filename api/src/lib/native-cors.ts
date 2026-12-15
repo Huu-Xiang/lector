@@ -32,6 +32,14 @@ export function nativeCors(webOrigins: string[]): MiddlewareHandler {
   });
   return async (c, next) => {
     const origin = c.req.header('origin') ?? '';
+    if (c.req.path === '/api/extract-url/clip' && /^chrome-extension:\/\/[a-p]{32}$/.test(origin)) {
+      return cors({
+        origin,
+        credentials: true,
+        allowMethods: ['POST', 'OPTIONS'],
+        allowHeaders: ['Content-Type', 'Authorization', 'X-Readfox-Clipper'],
+      })(c, next);
+    }
     if (!origins.has(origin)) {
       if (c.req.method === 'OPTIONS') {
         c.header('Vary', 'Origin');

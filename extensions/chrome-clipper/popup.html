@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Readfox Clipper</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header><img src="icon.png" alt="" />Readfox <small>Web Clipper</small></header>
+    <label>Title<input id="title" maxlength="1000" /></label>
+    <label id="modeLabel" hidden
+      >Import<select id="mode">
+        <option value="full">Full Article</option>
+        <option value="selected">Selected Text</option>
+      </select></label
+    >
+    <label
+      >Learning language<select id="language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="ru">Русский</option>
+        <option value="af">Afrikaans</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+      </select></label
+    >
+    <details>
+      <summary>Server settings</summary>
+      <label>Server URL<input id="server" type="url" value="https://readfox.app" /></label
+      ><label
+        >Personal access token (optional)<input
+          id="token"
+          type="password"
+          autocomplete="off" /></label
+      ><small
+        >Use a collections:write token if browser cookies are unavailable. Token stays in local
+        extension storage.</small
+      >
+    </details>
+    <p class="notice">For personal study only — saves privately to your Readfox library</p>
+    <button id="save" disabled>Save to Readfox</button>
+    <p id="status" role="status"></p>
+    <button id="login" hidden>Sign in to Readfox</button
+    ><button id="open" hidden>Open in Readfox →</button>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

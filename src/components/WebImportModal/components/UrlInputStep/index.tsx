@@ -59,6 +59,8 @@ export default function UrlInputStep({
         </div>
       </div>
 
+      <p className="text-xs text-muted-foreground">{t('web.clipperHint')}</p>
+
       {errorMessage !== null && (
         <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-4">
           <p className="text-sm text-destructive">{errorMessage}</p>

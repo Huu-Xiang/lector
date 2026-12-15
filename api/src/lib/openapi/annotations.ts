@@ -1412,6 +1412,48 @@ const importOps: Record<string, OperationDoc> = {
     },
     responses: { '200': { description: 'The lesson is created.', schema: { type: 'object' } } },
   },
+  'POST /api/extract-url/clip': {
+    summary: 'Preview or privately save a browser clip',
+    tag: 'Import',
+    description:
+      'Accepts up to 8 MiB. Requires a session or collections:write Bearer token. Saves collection and lesson atomically with plan limits.',
+    requestBody: {
+      required: true,
+      schema: {
+        type: 'object',
+        required: ['url'],
+        properties: {
+          url: { type: 'string' },
+          html: { type: 'string' },
+          selectedText: { type: 'string' },
+          title: { type: 'string' },
+          language: { type: 'string' },
+          save: { type: 'boolean' },
+        },
+      },
+    },
+    responses: {
+      '200': {
+        description:
+          'Preview article or saved collectionId, lessonId, title, wordCount and readUrl.',
+        schema: {
+          type: 'object',
+          properties: {
+            title: { type: 'string' },
+            author: NULLABLE_STRING,
+            siteName: { type: 'string' },
+            markdown: { type: 'string' },
+            sourceUrl: { type: 'string' },
+            wordCount: { type: 'integer' },
+            ok: { type: 'boolean' },
+            collectionId: { type: 'string' },
+            lessonId: { type: 'string' },
+            readUrl: { type: 'string' },
+          },
+        },
+      },
+    },
+  },
   'POST /api/extract-url': {
     summary: 'Extract an article from a URL',
     description: 'Fetches the page and returns its readable article as Markdown. Stores nothing.',

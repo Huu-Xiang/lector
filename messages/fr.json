@@ -1551,7 +1551,8 @@
       "fromSite": "de {site}",
       "saveFailed": "Échec de l’enregistrement de l’article.",
       "extractFailed": "Impossible d’extraire l’article",
-      "networkError": "Erreur réseau. Vérifiez votre connexion."
+      "networkError": "Erreur réseau. Vérifiez votre connexion.",
+      "clipperHint": "Les liens arXiv importent le texte HTML intégral si disponible. Pour les articles abonnés accessibles dans Chrome, utilisez Readfox Chrome Clipper."
     },
     "youtube": {
       "title": "Importer une transcription YouTube",

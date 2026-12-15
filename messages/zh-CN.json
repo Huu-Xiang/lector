@@ -1551,7 +1551,8 @@
       "fromSite": "来自 {site}",
       "saveFailed": "保存文章失败。",
       "extractFailed": "提取文章失败",
-      "networkError": "网络错误，请检查网络连接。"
+      "networkError": "网络错误，请检查网络连接。",
+      "clipperHint": "arXiv 链接会优先导入完整 HTML 论文。已在 Chrome 登录的订阅文章可用 Readfox Chrome Clipper 导入。"
     },
     "youtube": {
       "title": "导入 YouTube 字幕",

@@ -1073,6 +1073,8 @@
   edge("file:web-import", "file:audiobook-perk", "renders");
   edge("file:youtube-import", "file:audiobook-perk", "renders");
   edge("file:paste-import", "fn:createStandaloneLesson", "calls");
+  N("route:clip-url", "route", "POST /api/extract-url/clip", { path: "api/src/routes/extract-url.ts" });
+  edge("route:clip-url", "file:route-extract", "in");
   edge("file:web-import", "route:extract-url", "http");
   edge("route:extract-url", "file:route-extract", "in");
   edge("file:web-import", "fn:createStandaloneLesson", "calls");

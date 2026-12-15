@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Readfox Web Clipper",
+  "version": "1.0.0",
+  "description": "Save articles privately for language study in Readfox.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://readfox.app/*"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "action": { "default_popup": "popup.html", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" }
+}

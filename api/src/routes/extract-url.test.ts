@@ -257,3 +257,171 @@ describe('rich article extraction', () => {
     expect(body.content).toContain('| Monday | 12 |');
   });
 });
+
+import { resolveArxivHtmlUrl } from './extract-url';
+import { db } from '../db';
+import { entitlements } from '../lib/entitlements';
+import { spyOn } from 'bun:test';
+const paperHtml = `<html><head><title>Paper title</title></head><body><nav class="ltx_page_navbar">Navigation junk</nav><article><h1>Paper title</h1>${'<p>This scientific paper explains experiments and methods with enough readable prose to extract the full article accurately.</p>'.repeat(15)}<img src="figure.png"></article></body></html>`;
+function clip(body: object, headers = {}) {
+  return appWithFetch(async () => {
+    throw new Error('Clip must not fetch');
+  }).request('/clip', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
+}
+describe('arXiv upgrade', () => {
+  test('recognizes modern, versioned and legacy IDs without trusting lookalikes', () => {
+    for (const path of ['abs/2501.12345v2', 'pdf/2501.12345v2.pdf', 'abs/hep-th/9901001'])
+      expect(resolveArxivHtmlUrl('https://arxiv.org/' + path)).toContain('/html/');
+    expect(resolveArxivHtmlUrl('https://arxiv.org.evil/abs/2501.12345')).toBeNull();
+  });
+  for (const path of ['abs/2501.12345v2', 'pdf/2501.12345v2.pdf'])
+    test(path + ' fetches full HTML and resolves images', async () => {
+      const seen: string[] = [];
+      const app = appWithFetch(async (url) => {
+        seen.push(String(url));
+        return new Response(paperHtml, { headers: { 'content-type': 'text/html' } });
+      });
+      const response = await extract(app, 'https://arxiv.org/' + path);
+      expect(response.status).toBe(200);
+      expect(seen).toEqual(['https://arxiv.org/html/2501.12345v2']);
+      const result = await response.json();
+      expect(result.content).toContain('https://arxiv.org/html/2501.12345v2/figure.png');
+      expect(result.content).not.toContain('Navigation junk');
+    });
+  test('404 falls back to abstract even for PDF input', async () => {
+    const seen: string[] = [];
+    const app = appWithFetch(async (url) => {
+      seen.push(String(url));
+      return seen.length === 1 ? new Response('', { status: 404 }) : new Response(paperHtml);
+    });
+    expect((await extract(app, 'https://arxiv.org/pdf/hep-th/9901001.pdf')).status).toBe(200);
+    expect(seen).toEqual([
+      'https://arxiv.org/html/hep-th/9901001',
+      'https://arxiv.org/abs/hep-th/9901001',
+    ]);
+  });
+});
+describe('browser clipping', () => {
+  test('HTML preview resolves images without fetching', async () => {
+    const response = await clip({ url: 'https://example.com/article/', html: paperHtml });
+    expect(response.status).toBe(200);
+    expect((await response.json()).markdown).toContain('https://example.com/article/figure.png');
+  });
+  test('selection takes precedence and remains literal text', async () => {
+    const response = await clip({
+      url: 'https://example.com',
+      selectedText: '<script>hello</script>',
+      html: paperHtml,
+    });
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    expect(result.markdown).toContain('hello');
+    expect(result.markdown).not.toContain('experiments');
+  });
+  test('saves a private collection and owned lesson', async () => {
+    const response = await clip({
+      url: 'https://example.com',
+      title: 'Clipped',
+      selectedText: 'Some readable study words.',
+      language: 'en',
+      save: true,
+    });
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    try {
+      expect(result.readUrl).toBe('/read/' + result.lessonId);
+      expect(
+        db.query('SELECT userId, language FROM collections WHERE id = ?').get(result.collectionId),
+      ).toEqual({ userId: 'local', language: 'en' });
+      expect(
+        db.query('SELECT collectionId FROM lessons WHERE id = ?').get(result.lessonId),
+      ).toEqual({ collectionId: result.collectionId });
+    } finally {
+      db.query('DELETE FROM lessons WHERE id = ?').run(result.lessonId);
+      db.query('DELETE FROM collections WHERE id = ?').run(result.collectionId);
+    }
+  });
+  test('enforces plan limits without leaving a collection', async () => {
+    const before = db.query('SELECT count(*) n FROM collections').get();
+    const reserve = spyOn(entitlements, 'reserveCount').mockReturnValue({
+      allowed: false,
+      metric: 'maxCollections',
+      limit: 0,
+      used: 0,
+      plan: 'free',
+    } as never);
+    try {
+      const response = await clip({
+        url: 'https://example.com',
+        selectedText: 'Study words.',
+        save: true,
+      });
+      expect(response.status).toBe(429);
+      const checks = reserve.mock.calls[0][1];
+      for (const metric of [
+        'maxCollections',
+        'maxLessons',
+        'maxCollectionMetadataBytes',
+        'maxLessonTextBytes',
+        'maxLessonTextBytesTotal',
+      ])
+        expect(checks.some((check) => check.metric === metric)).toBe(true);
+      expect(db.query('SELECT count(*) n FROM collections').get()).toEqual(before);
+    } finally {
+      reserve.mockRestore();
+    }
+  });
+  test('rejects invalid input, empty content and untrusted web origins', async () => {
+    expect((await clip({ url: 'file:///secret', selectedText: 'hello' })).status).toBe(400);
+    expect((await clip({ url: 'https://example.com', html: '' })).status).toBe(400);
+    expect(
+      (
+        await clip(
+          { url: 'https://example.com', selectedText: 'hi' },
+          { Origin: 'https://evil.com', 'X-Readfox-Clipper': '1' },
+        )
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await clip(
+          { url: 'https://example.com', selectedText: 'hi' },
+          { Origin: 'chrome-extension://' + 'a'.repeat(32), 'X-Readfox-Clipper': '1' },
+        )
+      ).status,
+    ).toBe(200);
+  });
+});
+
+import { Hono } from 'hono';
+import { nativeCors } from '../lib/native-cors';
+test('extension CORS is credentialed only for the clipping endpoint', async () => {
+  const app = new Hono();
+  app.use('*', nativeCors(['https://readfox.app']));
+  app.post('/api/extract-url/clip', (c) => c.json({ ok: true }));
+  for (const [path, origin, allowed] of [
+    ['/api/extract-url/clip', 'chrome-extension://' + 'a'.repeat(32), true],
+    ['/api/collections', 'chrome-extension://' + 'a'.repeat(32), false],
+    ['/api/extract-url/clip', 'https://evil.com', false],
+  ] as const) {
+    const response = await app.request(path, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: origin,
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'Content-Type,X-Readfox-Clipper',
+      },
+    });
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe(allowed ? origin : null);
+    if (allowed) expect(response.headers.get('Access-Control-Allow-Credentials')).toBe('true');
+  }
+});
+test('clip rejects payloads above 8 MiB before parsing', async () => {
+  expect(
+    (await clip({ url: 'https://example.com', selectedText: 'a'.repeat(8 * 1024 * 1024) })).status,
+  ).toBe(413);
+});

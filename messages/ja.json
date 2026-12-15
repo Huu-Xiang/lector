@@ -1551,7 +1551,8 @@
       "fromSite": "{site} より",
       "saveFailed": "記事を保存できませんでした。",
       "extractFailed": "記事を抽出できませんでした",
-      "networkError": "ネットワークエラーです。接続を確認してください。"
+      "networkError": "ネットワークエラーです。接続を確認してください。",
+      "clipperHint": "arXiv リンクは利用可能な HTML 全文を取り込みます。Chrome で閲覧できる購読記事には Readfox Chrome Clipper を使えます。"
     },
     "youtube": {
       "title": "YouTube の文字起こしを取り込む",
