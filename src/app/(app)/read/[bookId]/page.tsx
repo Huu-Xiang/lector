@@ -140,7 +140,9 @@ import {
   shouldPersistImmediateAiUpdate,
   type WordPanelState,
 } from '../types';
-import { useActiveLanguage } from '@/utils/hooks';
+import { useActiveLanguage, useProseStyleSettings } from '@/utils/hooks';
+import { resolveProseStyle } from '@/lib/prose-style';
+import ReaderTypographyFab from '@/components/MarkdownReader/ReaderTypographyFab';
 import { patchWordState } from '@/components/MarkdownReader/optimistic-word-state';
 import type { AnnotationSelection, WordSource } from '@/components/MarkdownReader/types';
 import {
@@ -283,6 +285,8 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
       ? getLanguageConfig(lesson.language)
       : activeLang;
   const readingLanguage = lessonPack.code;
+  const proseSettings = useProseStyleSettings();
+  const readerProse = resolveProseStyle(lessonPack, proseSettings);
   const lessonSegmentation = useMemo(
     () => makeWordSegmentation(parseSegmentWords(lesson?.segmentWords)),
     [lesson?.segmentWords],
@@ -3301,7 +3305,10 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
       : null;
 
   return (
-    <div className="reader-page flex min-h-0 flex-1 flex-col overflow-x-hidden bg-card 2xl:flex-row print:block print:h-auto print:overflow-visible">
+    <div
+      data-paper-theme={readerProse.paperTheme}
+      className="reader-page flex min-h-0 flex-1 flex-col overflow-x-hidden bg-card 2xl:flex-row print:block print:h-auto print:overflow-visible"
+    >
       <div
         className={`relative min-h-0 flex-1 overflow-hidden print:block print:h-auto print:overflow-visible ${
           wordPanel.isOpen ? 'pb-[var(--sheet-h)] lg:pr-96 lg:pb-0 2xl:pr-0' : ''
@@ -3361,6 +3368,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
           />
         )}
       </div>
+      <ReaderTypographyFab pack={lessonPack} />
       <TranslationDrawerSlot>
         <TranslationDrawer
           isOpen={wordPanel.isOpen}

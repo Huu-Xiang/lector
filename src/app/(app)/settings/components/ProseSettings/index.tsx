@@ -16,6 +16,7 @@ import {
   withGlobalProseStyle,
   withLanguageProseStyle,
   type ProseStyle,
+  type NumericProseField,
   type ProseStyleOverride,
 } from '@/lib/prose-style';
 import type { LanguageCode } from '@/types/language';
@@ -29,7 +30,7 @@ type Scope = 'global' | LanguageCode;
 const PROSE_FIELDS = Object.keys(DEFAULT_PROSE_STYLE) as (keyof ProseStyle)[];
 
 const CONTROLS: {
-  field: keyof ProseStyle;
+  field: NumericProseField;
   step: number;
   format: (value: number) => string;
 }[] = [
@@ -116,7 +117,7 @@ export default function ProseSettings() {
   function save() {
     const override: ProseStyleOverride = {};
     for (const field of PROSE_FIELDS) {
-      if (shown[field] !== baseline[field]) override[field] = shown[field];
+      if (shown[field] !== baseline[field]) Object.assign(override, { [field]: shown[field] });
     }
     writeProseStyleSettings(
       scope === 'global'
@@ -297,7 +298,7 @@ function ProsePreview({
       data-testid="prose-preview"
       className="rounded-lg border border-border bg-card p-4 text-foreground"
       style={{
-        fontFamily: 'var(--font-literata), Georgia, serif',
+        fontFamily: 'var(--reader-font-family)',
         fontSize: 'var(--reader-font-size)',
         letterSpacing: 'var(--reader-letter-spacing)',
         lineHeight: 'var(--reader-line-height)',

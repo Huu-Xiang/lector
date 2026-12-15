@@ -161,3 +161,7 @@ Comp writes a flag. It does not create a Paddle row. The entitlements engine tre
 ### Tables
 
 `admin_account_flags`, `admin_audit_log`. The unused `admin_impersonation` table stays in the schema.
+
+## Reading sources
+
+`GET /api/admin/summary` adds `readingSources`. Library holders include collections and standalone lessons; books count once per shelf. Active readers need positive lesson percent or scroll progress. Public library IDs take precedence over feed IDs and HTTPS cover URLs. The four chart groups are mutually exclusive: public without personal, personal without public, both, and feed only. Feed users who also read books appear in the relevant book group; inclusive source totals remain available in the response. All collection joins include the tenant ID.

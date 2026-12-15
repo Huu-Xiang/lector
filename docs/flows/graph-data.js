@@ -523,7 +523,7 @@
   });
   N("file:discover-page", "file", "Discover page", { path: "src/app/(app)/discover/page.tsx", domain: "library", summary: "Books and English/French/Chinese/Spanish articles share search and intersecting filters. Articles show 24 per page with Load more and visible-only translated summaries. Empty topics stay hidden; filter changes reset pagination. The catalog includes curated evergreen short readers." });
   N("file:collection-page", "file", "Collection page", { path: "src/app/collection/[id]/page.tsx", domain: "library", summary: "Download offline saves every chapter and image for the current account; the control shows chapter progress and removes the saved book. On iPhone, author and lesson counts sit below the title in smaller text. Each lesson row opens the reader or a menu of lesson actions. Rows show opening words for repeated library labels." });
-  N("file:read-page", "file", "Read page", { path: "src/app/read/[bookId]/page.tsx", domain: "translation" });
+  N("file:read-page", "file", "Read page", { path: "src/app/(app)/read/[bookId]/page.tsx", domain: "translation", summary: "Reader with a draggable non-modal Aa panel; typography updates live through the global and per-language prose store." });
   N("file:markdown-reader", "file", "MarkdownReader", { path: "src/components/MarkdownReader/index.tsx", domain: "library" });
   N('file:reader-article', 'file', 'ReaderArticle', {
     path: 'src/components/MarkdownReader/ReaderArticle/index.tsx',
@@ -603,7 +603,7 @@
   N("file:data-management", "file", "DataManagement", { path: "src/app/settings/components/DataManagement/index.tsx", domain: "data" });
   N("file:cloud-plan-settings", "file", "CloudPlanSettings", { path: "src/app/settings/components/CloudPlanSettings.tsx", domain: "billing" });
   N("file:billing-client", "file", "billing.ts (client)", { path: "src/lib/billing.ts", domain: "billing" });
-  N("file:admin-page", "file", "Admin page", { path: "src/app/admin/page.tsx", domain: "admin" });
+  N("file:admin-page", "file", "Admin page", { path: "src/app/(app)/admin/page.tsx", domain: "admin", summary: "Account overview and reading-source breakdown for active readers and library holders." });
   N("file:admin-client", "file", "admin-client.ts", { path: "src/lib/admin-client.ts", domain: "admin" });
   N("file:admin-ai-timing-ui", "file", "AiTiming.tsx", { path: "src/app/admin/AiTiming.tsx", domain: "admin" });
   N("file:ai-timing", "file", "ai-timing.ts", { path: "api/src/lib/ai-timing.ts", domain: "admin" });

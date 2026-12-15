@@ -194,3 +194,94 @@ describe('withGlobalProseStyle', () => {
     });
   });
 });
+
+describe('reader appearance fields', () => {
+  it('preserves old numeric settings and supplies defaults for added fields', () => {
+    const settings = parseProseStyleSettings({
+      global: { fontSize: 12, fontWeight: 800 },
+      byLanguage: {},
+    });
+    expect(resolveProseStyle(de, settings)).toEqual({
+      ...DEFAULT_PROSE_STYLE,
+      fontSize: 12,
+      fontWeight: 800,
+    });
+  });
+  it('validates choices and clamps paragraph spacing without accepting CSS injection', () => {
+    expect(
+      parseProseStyleOverride({
+        fontFamily: 'garamond',
+        paragraphSpacing: 99,
+        pageWidth: 'wide',
+        textAlign: 'justify',
+        paperTheme: 'sage',
+      }),
+    ).toEqual({
+      fontFamily: 'garamond',
+      paragraphSpacing: 2.2,
+      pageWidth: 'wide',
+      textAlign: 'justify',
+      paperTheme: 'sage',
+    });
+    expect(
+      parseProseStyleOverride({
+        fontFamily: 'url(evil)',
+        paragraphSpacing: NaN,
+        pageWidth: '__proto__',
+        textAlign: 'center',
+        paperTheme: 'black',
+      }),
+    ).toEqual({});
+    expect(parseProseStyleOverride({ paragraphSpacing: -1 })).toEqual({ paragraphSpacing: 0.6 });
+  });
+  it('resolves choices independently across global and language scopes', () => {
+    const settings = withLanguageProseStyle(
+      withGlobalProseStyle(EMPTY_PROSE_STYLE_SETTINGS, {
+        fontFamily: 'inter',
+        paperTheme: 'dark',
+        paragraphSpacing: 1.5,
+      }),
+      'ja',
+      { fontFamily: 'serif_cjk', pageWidth: 'narrow' },
+    );
+    expect(resolveProseStyle(ja, settings)).toMatchObject({
+      fontFamily: 'serif_cjk',
+      paperTheme: 'dark',
+      paragraphSpacing: 1.5,
+      pageWidth: 'narrow',
+    });
+    expect(resolveProseStyle(de, settings).fontFamily).toBe('inter');
+    expect(resolveProseStyle(ja, withLanguageProseStyle(settings, 'ja', {})).fontFamily).toBe(
+      'inter',
+    );
+  });
+  it.each([
+    ['narrow', '38rem'],
+    ['medium', '46rem'],
+    ['wide', '58rem'],
+  ] as const)('publishes %s page width', (pageWidth, width) => {
+    expect(proseStyleVars({ ...DEFAULT_PROSE_STYLE, pageWidth }, de)['--reader-max-width']).toBe(
+      width,
+    );
+  });
+  it.each([
+    'literata',
+    'garamond',
+    'inter',
+    'atkinson',
+    'serif_cjk',
+    'sans_cjk',
+    'system',
+  ] as const)('publishes a safe %s font with CJK fallbacks', (fontFamily) => {
+    const vars = proseStyleVars(
+      { ...DEFAULT_PROSE_STYLE, fontFamily, paragraphSpacing: 1.8, textAlign: 'justify' },
+      ja,
+    );
+    expect(vars['--reader-font-family']).toContain('var(--font-cjk-jp)');
+    expect(vars['--reader-paragraph-spacing']).toBe('1.8em');
+    expect(vars['--reader-text-align']).toBe('justify');
+    expect(Number(vars['--reader-line-height-annotated'])).toBeGreaterThanOrEqual(
+      MIN_ANNOTATED_LEADING,
+    );
+  });
+});

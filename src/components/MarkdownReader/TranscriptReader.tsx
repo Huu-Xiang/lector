@@ -116,7 +116,11 @@ function TranscriptReader({
       className={`reader-text mx-auto max-w-[46em] px-4 py-6 text-foreground sm:px-8 sm:py-8 ${readerWrapClass(pack)}`}
       // Same typography seam as the markdown article (#570): publish the custom
       // properties here and every cue below inherits them.
+      data-paper-theme={prose.paperTheme}
       style={{
+        maxWidth: 'var(--reader-max-width)',
+        width: '100%',
+        fontFamily: 'var(--reader-font-family)',
         fontSize: 'var(--reader-font-size)',
         letterSpacing: 'var(--reader-letter-spacing)',
         ...proseStyleVars(prose, pack),

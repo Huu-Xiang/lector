@@ -67,7 +67,26 @@ export interface AdminUserRow {
   };
 }
 
+export interface ReadingSourceCounts {
+  totalUsers: number;
+  publicOnly: number;
+  personalOnly: number;
+  both: number;
+  feedOnly: number;
+  publicUsers: number;
+  personalUsers: number;
+  feedUsers: number;
+}
+
 export interface AdminSummary {
+  readingSources: {
+    libraryHolders: ReadingSourceCounts & {
+      publicBooks: number;
+      personalBooks: number;
+      feedBooks: number;
+    };
+    activeReaders: ReadingSourceCounts;
+  };
   users: number;
   verified: number;
   subscribers: number;

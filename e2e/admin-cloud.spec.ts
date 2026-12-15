@@ -134,6 +134,11 @@ test.describe.serial('admin dashboard (#221)', () => {
     await page.getByRole('link', { name: 'Admin' }).click();
     await page.waitForURL('**/admin');
 
+    const readingSources = page.getByTestId('admin-reading-sources');
+    await expect(readingSources).toBeVisible();
+    await expect(readingSources).toContainText('Active readers (progress > 0)');
+    await expect(readingSources).toContainText('All library holders (shelf)');
+    await expect(readingSources).toContainText('0.0%');
     const table = page.locator('table');
     await expect(table.getByText(masked(ADMIN_EMAIL))).toBeVisible();
     await expect(table.getByText(USER_EMAIL)).toHaveCount(0);

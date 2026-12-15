@@ -24,6 +24,7 @@ import {
   revokeSessions,
   resyncPaddle,
   type AdminSummary,
+  type ReadingSourceCounts,
   type AdminUserRow,
   type AdminAuditEntry,
 } from '@/lib/admin-client';
@@ -83,6 +84,40 @@ function planBadge(row: AdminUserRow): { label: string; className: string } {
     return { label: 'Free', className: 'bg-muted text-muted-foreground' };
   }
   return { label: row.status, className: 'bg-muted text-muted-foreground' };
+}
+
+function ReadingSourceRow({ title, counts }: { title: string; counts: ReadingSourceCounts }) {
+  const groups = [
+    { label: 'Public library', count: counts.publicOnly, color: 'bg-blue-500' },
+    { label: 'Own uploaded books', count: counts.personalOnly, color: 'bg-amber-500' },
+    { label: 'Both', count: counts.both, color: 'bg-violet-500' },
+    { label: 'Discover feed only', count: counts.feedOnly, color: 'bg-emerald-500' },
+  ];
+  return (
+    <div>
+      <h3 className="text-sm font-semibold">
+        {title} · {counts.totalUsers} users
+      </h3>
+      <div className="my-2 flex h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+        {groups.map((group) => (
+          <span
+            key={group.label}
+            className={group.color}
+            style={{ width: `${counts.totalUsers ? (group.count / counts.totalUsers) * 100 : 0}%` }}
+          />
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+        {groups.map((group) => (
+          <span key={group.label}>
+            <span className={`mr-1 inline-block size-2 rounded-full ${group.color}`} />
+            {group.label}: {group.count} (
+            {counts.totalUsers ? ((group.count / counts.totalUsers) * 100).toFixed(1) : '0.0'}%)
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function AdminPage() {
@@ -402,6 +437,33 @@ export default function AdminPage() {
       <ProductAnalytics />
       <AiTiming />
       <EmailSwitch />
+
+      {summary?.readingSources && (
+        <section className="panel mb-6 space-y-4 p-5" data-testid="admin-reading-sources">
+          <h2 className="font-semibold">Reading Sources (Public Library vs Own Books)</h2>
+          <ReadingSourceRow
+            title="Active readers (progress > 0)"
+            counts={summary.readingSources.activeReaders}
+          />
+          <ReadingSourceRow
+            title="All library holders (shelf)"
+            counts={summary.readingSources.libraryHolders}
+          />
+          <p className="text-xs text-muted-foreground">
+            Books:{' '}
+            {summary.readingSources.libraryHolders.publicBooks +
+              summary.readingSources.libraryHolders.personalBooks +
+              summary.readingSources.libraryHolders.feedBooks}{' '}
+            total · {summary.readingSources.libraryHolders.publicBooks} public ·{' '}
+            {summary.readingSources.libraryHolders.personalBooks} personal ·{' '}
+            {summary.readingSources.libraryHolders.feedBooks} discover
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Feed readers who also have public or personal books are counted in those groups. Books
+            count once per shelf, including standalone lessons.
+          </p>
+        </section>
+      )}
 
       {summary && (summary.languages ?? []).length > 0 && (
         <section className="mb-8">

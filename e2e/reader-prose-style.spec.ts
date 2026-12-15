@@ -282,3 +282,88 @@ test.describe('Prose style settings', () => {
     expect(stored === null || JSON.parse(stored).byLanguage.ja === undefined).toBe(true);
   });
 });
+
+test.describe('Floating reader appearance', () => {
+  test.afterEach(async ({ page }) => {
+    await restoreDefaults(page);
+  });
+
+  test('updates the visible book live, resets each scope, and persists settings', async ({
+    page,
+  }) => {
+    await useLanguage(page, 'de');
+    const lesson = await seedLesson(page, 'de', `${DE_TEXT}\n\n${DE_TEXT}`);
+    await setStored(page, null);
+    await page.goto(`/read/${lesson}`);
+    const fab = page.getByTestId('reader-typography-fab');
+    await fab.click();
+    const panel = page.getByTestId('reader-typography-panel');
+    await expect(panel).toBeVisible();
+    await panel.getByRole('button', { name: 'Garamond', exact: true }).click();
+    await expect
+      .poll(() =>
+        page.locator('article.reader-text').evaluate((node) => getComputedStyle(node).fontFamily),
+      )
+      .toMatch(/EB.?Garamond/i);
+    await panel.getByLabel('Font size', { exact: false }).fill('28');
+    await expect(page.locator('article.reader-text')).toHaveCSS('font-size', '28px');
+    await panel.getByRole('button', { name: 'Wide', exact: true }).click();
+    await expect(page.locator('article.reader-text')).toHaveCSS('max-width', '928px');
+    await panel.getByRole('button', { name: 'Justify', exact: true }).click();
+    await expect(page.locator('article.reader-text')).toHaveCSS('text-align', 'justify');
+    await panel.getByRole('button', { name: 'Sepia', exact: true }).click();
+    await expect(page.locator('.reader-page')).toHaveCSS('background-color', 'rgb(244, 236, 216)');
+    await panel.getByRole('button', { name: 'This language', exact: true }).click();
+    await panel.getByRole('button', { name: 'Inter', exact: true }).click();
+    await expect
+      .poll(() =>
+        page.locator('article.reader-text').evaluate((node) => getComputedStyle(node).fontFamily),
+      )
+      .toContain('Inter');
+    await panel.getByRole('button', { name: 'Reset to defaults' }).click();
+    await expect
+      .poll(() =>
+        page.locator('article.reader-text').evaluate((node) => getComputedStyle(node).fontFamily),
+      )
+      .toMatch(/EB.?Garamond/i);
+    await panel.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.reload();
+    await expect(page.locator('article.reader-text')).toHaveCSS('font-size', '28px');
+    await fab.click();
+    await panel.getByRole('button', { name: 'Reset to defaults' }).click();
+    await expect(page.locator('article.reader-text')).toHaveCSS('font-size', '20px');
+    await expect(page.locator('.reader-page')).toHaveAttribute('data-paper-theme', 'auto');
+  });
+
+  test('drags to an edge without opening and keeps the mobile sheet within the viewport', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await useLanguage(page, 'de');
+    const lesson = await seedLesson(page, 'de', DE_TEXT);
+    await setStored(page, null);
+    await page.goto(`/read/${lesson}`);
+    const fab = page.getByTestId('reader-typography-fab');
+    const before = await fab.boundingBox();
+    expect(before).not.toBeNull();
+    await page.mouse.move(before!.x + 24, before!.y + 24);
+    await page.mouse.down();
+    await page.mouse.move(30, 180, { steps: 12 });
+    await page.mouse.up();
+    await expect(page.getByTestId('reader-typography-panel')).not.toBeVisible();
+    await expect.poll(() => fab.boundingBox().then((box) => Math.round(box!.x))).toBe(12);
+    await page.reload();
+    await expect.poll(() => fab.boundingBox().then((box) => Math.round(box!.x))).toBe(12);
+    await fab.click();
+    const panel = page.getByTestId('reader-typography-panel');
+    await expect(panel).toBeVisible();
+    const box = await panel.boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+    await panel.getByRole('button', { name: 'Dark', exact: true }).click();
+    await expect(page.locator('article.reader-text')).toHaveCSS('color', 'rgb(222, 222, 216)');
+    await page.keyboard.press('Escape');
+    await expect(panel).not.toBeVisible();
+  });
+});

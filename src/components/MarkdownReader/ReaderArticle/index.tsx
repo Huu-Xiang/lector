@@ -522,8 +522,11 @@ function ReaderArticle({
       // The typography reaches the words by inheritance (#570). The blocks below
       // and WordCell read the custom properties, so no component has to pass the
       // resolved style into the memoized block props.
+      data-paper-theme={prose.paperTheme}
       style={{
-        fontFamily: 'var(--font-prose)',
+        maxWidth: 'var(--reader-max-width)',
+        width: '100%',
+        fontFamily: 'var(--reader-font-family)',
         fontSize: 'var(--reader-font-size)',
         letterSpacing: 'var(--reader-letter-spacing)',
         ...proseStyleVars(prose, pack),

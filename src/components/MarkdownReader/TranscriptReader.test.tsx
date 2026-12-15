@@ -21,7 +21,14 @@ describe('TranscriptReader', () => {
         ]}
         sourceUrl="https://www.youtube.com/watch?v=test123"
         pack={en}
-        prose={DEFAULT_PROSE_STYLE}
+        prose={{
+          ...DEFAULT_PROSE_STYLE,
+          fontFamily: 'serif_cjk',
+          pageWidth: 'narrow',
+          paragraphSpacing: 2,
+          textAlign: 'justify',
+          paperTheme: 'dark',
+        }}
         segmentation={null}
         knownWordsMap={new Map()}
         readings={null}
@@ -47,5 +54,12 @@ describe('TranscriptReader', () => {
     expect(html).toContain('world');
     expect(html).toContain('good');
     expect(html).toContain('morning');
+    expect(html).toContain('font-family:var(--reader-font-family)');
+    expect(html).toContain('--reader-font-family:var(--font-cjk-serif-sc)');
+    expect(html).toContain('max-width:var(--reader-max-width)');
+    expect(html).toContain('--reader-max-width:38rem');
+    expect(html).toContain('--reader-paragraph-spacing:2em');
+    expect(html).toContain('--reader-text-align:justify');
+    expect(html).toContain('data-paper-theme="dark"');
   });
 });

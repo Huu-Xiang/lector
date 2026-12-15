@@ -88,6 +88,7 @@ If you do not want to run a server, use the hosted app at [app.lector.dev](https
 
 ## Features
 
+- **Reader appearance.** Drag the floating Aa button to either edge. Set the font, size, weight, spacing, page width, alignment, and paper color while you read. Use the same settings for all languages, or set them for one language. Fonts are free and served by Readfox.
 - **Reader.** Import a file or a stream. Each word has a state: new, learning, or known. Tap a word for a translation. Select Add to vocabulary or press S to save it. To save each word you look up, turn on auto-save in Settings. In the iOS app, tap More actions to set a word level. The reader accepts:
 
   - an EPUB file

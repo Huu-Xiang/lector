@@ -385,6 +385,73 @@ function onboardingCounts(): { completed: number; inProgress: number; skipped: n
   return counts;
 }
 
+function readingSourceBreakdown() {
+  const classify = (id: string, cover: string) => `CASE
+    WHEN ${id} LIKE 'library-%' THEN 'public'
+    WHEN ${id} LIKE 'feed-%' OR ${id} LIKE 'article-%' OR ${cover} LIKE 'https://%' THEN 'feed'
+    ELSE 'personal' END`;
+  const sources = db
+    .prepare(
+      `
+    WITH shelf AS (
+      SELECT c.userId, c.id AS bookId, ${classify('c.id', 'c.coverUrl')} AS source
+      FROM collections c JOIN user u ON u.id = c.userId
+      UNION ALL
+      SELECT l.userId, l.id AS bookId, ${classify('l.id', 'NULL')} AS source
+      FROM lessons l JOIN user u ON u.id = l.userId WHERE l.collectionId IS NULL
+    ), active AS (
+      SELECT DISTINCT l.userId, ${classify('COALESCE(l.collectionId, l.id)', 'c.coverUrl')} AS source
+      FROM lessons l JOIN user u ON u.id = l.userId
+      LEFT JOIN collections c ON c.id = l.collectionId AND c.userId = l.userId
+      WHERE COALESCE(l.progress_percentComplete, 0) > 0 OR COALESCE(l.progress_scrollPosition, 0) > 0
+    )
+    SELECT 'shelf' AS kind, userId, source, COUNT(*) AS books FROM shelf GROUP BY userId, source
+    UNION ALL
+    SELECT 'active' AS kind, userId, source, 0 AS books FROM active
+  `,
+    )
+    .all() as { kind: string; userId: string; source: string; books: number }[];
+  function count(kind: string) {
+    const users = new Map<string, Set<string>>();
+    const books = { publicBooks: 0, personalBooks: 0, feedBooks: 0 };
+    for (const row of sources.filter((row) => row.kind === kind)) {
+      const flags = users.get(row.userId) ?? new Set<string>();
+      flags.add(row.source);
+      users.set(row.userId, flags);
+      if (row.source === 'public') books.publicBooks += row.books;
+      else if (row.source === 'personal') books.personalBooks += row.books;
+      else books.feedBooks += row.books;
+    }
+    const counts = {
+      totalUsers: users.size,
+      publicOnly: 0,
+      personalOnly: 0,
+      both: 0,
+      feedOnly: 0,
+      publicUsers: 0,
+      personalUsers: 0,
+      feedUsers: 0,
+    };
+    for (const flags of users.values()) {
+      const pub = flags.has('public');
+      const own = flags.has('personal');
+      if (pub) counts.publicUsers++;
+      if (own) counts.personalUsers++;
+      if (flags.has('feed')) counts.feedUsers++;
+      if (pub && own) counts.both++;
+      else if (pub) counts.publicOnly++;
+      else if (own) counts.personalOnly++;
+      else counts.feedOnly++;
+    }
+    return { counts, books };
+  }
+  const shelf = count('shelf');
+  return {
+    libraryHolders: { ...shelf.counts, ...shelf.books },
+    activeReaders: count('active').counts,
+  };
+}
+
 export function makeAdminRoutes(
   gate: AdminGateOptions = adminConfig,
   authActions: AdminAuthActions = realAuthActions,
@@ -653,6 +720,7 @@ export function makeAdminRoutes(
         .length,
       withLibrary: rows.filter((r) => r.library.lessons > 0).length,
       onboarding: onboardingCounts(),
+      readingSources: readingSourceBreakdown(),
     });
   });
 

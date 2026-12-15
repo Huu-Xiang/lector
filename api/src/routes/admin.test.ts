@@ -1228,3 +1228,139 @@ describe('GET /api/admin/ai-timing', () => {
     expect(body.total[0]).toMatchObject({ label: 'chat', calls: 1, p50: 400 });
   });
 });
+
+describe('reading source summary', () => {
+  function collection(userId: string, id: string, coverUrl: string | null = null) {
+    db.prepare(
+      `INSERT INTO collections (userId, id, title, coverUrl, createdAt, lastReadAt) VALUES (?, ?, 'Book', ?, '2026-01-01', '2026-01-01')`,
+    ).run(userId, id, coverUrl);
+  }
+  function lesson(
+    userId: string,
+    id: string,
+    collectionId: string | null,
+    percent: number | null = 0,
+    scroll: number | null = 0,
+  ) {
+    db.prepare(
+      `INSERT INTO lessons (userId, id, collectionId, title, progress_percentComplete, progress_scrollPosition, createdAt, lastReadAt) VALUES (?, ?, ?, 'Chapter', ?, ?, '2026-01-01', '2026-01-01')`,
+    ).run(userId, id, collectionId, percent, scroll);
+  }
+  async function summary() {
+    const response = await buildApp().request('/api/admin/summary', asUser(ADMIN));
+    expect(response.status).toBe(200);
+    return (await response.json()).readingSources;
+  }
+  test('empty shelves have zero totals', async () => {
+    const result = await summary();
+    expect(result.libraryHolders).toEqual({
+      totalUsers: 0,
+      publicOnly: 0,
+      personalOnly: 0,
+      both: 0,
+      feedOnly: 0,
+      publicUsers: 0,
+      personalUsers: 0,
+      feedUsers: 0,
+      publicBooks: 0,
+      personalBooks: 0,
+      feedBooks: 0,
+    });
+    expect(result.activeReaders.totalUsers).toBe(0);
+  });
+  test('public-only and personal-only shelves count books once and require progress for readers', async () => {
+    collection(ALICE, 'library-book', 'https://example.com/public.jpg');
+    lesson(ALICE, 'chapter-1', 'library-book', 0.5);
+    lesson(ALICE, 'chapter-2', 'library-book', null, null);
+    collection(BOB, 'own-book');
+    lesson(BOB, 'chapter-3', 'own-book');
+    lesson(BOB, 'standalone', null);
+    let result = await summary();
+    expect(result.libraryHolders).toMatchObject({
+      totalUsers: 2,
+      publicOnly: 1,
+      personalOnly: 1,
+      both: 0,
+      publicBooks: 1,
+      personalBooks: 2,
+      feedBooks: 0,
+    });
+    expect(result.activeReaders).toMatchObject({ totalUsers: 1, publicOnly: 1, personalOnly: 0 });
+    db.prepare('UPDATE lessons SET progress_scrollPosition = 1 WHERE userId = ? AND id = ?').run(
+      BOB,
+      'standalone',
+    );
+    result = await summary();
+    expect(result.activeReaders).toMatchObject({ totalUsers: 2, publicOnly: 1, personalOnly: 1 });
+  });
+  test('both, feed-only and mixed feed readers remain mutually exclusive', async () => {
+    collection(ALICE, 'library-book');
+    collection(ALICE, 'own-book');
+    collection(ALICE, 'feed-news');
+    lesson(ALICE, 'public-chapter', 'library-book', 1);
+    lesson(ALICE, 'private-chapter', 'own-book', 1);
+    lesson(ALICE, 'feed-chapter', 'feed-news', 1);
+    collection(BOB, 'article-news');
+    collection(BOB, 'remote-news', 'https://example.com/image.jpg');
+    lesson(BOB, 'article-chapter', 'article-news', null, 1);
+    lesson(BOB, 'feed-standalone', null, 1);
+    const result = await summary();
+    expect(result.libraryHolders).toEqual({
+      totalUsers: 2,
+      publicOnly: 0,
+      personalOnly: 0,
+      both: 1,
+      feedOnly: 1,
+      publicUsers: 1,
+      personalUsers: 1,
+      feedUsers: 2,
+      publicBooks: 1,
+      personalBooks: 1,
+      feedBooks: 4,
+    });
+    expect(result.activeReaders).toEqual({
+      totalUsers: 2,
+      publicOnly: 0,
+      personalOnly: 0,
+      both: 1,
+      feedOnly: 1,
+      publicUsers: 1,
+      personalUsers: 1,
+      feedUsers: 2,
+    });
+  });
+  test('classifies standalone IDs and treats uploaded asset covers as personal', async () => {
+    lesson(ALICE, 'library-standalone', null, 1);
+    lesson(ALICE, 'article-standalone', null, 1);
+    collection(BOB, 'own-asset', '/api/assets/cover');
+    lesson(BOB, 'asset-chapter', 'own-asset', 0, 1);
+    const result = await summary();
+    expect(result.libraryHolders).toMatchObject({
+      publicOnly: 1,
+      personalOnly: 1,
+      both: 0,
+      feedOnly: 0,
+      feedUsers: 1,
+      publicBooks: 1,
+      personalBooks: 1,
+      feedBooks: 1,
+    });
+    expect(result.activeReaders).toMatchObject({ publicOnly: 1, personalOnly: 1, feedUsers: 1 });
+  });
+  test('joins collection covers within each tenant and distinguishes holders from readers', async () => {
+    collection(ALICE, 'shared-id', 'https://example.com/cover');
+    collection(BOB, 'shared-id');
+    collection(BOB, 'library-unread');
+    lesson(ALICE, 'same-chapter', 'shared-id', 1);
+    lesson(BOB, 'same-chapter', 'shared-id', 1);
+    const result = await summary();
+    expect(result.libraryHolders).toMatchObject({
+      both: 1,
+      feedOnly: 1,
+      publicBooks: 1,
+      personalBooks: 1,
+      feedBooks: 1,
+    });
+    expect(result.activeReaders).toMatchObject({ both: 0, personalOnly: 1, feedOnly: 1 });
+  });
+});

@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import {
   Nunito,
   Literata,
+  EB_Garamond,
+  Inter,
+  Atkinson_Hyperlegible,
+  Noto_Serif_SC,
   Noto_Sans_SC,
   Noto_Sans_TC,
   Noto_Sans_JP,
@@ -38,6 +42,28 @@ const nunito = Nunito({
 const literata = Literata({
   variable: '--font-literata',
   subsets: ['latin', 'latin-ext', 'cyrillic', 'greek', 'greek-ext'],
+});
+
+const garamond = EB_Garamond({
+  variable: '--font-eb-garamond',
+  subsets: ['latin', 'latin-ext'],
+  preload: false,
+});
+const inter = Inter({
+  variable: '--font-inter',
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  preload: false,
+});
+const atkinson = Atkinson_Hyperlegible({
+  variable: '--font-atkinson',
+  weight: ['400', '700'],
+  subsets: ['latin', 'latin-ext'],
+  preload: false,
+});
+const chineseSerif = Noto_Serif_SC({
+  variable: '--font-cjk-serif-sc',
+  preload: false,
+  adjustFontFallback: false,
 });
 
 const chinese = Noto_Sans_SC({
@@ -98,7 +124,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={isRtl(locale) ? 'rtl' : 'ltr'}
-      className={`${nunito.variable} ${literata.variable} ${chinese.variable} ${traditional.variable} ${japanese.variable} ${korean.variable}`}
+      className={`${nunito.variable} ${literata.variable} ${garamond.variable} ${inter.variable} ${atkinson.variable} ${chineseSerif.variable} ${chinese.variable} ${traditional.variable} ${japanese.variable} ${korean.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -2438,3 +2438,144 @@ html.dark .discover-page {
     transform: scaleY(0);
   }
 }
+
+/* Native navigation follows the window width, including iPad Split View. */
+@media screen and (min-width: 768px) {
+  html[data-native-app] {
+    --app-bottom-bar: env(safe-area-inset-bottom);
+    --ipad-gutter: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  html[data-native-app] .app-shell {
+    flex-direction: row;
+  }
+
+  html[data-native-app] .app-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+
+  html[data-native-app] .app-shell :is(.native-topbar, .native-bottom-nav, .app-bottom-spacer) {
+    display: none;
+  }
+
+  html[data-native-app] body:has(.app-shell) {
+    padding-top: 0;
+  }
+
+  html[data-native-app] #main-content {
+    padding-right: env(safe-area-inset-right);
+  }
+
+  html[data-native-app] #main-content:not(:has(.reader-page)) {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  html[data-native-app] .native-compact-page {
+    width: min(100%, 64rem);
+    padding-inline: var(--ipad-gutter);
+  }
+
+  html[data-native-app] :is(.native-practice-page, .native-word-review) {
+    max-width: 48rem;
+  }
+
+  html[data-native-app] .discover-page {
+    padding-inline: var(--ipad-gutter);
+    padding-bottom: 2rem;
+  }
+
+  html[data-native-app] .library-book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html[data-native-app] .reader-page .reader-text:not(.reader-header *) {
+    width: 100%;
+    max-width: min(76ch, 780px);
+    margin-inline: auto;
+  }
+
+  html[data-native-app]
+    [data-testid='translation-drawer']:not([data-native-side-drawer]):not([role='complementary']) {
+    left: max(1rem, calc((100vw - 600px) / 2));
+    right: max(1rem, calc((100vw - 600px) / 2));
+    width: auto;
+    max-height: calc(100dvh - env(safe-area-inset-top) - 1rem);
+  }
+}
+
+@media screen and (min-width: 1180px) {
+  html[data-native-app] .library-book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media screen and (768px <= width < 1400px) {
+  html[data-native-app] .ipad-library-columns:has(.library-recommendations > section) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.reader-text {
+  text-align: var(--reader-text-align, left);
+  font-weight: var(--reader-font-weight, 500);
+}
+.reader-text p {
+  margin-block: var(--reader-paragraph-spacing, 1em);
+}
+.reader-text [data-testid='transcript-segment'] {
+  margin-block: var(--reader-paragraph-spacing, 1em);
+}
+.reader-text [data-testid='transcript-segment'] p {
+  margin-block: 0;
+}
+[data-paper-theme='light'] {
+  --reader-paper: #ffffff;
+  --reader-ink: #242424;
+}
+[data-paper-theme='sepia'] {
+  --reader-paper: #f4ecd8;
+  --reader-ink: #463d30;
+}
+[data-paper-theme='sage'] {
+  --reader-paper: #e4eddf;
+  --reader-ink: #283d2d;
+}
+[data-paper-theme='dark'] {
+  --reader-paper: #202321;
+  --reader-ink: #deded8;
+}
+.reader-page[data-paper-theme]:not([data-paper-theme='auto']),
+.reader-text[data-paper-theme]:not([data-paper-theme='auto']) {
+  --card: var(--reader-paper);
+  --background: var(--reader-paper);
+  --foreground: var(--reader-ink);
+  --muted-foreground: color-mix(in srgb, var(--reader-ink) 70%, var(--reader-paper));
+  background-color: var(--reader-paper);
+  color: var(--reader-ink);
+}
+@media (max-width: 639px) {
+  .reader-typography-positioner {
+    position: fixed !important;
+    inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    transform: none !important;
+  }
+  .reader-typography-panel {
+    width: 100%;
+    max-width: none;
+    max-height: 62dvh;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-typography-fab {
+    transition: none !important;
+  }
+}

@@ -13,6 +13,7 @@ vi.mock('@/lib/data-layer', () => ({
 
 vi.mock('@/utils/hooks', () => ({
   useActiveLanguage: () => LANGUAGES[mockActiveLang.code],
+  useProseStyleSettings: () => ({ global: {}, byLanguage: {} }),
 }));
 
 vi.mock('next-intl', () => ({
@@ -48,11 +49,7 @@ interface MockUtterance {
   onerror: ((ev: { error: string }) => void) | null;
 }
 
-function makeVoice(
-  name: string,
-  lang: string,
-  localService = true,
-): SpeechSynthesisVoice {
+function makeVoice(name: string, lang: string, localService = true): SpeechSynthesisVoice {
   return {
     name,
     lang,

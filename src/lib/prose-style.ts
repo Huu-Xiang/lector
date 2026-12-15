@@ -21,6 +21,11 @@ import type { LanguageCode, LanguageConfig, ProseDefaults } from '@/lib/language
 
 /** A complete, resolved reader typography. Every field carries a real value. */
 export interface ProseStyle {
+  fontFamily: 'literata' | 'garamond' | 'inter' | 'atkinson' | 'serif_cjk' | 'sans_cjk' | 'system';
+  paragraphSpacing: number;
+  pageWidth: 'narrow' | 'medium' | 'wide';
+  textAlign: 'left' | 'justify';
+  paperTheme: 'auto' | 'light' | 'sepia' | 'sage' | 'dark';
   /** Body text size in CSS pixels. */
   fontSize: number;
   /** Body text weight, 100 to 900. */
@@ -55,6 +60,11 @@ export const EMPTY_PROSE_STYLE_SETTINGS: ProseStyleSettings = { global: {}, byLa
  * 500 keeps words readable as running prose.
  */
 export const DEFAULT_PROSE_STYLE: ProseStyle = {
+  fontFamily: 'literata',
+  paragraphSpacing: 1,
+  pageWidth: 'medium',
+  textAlign: 'left',
+  paperTheme: 'auto',
   fontSize: 20,
   fontWeight: 500,
   letterSpacing: 0,
@@ -62,14 +72,41 @@ export const DEFAULT_PROSE_STYLE: ProseStyle = {
 };
 
 /** The range each field accepts. A value outside it is clamped, never dropped. */
-export const PROSE_STYLE_LIMITS: Record<keyof ProseStyle, { min: number; max: number }> = {
+export type NumericProseField =
+  | 'fontSize'
+  | 'fontWeight'
+  | 'letterSpacing'
+  | 'lineHeight'
+  | 'paragraphSpacing';
+
+export const PROSE_STYLE_LIMITS: Record<NumericProseField, { min: number; max: number }> = {
+  paragraphSpacing: { min: 0.6, max: 2.2 },
   fontSize: { min: 12, max: 40 },
   fontWeight: { min: 300, max: 800 },
   letterSpacing: { min: -0.05, max: 0.3 },
   lineHeight: { min: 1, max: 3.5 },
 };
 
-const PROSE_STYLE_FIELDS = Object.keys(PROSE_STYLE_LIMITS) as (keyof ProseStyle)[];
+export const PROSE_STYLE_CHOICES = {
+  fontFamily: ['literata', 'garamond', 'inter', 'atkinson', 'serif_cjk', 'sans_cjk', 'system'],
+  pageWidth: ['narrow', 'medium', 'wide'],
+  textAlign: ['left', 'justify'],
+  paperTheme: ['auto', 'light', 'sepia', 'sage', 'dark'],
+} satisfies Partial<Record<keyof ProseStyle, string[]>>;
+
+const CJK_FALLBACK =
+  'var(--font-cjk), var(--font-cjk-sc), var(--font-cjk-tc), var(--font-cjk-jp), var(--font-cjk-kr)';
+export const READER_FONTS: Record<ProseStyle['fontFamily'], string> = {
+  literata: `var(--font-literata), ${CJK_FALLBACK}, Georgia, serif`,
+  garamond: `var(--font-eb-garamond), ${CJK_FALLBACK}, Georgia, serif`,
+  inter: `var(--font-inter), ${CJK_FALLBACK}, sans-serif`,
+  atkinson: `var(--font-atkinson), ${CJK_FALLBACK}, sans-serif`,
+  serif_cjk: `var(--font-cjk-serif-sc), ${CJK_FALLBACK}, serif`,
+  sans_cjk: `var(--font-cjk-sc), ${CJK_FALLBACK}, sans-serif`,
+  system: `system-ui, ${CJK_FALLBACK}, sans-serif`,
+};
+
+const PROSE_STYLE_FIELDS = Object.keys(PROSE_STYLE_LIMITS) as NumericProseField[];
 
 /**
  * Extra leading a paragraph of annotated words needs, added to the resolved
@@ -122,19 +159,12 @@ export function annotatedLineHeight(style: ProseStyle, pack: LanguageConfig): nu
   return Math.max(wanted, MIN_ANNOTATED_LEADING);
 }
 
-function clampField(field: keyof ProseStyle, value: number): number {
+function clampField(field: NumericProseField, value: number): number {
   const { min, max } = PROSE_STYLE_LIMITS[field];
   return Math.min(max, Math.max(min, value));
 }
 
-/**
- * Keep the numbers of an override and drop everything else.
- *
- * The settings come out of browser storage, which anything can write, so a
- * field can arrive as a string, a NaN or absent. A bad field is dropped rather
- * than defaulted, so it falls through to the next layer instead of pinning the
- * reader to a value nobody chose.
- */
+/** Invalid fields inherit from the next layer; numeric fields are clamped. */
 export function parseProseStyleOverride(input: unknown): ProseStyleOverride {
   if (!input || typeof input !== 'object') return {};
   const source = input as Record<string, unknown>;
@@ -143,6 +173,12 @@ export function parseProseStyleOverride(input: unknown): ProseStyleOverride {
     const value = source[field];
     if (typeof value !== 'number' || !Number.isFinite(value)) continue;
     parsed[field] = clampField(field, value);
+  }
+  for (const field of ['fontFamily', 'pageWidth', 'textAlign', 'paperTheme'] as const) {
+    const value = source[field];
+    if (typeof value === 'string' && PROSE_STYLE_CHOICES[field].includes(value)) {
+      Object.assign(parsed, { [field]: value });
+    }
   }
   return parsed;
 }
@@ -175,13 +211,12 @@ export function resolveProseStyle(
   settings: ProseStyleSettings = EMPTY_PROSE_STYLE_SETTINGS,
 ): ProseStyle {
   const packDefaults: ProseDefaults = pack.script.prose ?? {};
-  const perLanguage = settings.byLanguage[pack.code] ?? {};
-  const resolved = { ...DEFAULT_PROSE_STYLE };
-  for (const field of PROSE_STYLE_FIELDS) {
-    const value = perLanguage[field] ?? settings.global[field] ?? packDefaults[field];
-    if (typeof value === 'number' && Number.isFinite(value))
-      resolved[field] = clampField(field, value);
-  }
+  const resolved = {
+    ...DEFAULT_PROSE_STYLE,
+    ...parseProseStyleOverride(packDefaults),
+    ...parseProseStyleOverride(settings.global),
+    ...parseProseStyleOverride(settings.byLanguage[pack.code]),
+  };
   return resolved;
 }
 
@@ -236,6 +271,10 @@ export function withLanguageProseStyle(
  */
 export function proseStyleVars(style: ProseStyle, pack: LanguageConfig): Record<string, string> {
   return {
+    '--reader-font-family': READER_FONTS[style.fontFamily],
+    '--reader-paragraph-spacing': `${style.paragraphSpacing}em`,
+    '--reader-max-width': { narrow: '38rem', medium: '46rem', wide: '58rem' }[style.pageWidth],
+    '--reader-text-align': style.textAlign,
     '--reader-font-size': `${style.fontSize}px`,
     '--reader-font-weight': String(style.fontWeight),
     '--reader-letter-spacing': `${style.letterSpacing}em`,

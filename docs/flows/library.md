@@ -258,3 +258,7 @@ See [Onboarding](onboarding.md). Seed is `POST /api/starter/seed`.
 On native iPhone, the Library uses a large title, one action strip and a search row. Reader chat opens from its toolbar; it has no floating button.
 
 Continue Reading resumes the most recently started readable unfinished chapter. Search and onboarding hide the card. The native phone reader hides its toolbar on downward scroll, reveals it on upward scroll or blank tap, and retains a progress hairline. Reduce Motion removes the slide and press effects.
+
+## Reader appearance
+
+The read page mounts `ReaderTypographyFab`. Its non-modal panel writes each change to the existing browser prose-style store. Global and per-language overrides resolve field by field. ReaderArticle, TranscriptReader, and ListenAlong subscribe to that store. Font family, paragraph spacing, page width, alignment, and paper theme update immediately. Annotated lines keep the minimum ruby leading. The draggable button stores its edge and vertical ratio separately.

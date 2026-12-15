@@ -44,7 +44,14 @@ describe('ReaderArticle', () => {
       <ReaderArticle
         content={'# Titre\n\nBonjour le monde.\n\nMerci beaucoup.'}
         pack={fr}
-        prose={DEFAULT_PROSE_STYLE}
+        prose={{
+          ...DEFAULT_PROSE_STYLE,
+          fontFamily: 'garamond',
+          pageWidth: 'wide',
+          paragraphSpacing: 1.8,
+          textAlign: 'justify',
+          paperTheme: 'sepia',
+        }}
         segmentation={null}
         knownWordsMap={new Map([['bonjour', 'known']])}
         readings={null}
@@ -61,6 +68,13 @@ describe('ReaderArticle', () => {
     expect(html).toContain('<h1');
     expect(html).toContain('Bonjour');
     expect(html).toContain('Merci');
+    expect(html).toContain('font-family:var(--reader-font-family)');
+    expect(html).toContain('--reader-font-family:var(--font-eb-garamond)');
+    expect(html).toContain('max-width:var(--reader-max-width)');
+    expect(html).toContain('--reader-max-width:58rem');
+    expect(html).toContain('--reader-paragraph-spacing:1.8em');
+    expect(html).toContain('--reader-text-align:justify');
+    expect(html).toContain('data-paper-theme="sepia"');
   });
 
   it('skips re-rendering unaffected blocks when activeWord changes on another block', () => {

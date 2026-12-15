@@ -48,7 +48,8 @@ import {
 import type { WordHighlightMode } from '@/components/MarkdownReader/theme';
 import { languageDisplayName } from '@/lib/language-names';
 import { getStoredSpeechRate, getVoiceForLanguage, waitForVoices } from '@/lib/tts';
-import { useActiveLanguage } from '@/utils/hooks';
+import { useActiveLanguage, useProseStyleSettings } from '@/utils/hooks';
+import { proseStyleVars, resolveProseStyle } from '@/lib/prose-style';
 import { trackProductEvent } from '@/lib/product-analytics';
 import { getCollection } from '@/lib/data-layer';
 import { parseSegmentWords, splitWords } from '@/components/MarkdownReader/utils';
@@ -123,6 +124,9 @@ export default function ListenAlong(props: ListenAlongProps) {
     lesson.language && isValidLanguageCode(lesson.language)
       ? getLanguageConfig(lesson.language)
       : activeLang;
+  const proseSettings = useProseStyleSettings();
+  const prose = useMemo(() => resolveProseStyle(pack, proseSettings), [pack, proseSettings]);
+  const proseVars = useMemo(() => proseStyleVars(prose, pack), [prose, pack]);
   const languageName = languageDisplayName(pack.code, locale, pack.name);
   const [mediaBook, setMediaBook] = useState<{ id: string; title: string } | null>(null);
   const mediaAlbum =
@@ -715,8 +719,15 @@ export default function ListenAlong(props: ListenAlongProps) {
         <div
           lang={pack.script.bcp47}
           dir={pack.script.direction}
-          className="mx-auto max-w-[38em] px-4 py-8 sm:px-8"
-          style={{ fontFamily: 'var(--font-literata), Georgia, serif' }}
+          className="reader-text mx-auto w-full px-4 py-8 sm:px-8"
+          data-paper-theme={prose.paperTheme}
+          style={{
+            ...proseVars,
+            fontFamily: 'var(--reader-font-family)',
+            fontSize: 'var(--reader-font-size)',
+            letterSpacing: 'var(--reader-letter-spacing)',
+            maxWidth: 'var(--reader-max-width)',
+          }}
         >
           {rows.map((row, idx) => {
             const isActive = idx === activeIdx;
@@ -727,6 +738,7 @@ export default function ListenAlong(props: ListenAlongProps) {
                   if (el) segmentRefs.current.set(idx, el);
                   else segmentRefs.current.delete(idx);
                 }}
+                style={{ lineHeight: 'var(--reader-line-height)' }}
                 data-testid="listen-segment"
                 data-active-segment={isActive || undefined}
                 onClick={(event) => {
@@ -741,7 +753,7 @@ export default function ListenAlong(props: ListenAlongProps) {
                     handleSeek(row.startMs ?? 0);
                   }
                 }}
-                className={`my-1 cursor-pointer rounded-xl px-3 py-2 text-lg leading-[1.9] transition-colors sm:text-xl ${
+                className={`my-1 cursor-pointer rounded-xl px-3 py-2 transition-colors ${
                   isActive
                     ? 'bg-[color-mix(in_srgb,var(--clay)_12%,transparent)]'
                     : 'hover:bg-accent/50'

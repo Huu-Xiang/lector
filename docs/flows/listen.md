@@ -103,3 +103,5 @@ Text ListenAlong checks authenticated `GET /api/tts/status` and uses `neural-tts
 The collection download control downloads sentence audio sequentially, records partial or complete progress, and supports cancellation, retry and clearing. Shared sentences remain while another book references them. Sign-out purges the audio cache with other downloaded book data. Blocked storage falls back to session memory.
 
 Tests: `src/lib/offline/tts-audio.test.ts`, `src/components/ListenAlong/neural-tts-player.test.ts`, `e2e/neural-listen.spec.ts`.
+
+The floating Aa panel on the read page also updates ListenAlong text live through the shared prose-style store. TranscriptReader uses the same font, width, spacing, alignment, and paper theme variables.
