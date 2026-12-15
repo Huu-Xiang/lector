@@ -14,7 +14,6 @@
 // Tapping any word auto-pauses and opens the translation drawer via the same
 // onWordClick contract MarkdownReader uses, so vocab actions work identically.
 
-import { Button } from '@/components/ui/button';
 import VoicePopover from './VoicePopover';
 import { createNeuralTtsPlayer } from './neural-tts-player';
 import { serverTtsConfigured, type VoiceGender } from '@/lib/offline/tts-audio';

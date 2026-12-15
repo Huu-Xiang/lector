@@ -83,3 +83,26 @@ describe('plan-limited collection creation', () => {
     });
   });
 });
+
+it('persists photo source metadata through the ordinary standalone import', async () => {
+  apiFetch
+    .mockResolvedValueOnce(jsonResponse({ id: 'photo-collection' }))
+    .mockResolvedValueOnce(jsonResponse({ id: 'photo-lesson' }));
+  const sourceMeta = JSON.stringify({
+    kind: 'photo-ocr',
+    originalPages: [{ page: 1, url: '/api/import/photo-assets/page.jpg' }],
+  });
+  await expect(
+    createStandaloneLesson({
+      title: 'Photo',
+      author: '',
+      textContent: 'progris riport',
+      sourceMeta,
+    }),
+  ).resolves.toEqual({ collectionId: 'photo-collection', lessonId: 'photo-lesson' });
+  expect(JSON.parse(apiFetch.mock.calls[1][1].body)).toEqual({
+    title: 'Photo',
+    textContent: 'progris riport',
+    sourceMeta,
+  });
+});

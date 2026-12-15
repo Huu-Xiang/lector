@@ -88,6 +88,18 @@ If you do not want to run a server, use the hosted app at [app.lector.dev](https
 
 ## Features
 
+Scan book pages and papers from a camera or uploaded photos. Review and edit the
+verbatim text before saving. Figures are cropped in the same OCR pass. Open the
+original pages or zoom a figure from the reader. Cloud access requires Pro+ or
+Max (50 or 150 attempted pages per UTC day); self-hosts and admins can also use it.
+Each batch accepts up to 10 pages. Private photos have a 256 MB storage limit.
+OCR uses the managed OpenAI-compatible endpoint (`OPENAI_COMPAT_URL` and
+`OPENAI_COMPAT_API_KEY`). `LECTOR_OCR_MODEL` defaults to
+`google/gemini-2.5-flash-lite`; select a vision model your endpoint supports.
+The page image is sent to that provider once for both text and figure boxes.
+Photos are stored under `DATA_DIR/photo-assets`; include this directory in backups.
+Use this feature only for material you have the right to digitize.
+
 - **Reader appearance.** Drag the floating Aa button to either edge. Set the font, size, weight, spacing, page width, alignment, and paper color while you read. Use the same settings for all languages, or set them for one language. Fonts are free and served by Readfox.
 - **Reader.** Import a file or a stream. Each word has a state: new, learning, or known. Tap a word for a translation. Select Add to vocabulary or press S to save it. To save each word you look up, turn on auto-save in Settings. In the iOS app, tap More actions to set a word level. The reader accepts:
 

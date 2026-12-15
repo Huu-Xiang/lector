@@ -65,3 +65,17 @@ it('logout while downloading discards bytes before Blob creation', async () => {
   expect(URL.createObjectURL).not.toHaveBeenCalled();
   expect(hooks.set).not.toHaveBeenCalled();
 });
+
+it('loads photo page assets through the native authenticated image path', async () => {
+  fetcher.mockResolvedValue(new Response(png, { headers: { 'Content-Type': 'image/png' } }));
+  const source = '/api/import/photo-assets/11111111-1111-4111-8111-111111111111.png';
+  expect(useOfflineAsset(source)).toBeUndefined();
+  const cleanup = hooks.effects[0]();
+  await settle();
+  expect(fetcher).toHaveBeenCalledWith(
+    source,
+    expect.objectContaining({ signal: expect.any(AbortSignal) }),
+  );
+  expect(hooks.set).toHaveBeenCalledWith(expect.objectContaining({ source, url: 'blob:private' }));
+  cleanup?.();
+});

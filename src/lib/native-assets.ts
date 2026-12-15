@@ -19,7 +19,7 @@ export function privateAssetPath(source: string): string | null {
       url.password ||
       url.search ||
       url.hash ||
-      !/^\/api\/assets\/[^/]+$/.test(url.pathname)
+      !/^\/api\/(?:assets|import\/photo-assets)\/[^/]+$/.test(url.pathname)
     )
       return null;
     return url.pathname;

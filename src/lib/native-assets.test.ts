@@ -7,6 +7,8 @@ it('classifies local private assets and exact bundled covers without trusting op
     __ENV__: { IOS_LOCAL_BUNDLE: '1', API_URL: 'https://readfox.app' },
   });
   expect(privateAssetPath('/api/assets/1')).toBe('/api/assets/1');
+  expect(privateAssetPath('/api/import/photo-assets/1.jpg')).toBe('/api/import/photo-assets/1.jpg');
+  expect(privateAssetPath('https://evil.test/api/import/photo-assets/1.jpg')).toBeNull();
   expect(privateAssetPath('https://readfox.app/api/assets/1')).toBe('/api/assets/1');
   expect(privateAssetPath('https://evil.test/api/assets/1')).toBeNull();
   expect(privateAssetPath('/api/assets/1?token=leak')).toBeNull();

@@ -41,6 +41,7 @@
  * in a freshly migrated DB is covered here, so a future tenant table cannot
  * silently escape erasure.
  */
+import { deletePhotoAssets } from './photo-assets';
 import { db } from '../db';
 import { TENANT_TABLES } from './adopt-local-data';
 import { deleteAudioFile } from './audio-files';
@@ -145,5 +146,6 @@ export function purgeTenantData(userId: string, email?: string): void {
     }
   });
   run();
+  deletePhotoAssets(userId);
   for (const audioPath of audioPaths) deleteAudioFile(audioPath);
 }

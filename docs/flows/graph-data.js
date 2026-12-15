@@ -1034,6 +1034,14 @@
 
   // ── Import ────────────────────────────────────────────────────────────────
 
+  N('file:photo-import', 'file', 'PhotoImportModal', { path: 'src/components/PhotoImportModal/index.tsx', domain: 'library' });
+  N('route:photo-ocr', 'route', 'POST /api/import/photo-ocr', { path: 'api/src/routes/photo-ocr.ts', domain: 'library' });
+  N('file:photo-viewer', 'file', 'PhotoPageViewer', { path: 'src/components/PhotoPageViewer/index.tsx', domain: 'library' });
+  edge('flow:import', 'file:photo-import', 'starts');
+  edge('file:photo-import', 'route:photo-ocr', 'http');
+  edge('file:photo-import', 'table:lessons', 'writes');
+  edge('file:reader-article', 'file:photo-viewer', 'calls');
+
   N('table:image-assets', 'table', 'image_assets', { path: 'api/src/db.ts' });
   N('file:image-assets', 'file', 'image-assets.ts', {
     path: 'api/src/lib/image-assets.ts',

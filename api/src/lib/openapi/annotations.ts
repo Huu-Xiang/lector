@@ -993,6 +993,11 @@ const libraryOps: Record<string, OperationDoc> = {
         properties: {
           title: { type: 'string' },
           textContent: { type: 'string', description: 'Lesson text, as Markdown.' },
+          sourceMeta: {
+            type: 'string',
+            description:
+              'Photo OCR metadata JSON with 1–10 owned originalPages, numbered from one.',
+          },
           sortOrder: { type: 'integer' },
           id: { type: 'string', description: 'Supply your own identifier. Optional.' },
         },
@@ -1200,6 +1205,109 @@ const libraryOps: Record<string, OperationDoc> = {
 };
 
 const importOps: Record<string, OperationDoc> = {
+  'GET /api/import/photo-ocr': {
+    summary: 'Check photo OCR access and daily page cap',
+    tag: 'Import',
+    responses: {
+      '200': {
+        description: 'Server-resolved OCR access.',
+        schema: {
+          type: 'object',
+          properties: { allowed: { type: 'boolean' }, dailyPageCap: { type: 'integer' } },
+        },
+      },
+    },
+  },
+  'POST /api/import/photo-ocr': {
+    summary: 'Transcribe a page verbatim and detect figures in one vision request',
+    tag: 'Import',
+    description:
+      'Cloud requires Plus or Max, or administrator access. Daily limits are 50 and 150 attempted pages, respectively; failed provider attempts count. Accepts JPEG, PNG or WebP up to 4 MiB decoded.',
+    requestBody: {
+      required: true,
+      schema: {
+        type: 'object',
+        required: ['imageDataUrl'],
+        properties: {
+          imageDataUrl: { type: 'string' },
+          language: { type: 'string' },
+          mode: { type: 'string', enum: ['faithful', 'paper'] },
+        },
+      },
+    },
+    responses: {
+      '200': {
+        description: 'Detected title, verbatim Markdown, and sanitized normalized figure boxes.',
+        schema: {
+          type: 'object',
+          required: ['title', 'markdown', 'figures'],
+          properties: {
+            title: { type: 'string' },
+            markdown: { type: 'string' },
+            figures: {
+              type: 'array',
+              items: {
+                type: 'object',
+                required: ['id', 'caption', 'box_2d'],
+                properties: {
+                  id: { type: 'string' },
+                  caption: { type: 'string' },
+                  box_2d: {
+                    type: 'array',
+                    minItems: 4,
+                    maxItems: 4,
+                    items: { type: 'number', minimum: 0, maximum: 1000 },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+      '403': { description: 'UPGRADE_REQUIRED: Plus or Max required.' },
+      '429': { description: 'OCR_DAILY_LIMIT: daily page cap reached.' },
+      '502': { description: 'OCR_FAILED: provider failure or incomplete response.' },
+    },
+  },
+  'POST /api/import/photo-assets': {
+    summary: 'Store a private photo or figure',
+    tag: 'Import',
+    description:
+      'Cloud requires Plus or Max, or administrator access. JPEG, PNG or WebP up to 2.5 MiB decoded; 256 MiB and 3000 files per account.',
+    requestBody: {
+      required: true,
+      schema: {
+        type: 'object',
+        required: ['dataUrl'],
+        properties: { dataUrl: { type: 'string' } },
+      },
+    },
+    responses: {
+      '200': {
+        description: 'Asset id and authenticated relative URL.',
+        schema: {
+          type: 'object',
+          required: ['id', 'url'],
+          properties: { id: { type: 'string' }, url: { type: 'string' } },
+        },
+      },
+      '403': { description: 'UPGRADE_REQUIRED: Plus or Max required.' },
+      '429': { description: 'PHOTO_STORAGE_LIMIT: photo storage cap reached.' },
+    },
+  },
+  'GET /api/import/photo-assets/{assetId}': {
+    summary: 'Read an owned private photo asset',
+    tag: 'Import',
+    notFound: true,
+    pathParams: { assetId: 'UUID and image extension returned by photo asset upload.' },
+    responses: {
+      '200': {
+        description: 'Private image bytes; session or native authentication required.',
+        contentType: 'image/jpeg',
+        schema: { type: 'string', format: 'binary' },
+      },
+    },
+  },
   'POST /api/import/epub': {
     summary: 'Import an EPUB',
     description: 'Creates one collection, and one lesson per chapter.',

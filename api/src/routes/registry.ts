@@ -1,3 +1,4 @@
+import photoOcr from './photo-ocr';
 import nativeMedia from './native-media';
 import nativeSession from './native-session';
 import type { Hono } from 'hono';
@@ -93,6 +94,7 @@ export const routeMounts: readonly RouteMount[] = [
   { prefix: '/api/dictionary', app: dictionary },
   { prefix: '/api/journal', app: journal },
   { prefix: '/api/import', app: importRoutes },
+  { prefix: '/api/import', app: photoOcr },
   { prefix: '/api/import/youtube', app: youtubeImport },
   { prefix: '/api/anki', app: anki },
   { prefix: '/api/lessons', app: lessons },

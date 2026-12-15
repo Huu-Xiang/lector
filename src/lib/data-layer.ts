@@ -766,6 +766,7 @@ export async function createStandaloneLesson(data: {
   author: string;
   textContent: string;
   groupId?: string | null;
+  sourceMeta?: string;
 }): Promise<{ collectionId: string; lessonId: string }> {
   const autoDownload = importedBookDownloader(getActiveLanguage());
   // Create a collection with a single lesson
@@ -777,7 +778,11 @@ export async function createStandaloneLesson(data: {
   const res = await apiFetch(`/api/collections/${collectionId}/lessons`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title: data.title, textContent: data.textContent }),
+    body: JSON.stringify({
+      title: data.title,
+      textContent: data.textContent,
+      sourceMeta: data.sourceMeta,
+    }),
   });
   if (!res.ok) {
     // The operation spans two legacy endpoints. If the authoritative lesson

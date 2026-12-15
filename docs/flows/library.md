@@ -262,3 +262,29 @@ Continue Reading resumes the most recently started readable unfinished chapter. 
 ## Reader appearance
 
 The read page mounts `ReaderTypographyFab`. Its non-modal panel writes each change to the existing browser prose-style store. Global and per-language overrides resolve field by field. ReaderArticle, TranscriptReader, and ListenAlong subscribe to that store. Font family, paragraph spacing, page width, alignment, and paper theme update immediately. Annotated lines keep the minimum ruby leading. The draggable button stores its edge and vertical ratio separately.
+
+## Photo OCR import
+
+Import → Scan / Photo OCR opens `PhotoImportModal`. The API resolves access;
+cloud Free and Pro (`cloud`) see an upgrade card for Pro+ (`plus`) or Max.
+Self-hosts and administrators also have access. Camera capture and multi-file
+selection work through standard file inputs. Each batch has 1–10 pages.
+
+The client compresses each page to JPEG (longest edge 1600px), then sends one
+vision request per page. The response contains verbatim Markdown and normalized
+figure boxes. The client crops figures with 2% padding, uploads original pages
+and crops privately, and replaces figure placeholders. A review step allows
+editing the title and text before the existing collection/lesson endpoints save
+an owned `sourceMeta.originalPages` array. OCR does not correct dialect spelling.
+
+`photo-ocr.ts` reserves attempts atomically in `usage_counters` before the
+provider call: 50 pages per UTC day for Plus, 150 for Max and exemptions. Failed
+provider attempts count. Private files use hashed tenant directories and UUID
+filenames; reads use the authenticated tenant and return 404 across tenants.
+Storage is limited to 256 MiB / 3000 images per account. Account deletion removes
+the directory. Uploaded pages remain until account deletion, including abandoned
+imports. The privacy policy describes the provider transfer and private storage.
+
+The reader header opens the original-page dialog with page selection and zoom.
+Cropped figures open the same dialog. Native route policy permits these endpoints;
+private image requests use `apiFetch` and temporary object URLs for bearer auth.

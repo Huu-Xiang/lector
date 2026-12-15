@@ -1,5 +1,7 @@
 'use client';
 
+import PhotoPageViewer from '@/components/PhotoPageViewer';
+
 import { forgetLesson, rememberLesson } from '@/lib/offline/sync';
 import { prefetchNextChapter } from '@/lib/reading-prefetch';
 import { scheduleIdle } from '@/lib/offline/idle';
@@ -864,9 +866,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
         ...payload,
       });
       setPersonalAnnotations((prev) =>
-        [...prev, created].sort(
-          (a, b) => a.blockIndex - b.blockIndex || a.startWord - b.startWord,
-        ),
+        [...prev, created].sort((a, b) => a.blockIndex - b.blockIndex || a.startWord - b.startWord),
       );
       if (payload.isPublic && (showCommunityNotes || annotationsDrawerOpen)) {
         void refreshPublicAnnotations();
@@ -2799,6 +2799,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
   const listenHeaderAction = useCallback(
     (startEdit?: () => void) => (
       <>
+        <PhotoPageViewer key={lessonId} sourceMeta={lesson?.sourceMeta} />
         {cloud && (
           <div className={nativeApp ? 'hidden sm:block' : undefined}>
             <ReadingDifficulty
@@ -2957,6 +2958,7 @@ export default function ReadPage({ params }: { params: Promise<{ bookId: string 
       </>
     ),
     [
+      lesson?.sourceMeta,
       cloud,
       nativeApp,
       nativePhone,

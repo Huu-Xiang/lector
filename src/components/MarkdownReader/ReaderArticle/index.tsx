@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
+import { PhotoFigure } from '@/components/PhotoPageViewer';
 import OfflineImage from '@/components/OfflineImage';
 import type { ReaderAnnotation } from '@/lib/annotations';
 import type { LanguageConfig, WordSegmentation } from '@/lib/languages';
@@ -420,7 +421,13 @@ export const READER_MARKDOWN_COMPONENTS: Components = {
   em: ({ children }) => <em className="italic">{children}</em>,
   a: ({ href, children }) => <LessonLink href={href}>{children}</LessonLink>,
   img: ({ src, alt }) =>
-    typeof src === 'string' && src ? <OfflineImage src={src} alt={alt ?? ''} /> : null,
+    typeof src === 'string' && src ? (
+      src.startsWith('/api/import/photo-assets/') ? (
+        <PhotoFigure src={src} alt={alt ?? ''} />
+      ) : (
+        <OfflineImage src={src} alt={alt ?? ''} />
+      )
+    ) : null,
   th: createBlockComponent('th'),
   td: createBlockComponent('td'),
   table: ({ children }) => (

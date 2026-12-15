@@ -1,10 +1,11 @@
 'use client';
 
-import { Check, Plus } from 'lucide-react';
+import { Camera, Check, Plus } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { useYouTubeImportPending } from '@/lib/use-env';
+import { photoRequest } from '@/lib/photo-ocr-client';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { haptic } from '@/lib/native-app';
@@ -21,6 +22,7 @@ export default function ImportDropdown({
   onUrlImport,
   onYouTubeImport,
   onPasteImport,
+  onPhotoImport,
   disabled = false,
   isImporting = false,
   label,
@@ -34,6 +36,19 @@ export default function ImportDropdown({
   anchorToToolbarOnMobile = false,
 }: ImportDropdownProps) {
   const t = useTranslations('library.import');
+  const tPhoto = useTranslations('photoOcr');
+  const [photoAllowed, setPhotoAllowed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void photoRequest<{ allowed: boolean }>('photo-ocr')
+      .then((v) => {
+        if (active) setPhotoAllowed(v.allowed);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const tDrawer = useTranslations('reader.drawer');
   const nativePhone = useIsNativePhone();
   const youtubeImportPending = useYouTubeImportPending();
@@ -156,6 +171,23 @@ export default function ImportDropdown({
             </Link>
           )}
         </div>
+      )}
+      {onPhotoImport && (
+        <button
+          type="button"
+          data-testid="import-photo"
+          className="flex min-h-11 w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-accent"
+          onClick={() => {
+            setIsOpen(false);
+            onPhotoImport();
+          }}
+        >
+          <Camera className="h-4 w-4" aria-hidden />
+          <span>{tPhoto('title')}</span>
+          {!photoAllowed && (
+            <span className="ml-auto text-xs text-muted-foreground">{tPhoto('proBadge')}</span>
+          )}
+        </button>
       )}
       {IMPORT_OPTIONS.map(({ source, icon: Icon }) => {
         const comingSoon = youtubeImportPending && source === 'youtube';

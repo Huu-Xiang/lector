@@ -11,6 +11,7 @@ export interface ImportDropdownProps {
   onAudioImport: () => void;
   onUrlImport: () => void;
   onYouTubeImport: () => void;
+  onPhotoImport?: () => void;
   onPasteImport: () => void;
   minimalOnMobile?: boolean;
   /** The nearest positioned ancestor must be the toolbar on phones. */

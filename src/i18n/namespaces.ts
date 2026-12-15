@@ -41,6 +41,7 @@ export const APP_ONLY_NAMESPACES = [
   'journal',
   'library',
   'newLanguage',
+  'photoOcr',
   'planLimits',
   'practice',
   'reader',

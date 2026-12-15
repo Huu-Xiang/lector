@@ -27,6 +27,7 @@ import LibrarySearch from '@/components/LibrarySearch';
 import PendingBookOpener from '@/components/PendingBookOpener';
 
 const WebImportModal = dynamic(() => import('@/components/WebImportModal'), { ssr: false });
+const PhotoImportModal = dynamic(() => import('@/components/PhotoImportModal'), { ssr: false });
 const YouTubeImportModal = dynamic(() => import('@/components/YouTubeImportModal'), { ssr: false });
 const PasteImportModal = dynamic(() => import('@/components/PasteImportModal'), { ssr: false });
 const FreeBooksModal = dynamic(() => import('@/components/FreeBooksModal'), { ssr: false });
@@ -116,6 +117,7 @@ export default function Home() {
   useTabScroll(!isLoading);
   const [isImporting, setIsImporting] = useState(false);
   const [isWebImportOpen, setIsWebImportOpen] = useState(false);
+  const [isPhotoImportOpen, setIsPhotoImportOpen] = useState(false);
   const [isYouTubeImportOpen, setIsYouTubeImportOpen] = useState(false);
   const [isPasteImportOpen, setIsPasteImportOpen] = useState(false);
   const [newGroupName, setNewGroupName] = useState('');
@@ -255,6 +257,10 @@ export default function Home() {
       onYouTubeImport: () => {
         begin();
         setIsYouTubeImportOpen(true);
+      },
+      onPhotoImport: () => {
+        begin();
+        setIsPhotoImportOpen(true);
       },
       onPasteImport: () => {
         begin();
@@ -685,6 +691,21 @@ export default function Home() {
                 setImportGroupId(null);
               }}
               onSave={handleWebImportSave}
+            />
+          )}
+          {isPhotoImportOpen && (
+            <PhotoImportModal
+              isOpen
+              groupId={importGroupId}
+              onClose={() => {
+                setIsPhotoImportOpen(false);
+                setImportGroupId(null);
+              }}
+              onImported={({ lessonId }) => {
+                setIsPhotoImportOpen(false);
+                setImportGroupId(null);
+                router.push(`/read/${lessonId}`);
+              }}
             />
           )}
           {isYouTubeImportOpen && (

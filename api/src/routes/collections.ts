@@ -1,3 +1,4 @@
+import { validatePhotoSourceMeta } from '../lib/photo-assets';
 import { imagesStorageBytes, insertImages, prepareLessonContent } from '../lib/image-assets';
 import type { SQLQueryBindings } from 'bun:sqlite';
 import { Hono } from 'hono';
@@ -464,6 +465,12 @@ app.post('/:id/lessons', async (c) => {
   if (body.textContent !== undefined && typeof body.textContent !== 'string') {
     return c.json({ error: 'textContent must be a string' }, 400);
   }
+  let sourceMeta: string | null;
+  try {
+    sourceMeta = validatePhotoSourceMeta(body.sourceMeta, userId);
+  } catch {
+    return c.json({ error: 'Invalid or unowned photo source metadata' }, 400);
+  }
   const id = body.id || randomUUID();
   const now = new Date().toISOString();
 
@@ -495,7 +502,8 @@ app.post('/:id/lessons', async (c) => {
   });
   const textContent = prepared.markdown;
   const title = normalizeText(body.title || '');
-  const contentBytes = lessonTextBytes(textContent, title);
+  const contentBytes =
+    lessonTextBytes(textContent, title) + (sourceMeta ? Buffer.byteLength(sourceMeta) : 0);
 
   // Library size (#222): count + insert atomically so concurrent lesson adds
   // can't both slip past the cap (#222 review).
@@ -512,8 +520,8 @@ app.post('/:id/lessons', async (c) => {
     () => {
       db.prepare(
         `
-      INSERT INTO lessons (id, collectionId, title, sortOrder, textContent, wordCount, segmentWords, language, createdAt, lastReadAt, userId)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO lessons (id, collectionId, title, sortOrder, textContent, wordCount, segmentWords, language, createdAt, lastReadAt, userId, sourceMeta)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `,
       ).run(
         id,
@@ -527,6 +535,7 @@ app.post('/:id/lessons', async (c) => {
         now,
         now,
         userId,
+        sourceMeta,
       );
 
       insertImages(userId, collectionId, id, prepared.images);

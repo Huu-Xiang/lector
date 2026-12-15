@@ -23,7 +23,10 @@ export function useOfflineAsset(source?: string): string | undefined {
   useEffect(() => {
     if (!source || !userId) return;
     const controller = new AbortController();
-    const privatePath = isLocalNative() ? privateAssetPath(source) : null;
+    const privatePath =
+      isLocalNative() || source.includes('/api/import/photo-assets/')
+        ? privateAssetPath(source)
+        : null;
     let canceled = false;
     let objectUrl: string | undefined;
     void (
