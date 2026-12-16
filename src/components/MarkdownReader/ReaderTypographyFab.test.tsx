@@ -52,7 +52,8 @@ type ControlProps = {
   children?: ReactNode;
   id?: string;
   'data-testid'?: string;
-  style: { left?: number };
+  style: { left?: number; top?: number };
+  onLostPointerCapture: (event: ReturnType<typeof pointer>) => void;
   onClick: (event?: unknown) => void;
   onChange: (event: { target: { value: string } }) => void;
   onPointerDown: (event: ReturnType<typeof pointer>) => void;
@@ -90,12 +91,17 @@ function fab() {
 }
 function pointer(x: number, y: number, id = 1) {
   return {
+    type: 'pointerup',
     clientX: x,
     clientY: y,
     pointerId: id,
     isPrimary: true,
     button: 0,
-    currentTarget: { setPointerCapture: vi.fn() },
+    currentTarget: {
+      setPointerCapture: vi.fn(),
+      hasPointerCapture: vi.fn(() => true),
+      releasePointerCapture: vi.fn(),
+    },
   };
 }
 beforeEach(() => {
@@ -116,22 +122,23 @@ beforeEach(() => {
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   });
+  vi.stubGlobal('document', { querySelector: vi.fn(() => null) });
   render();
   hooks.effects[0]();
   render();
 });
 it('validates saved positions and clamps viewport geometry', () => {
-  expect(parseTypographyPosition({ side: 'left', yRatio: 5 })).toEqual({ side: 'left', yRatio: 1 });
+  expect(parseTypographyPosition({ side: 'left', yRatio: 5 })).toEqual({ xRatio: 0, yRatio: 1 });
   expect(parseTypographyPosition({ side: 'right', yRatio: NaN })).toEqual({
-    side: 'right',
+    xRatio: 1,
     yRatio: 0.45,
   });
-  expect(parseTypographyPosition(null).side).toBe('right');
-  expect(typographyPoint({ side: 'right', yRatio: 1 }, { width: 390, height: 700 })).toEqual({
+  expect(parseTypographyPosition(null).xRatio).toBe(1);
+  expect(typographyPoint({ xRatio: 1, yRatio: 1 }, { width: 390, height: 700 })).toEqual({
     x: 330,
-    y: 492,
+    y: 568,
   });
-  expect(typographyBounds({ width: 50, height: 150 }).bottom).toBe(72);
+  expect(typographyBounds({ width: 50, height: 150 }).bottom).toBe(64);
 });
 it('allows clicks below the drag threshold and suppresses clicks after a drag', () => {
   fab().props.onPointerDown(pointer(950, 300));
@@ -147,8 +154,10 @@ it('allows clicks below the drag threshold and suppresses clicks after a drag', 
   render();
   fab().props.onClick(click);
   expect(click.preventBaseUIHandler).toHaveBeenCalledOnce();
-  expect(JSON.parse(storage.get(TYPOGRAPHY_POSITION_KEY)!)).toMatchObject({ side: 'left' });
-  expect(fab().props.style.left).toBe(12);
+  expect(JSON.parse(storage.get(TYPOGRAPHY_POSITION_KEY)!)).toMatchObject({
+    xRatio: (90 - 12) / (940 - 12),
+  });
+  expect(fab().props.style.left).toBeCloseTo(90);
   expect(changed).not.toHaveBeenCalled();
 });
 it('keeps a drag classified after moving back and allows keyboard activation afterward', () => {
@@ -165,12 +174,11 @@ it('keeps a drag classified after moving back and allows keyboard activation aft
   fab().props.onClick(click);
   expect(click.preventBaseUIHandler).not.toHaveBeenCalled();
 });
-it('ignores unrelated pointers and cancels without saving', () => {
+it('ignores unrelated pointers and cancels without movement or saving', () => {
   fab().props.onPointerDown(pointer(950, 300));
   fab().props.onPointerMove(pointer(100, 500, 2));
   expect(storage.has(TYPOGRAPHY_POSITION_KEY)).toBe(false);
-  fab().props.onPointerMove(pointer(100, 500));
-  fab().props.onPointerCancel(pointer(100, 500));
+  fab().props.onPointerCancel({ ...pointer(100, 500), type: 'pointercancel' });
   render();
   expect(storage.has(TYPOGRAPHY_POSITION_KEY)).toBe(false);
   expect(fab().props.style.left).toBe(940);
@@ -259,5 +267,91 @@ it('detects a drag from the release position when the browser coalesces move eve
   const click = { detail: 1, preventDefault: vi.fn(), preventBaseUIHandler: vi.fn() };
   fab().props.onClick(click);
   expect(click.preventBaseUIHandler).toHaveBeenCalledOnce();
-  expect(JSON.parse(storage.get(TYPOGRAPHY_POSITION_KEY)!)).toMatchObject({ side: 'left' });
+  expect(JSON.parse(storage.get(TYPOGRAPHY_POSITION_KEY)!)).toMatchObject({
+    xRatio: (90 - 12) / (940 - 12),
+  });
+});
+
+it('clamps both ratios and keeps desktop bounds outside the sidebar', () => {
+  expect(parseTypographyPosition({ side: 'left', yRatio: 0.3 })).toEqual({
+    xRatio: 0,
+    yRatio: 0.3,
+  });
+  expect(parseTypographyPosition({ xRatio: -2, yRatio: 3 })).toEqual({ xRatio: 0, yRatio: 1 });
+  expect(parseTypographyPosition({ xRatio: Infinity, yRatio: 0 })).toEqual({
+    xRatio: 1,
+    yRatio: 0.45,
+  });
+  expect(typographyBounds({ width: 1000, height: 800 }, 224)).toEqual({
+    left: 236,
+    right: 940,
+    top: 64,
+    bottom: 728,
+  });
+});
+
+it.each(['up', 'lost', 'cancel'])('persists free placement on %s after movement', (ending) => {
+  const origin = { x: fab().props.style.left!, y: fab().props.style.top! };
+  fab().props.onPointerDown(pointer(origin.x, origin.y));
+  fab().props.onPointerMove(pointer(400, 500));
+  render();
+  const end = {
+    ...pointer(0, 0),
+    type: ending === 'lost' ? 'lostpointercapture' : 'pointercancel',
+  };
+  if (ending === 'up') fab().props.onPointerUp(pointer(400, 500));
+  else if (ending === 'lost') fab().props.onLostPointerCapture(end);
+  else fab().props.onPointerCancel(end);
+  render();
+  expect(fab().props.style.left).toBeCloseTo(400);
+  expect(fab().props.style.top).toBeCloseTo(500);
+  expect(JSON.parse(storage.get(TYPOGRAPHY_POSITION_KEY)!)).toEqual({
+    xRatio: (400 - 12) / (940 - 12),
+    yRatio: (500 - 64) / (728 - 64),
+  });
+  if (ending !== 'up') expect(end.currentTarget.releasePointerCapture).toHaveBeenCalledWith(1);
+  fab().props.onLostPointerCapture(pointer(0, 0));
+  render();
+  expect(fab().props.style.left).toBeCloseTo(400);
+  hooks.slots = [];
+  render();
+  hooks.effects[0]();
+  render();
+  expect(fab().props.style.left).toBeCloseTo(400);
+  expect(fab().props.style.top).toBeCloseTo(500);
+});
+
+it('recovers legacy left positions and follows sidebar width changes with cleanup', () => {
+  let width = 224;
+  const sidebar = { getBoundingClientRect: () => ({ width, right: width }) };
+  vi.stubGlobal('document', { querySelector: vi.fn(() => sidebar) });
+  let resize = () => {};
+  const observe = vi.fn();
+  const disconnect = vi.fn();
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(callback: () => void) {
+        resize = callback;
+      }
+      observe = observe;
+      disconnect = disconnect;
+    },
+  );
+  storage.set(TYPOGRAPHY_POSITION_KEY, JSON.stringify({ side: 'left', yRatio: 0.4 }));
+  const cleanup = hooks.effects[0]() as () => void;
+  render();
+  expect(observe).toHaveBeenCalledWith(sidebar);
+  expect(fab().props.style.left).toBe(236);
+  width = 64;
+  resize();
+  render();
+  expect(fab().props.style.left).toBe(76);
+  width = 0;
+  resize();
+  render();
+  expect(fab().props.style.left).toBe(12);
+  cleanup();
+  expect(disconnect).toHaveBeenCalledOnce();
+  vi.unstubAllGlobals();
 });

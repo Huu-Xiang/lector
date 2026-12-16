@@ -19,36 +19,37 @@ import { useProseStyleSettings } from '@/utils/hooks';
 import { writeProseStyleSettings } from '@/utils/prose-style-storage';
 
 export const TYPOGRAPHY_POSITION_KEY = 'lector-reader-typography-position';
-type Position = { side: 'left' | 'right'; yRatio: number };
+type Position = { xRatio: number; yRatio: number };
 type Viewport = { width: number; height: number };
 const INSET = 12;
 const SIZE = 48;
 
 export function parseTypographyPosition(value: unknown): Position {
-  const p = value as Partial<Position> | null;
-  return p &&
-    (p.side === 'left' || p.side === 'right') &&
-    typeof p.yRatio === 'number' &&
+  const p = value as (Partial<Position> & { side?: unknown }) | null;
+  const xRatio = p?.xRatio ?? (p?.side === 'left' ? 0 : p?.side === 'right' ? 1 : undefined);
+  return typeof xRatio === 'number' &&
+    Number.isFinite(xRatio) &&
+    typeof p?.yRatio === 'number' &&
     Number.isFinite(p.yRatio)
-    ? { side: p.side, yRatio: Math.max(0, Math.min(1, p.yRatio)) }
-    : { side: 'right', yRatio: 0.45 };
+    ? { xRatio: Math.max(0, Math.min(1, xRatio)), yRatio: Math.max(0, Math.min(1, p.yRatio)) }
+    : { xRatio: 1, yRatio: 0.45 };
 }
 
-export function typographyBounds(view: Viewport) {
-  const left = Math.min(INSET, Math.max(0, view.width - SIZE));
-  const top = Math.min(72, Math.max(INSET, view.height - SIZE - INSET));
+export function typographyBounds(view: Viewport, sidebarRight = 0) {
+  const left = Math.min(sidebarRight + INSET, Math.max(0, view.width - SIZE));
+  const top = Math.min(64, Math.max(INSET, view.height - SIZE - INSET));
   return {
     left,
     right: Math.max(left, view.width - SIZE - INSET),
     top,
-    bottom: Math.max(top, view.height - SIZE - 160),
+    bottom: Math.max(top, view.height - SIZE - (view.width < 640 ? 84 : 24)),
   };
 }
 
-export function typographyPoint(position: Position, view: Viewport) {
-  const bounds = typographyBounds(view);
+export function typographyPoint(position: Position, view: Viewport, sidebarRight = 0) {
+  const bounds = typographyBounds(view, sidebarRight);
   return {
-    x: bounds[position.side],
+    x: bounds.left + (bounds.right - bounds.left) * position.xRatio,
     y: bounds.top + (bounds.bottom - bounds.top) * position.yRatio,
   };
 }
@@ -64,8 +65,9 @@ export default function ReaderTypographyFab({
   const settings = useProseStyleSettings();
   const [scope, setScope] = useState<'global' | 'language'>('global');
   const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState<Position>({ side: 'right', yRatio: 0.45 });
+  const [position, setPosition] = useState<Position>({ xRatio: 1, yRatio: 0.45 });
   const [view, setView] = useState<Viewport | null>(null);
+  const [sidebarRight, setSidebarRight] = useState(0);
   const [dragPoint, setDragPoint] = useState<{ x: number; y: number } | null>(null);
   const drag = useRef<{
     id: number;
@@ -73,6 +75,7 @@ export default function ReaderTypographyFab({
     y: number;
     origin: { x: number; y: number };
     moved: boolean;
+    latest: { x: number; y: number };
   } | null>(null);
   const suppressClick = useRef(false);
   const style =
@@ -89,10 +92,20 @@ export default function ReaderTypographyFab({
         ),
       );
     } catch {}
-    const resize = () => setView({ width: window.innerWidth, height: window.innerHeight });
+    const sidebar = document.querySelector('.app-sidebar');
+    const resize = () => {
+      setView({ width: window.innerWidth, height: window.innerHeight });
+      const rect = sidebar?.getBoundingClientRect();
+      setSidebarRight(rect && rect.width > 0 ? rect.right : 0);
+    };
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize);
+    if (sidebar) observer?.observe(sidebar);
     resize();
     window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
+    return () => {
+      window.removeEventListener('resize', resize);
+      observer?.disconnect();
+    };
   }, []);
 
   function update(patch: ProseStyleOverride, reset = false) {
@@ -112,7 +125,8 @@ export default function ReaderTypographyFab({
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      origin: typographyPoint(position, view),
+      origin: typographyPoint(position, view, sidebarRight),
+      latest: typographyPoint(position, view, sidebarRight),
       moved: false,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -127,26 +141,24 @@ export default function ReaderTypographyFab({
     if (!current.moved) return;
     suppressClick.current = true;
     setOpen(false);
-    const bounds = typographyBounds(view);
-    setDragPoint({
+    const bounds = typographyBounds(view, sidebarRight);
+    current.latest = {
       x: Math.max(bounds.left, Math.min(bounds.right, current.origin.x + dx)),
       y: Math.max(bounds.top, Math.min(bounds.bottom, current.origin.y + dy)),
-    });
+    };
+    setDragPoint(current.latest);
   }
 
   function finish(event: PointerEvent<HTMLButtonElement>, cancelled = false) {
     const current = drag.current;
     if (!current || current.id !== event.pointerId) return;
-    current.moved ||= Math.hypot(event.clientX - current.x, event.clientY - current.y) > 6;
-    if (current.moved && view && !cancelled) {
-      const bounds = typographyBounds(view);
-      const x = current.origin.x + event.clientX - current.x;
-      const y = Math.max(
-        bounds.top,
-        Math.min(bounds.bottom, current.origin.y + event.clientY - current.y),
-      );
+    if (event.type === 'pointerup') move(event);
+    if (current.moved && view) {
+      const bounds = typographyBounds(view, sidebarRight);
+      const x = Math.max(bounds.left, Math.min(bounds.right, current.latest.x));
+      const y = Math.max(bounds.top, Math.min(bounds.bottom, current.latest.y));
       const next: Position = {
-        side: x + SIZE / 2 < view.width / 2 ? 'left' : 'right',
+        xRatio: bounds.right === bounds.left ? 0 : (x - bounds.left) / (bounds.right - bounds.left),
         yRatio: bounds.bottom === bounds.top ? 0 : (y - bounds.top) / (bounds.bottom - bounds.top),
       };
       setPosition(next);
@@ -156,6 +168,9 @@ export default function ReaderTypographyFab({
     }
     suppressClick.current = current.moved || cancelled;
     drag.current = null;
+    if (event.currentTarget.hasPointerCapture?.(current.id)) {
+      event.currentTarget.releasePointerCapture(current.id);
+    }
     setDragPoint(null);
   }
 
@@ -206,12 +221,12 @@ export default function ReaderTypographyFab({
     );
   }
 
-  const point = dragPoint ?? (view ? typographyPoint(position, view) : null);
+  const point = dragPoint ?? (view ? typographyPoint(position, view, sidebarRight) : null);
   return (
     <Popover.Root open={open} onOpenChange={setOpen} modal={false}>
       <Popover.Trigger
         render={<Button variant="outline" />}
-        className="reader-typography-fab fixed z-30 size-12 touch-none rounded-full bg-card/90 text-lg opacity-55 shadow-md backdrop-blur-sm hover:opacity-100 focus-visible:opacity-100 print:hidden"
+        className="reader-typography-fab fixed z-40 size-12 touch-none rounded-full bg-card/90 text-lg opacity-55 shadow-md backdrop-blur-sm hover:opacity-100 focus-visible:opacity-100 print:hidden"
         style={
           point
             ? {
@@ -228,7 +243,7 @@ export default function ReaderTypographyFab({
         onPointerUp={(e) => finish(e)}
         onPointerCancel={(e) => finish(e, true)}
         onLostPointerCapture={(e) => {
-          if (drag.current) finish(e, true);
+          if (drag.current) finish(e);
         }}
         onClick={(event) => {
           if (suppressClick.current && event.detail !== 0) {
@@ -241,11 +256,11 @@ export default function ReaderTypographyFab({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner
-          side={position.side === 'right' ? 'left' : 'right'}
+          side={position.xRatio >= 0.5 ? 'left' : 'right'}
           align="center"
           sideOffset={8}
           collisionPadding={12}
-          className="reader-typography-positioner z-40 print:hidden"
+          className="reader-typography-positioner z-[60] print:hidden"
         >
           <Popover.Popup
             className="reader-typography-panel max-h-[min(80dvh,720px)] w-[340px] max-w-[calc(100vw-24px)] space-y-4 overflow-y-auto rounded-2xl border border-border bg-card p-4 text-foreground shadow-xl outline-none"
