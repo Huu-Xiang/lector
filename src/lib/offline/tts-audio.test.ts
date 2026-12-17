@@ -2,6 +2,7 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { apiFetch } from '@/lib/api-base';
 import { setOfflineUser } from './identity';
 import {
+  serverTtsConfigured,
   clearBookAudio,
   downloadBookAudio,
   fetchOrSynthesizeTtsAudio,
@@ -16,17 +17,22 @@ vi.mock('@/lib/api-base', () => ({ apiFetch: vi.fn() }));
 const fetchMock = vi.mocked(apiFetch);
 let sequence = 0;
 let bookId: string;
-beforeEach(() => {
+beforeEach(async () => {
   bookId = `book-${++sequence}`;
   setOfflineUser(bookId);
   vi.stubGlobal('localStorage', undefined);
+  fetchMock.mockReset().mockResolvedValue(Response.json({ configured: false }));
+  await serverTtsConfigured();
   fetchMock
     .mockReset()
     .mockImplementation(async () =>
       Response.json({ audioContent: btoa('MP3'), contentType: 'audio/mpeg' }),
     );
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 const request = { text: 'Hello world.', language: 'en', voiceGender: 'female' as const };
 describe('sentence audio cache', () => {
   it('normalizes text and isolates language, gender and account', () => {
@@ -214,4 +220,77 @@ it('does not mark an empty book as downloaded', async () => {
     }),
   ).rejects.toMatchObject({ reason: 'no_audio' });
   expect(getBookAudioStatus(bookId, 'en')).toBeNull();
+});
+
+describe('edge audio routing', () => {
+  async function configure(edgeRtt: number, originRtt: number, failure?: string) {
+    await purgeTtsAudio();
+    const edgeUrl = `https://edge-${sequence}.example`;
+    let now = 0;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    const status = {
+      configured: true,
+      edgeUrl,
+      edgeToken: 'uid.exp.sig',
+      edgeTokenExpiresAt: Date.now() + 7200000,
+    };
+    fetchMock.mockImplementation(async (path) => {
+      if (path === '/api/tts/status') {
+        now = originRtt;
+        return Response.json(status);
+      }
+      return Response.json({ audioContent: btoa('origin'), contentType: 'audio/mpeg' });
+    });
+    const edge = vi.fn(async (url: string) => {
+      if (url.endsWith('/health')) {
+        now = edgeRtt;
+        return new Response('ok');
+      }
+      if (failure === 'error') throw new TypeError('network');
+      if (failure === 'timeout') throw new DOMException('timeout', 'TimeoutError');
+      if (failure === 'status') return new Response('', { status: 503 });
+      return new Response(new Uint8Array([73, 68, 51, 2]), {
+        headers: { 'Content-Type': 'audio/mpeg' },
+      });
+    });
+    vi.stubGlobal('fetch', edge);
+    await serverTtsConfigured();
+    return edge;
+  }
+  it('uses the faster edge, binary MP3 and at most five prefetch sentences', async () => {
+    const edge = await configure(10, 110);
+    const result = await fetchOrSynthesizeTtsAudio({
+      ...request,
+      prefetch: ['1', '2', '3', '4', '5', '6'],
+    });
+    expect(new Uint8Array(await result.blob.arrayBuffer())).toEqual(
+      new Uint8Array([73, 68, 51, 2]),
+    );
+    const call = edge.mock.calls.find(([url]) => url.endsWith('/v1/tts'));
+    expect(call).toBeDefined();
+    expect(JSON.parse(String((call as unknown as [string, RequestInit])[1].body)).prefetch).toEqual(
+      ['1', '2', '3', '4', '5'],
+    );
+    expect(fetchMock.mock.calls.some(([path]) => path === '/api/tts')).toBe(false);
+  });
+  for (const failure of ['error', 'timeout', 'status'])
+    it(`falls back and cools down on edge ${failure}`, async () => {
+      const edge = await configure(10, 110, failure);
+      expect(await (await fetchOrSynthesizeTtsAudio(request)).blob.text()).toBe('origin');
+      await fetchOrSynthesizeTtsAudio({ ...request, text: 'Different sentence.' });
+      expect(edge.mock.calls.filter(([url]) => url.endsWith('/v1/tts'))).toHaveLength(1);
+    });
+  it('refreshes capabilities in the last minute without repeating the route probe', async () => {
+    const edge = await configure(10, 110);
+    const start = Date.now();
+    vi.spyOn(Date, 'now').mockReturnValue(start + 7140001);
+    await serverTtsConfigured();
+    expect(fetchMock.mock.calls.filter(([path]) => path === '/api/tts/status')).toHaveLength(3);
+    expect(edge.mock.calls.filter(([url]) => url.endsWith('/health'))).toHaveLength(1);
+  });
+  it('keeps US users on the faster origin', async () => {
+    const edge = await configure(100, 25);
+    expect(await (await fetchOrSynthesizeTtsAudio(request)).blob.text()).toBe('origin');
+    expect(edge.mock.calls.filter(([url]) => url.endsWith('/v1/tts'))).toHaveLength(0);
+  });
 });

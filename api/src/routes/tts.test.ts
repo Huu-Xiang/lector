@@ -1,6 +1,7 @@
 import '../test-guard';
 import { afterAll, afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 import fs from 'node:fs';
+import { createHash, createHmac } from 'node:crypto';
 import path from 'node:path';
 import { db } from '../db';
 import { getLanguageConfig } from '../lib/languages';
@@ -20,6 +21,8 @@ const TTS_ENV_KEYS = [
   'TTS_MODEL',
   'TTS_VOICE',
   'TTS_VOICES',
+  'TTS_EDGE_SECRET',
+  'TTS_EU_EDGE_URL',
 ] as const;
 const initialEnv: Record<string, string | undefined> = Object.fromEntries(
   TTS_ENV_KEYS.map((key) => [key, process.env[key]]),
@@ -878,4 +881,73 @@ test('gendered voice mappings take precedence, legacy and explicit defaults rema
   );
   expect(resolveOpenAiVoice('en', { TTS_API_KEY: 'test' })).toBe('alloy');
   expect(resolveOpenAiVoice('en', { TTS_VOICE: 'fixed' }, 'male')).toBe('fixed');
+});
+
+describe('edge speech', () => {
+  test('status issues a two-hour capability only when configured', async () => {
+    expect((await (await app.request('/status')).json()).edgeToken).toBeUndefined();
+    process.env.TTS_EDGE_SECRET = 'test-secret';
+    process.env.TTS_EU_EDGE_URL = 'https://edge.example/';
+    const data = await (await app.request('/status')).json();
+    const [uid, exp, sig] = data.edgeToken.split('.');
+    expect(uid).toBe('local');
+    expect(Number(exp) - Math.floor(Date.now() / 1000)).toBeWithin(7199, 7201);
+    expect(sig).toBe(createHmac('sha256', 'test-secret').update(`${uid}.${exp}`).digest('hex'));
+    expect(data.edgeTokenExpiresAt).toBe(Number(exp) * 1000);
+    expect(data.edgeUrl).toBe('https://edge.example');
+  });
+  test('status withholds edge capabilities from accounts without neural speech allowance', async () => {
+    process.env.TTS_EDGE_SECRET = 'test-secret';
+    process.env.TTS_EU_EDGE_URL = 'https://edge.example';
+    const original = entitlements.resolveEntitlements('local');
+    const mock = spyOn(entitlements, 'resolveEntitlements').mockReturnValue({
+      ...original,
+      limits: { ...original.limits, ttsCharsPerMonth: 0 },
+    });
+    try {
+      expect((await (await app.request('/status')).json()).edgeToken).toBeUndefined();
+    } finally {
+      mock.mockRestore();
+    }
+  });
+  test('origin rejects invalid credentials and returns cached binary speech with valid HMAC', async () => {
+    process.env.TTS_EDGE_SECRET = 'test-secret';
+    process.env.TTS_URL = 'https://speech.example';
+    const bytes = new Uint8Array([73, 68, 51, 1]);
+    let calls = 0;
+    globalThis.fetch = (async () => {
+      calls++;
+      return new Response(bytes, { headers: { 'Content-Type': 'audio/mpeg' } });
+    }) as unknown as typeof fetch;
+    const send = (ts: string, sig: string) =>
+      app.request('/edge-origin', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Edge-Timestamp': ts,
+          'X-Edge-Signature': sig,
+        },
+        body: JSON.stringify({ text: ' Hello  world. ', language: 'en' }),
+      });
+    const sign = (ts: string) =>
+      createHmac('sha256', 'test-secret')
+        .update(
+          `origin.${ts}.${createHash('sha256').update('en:female|1.00|Hello world.').digest('hex')}`,
+        )
+        .digest('hex');
+    expect((await send('', '')).status).toBe(401);
+    const ts = String(Math.floor(Date.now() / 1000));
+    expect((await send(ts, '0'.repeat(64))).status).toBe(401);
+    const old = String(Number(ts) - 301);
+    expect((await send(old, sign(old))).status).toBe(401);
+    for (let i = 0; i < 2; i++) {
+      const response = await send(ts, sign(ts));
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Content-Type')).toBe('audio/mpeg');
+      expect(new Uint8Array(await response.arrayBuffer())).toEqual(bytes);
+    }
+    expect(calls).toBe(1);
+    delete process.env.TTS_EDGE_SECRET;
+    expect((await send(ts, sign(ts))).status).toBe(401);
+  });
 });

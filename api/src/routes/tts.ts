@@ -1,9 +1,10 @@
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { resolveLanguage } from '../lib/active-language';
 import { getCurrentUserId } from '../lib/user';
-import { getLanguageConfig } from '../lib/languages';
+import { isValidLanguageCode, getLanguageConfig } from '../lib/languages';
 import { entitlements, planLimitResponse, type UsageReservation } from '../lib/entitlements';
 import { readBodyCapped } from '../lib/safe-fetch';
 import { getTtsCache, ttsCacheKey } from '../lib/tts-cache';
@@ -188,11 +189,100 @@ app.get('/status', (c) => {
     Boolean(vipUrl && normalizeOpenAiTtsBaseUrl(vipUrl)) &&
     entitlements.resolveEntitlements(getCurrentUserId(c)).plan !== 'free';
   const configured = isServerTtsConfigured() || vipConfigured;
+  const secret = process.env.TTS_EDGE_SECRET?.trim();
+  const edgeUrl = process.env.TTS_EU_EDGE_URL?.trim().replace(/\/+$/, '');
+  const userId = getCurrentUserId(c);
+  const allowance = entitlements.resolveEntitlements(userId).limits.ttsCharsPerMonth;
+  const exp = Math.floor(Date.now() / 1000) + 7200;
+  const edge =
+    configured && secret && edgeUrl && allowance !== 0 && !c.get('tokenId')
+      ? {
+          edgeUrl,
+          edgeToken: `${userId}.${exp}.${createHmac('sha256', secret).update(`${userId}.${exp}`).digest('hex')}`,
+          edgeTokenExpiresAt: exp * 1000,
+        }
+      : {};
+  c.header('Cache-Control', 'no-store');
   return c.json({
+    ...edge,
     configured,
     provider: vipConfigured ? 'openai' : (parseTtsProvider(process.env.TTS_PROVIDER) ?? 'none'),
     supportsGender: configured,
   });
+});
+
+app.post('/edge-origin', bodyLimit({ maxSize: MAX_TTS_BODY_BYTES }), async (c) => {
+  const secret = process.env.TTS_EDGE_SECRET?.trim();
+  const ts = c.req.header('X-Edge-Timestamp') ?? '';
+  const signature = c.req.header('X-Edge-Signature') ?? '';
+  if (
+    !secret ||
+    !/^\d+$/.test(ts) ||
+    Math.abs(Date.now() / 1000 - Number(ts)) > 300 ||
+    !/^[a-f0-9]{64}$/.test(signature)
+  )
+    return c.json({ error: 'Unauthorized' }, 401);
+  const body = await c.req.json().catch(() => null);
+  if (!body || typeof body.text !== 'string' || !isValidLanguageCode(body.language))
+    return c.json({ error: 'Invalid speech request' }, 400);
+  const text = body.text.replace(/\s+/g, ' ').trim();
+  const lang = body.language;
+  const gender = body.voiceGender === 'male' ? 'male' : 'female';
+  const speed = body.rate === undefined ? 1 : body.rate;
+  if (
+    !text ||
+    Buffer.byteLength(text) > MAX_TTS_TEXT_BYTES ||
+    typeof speed !== 'number' ||
+    !Number.isFinite(speed) ||
+    speed < 0.25 ||
+    speed > 4
+  )
+    return c.json({ error: 'Invalid speech request' }, 400);
+  const digest = createHash('sha256')
+    .update(`${lang}:${gender}|${speed.toFixed(2)}|${text}`)
+    .digest('hex');
+  const expected = createHmac('sha256', secret).update(`origin.${ts}.${digest}`).digest();
+  if (!timingSafeEqual(expected, Buffer.from(signature, 'hex')))
+    return c.json({ error: 'Unauthorized' }, 401);
+  const rawUrl = process.env.TTS_URL?.trim();
+  const baseUrl = rawUrl ? normalizeOpenAiTtsBaseUrl(rawUrl) : null;
+  if (!baseUrl) return c.json({ error: 'Speech unavailable' }, 503);
+  const model = process.env.TTS_MODEL?.trim() || DEFAULT_OPENAI_TTS_MODEL;
+  const voice = resolveOpenAiVoice(lang, process.env, gender);
+  const key = ttsCacheKey({
+    provider: 'openai',
+    model,
+    language: lang,
+    voice: `${baseUrl}:${voice}`,
+    rate: speed,
+    text,
+  });
+  try {
+    let bytes = await getTtsCache().get(key);
+    if (!bytes) {
+      const apiKey = process.env.TTS_API_KEY?.trim();
+      const response = await fetch(`${baseUrl}/v1/audio/speech`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+        },
+        body: JSON.stringify({ model, input: text, voice, speed, response_format: 'mp3' }),
+        signal: AbortSignal.timeout(OPENAI_TTS_TIMEOUT_MS),
+        redirect: 'manual',
+      });
+      if (!response.ok || !isAllowedAudioContentType(response.headers.get('content-type'))) {
+        await response.body?.cancel();
+        return c.json({ error: 'Speech unavailable' }, 502);
+      }
+      bytes = await readBodyCapped(response, MAX_OPENAI_TTS_RESPONSE_BYTES);
+      if (!isValidMp3Bytes(bytes)) return c.json({ error: 'Speech unavailable' }, 502);
+      await getTtsCache().put(key, bytes);
+    }
+    return new Response(new Uint8Array(bytes), { headers: { 'Content-Type': 'audio/mpeg' } });
+  } catch {
+    return c.json({ error: 'Speech unavailable' }, 502);
+  }
 });
 
 // POST /api/tts — synthesize speech, returned as base64. Dispatches on the

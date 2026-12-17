@@ -145,3 +145,52 @@ test('quota failure keeps partial audio removable and no_audio never uses browse
     await page.request.delete(apiUrl(`/api/collections/${fixture.id}`));
   }
 });
+
+for (const mode of ['edge', 'failure', 'origin'] as const) {
+  test(`geo audio ${mode} plays a chapter with automatic routing`, async ({ page }) => {
+    await configure(page);
+    const edgeRequests: { prefetch?: string[] }[] = [];
+    let originRequests = 0;
+    await page.route('https://audio-edge.example/**', async (route) => {
+      if (route.request().url().endsWith('/health')) {
+        if (mode === 'origin') await new Promise((resolve) => setTimeout(resolve, 150));
+        return route.fulfill({ body: 'ok' });
+      }
+      edgeRequests.push(route.request().postDataJSON());
+      if (mode === 'failure') return route.abort('failed');
+      return route.fulfill({ contentType: 'audio/mpeg', body: Buffer.from(SILENT_MP3, 'base64') });
+    });
+    await page.route('**/api/tts/status', async (route) => {
+      if (mode !== 'origin') await new Promise((resolve) => setTimeout(resolve, 150));
+      return route.fulfill({
+        json: {
+          configured: true,
+          edgeUrl: 'https://audio-edge.example',
+          edgeToken: 'uid.exp.sig',
+          edgeTokenExpiresAt: Date.now() + 7200000,
+        },
+      });
+    });
+    await page.route('**/api/tts', (route) => {
+      originRequests++;
+      return route.fulfill({ json: { audioContent: SILENT_MP3, contentType: 'audio/mpeg' } });
+    });
+    const fixture = await book(page);
+    try {
+      await page.goto(`/read/${fixture.lessonId}`);
+      await page.getByTestId('listen-along-toggle').click();
+      await page.getByTestId('listen-play-pause').click();
+      await expect(page.getByTestId('listen-play-pause')).toHaveAttribute('aria-label', 'Pause');
+      if (mode === 'edge') {
+        expect(edgeRequests.some((request) => request.prefetch?.length === 2)).toBe(true);
+        expect(originRequests).toBe(0);
+      } else {
+        expect(originRequests).toBeGreaterThan(0);
+        if (mode === 'origin') expect(edgeRequests).toHaveLength(0);
+        else expect(edgeRequests.length).toBeGreaterThan(0);
+      }
+    } finally {
+      await page.request.delete(apiUrl(`/api/collections/${fixture.id}`));
+    }
+  });
+}

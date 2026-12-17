@@ -162,16 +162,32 @@ app.use(
   ),
 );
 app.use('/api/*', makeNativeMediaIdentity());
-app.use('/api/*', sessionMiddleware);
-app.use('/api/*', authMiddleware);
+app.use('/api/*', (c, next) =>
+  c.req.method === 'POST' && c.req.path === '/api/tts/edge-origin'
+    ? next()
+    : sessionMiddleware(c, next),
+);
+app.use('/api/*', (c, next) =>
+  c.req.method === 'POST' && c.req.path === '/api/tts/edge-origin'
+    ? next()
+    : authMiddleware(c, next),
+);
 // Account-status gate (#221) — after session/PAT (tenant resolved), before
 // billing. A no-op unless cloud proper; there it locks a manually-suspended
 // account to the same escape hatches as a billing lapse (auth/billing/admin/
 // data-takeout).
-app.use('/api/*', accountStatusMiddleware);
+app.use('/api/*', (c, next) =>
+  c.req.method === 'POST' && c.req.path === '/api/tts/edge-origin'
+    ? next()
+    : accountStatusMiddleware(c, next),
+);
 // Billing gate (#224) — after session/PAT so the tenant is resolved. A no-op
 // unless LECTOR_BILLING=paddle (cloud proper only, boot-guarded above).
-app.use('/api/*', billingMiddleware);
+app.use('/api/*', (c, next) =>
+  c.req.method === 'POST' && c.req.path === '/api/tts/edge-origin'
+    ? next()
+    : billingMiddleware(c, next),
+);
 
 // Built-in accounts (#218): only cloud proper mounts the engine. Selfhost
 // keeps its auth-off single-user shape (multi-user self-host is the same

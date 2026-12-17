@@ -63,7 +63,19 @@ export function createNeuralTtsPlayer({
       const load = (i: number, sentence: string) => {
         let task = pending.get(i);
         if (!task) {
-          task = fetchOrSynthesizeTtsAudio({ text: sentence, language, voiceGender, signal });
+          const prefetch: string[] = [];
+          for (let next = i + 1; next <= i + 5; next++) {
+            const upcoming = getSentenceAt?.(next);
+            if (!upcoming) break;
+            prefetch.push(upcoming);
+          }
+          task = fetchOrSynthesizeTtsAudio({
+            text: sentence,
+            language,
+            voiceGender,
+            signal,
+            prefetch,
+          });
           pending.set(i, task);
           void task.catch(() => {
             if (pending.get(i) === task) pending.delete(i);

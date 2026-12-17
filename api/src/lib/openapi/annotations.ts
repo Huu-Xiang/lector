@@ -2496,9 +2496,42 @@ const languageHelpOps: Record<string, OperationDoc> = {
             configured: { type: 'boolean' },
             provider: { type: 'string', enum: ['google', 'openai', 'none'] },
             supportsGender: { type: 'boolean' },
+            edgeUrl: { type: 'string' },
+            edgeToken: { type: 'string' },
+            edgeTokenExpiresAt: { type: 'number' },
           },
         },
       },
+    },
+  },
+  'POST /api/tts/edge-origin': {
+    summary: 'Fetch speech for an authenticated edge',
+    tag: 'Language help',
+    description:
+      'Requires X-Edge-Timestamp within 300 seconds and X-Edge-Signature HMAC-SHA256 over origin.timestamp.digest. Returns binary audio/mpeg.',
+    requestBody: {
+      required: true,
+      schema: {
+        type: 'object',
+        required: ['text', 'language'],
+        properties: {
+          text: {
+            type: 'string',
+            description: 'Whitespace-normalized before signing, at most 5,000 UTF-8 bytes.',
+          },
+          language: { type: 'string' },
+          voiceGender: { type: 'string', enum: ['female', 'male'], default: 'female' },
+          rate: { type: 'number', default: 1, minimum: 0.25, maximum: 4 },
+        },
+      },
+    },
+    responses: {
+      '200': {
+        description: 'Binary MP3 audio.',
+        contentType: 'audio/mpeg',
+        schema: { type: 'string', format: 'binary' },
+      },
+      '401': { description: 'Invalid edge signature.' },
     },
   },
   'POST /api/tts': {

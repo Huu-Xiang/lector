@@ -50,12 +50,14 @@ export interface TtsAudioRequest {
   language: string;
   voiceGender: VoiceGender;
   signal?: AbortSignal;
+  prefetch?: string[];
 }
 export async function fetchOrSynthesizeTtsAudio({
   text,
   language,
   voiceGender,
   signal,
+  prefetch,
 }: TtsAudioRequest): Promise<{ blob: Blob; cached: boolean }> {
   signal?.throwIfAborted();
   const user = getOfflineUser();
@@ -69,6 +71,51 @@ export async function fetchOrSynthesizeTtsAudio({
   const hit = await getCachedTtsAudio(key);
   check();
   if (hit) return { blob: hit, cached: true };
+  await serverTtsConfigured();
+  check();
+  const route = audioRoute;
+  if (
+    route?.useEdge &&
+    isValidLanguageCode(language) &&
+    Date.now() >= route.unhealthyUntil &&
+    getLanguageConfig(language).pronunciation.audio.includes('google')
+  ) {
+    try {
+      const response = await fetch(`${route.edgeUrl}/v1/tts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Readfox-Edge-Token': route.edgeToken },
+        body: JSON.stringify({
+          text: text.replace(/\s+/g, ' ').trim(),
+          language,
+          rate: 1,
+          voiceGender,
+          prefetch: prefetch?.slice(0, 5),
+        }),
+        signal: signal
+          ? AbortSignal.any([signal, AbortSignal.timeout(4000)])
+          : AbortSignal.timeout(4000),
+        credentials: 'omit',
+        redirect: 'error',
+      });
+      if (response.status !== 200 || !response.headers.get('content-type')?.startsWith('audio/'))
+        throw new Error('Invalid edge audio');
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (!bytes.length) throw new Error('Empty edge audio');
+      check();
+      const blob = new Blob([bytes], { type: 'audio/mpeg' });
+      await putCachedTtsAudio(key, blob);
+      if (identity !== getOfflineIdentityVersion()) {
+        memory.delete(key);
+        await (await cacheStore())?.delete(key);
+      }
+      check();
+      return { blob, cached: false };
+    } catch {
+      check();
+      route.unhealthyUntil = Date.now() + 120_000;
+      unhealthyEdges.set(route.edgeUrl, route.unhealthyUntil);
+    }
+  }
   let response: Response;
   try {
     response = await apiFetch('/api/tts', {
@@ -254,11 +301,76 @@ export async function clearBookAudio(bookId: string, language: string): Promise<
   }
 }
 
+interface AudioRoute {
+  edgeUrl: string;
+  edgeToken: string;
+  expiresAt: number;
+  useEdge: boolean;
+  unhealthyUntil: number;
+}
+let audioRoute: AudioRoute | undefined;
+let statusIdentity = -1;
 let statusPromise: Promise<boolean> | undefined;
+const probes = new Map<string, Promise<boolean>>();
+const unhealthyEdges = new Map<string, number>();
+export function probeBestAudioRoute(edgeUrl: string): Promise<boolean> {
+  let probe = probes.get(edgeUrl);
+  if (!probe) {
+    const measure = async (edge: boolean) => {
+      const start = performance.now();
+      try {
+        const response = edge
+          ? await fetch(`${edgeUrl}/health`, {
+              signal: AbortSignal.timeout(1500),
+              credentials: 'omit',
+            })
+          : await apiFetch('/api/tts/status', { signal: AbortSignal.timeout(1500) });
+        return response.ok ? performance.now() - start : Infinity;
+      } catch {
+        return Infinity;
+      }
+    };
+    probe = Promise.all([measure(true), measure(false)]).then(
+      ([edge, origin]) => Number.isFinite(edge) && edge + 20 < origin,
+    );
+    probes.set(edgeUrl, probe);
+  }
+  return probe;
+}
 export function serverTtsConfigured(): Promise<boolean> {
-  return (statusPromise ??= apiFetch('/api/tts/status')
-    .then(async (response) => response.ok && (await response.json()).configured === true)
-    .catch(() => false));
+  const identity = getOfflineIdentityVersion();
+  if (identity !== statusIdentity || (audioRoute && Date.now() > audioRoute.expiresAt - 60_000)) {
+    statusIdentity = identity;
+    statusPromise = undefined;
+    audioRoute = undefined;
+  }
+  return (statusPromise ??= apiFetch('/api/tts/status', { signal: AbortSignal.timeout(1500) })
+    .then(async (response) => {
+      if (!response.ok) return false;
+      const data = await response.json();
+      if (
+        data.configured &&
+        typeof data.edgeUrl === 'string' &&
+        typeof data.edgeToken === 'string' &&
+        typeof data.edgeTokenExpiresAt === 'number' &&
+        data.edgeTokenExpiresAt > Date.now() + 60_000
+      ) {
+        const useEdge = await probeBestAudioRoute(data.edgeUrl);
+        if (identity === getOfflineIdentityVersion())
+          audioRoute = {
+            edgeUrl: data.edgeUrl,
+            edgeToken: data.edgeToken,
+            expiresAt: data.edgeTokenExpiresAt,
+            useEdge,
+            unhealthyUntil: unhealthyEdges.get(data.edgeUrl) ?? 0,
+          };
+      }
+      return data.configured === true;
+    })
+    .catch(() => {
+      statusPromise = undefined;
+      return false;
+    }));
 }
 
 let purgeGeneration = 0;
@@ -292,4 +404,5 @@ export async function purgeTtsAudio(keepUserId?: string): Promise<void> {
     await cache?.delete(key);
   }
   statusPromise = undefined;
+  audioRoute = undefined;
 }

@@ -46,6 +46,8 @@ No audio blob table. Meter is `usage_counters` for Google characters.
 
 **App domain:** Listen
 
+Neural playback probes the EU edge and origin once, selects the edge only with a 20 ms advantage, sends up to five upcoming sentences as hints, and falls back to the origin for two minutes after edge failure. Status refreshes capabilities before their two-hour expiry. The exact POST /api/tts/edge-origin endpoint bypasses session, PAT, account and billing gates and instead requires a timestamped body-digest HMAC before cache or synthesis access.
+
 Podcast import is the Library domain. Playback is this domain.
 
 ```mermaid
