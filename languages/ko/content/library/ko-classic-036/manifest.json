@@ -1,0 +1,30 @@
+{
+  "title": "꿈 (나도향)",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3754,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%BF%88_%28%EB%82%98%EB%8F%84%ED%96%A5%29",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "꿈 (나도향) (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "꿈 (나도향) (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "꿈 (나도향) (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "꿈 (나도향) (4)"
+    }
+  ]
+}

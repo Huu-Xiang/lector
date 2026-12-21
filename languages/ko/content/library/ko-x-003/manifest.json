@@ -1,0 +1,18 @@
+{
+  "title": "X씨",
+  "author": "한국 고전 · 위키문헌",
+  "level": "A2",
+  "category": "stories",
+  "wordCount": 483,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/X%EC%94%A8",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "X씨"
+    }
+  ]
+}

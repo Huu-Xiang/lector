@@ -1,0 +1,22 @@
+{
+  "title": "무정 (이광수 단편)",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1928,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95_%28%EC%9D%B4%EA%B4%91%EC%88%98_%EB%8B%A8%ED%8E%B8%29",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "무정 (이광수 단편) (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "무정 (이광수 단편) (2)"
+    }
+  ]
+}

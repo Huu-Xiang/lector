@@ -52,7 +52,21 @@
         "reader": "入门读本"
       },
       "categoryAll": "全部",
-      "filters": "筛选"
+      "filters": "筛选",
+      "length": {
+        "all": "全部篇幅",
+        "short": "短读（<30分钟）",
+        "medium": "中篇",
+        "long": "长篇小说"
+      },
+      "lengthFilter": "阅读篇幅",
+      "discoverShortcut": "想读3分钟的现代文章？浏览今日发现 →",
+      "shelves": {
+        "beginners": "入门第一本书（A1–A2）",
+        "modern": "现代科技、商业与非虚构",
+        "quick": "短篇速读（<30分钟）",
+        "classics": "科幻、哲学与20世纪经典"
+      }
     },
     "empty": {
       "browseBooks": "浏览免费书籍"

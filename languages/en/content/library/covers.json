@@ -77,6 +77,12 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/11"
   },
+  "an-enquiry-concerning-human-understanding": {
+    "file": "an-enquiry-concerning-human-understanding.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (An Enquiry Concerning Human Understanding)",
+    "source": "https://github.com/standardebooks/david-hume_an-enquiry-concerning-human-understanding"
+  },
   "analects-of-confucius": {
     "file": "analects-of-confucius.webp",
     "kind": "art",
@@ -167,6 +173,12 @@
     "credit": "Zhuangzi Dreaming of a Butterfly, ink on silk, Lu Zhi, mid-16th century",
     "source": "https://commons.wikimedia.org/wiki/File:Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg"
   },
+  "civil-disobedience-thoreau": {
+    "file": "civil-disobedience-thoreau.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Essays & Civil Disobedience)",
+    "source": "https://github.com/standardebooks/henry-david-thoreau_essays"
+  },
   "clotelle-or-the-colored-heroine": {
     "file": "a-tale-of-two-cities.webp",
     "kind": "art",
@@ -250,6 +262,12 @@
     "kind": "art",
     "credit": "The Well of the World's End, plate for English Fairy Tales, John D. Batten, 1890",
     "source": "https://commons.wikimedia.org/wiki/File:Page_227_illustration_in_English_Fairy_Tales.png"
+  },
+  "erewhon": {
+    "file": "erewhon.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Erewhon)",
+    "source": "https://github.com/standardebooks/samuel-butler_erewhon"
   },
   "fables": {
     "file": "aesops-fables.webp",
@@ -400,6 +418,12 @@
     "kind": "art",
     "credit": "The Defense of Paris, a painting completed in 1871 by Jean-Louis Ernest Meissonier",
     "source": "https://github.com/standardebooks/victor-hugo_les-miserables_isabel-f-hapgood"
+  },
+  "leviathan": {
+    "file": "leviathan.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Leviathan)",
+    "source": "https://github.com/standardebooks/thomas-hobbes_leviathan"
   },
   "little-lord-fauntleroy": {
     "file": "little-lord-fauntleroy.webp",
@@ -767,6 +791,18 @@
     "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
     "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
   },
+  "the-first-men-in-the-moon": {
+    "file": "the-first-men-in-the-moon.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The First Men in the Moon)",
+    "source": "https://github.com/standardebooks/h-g-wells_the-first-men-in-the-moon"
+  },
+  "the-food-of-the-gods": {
+    "file": "the-food-of-the-gods.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Food of the Gods)",
+    "source": "https://github.com/standardebooks/h-g-wells_the-food-of-the-gods"
+  },
   "the-forged-coupon-and-other-stories": {
     "file": "a-tale-of-two-cities.webp",
     "kind": "art",
@@ -778,6 +814,12 @@
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/2776"
+  },
+  "the-genealogy-of-morals": {
+    "file": "the-genealogy-of-morals.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Genealogy of Morals)",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_the-genealogy-of-morals_horace-b-samuel"
   },
   "the-gods-of-mars": {
     "file": "thus-spake-zarathustra.webp",
@@ -826,6 +868,12 @@
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/2852"
+  },
+  "the-house-on-the-borderland": {
+    "file": "the-house-on-the-borderland.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The House on the Borderland)",
+    "source": "https://github.com/standardebooks/william-hope-hodgson_the-house-on-the-borderland"
   },
   "the-innocence-of-father-brown": {
     "file": "a-study-in-scarlet.webp",
@@ -976,6 +1024,12 @@
     "kind": "art",
     "credit": "The Arab Sage, a painting completed in the 19th century by An Unknown Artist",
     "source": "https://github.com/standardebooks/kahlil-gibran_the-prophet"
+  },
+  "the-purple-cloud": {
+    "file": "the-purple-cloud.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Purple Cloud)",
+    "source": "https://github.com/standardebooks/m-p-shiel_the-purple-cloud"
   },
   "the-railway-children": {
     "file": "the-railway-children.webp",
@@ -1133,6 +1187,12 @@
     "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
     "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
   },
+  "the-varieties-of-religious-experience": {
+    "file": "the-varieties-of-religious-experience.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Varieties of Religious Experience)",
+    "source": "https://github.com/standardebooks/william-james_the-varieties-of-religious-experience"
+  },
   "the-velveteen-rabbit": {
     "file": "the-velveteen-rabbit.webp",
     "kind": "art",
@@ -1246,6 +1306,12 @@
     "kind": "art",
     "credit": "1807, Friedland, a painting completed between 1861 and 1875 by Ernest Meissonier",
     "source": "https://github.com/standardebooks/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude"
+  },
+  "we-zamyatin": {
+    "file": "we-zamyatin.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (We)",
+    "source": "https://github.com/standardebooks/yevgeny-zamyatin_we_gregory-zilboorg"
   },
   "what-is-man-and-other-essays": {
     "file": "a-christmas-carol.webp",

@@ -1,0 +1,22 @@
+{
+  "title": "봉별기",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1356,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B4%89%EB%B3%84%EA%B8%B0",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "봉별기 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "봉별기 (2)"
+    }
+  ]
+}

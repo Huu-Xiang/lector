@@ -1,0 +1,26 @@
+{
+  "title": "가애자",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3018,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B0%80%EC%95%A0%EC%9E%90",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "가애자 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "가애자 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "가애자 (3)"
+    }
+  ]
+}

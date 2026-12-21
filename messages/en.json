@@ -1435,7 +1435,21 @@
         "reader": "Beginner readers"
       },
       "categoryAll": "All",
-      "filters": "Filters"
+      "filters": "Filters",
+      "length": {
+        "all": "All lengths",
+        "short": "Quick (<30m)",
+        "medium": "Medium",
+        "long": "Full Novel"
+      },
+      "lengthFilter": "Reading length",
+      "discoverShortcut": "Want 3-minute modern articles? Browse Today’s Discover Feed →",
+      "shelves": {
+        "beginners": "First Books for Beginners (A1–A2)",
+        "modern": "Modern Tech, Business & Non-Fiction",
+        "quick": "Quick Reads (< 30 min)",
+        "classics": "Sci-Fi, Philosophy & 20th-Century Classics"
+      }
     },
     "empty": {
       "browseBooks": "Browse free books",

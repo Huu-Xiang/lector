@@ -1,0 +1,22 @@
+{
+  "title": "김유정론",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1225,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B9%80%EC%9C%A0%EC%A0%95%EB%A1%A0",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "김유정론 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "김유정론 (2)"
+    }
+  ]
+}

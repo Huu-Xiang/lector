@@ -1,0 +1,18 @@
+{
+  "title": "가로의 요술사",
+  "author": "한국 고전 · 위키문헌",
+  "level": "A2",
+  "category": "stories",
+  "wordCount": 421,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B0%80%EB%A1%9C%EC%9D%98_%EC%9A%94%EC%88%A0%EC%82%AC",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "가로의 요술사"
+    }
+  ]
+}

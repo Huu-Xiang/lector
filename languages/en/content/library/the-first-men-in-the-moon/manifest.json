@@ -1,0 +1,114 @@
+{
+  "title": "The First Men in the Moon",
+  "author": "H. G. Wells",
+  "level": "B1",
+  "category": "adventure",
+  "wordCount": 68249,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-first-men-in-the-moon",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I"
+    },
+    {
+      "file": "02.md",
+      "title": "II"
+    },
+    {
+      "file": "03.md",
+      "title": "III"
+    },
+    {
+      "file": "04.md",
+      "title": "IV"
+    },
+    {
+      "file": "05.md",
+      "title": "V"
+    },
+    {
+      "file": "06.md",
+      "title": "VI"
+    },
+    {
+      "file": "07.md",
+      "title": "VII"
+    },
+    {
+      "file": "08.md",
+      "title": "VIII"
+    },
+    {
+      "file": "09.md",
+      "title": "IX"
+    },
+    {
+      "file": "10.md",
+      "title": "X"
+    },
+    {
+      "file": "11.md",
+      "title": "XI"
+    },
+    {
+      "file": "12.md",
+      "title": "XII"
+    },
+    {
+      "file": "13.md",
+      "title": "XIII"
+    },
+    {
+      "file": "14.md",
+      "title": "XIV"
+    },
+    {
+      "file": "15.md",
+      "title": "XV"
+    },
+    {
+      "file": "16.md",
+      "title": "XVI"
+    },
+    {
+      "file": "17.md",
+      "title": "XVII"
+    },
+    {
+      "file": "18.md",
+      "title": "XVIII"
+    },
+    {
+      "file": "19.md",
+      "title": "XIX"
+    },
+    {
+      "file": "20.md",
+      "title": "XX"
+    },
+    {
+      "file": "21.md",
+      "title": "XXI"
+    },
+    {
+      "file": "22.md",
+      "title": "XXII"
+    },
+    {
+      "file": "23.md",
+      "title": "XXIII"
+    },
+    {
+      "file": "24.md",
+      "title": "XXIV"
+    },
+    {
+      "file": "25.md",
+      "title": "XXV"
+    }
+  ]
+}

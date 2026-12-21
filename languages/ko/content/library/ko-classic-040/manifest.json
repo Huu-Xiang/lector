@@ -1,0 +1,30 @@
+{
+  "title": "남매",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 4329,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%82%A8%EB%A7%A4",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "남매 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "남매 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "남매 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "남매 (4)"
+    }
+  ]
+}

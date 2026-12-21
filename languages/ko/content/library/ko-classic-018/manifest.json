@@ -1,0 +1,42 @@
+{
+  "title": "경희",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 6991,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B2%BD%ED%9D%AC",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "경희 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "경희 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "경희 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "경희 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "경희 (5)"
+    },
+    {
+      "file": "06.md",
+      "title": "경희 (6)"
+    },
+    {
+      "file": "07.md",
+      "title": "경희 (7)"
+    }
+  ]
+}

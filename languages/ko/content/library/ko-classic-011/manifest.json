@@ -1,0 +1,22 @@
+{
+  "title": "가을과 산양",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1684,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B0%80%EC%9D%84%EA%B3%BC_%EC%82%B0%EC%96%91",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "가을과 산양 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "가을과 산양 (2)"
+    }
+  ]
+}

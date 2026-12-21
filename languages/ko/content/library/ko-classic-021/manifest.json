@@ -1,0 +1,26 @@
+{
+  "title": "광란",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 2435,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B4%91%EB%9E%80",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "광란 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "광란 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "광란 (3)"
+    }
+  ]
+}

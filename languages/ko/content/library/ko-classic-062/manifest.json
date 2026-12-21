@@ -1,0 +1,18 @@
+{
+  "title": "명화 리듸아",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 751,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%AA%85%ED%99%94_%EB%A6%AC%EB%93%B8%EC%95%84",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "명화 리듸아"
+    }
+  ]
+}

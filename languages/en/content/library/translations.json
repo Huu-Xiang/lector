@@ -493,6 +493,44 @@
       "tr": "Bir kız beyaz bir tavşanı izleyerek bir deliğe düşer ve tuhaf yaratıklarla dolu garip bir dünyaya varır."
     }
   },
+  "an-enquiry-concerning-human-understanding": {
+    "title": {
+      "en": "An Enquiry Concerning Human Understanding",
+      "zh-CN": "人类理解研究",
+      "zh-TW": "人类理解研究",
+      "es": "An Enquiry Concerning Human Understanding",
+      "fr": "An Enquiry Concerning Human Understanding",
+      "de": "An Enquiry Concerning Human Understanding",
+      "it": "An Enquiry Concerning Human Understanding",
+      "pt": "An Enquiry Concerning Human Understanding",
+      "ru": "An Enquiry Concerning Human Understanding",
+      "ja": "An Enquiry Concerning Human Understanding",
+      "ko": "An Enquiry Concerning Human Understanding",
+      "ar": "An Enquiry Concerning Human Understanding",
+      "hi": "An Enquiry Concerning Human Understanding",
+      "id": "An Enquiry Concerning Human Understanding",
+      "vi": "An Enquiry Concerning Human Understanding",
+      "tr": "An Enquiry Concerning Human Understanding"
+    },
+    "blurb": {
+      "en": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "zh-CN": "大卫·休谟探讨因果关系、怀疑论、经验主义与人类理性边界的近代哲学经典。",
+      "zh-TW": "大卫·休谟探讨因果关系、怀疑论、经验主义与人类理性边界的近代哲学经典。",
+      "es": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "fr": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "de": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "it": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "pt": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "ru": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "ja": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "ko": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "ar": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "hi": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "id": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "vi": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason.",
+      "tr": "David Hume's landmark investigation of cause and effect, skepticism, experience, and the limits of human reason."
+    }
+  },
   "analects-of-confucius": {
     "title": {
       "en": "The Analects of Confucius",
@@ -1063,6 +1101,44 @@
       "tr": "Daoist bilge Zhuangzi'nin kelebek rüyası ve balıkların neşesi gibi oyunbaz hikâye ve tartışmaları; Herbert Giles çevirisiyle."
     }
   },
+  "civil-disobedience-thoreau": {
+    "title": {
+      "en": "Essays & Civil Disobedience",
+      "zh-CN": "论公民的不服从（散文集）",
+      "zh-TW": "论公民的不服从（散文集）",
+      "es": "Essays & Civil Disobedience",
+      "fr": "Essays & Civil Disobedience",
+      "de": "Essays & Civil Disobedience",
+      "it": "Essays & Civil Disobedience",
+      "pt": "Essays & Civil Disobedience",
+      "ru": "Essays & Civil Disobedience",
+      "ja": "Essays & Civil Disobedience",
+      "ko": "Essays & Civil Disobedience",
+      "ar": "Essays & Civil Disobedience",
+      "hi": "Essays & Civil Disobedience",
+      "id": "Essays & Civil Disobedience",
+      "vi": "Essays & Civil Disobedience",
+      "tr": "Essays & Civil Disobedience"
+    },
+    "blurb": {
+      "en": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "zh-CN": "梭罗关于良知、个体自由、自然漫步与和平抵抗不义法律的不朽哲学散文集。",
+      "zh-TW": "梭罗关于良知、个体自由、自然漫步与和平抵抗不义法律的不朽哲学散文集。",
+      "es": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "fr": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "de": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "it": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "pt": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "ru": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "ja": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "ko": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "ar": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "hi": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "id": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "vi": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws.",
+      "tr": "Thoreau's timeless essays on conscience, individual freedom, walking in nature, and peaceful resistance to unjust laws."
+    }
+  },
   "clotelle-or-the-colored-heroine": {
     "title": {
       "en": "Clotelle; or, The Colored Heroine",
@@ -1593,6 +1669,44 @@
       "id": "Kumpulan dongeng Inggris kuno oleh Joseph Jacobs, termasuk Tom Tit Tot, Jack dan Pohon Kacang, dan Tiga Babi Kecil.",
       "vi": "Tuyển tập truyện cổ Anh của Joseph Jacobs, gồm Tom Tit Tot, Jack và cây đậu thần và Ba chú heo con.",
       "tr": "Joseph Jacobs'ın eski İngiliz masallarından derlemesi; Tom Tit Tot, Jack ve Fasulye Sırığı ile Üç Küçük Domuz da içinde."
+    }
+  },
+  "erewhon": {
+    "title": {
+      "en": "Erewhon",
+      "zh-CN": "乌有乡",
+      "zh-TW": "乌有乡",
+      "es": "Erewhon",
+      "fr": "Erewhon",
+      "de": "Erewhon",
+      "it": "Erewhon",
+      "pt": "Erewhon",
+      "ru": "Erewhon",
+      "ja": "Erewhon",
+      "ko": "Erewhon",
+      "ar": "Erewhon",
+      "hi": "Erewhon",
+      "id": "Erewhon",
+      "vi": "Erewhon",
+      "tr": "Erewhon"
+    },
+    "blurb": {
+      "en": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "zh-CN": "探险家误入与世隔绝的奇异国度，书中早早提出了关于“机器觉醒与人工智能”的深刻预言。",
+      "zh-TW": "探险家误入与世隔绝的奇异国度，书中早早提出了关于“机器觉醒与人工智能”的深刻预言。",
+      "es": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "fr": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "de": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "it": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "pt": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "ru": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "ja": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "ko": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "ar": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "hi": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "id": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "vi": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines.",
+      "tr": "A traveler discovers a hidden utopian society with inverted laws—including an early prophetic warning about conscious machines."
     }
   },
   "fables": {
@@ -2543,6 +2657,44 @@
       "id": "Terjemahan Inggris novel Hugo: bekas narapidana Jean Valjean menjadi orang baik, sementara polisi Javert memburunya ke seluruh Prancis.",
       "vi": "Bản dịch tiếng Anh tiểu thuyết của Hugo: cựu tù khổ sai Jean Valjean trở thành người tốt trong khi viên cảnh sát Javert truy đuổi ông khắp nước Pháp.",
       "tr": "Hugo'nun romanının İngilizce çevirisi: serbest kalan kürek mahkûmu Jean Valjean iyi bir adam olurken polis Javert onu Fransa boyunca kovalar."
+    }
+  },
+  "leviathan": {
+    "title": {
+      "en": "Leviathan",
+      "zh-CN": "利维坦",
+      "zh-TW": "利维坦",
+      "es": "Leviathan",
+      "fr": "Leviathan",
+      "de": "Leviathan",
+      "it": "Leviathan",
+      "pt": "Leviathan",
+      "ru": "Leviathan",
+      "ja": "Leviathan",
+      "ko": "Leviathan",
+      "ar": "Leviathan",
+      "hi": "Leviathan",
+      "id": "Leviathan",
+      "vi": "Leviathan",
+      "tr": "Leviathan"
+    },
+    "blurb": {
+      "en": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "zh-CN": "托马斯·霍布斯关于人性、自然状态、社会契约与主权国家起源的政治哲学巨著。",
+      "zh-TW": "托马斯·霍布斯关于人性、自然状态、社会契约与主权国家起源的政治哲学巨著。",
+      "es": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "fr": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "de": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "it": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "pt": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "ru": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "ja": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "ko": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "ar": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "hi": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "id": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "vi": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments.",
+      "tr": "Thomas Hobbes's classic treatise on human nature, the social contract, and why societies form sovereign governments."
     }
   },
   "little-lord-fauntleroy": {
@@ -4863,6 +5015,82 @@
       "tr": "Hamilton, Madison, Jay — Siyasi güç, toplumsal düzen ve yurttaşların görevleri üzerine tartışmalar."
     }
   },
+  "the-first-men-in-the-moon": {
+    "title": {
+      "en": "The First Men in the Moon",
+      "zh-CN": "月球第一人",
+      "zh-TW": "月球第一人",
+      "es": "The First Men in the Moon",
+      "fr": "The First Men in the Moon",
+      "de": "The First Men in the Moon",
+      "it": "The First Men in the Moon",
+      "pt": "The First Men in the Moon",
+      "ru": "The First Men in the Moon",
+      "ja": "The First Men in the Moon",
+      "ko": "The First Men in the Moon",
+      "ar": "The First Men in the Moon",
+      "hi": "The First Men in the Moon",
+      "id": "The First Men in the Moon",
+      "vi": "The First Men in the Moon",
+      "tr": "The First Men in the Moon"
+    },
+    "blurb": {
+      "en": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "zh-CN": "商人贝德福德与怪才科学家发明反重力球体飞往月球，意外发现地下月球文明的经典硬科幻。",
+      "zh-TW": "商人贝德福德与怪才科学家发明反重力球体飞往月球，意外发现地下月球文明的经典硬科幻。",
+      "es": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "fr": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "de": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "it": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "pt": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "ru": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "ja": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "ko": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "ar": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "hi": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "id": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "vi": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization.",
+      "tr": "A businessman and an eccentric scientist invent an anti-gravity sphere and journey to the Moon, discovering an underground civilization."
+    }
+  },
+  "the-food-of-the-gods": {
+    "title": {
+      "en": "The Food of the Gods",
+      "zh-CN": "神的食物",
+      "zh-TW": "神的食物",
+      "es": "The Food of the Gods",
+      "fr": "The Food of the Gods",
+      "de": "The Food of the Gods",
+      "it": "The Food of the Gods",
+      "pt": "The Food of the Gods",
+      "ru": "The Food of the Gods",
+      "ja": "The Food of the Gods",
+      "ko": "The Food of the Gods",
+      "ar": "The Food of the Gods",
+      "hi": "The Food of the Gods",
+      "id": "The Food of the Gods",
+      "vi": "The Food of the Gods",
+      "tr": "The Food of the Gods"
+    },
+    "blurb": {
+      "en": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "zh-CN": "两位科学家造出令万物巨型化的生长剂，引发植物、动物乃至新一代巨人的奇异科幻寓言。",
+      "zh-TW": "两位科学家造出令万物巨型化的生长剂，引发植物、动物乃至新一代巨人的奇异科幻寓言。",
+      "es": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "fr": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "de": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "it": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "pt": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "ru": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "ja": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "ko": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "ar": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "hi": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "id": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "vi": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans.",
+      "tr": "Two scientists create a growth substance that produces giant plants, animals, and eventually a new generation of giant humans."
+    }
+  },
   "the-forged-coupon-and-other-stories": {
     "title": {
       "en": "The Forged Coupon and Other Stories",
@@ -4937,6 +5165,44 @@
       "id": "Cerita pendek O. Henry tentang warga New York biasa dengan akhir yang mengejutkan, termasuk Hadiah dari Para Majus.",
       "vi": "Những truyện ngắn của O. Henry về người dân New York bình thường, với kết thúc bất ngờ, trong đó có Món quà của các nhà thông thái.",
       "tr": "O. Henry'nin sıradan New Yorklular üzerine sürpriz sonlu öyküleri; aralarında Müneccimlerin Armağanı da var."
+    }
+  },
+  "the-genealogy-of-morals": {
+    "title": {
+      "en": "The Genealogy of Morals",
+      "zh-CN": "道德的谱系",
+      "zh-TW": "道德的谱系",
+      "es": "The Genealogy of Morals",
+      "fr": "The Genealogy of Morals",
+      "de": "The Genealogy of Morals",
+      "it": "The Genealogy of Morals",
+      "pt": "The Genealogy of Morals",
+      "ru": "The Genealogy of Morals",
+      "ja": "The Genealogy of Morals",
+      "ko": "The Genealogy of Morals",
+      "ar": "The Genealogy of Morals",
+      "hi": "The Genealogy of Morals",
+      "id": "The Genealogy of Morals",
+      "vi": "The Genealogy of Morals",
+      "tr": "The Genealogy of Morals"
+    },
+    "blurb": {
+      "en": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "zh-CN": "尼采剖析善恶观念、愧疚与道德价值历史起源的犀利哲学代表作。",
+      "zh-TW": "尼采剖析善恶观念、愧疚与道德价值历史起源的犀利哲学代表作。",
+      "es": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "fr": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "de": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "it": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "pt": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "ru": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "ja": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "ko": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "ar": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "hi": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "id": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "vi": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil.",
+      "tr": "Nietzsche's sharp inquiry into the historical origins of moral values, guilt, and the psychology of good and evil."
     }
   },
   "the-gods-of-mars": {
@@ -5241,6 +5507,44 @@
       "id": "Sherlock Holmes dan Dr. Watson menyelidiki legenda anjing hantu raksasa yang konon membunuh para pewaris sebuah keluarga tua di padang sepi.",
       "vi": "Sherlock Holmes và bác sĩ Watson điều tra truyền thuyết về một con chó ma khổng lồ được cho là giết hại những người thừa kế của một dòng họ lâu đời trên vùng đồng hoang.",
       "tr": "Sherlock Holmes ve Dr. Watson, ıssız bozkırlarda eski bir ailenin varislerini öldürdüğü söylenen dev bir hayalet köpeğin efsanesini araştırır."
+    }
+  },
+  "the-house-on-the-borderland": {
+    "title": {
+      "en": "The House on the Borderland",
+      "zh-CN": "边境之屋",
+      "zh-TW": "边境之屋",
+      "es": "The House on the Borderland",
+      "fr": "The House on the Borderland",
+      "de": "The House on the Borderland",
+      "it": "The House on the Borderland",
+      "pt": "The House on the Borderland",
+      "ru": "The House on the Borderland",
+      "ja": "The House on the Borderland",
+      "ko": "The House on the Borderland",
+      "ar": "The House on the Borderland",
+      "hi": "The House on the Borderland",
+      "id": "The House on the Borderland",
+      "vi": "The House on the Borderland",
+      "tr": "The House on the Borderland"
+    },
+    "blurb": {
+      "en": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "zh-CN": "宇宙科幻与怪奇文学名作：隐士在荒野古宅中目睹太阳系毁灭与遥远未来的震撼幻象。",
+      "zh-TW": "宇宙科幻与怪奇文学名作：隐士在荒野古宅中目睹太阳系毁灭与遥远未来的震撼幻象。",
+      "es": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "fr": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "de": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "it": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "pt": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "ru": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "ja": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "ko": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "ar": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "hi": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "id": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "vi": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system.",
+      "tr": "A haunting cosmic sci-fi tale of an isolated house where a recluse witnesses visions of the far future and the death of the solar system."
     }
   },
   "the-innocence-of-father-brown": {
@@ -6191,6 +6495,44 @@
       "id": "Sebelum berlayar pulang, seorang bijak menjawab pertanyaan warga kota tentang cinta, pernikahan, anak, kerja, kegembiraan, dan kematian.",
       "vi": "Trước khi lên thuyền về quê, một nhà hiền triết trả lời người dân về tình yêu, hôn nhân, con cái, lao động, niềm vui và cái chết.",
       "tr": "Memleketine yelken açmadan önce bilge bir adam, halkın aşk, evlilik, çocuklar, emek, sevinç ve ölüm hakkındaki sorularını yanıtlar."
+    }
+  },
+  "the-purple-cloud": {
+    "title": {
+      "en": "The Purple Cloud",
+      "zh-CN": "紫云",
+      "zh-TW": "紫云",
+      "es": "The Purple Cloud",
+      "fr": "The Purple Cloud",
+      "de": "The Purple Cloud",
+      "it": "The Purple Cloud",
+      "pt": "The Purple Cloud",
+      "ru": "The Purple Cloud",
+      "ja": "The Purple Cloud",
+      "ko": "The Purple Cloud",
+      "ar": "The Purple Cloud",
+      "hi": "The Purple Cloud",
+      "id": "The Purple Cloud",
+      "vi": "The Purple Cloud",
+      "tr": "The Purple Cloud"
+    },
+    "blurb": {
+      "en": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "zh-CN": "极地探险家从北极归来，发现神秘紫云已吞噬全人类，成为地球上最后幸存者的末世科幻。",
+      "zh-TW": "极地探险家从北极归来，发现神秘紫云已吞噬全人类，成为地球上最后幸存者的末世科幻。",
+      "es": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "fr": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "de": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "it": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "pt": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "ru": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "ja": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "ko": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "ar": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "hi": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "id": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "vi": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity.",
+      "tr": "An Arctic explorer returns from the North Pole to discover a deadly purple vapor has wiped out humanity."
     }
   },
   "the-railway-children": {
@@ -7181,6 +7523,44 @@
       "tr": "Bly — Tuhaf olaylar ve gizli sırlar, tanıdık yerleri bir gizeme dönüştürür."
     }
   },
+  "the-varieties-of-religious-experience": {
+    "title": {
+      "en": "The Varieties of Religious Experience",
+      "zh-CN": "宗教经验之种种",
+      "zh-TW": "宗教经验之种种",
+      "es": "The Varieties of Religious Experience",
+      "fr": "The Varieties of Religious Experience",
+      "de": "The Varieties of Religious Experience",
+      "it": "The Varieties of Religious Experience",
+      "pt": "The Varieties of Religious Experience",
+      "ru": "The Varieties of Religious Experience",
+      "ja": "The Varieties of Religious Experience",
+      "ko": "The Varieties of Religious Experience",
+      "ar": "The Varieties of Religious Experience",
+      "hi": "The Varieties of Religious Experience",
+      "id": "The Varieties of Religious Experience",
+      "vi": "The Varieties of Religious Experience",
+      "tr": "The Varieties of Religious Experience"
+    },
+    "blurb": {
+      "en": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "zh-CN": "哲学家兼心理学家威廉·詹姆斯以科学实证视角探讨人类精神体验与信仰心理。",
+      "zh-TW": "哲学家兼心理学家威廉·詹姆斯以科学实证视角探讨人类精神体验与信仰心理。",
+      "es": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "fr": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "de": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "it": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "pt": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "ru": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "ja": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "ko": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "ar": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "hi": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "id": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "vi": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity.",
+      "tr": "Philosopher and psychologist William James examines mysticism, conversion, and personal spiritual experience with scientific clarity."
+    }
+  },
   "the-velveteen-rabbit": {
     "title": {
       "en": "The Velveteen Rabbit",
@@ -7901,6 +8281,44 @@
       "id": "Keluarga-keluarga bangsawan Rusia menjalani perang Napoleon, dari pesta dansa di Moskwa hingga pertempuran Borodino dan terbakarnya Moskwa.",
       "vi": "Những gia đình quý tộc Nga trải qua các cuộc chiến của Napoléon, từ những buổi khiêu vũ ở Moskva đến trận Borodino và trận hỏa hoạn Moskva.",
       "tr": "Rus soylu aileleri, Moskova balolarından Borodino Savaşı'na ve Moskova yangınına kadar Napolyon savaşlarını yaşar."
+    }
+  },
+  "we-zamyatin": {
+    "title": {
+      "en": "We",
+      "zh-CN": "我们",
+      "zh-TW": "我们",
+      "es": "We",
+      "fr": "We",
+      "de": "We",
+      "it": "We",
+      "pt": "We",
+      "ru": "We",
+      "ja": "We",
+      "ko": "We",
+      "ar": "We",
+      "hi": "We",
+      "id": "We",
+      "vi": "We",
+      "tr": "We"
+    },
+    "blurb": {
+      "en": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "zh-CN": "反乌托邦科幻鼻祖：《1984》的灵感之源，讲述玻璃帝国“大一统国”里一名数学家的觉醒。",
+      "zh-TW": "反乌托邦科幻鼻祖：《1984》的灵感之源，讲述玻璃帝国“大一统国”里一名数学家的觉醒。",
+      "es": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "fr": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "de": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "it": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "pt": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "ru": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "ja": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "ko": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "ar": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "hi": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "id": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "vi": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity.",
+      "tr": "A pioneering dystopian sci-fi classic set in the glass-walled One State, where a mathematician begins to question total conformity."
     }
   },
   "what-is-man-and-other-essays": {

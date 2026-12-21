@@ -1,0 +1,38 @@
+{
+  "title": "몽상록",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 6184,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%AA%BD%EC%83%81%EB%A1%9D",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "몽상록 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "몽상록 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "몽상록 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "몽상록 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "몽상록 (5)"
+    },
+    {
+      "file": "06.md",
+      "title": "몽상록 (6)"
+    }
+  ]
+}

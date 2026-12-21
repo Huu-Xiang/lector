@@ -1,0 +1,34 @@
+{
+  "title": "보은단 유래",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 5393,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B3%B4%EC%9D%80%EB%8B%A8_%EC%9C%A0%EB%9E%98",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "보은단 유래 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "보은단 유래 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "보은단 유래 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "보은단 유래 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "보은단 유래 (5)"
+    }
+  ]
+}

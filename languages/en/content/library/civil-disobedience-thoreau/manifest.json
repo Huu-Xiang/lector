@@ -1,0 +1,146 @@
+{
+  "title": "Essays & Civil Disobedience",
+  "author": "Henry David Thoreau",
+  "level": "B2",
+  "category": "philosophy",
+  "wordCount": 199497,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/henry-david-thoreau/essays",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Biographical Sketch"
+    },
+    {
+      "file": "02.md",
+      "title": "The Service"
+    },
+    {
+      "file": "03.md",
+      "title": "Aulus Persius Flaccus"
+    },
+    {
+      "file": "04.md",
+      "title": "A Walk to Wachusett"
+    },
+    {
+      "file": "05.md",
+      "title": "Natural History of Massachusetts2"
+    },
+    {
+      "file": "06.md",
+      "title": "Dark Ages"
+    },
+    {
+      "file": "07.md",
+      "title": "A Winter Walk"
+    },
+    {
+      "file": "08.md",
+      "title": "The Landlord"
+    },
+    {
+      "file": "09.md",
+      "title": "Paradise (to Be) Regained5"
+    },
+    {
+      "file": "10.md",
+      "title": "Homer; Ossian; Chaucer"
+    },
+    {
+      "file": "11.md",
+      "title": "Herald of Freedom6"
+    },
+    {
+      "file": "12.md",
+      "title": "Wendell Phillips Before the Concord Lyceum"
+    },
+    {
+      "file": "13.md",
+      "title": "Thomas Carlyle and His Works (Part 1)"
+    },
+    {
+      "file": "14.md",
+      "title": "Thomas Carlyle and His Works (Part 2)"
+    },
+    {
+      "file": "15.md",
+      "title": "Thomas Carlyle and His Works (Part 3)"
+    },
+    {
+      "file": "16.md",
+      "title": "On the Duty of Civil Disobedience"
+    },
+    {
+      "file": "17.md",
+      "title": "Sir Walter Raleigh (Part 1)"
+    },
+    {
+      "file": "18.md",
+      "title": "Sir Walter Raleigh (Part 2)"
+    },
+    {
+      "file": "19.md",
+      "title": "Sir Walter Raleigh (Part 3)"
+    },
+    {
+      "file": "20.md",
+      "title": "Slavery in Massachusetts"
+    },
+    {
+      "file": "21.md",
+      "title": "Life Without Principle"
+    },
+    {
+      "file": "22.md",
+      "title": "Chesuncook (Part 1)"
+    },
+    {
+      "file": "23.md",
+      "title": "Chesuncook (Part 2)"
+    },
+    {
+      "file": "24.md",
+      "title": "Chesuncook (Part 3)"
+    },
+    {
+      "file": "25.md",
+      "title": "Chesuncook (Part 4)"
+    },
+    {
+      "file": "26.md",
+      "title": "Chesuncook (Part 5)"
+    },
+    {
+      "file": "27.md",
+      "title": "A Plea for Captain John Brown"
+    },
+    {
+      "file": "28.md",
+      "title": "After the Death of John Brown"
+    },
+    {
+      "file": "29.md",
+      "title": "The Last Days of John Brown"
+    },
+    {
+      "file": "30.md",
+      "title": "The Succession of Forest Trees"
+    },
+    {
+      "file": "31.md",
+      "title": "Walking"
+    },
+    {
+      "file": "32.md",
+      "title": "Autumnal Tints"
+    },
+    {
+      "file": "33.md",
+      "title": "Wild Apples"
+    }
+  ]
+}

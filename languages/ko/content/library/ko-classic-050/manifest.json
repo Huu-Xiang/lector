@@ -1,0 +1,22 @@
+{
+  "title": "동정 (강경애)",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1797,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%8F%99%EC%A0%95_%28%EA%B0%95%EA%B2%BD%EC%95%A0%29",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "동정 (강경애) (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "동정 (강경애) (2)"
+    }
+  ]
+}

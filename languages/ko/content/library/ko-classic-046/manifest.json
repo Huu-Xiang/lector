@@ -1,0 +1,30 @@
+{
+  "title": "대탕지 아주머니",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3808,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%8C%80%ED%83%95%EC%A7%80_%EC%95%84%EC%A3%BC%EB%A8%B8%EB%8B%88",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "대탕지 아주머니 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "대탕지 아주머니 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "대탕지 아주머니 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "대탕지 아주머니 (4)"
+    }
+  ]
+}

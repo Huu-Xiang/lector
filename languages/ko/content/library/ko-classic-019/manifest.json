@@ -1,0 +1,26 @@
+{
+  "title": "공장신문",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 2518,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B3%B5%EC%9E%A5%EC%8B%A0%EB%AC%B8",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "공장신문 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "공장신문 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "공장신문 (3)"
+    }
+  ]
+}

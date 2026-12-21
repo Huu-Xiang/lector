@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowDownUp, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
+import Link from 'next/link';
 import OfflineImage from '@/components/OfflineImage';
 import { useEffect, useRef, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
@@ -52,6 +53,9 @@ import { useQueryRefresh } from '@/lib/use-query-refresh';
 import { readingMinutes } from '@/lib/reading-time';
 import {
   LIBRARY_CATEGORIES,
+  LIBRARY_LENGTHS,
+  buildCuratedShelves,
+  type LibraryLength,
   categoryCounts,
   levelsWithBooks,
   matchesFilters,
@@ -143,6 +147,7 @@ export function FreeBooksContent({
     );
   });
   const [query, setQuery] = useState('');
+  const [length, setLength] = useState<LibraryLength>('all');
   const nativeApp = useIsNativeApp();
   const compact = nativeApp || presentation !== 'modal';
   const [refresh, setRefresh] = useState(0);
@@ -330,17 +335,28 @@ export function FreeBooksContent({
   const searching = query.trim() !== '';
   const levels = CEFR_LEVELS.filter((level) => allBooks.some((book) => book.level === level));
   const levelFilter = filter !== 'all' && levels.includes(filter) ? filter : 'all';
-  const counts = categoryCounts(allBooks, { query, level: searching ? 'all' : levelFilter });
+  const counts = categoryCounts(allBooks, {
+    query,
+    level: searching ? 'all' : levelFilter,
+    length,
+  });
   const presentCategories = LIBRARY_CATEGORIES.filter((c) =>
     allBooks.some((book) => book.category === c),
   );
-  const activeCategory = category !== 'all' && counts[category] > 0 ? category : 'all';
+  const activeCategory = category;
   const levelsInCategory = levelsWithBooks(allBooks, activeCategory);
   const current = levelFilter !== 'all' && levelsInCategory.has(levelFilter) ? levelFilter : 'all';
   const activeFilters =
-    (!searching && current !== 'all' ? 1 : 0) + (activeCategory !== 'all' ? 1 : 0);
+    (!searching && current !== 'all' ? 1 : 0) +
+    (activeCategory !== 'all' ? 1 : 0) +
+    (length !== 'all' ? 1 : 0);
   const matching = allBooks.filter((book) =>
-    matchesFilters(book, { query, level: searching ? 'all' : current, category: activeCategory }),
+    matchesFilters(book, {
+      query,
+      level: searching ? 'all' : current,
+      category: activeCategory,
+      length,
+    }),
   );
   const sorted =
     sort === 'default'
@@ -541,6 +557,80 @@ export function FreeBooksContent({
               })}
             </div>
           )}
+          {filtersOpen && allBooks.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t('lengthFilter')}>
+              {LIBRARY_LENGTHS.map((id) => (
+                <Button
+                  key={id}
+                  size="sm"
+                  variant={length === id ? 'secondary' : 'outline'}
+                  className="rounded-full"
+                  aria-pressed={length === id}
+                  data-testid={`free-books-length-${id}`}
+                  onClick={() => setLength(id)}
+                >
+                  {t(`length.${id}`)}
+                </Button>
+              ))}
+            </div>
+          )}
+          {['en', 'fr', 'es', 'zh'].includes(activeLang.code) && (
+            <Link
+              href="/discover"
+              className="mb-4 block rounded-xl border border-border bg-muted/40 px-3 py-2 text-sm text-primary"
+              data-testid="free-books-discover"
+            >
+              {t('discoverShortcut')}
+            </Link>
+          )}
+          {!searching &&
+            filter === 'all' &&
+            category === 'all' &&
+            length === 'all' &&
+            buildCuratedShelves(allBooks).map((shelf) => (
+              <section key={shelf.id} className="mb-5" data-testid={`free-books-shelf-${shelf.id}`}>
+                <h3 className="mb-2 text-sm font-semibold">{t(`shelves.${shelf.id}`)}</h3>
+                <ul className="flex gap-3 overflow-x-auto pb-2">
+                  {shelf.books.map((book) => (
+                    <li key={book.slug} className="w-28 shrink-0">
+                      <Button
+                        variant="ghost"
+                        className="h-auto w-full flex-col items-start gap-2 p-1 text-left whitespace-normal"
+                        disabled={book.added || adding !== null}
+                        onClick={() => {
+                          if (nativePhone) void haptic();
+                          void add(book);
+                        }}
+                        aria-label={`${t('add')}: ${titleFor(book)}`}
+                        data-testid={`shelf-${shelf.id}-${book.slug}`}
+                      >
+                        {book.cover ? (
+                          <OfflineImage
+                            src={book.cover.url}
+                            width={104}
+                            height={139}
+                            alt=""
+                            loading="lazy"
+                            className="aspect-[3/4] w-full rounded-md bg-muted object-cover"
+                          />
+                        ) : (
+                          <span className="aspect-[3/4] w-full rounded-md bg-muted" />
+                        )}
+                        <span className="line-clamp-2 text-xs font-semibold">{titleFor(book)}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {book.level} ·{' '}
+                          {book.added
+                            ? t('addedLabel')
+                            : adding === book.slug
+                              ? t('adding')
+                              : timeLabel(book)}
+                        </span>
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           {shownLevels.map((level) => {
             const exams = examLine(level);
             return (

@@ -60,6 +60,35 @@ test.describe('Free books dialog search and sort', () => {
     await expect(list.getByTestId('free-book-emma')).toBeVisible();
   });
 
+  test('curated shelves hide with filters and search, and add books through the shared action', async ({
+    page,
+  }) => {
+    await openEnglishFreeBooks(page);
+    await openFilters(page);
+    await page.getByTestId('free-books-level-all').click();
+    const shelf = page.getByTestId('free-books-shelf-beginners');
+    await expect(shelf).toBeVisible();
+    await expect(page.getByTestId('free-books-discover')).toHaveAttribute('href', '/discover');
+    await page.getByTestId('free-books-length-long').click();
+    await expect(shelf).toHaveCount(0);
+    await expect(page.getByTestId('free-books-length-long')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.getByTestId('free-books-length-all').click();
+    await expect(shelf).toBeVisible();
+    await page.getByTestId('free-books-search').fill('zzzz-no-such-book');
+    await expect(shelf).toHaveCount(0);
+    await expect(page.getByTestId('free-books-no-match')).toBeVisible();
+    await page.getByTestId('free-books-search').fill('');
+    const card = shelf.locator('button:enabled').first();
+    const testId = await card.getAttribute('data-testid');
+    const slug = testId!.replace('shelf-beginners-', '');
+    await card.click();
+    await expect(page.getByTestId(`free-book-add-${slug}`)).toBeDisabled();
+    await expect(shelf.getByTestId(testId!)).toBeDisabled();
+  });
+
   test('shortest first puts the shortest book of a level at the top', async ({ page }) => {
     await openEnglishFreeBooks(page);
     await openFilters(page);

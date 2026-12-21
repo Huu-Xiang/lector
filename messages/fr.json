@@ -1435,7 +1435,21 @@
         "reader": "Lectures débutants"
       },
       "categoryAll": "Tout",
-      "filters": "Filtres"
+      "filters": "Filtres",
+      "length": {
+        "all": "Toutes les longueurs",
+        "short": "Rapide (<30 min)",
+        "medium": "Moyen",
+        "long": "Roman intégral"
+      },
+      "lengthFilter": "Longueur de lecture",
+      "discoverShortcut": "Des articles modernes en 3 minutes ? Parcourez le fil Découvrir du jour →",
+      "shelves": {
+        "beginners": "Premiers livres pour débutants (A1–A2)",
+        "modern": "Technologie, affaires et essais modernes",
+        "quick": "Lectures rapides (< 30 min)",
+        "classics": "Science-fiction, philosophie et classiques du XXe siècle"
+      }
     },
     "empty": {
       "browseBooks": "Parcourir les livres gratuits",

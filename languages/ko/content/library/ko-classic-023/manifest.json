@@ -1,0 +1,30 @@
+{
+  "title": "광화사",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3678,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B4%91%ED%99%94%EC%82%AC",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "광화사 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "광화사 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "광화사 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "광화사 (4)"
+    }
+  ]
+}

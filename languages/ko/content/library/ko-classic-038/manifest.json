@@ -1,0 +1,18 @@
+{
+  "title": "낙오자",
+  "author": "한국 고전 · 위키문헌",
+  "level": "A2",
+  "category": "stories",
+  "wordCount": 582,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%82%99%EC%98%A4%EC%9E%90",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "낙오자"
+    }
+  ]
+}

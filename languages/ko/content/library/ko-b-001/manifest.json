@@ -1,0 +1,30 @@
+{
+  "title": "B녀의 소묘",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3642,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/B%EB%85%80%EC%9D%98_%EC%86%8C%EB%AC%98",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "B녀의 소묘 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "B녀의 소묘 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "B녀의 소묘 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "B녀의 소묘 (4)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "붉은 산",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1280,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B6%89%EC%9D%80_%EC%82%B0",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "붉은 산 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "붉은 산 (2)"
+    }
+  ]
+}

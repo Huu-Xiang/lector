@@ -1,0 +1,162 @@
+{
+  "title": "The Varieties of Religious Experience",
+  "author": "William James",
+  "level": "C1",
+  "category": "philosophy",
+  "wordCount": 211589,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/william-james/the-varieties-of-religious-experience",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Preface"
+    },
+    {
+      "file": "02.md",
+      "title": "Lecture I"
+    },
+    {
+      "file": "03.md",
+      "title": "Lecture II"
+    },
+    {
+      "file": "04.md",
+      "title": "Lecture III"
+    },
+    {
+      "file": "05.md",
+      "title": "Lectures IV and V (Part 1)"
+    },
+    {
+      "file": "06.md",
+      "title": "Lectures IV and V (Part 2)"
+    },
+    {
+      "file": "07.md",
+      "title": "Lectures IV and V (Part 3)"
+    },
+    {
+      "file": "08.md",
+      "title": "Lectures IV and V (Part 4)"
+    },
+    {
+      "file": "09.md",
+      "title": "Lectures IV and V (Part 5)"
+    },
+    {
+      "file": "10.md",
+      "title": "Lectures VI and VII (Part 1)"
+    },
+    {
+      "file": "11.md",
+      "title": "Lectures VI and VII (Part 2)"
+    },
+    {
+      "file": "12.md",
+      "title": "Lectures VI and VII (Part 3)"
+    },
+    {
+      "file": "13.md",
+      "title": "Lectures VI and VII (Part 4)"
+    },
+    {
+      "file": "14.md",
+      "title": "Lecture VIII"
+    },
+    {
+      "file": "15.md",
+      "title": "Lecture IX"
+    },
+    {
+      "file": "16.md",
+      "title": "Lecture X (Part 1)"
+    },
+    {
+      "file": "17.md",
+      "title": "Lecture X (Part 2)"
+    },
+    {
+      "file": "18.md",
+      "title": "Lecture X (Part 3)"
+    },
+    {
+      "file": "19.md",
+      "title": "Lecture X (Part 4)"
+    },
+    {
+      "file": "20.md",
+      "title": "Lectures XI, XII and XIII (Part 1)"
+    },
+    {
+      "file": "21.md",
+      "title": "Lectures XI, XII and XIII (Part 2)"
+    },
+    {
+      "file": "22.md",
+      "title": "Lectures XI, XII and XIII (Part 3)"
+    },
+    {
+      "file": "23.md",
+      "title": "Lectures XI, XII and XIII (Part 4)"
+    },
+    {
+      "file": "24.md",
+      "title": "Lectures XI, XII and XIII (Part 5)"
+    },
+    {
+      "file": "25.md",
+      "title": "Lectures XI, XII and XIII (Part 6)"
+    },
+    {
+      "file": "26.md",
+      "title": "Lectures XIV and XV (Part 1)"
+    },
+    {
+      "file": "27.md",
+      "title": "Lectures XIV and XV (Part 2)"
+    },
+    {
+      "file": "28.md",
+      "title": "Lectures XIV and XV (Part 3)"
+    },
+    {
+      "file": "29.md",
+      "title": "Lectures XIV and XV (Part 4)"
+    },
+    {
+      "file": "30.md",
+      "title": "Lectures XVI and XVII (Part 1)"
+    },
+    {
+      "file": "31.md",
+      "title": "Lectures XVI and XVII (Part 2)"
+    },
+    {
+      "file": "32.md",
+      "title": "Lectures XVI and XVII (Part 3)"
+    },
+    {
+      "file": "33.md",
+      "title": "Lectures XVI and XVII (Part 4)"
+    },
+    {
+      "file": "34.md",
+      "title": "Lecture XVIII"
+    },
+    {
+      "file": "35.md",
+      "title": "Lecture XIX"
+    },
+    {
+      "file": "36.md",
+      "title": "Lecture XX"
+    },
+    {
+      "file": "37.md",
+      "title": "Postscript"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "부자",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3113,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B6%80%EC%9E%90",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "부자 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "부자 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "부자 (3)"
+    }
+  ]
+}

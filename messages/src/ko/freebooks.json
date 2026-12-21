@@ -52,7 +52,21 @@
         "reader": "입문 독본"
       },
       "categoryAll": "전체",
-      "filters": "필터"
+      "filters": "필터",
+      "length": {
+        "all": "모든 길이",
+        "short": "짧은 글 (30분 미만)",
+        "medium": "중편",
+        "long": "장편 소설"
+      },
+      "lengthFilter": "읽기 길이",
+      "discoverShortcut": "3분 만에 읽는 현대적인 글을 찾으세요? 오늘의 발견 둘러보기 →",
+      "shelves": {
+        "beginners": "초보자를 위한 첫 책 (A1–A2)",
+        "modern": "현대 기술, 비즈니스 및 논픽션",
+        "quick": "빠르게 읽는 책 (30분 미만)",
+        "classics": "SF, 철학 및 20세기 고전"
+      }
     },
     "empty": {
       "browseBooks": "무료 도서 둘러보기"

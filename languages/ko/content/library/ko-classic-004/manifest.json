@@ -1,0 +1,50 @@
+{
+  "title": "ㄷ씨 행장기",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 10284,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%E3%84%B7%EC%94%A8_%ED%96%89%EC%9E%A5%EA%B8%B0",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "ㄷ씨 행장기 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "ㄷ씨 행장기 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "ㄷ씨 행장기 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "ㄷ씨 행장기 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "ㄷ씨 행장기 (5)"
+    },
+    {
+      "file": "06.md",
+      "title": "ㄷ씨 행장기 (6)"
+    },
+    {
+      "file": "07.md",
+      "title": "ㄷ씨 행장기 (7)"
+    },
+    {
+      "file": "08.md",
+      "title": "ㄷ씨 행장기 (8)"
+    },
+    {
+      "file": "09.md",
+      "title": "ㄷ씨 행장기 (9)"
+    }
+  ]
+}

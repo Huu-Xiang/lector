@@ -1,0 +1,38 @@
+{
+  "title": "논개의 환생",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 6614,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%85%BC%EA%B0%9C%EC%9D%98_%ED%99%98%EC%83%9D",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "논개의 환생 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "논개의 환생 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "논개의 환생 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "논개의 환생 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "논개의 환생 (5)"
+    },
+    {
+      "file": "06.md",
+      "title": "논개의 환생 (6)"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "title": "Erewhon",
+  "author": "Samuel Butler",
+  "level": "B2",
+  "category": "novel",
+  "wordCount": 63524,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/samuel-butler/erewhon",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Preface to Second Edition"
+    },
+    {
+      "file": "02.md",
+      "title": "Preface to the Revised Edition"
+    },
+    {
+      "file": "03.md",
+      "title": "I"
+    },
+    {
+      "file": "04.md",
+      "title": "II"
+    },
+    {
+      "file": "05.md",
+      "title": "III"
+    },
+    {
+      "file": "06.md",
+      "title": "IV"
+    },
+    {
+      "file": "07.md",
+      "title": "V"
+    },
+    {
+      "file": "08.md",
+      "title": "VI"
+    },
+    {
+      "file": "09.md",
+      "title": "VII"
+    },
+    {
+      "file": "10.md",
+      "title": "VIII"
+    },
+    {
+      "file": "11.md",
+      "title": "IX"
+    },
+    {
+      "file": "12.md",
+      "title": "X"
+    },
+    {
+      "file": "13.md",
+      "title": "XI"
+    },
+    {
+      "file": "14.md",
+      "title": "XII"
+    },
+    {
+      "file": "15.md",
+      "title": "XIII"
+    },
+    {
+      "file": "16.md",
+      "title": "XIV"
+    },
+    {
+      "file": "17.md",
+      "title": "XV"
+    },
+    {
+      "file": "18.md",
+      "title": "XVI"
+    },
+    {
+      "file": "19.md",
+      "title": "XVII"
+    },
+    {
+      "file": "20.md",
+      "title": "XVIII"
+    },
+    {
+      "file": "21.md",
+      "title": "XIX"
+    },
+    {
+      "file": "22.md",
+      "title": "XX"
+    },
+    {
+      "file": "23.md",
+      "title": "XXI"
+    },
+    {
+      "file": "24.md",
+      "title": "XXII"
+    },
+    {
+      "file": "25.md",
+      "title": "XXIII"
+    }
+  ]
+}

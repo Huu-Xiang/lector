@@ -1,0 +1,30 @@
+{
+  "title": "논이야기",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 4299,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%85%BC%EC%9D%B4%EC%95%BC%EA%B8%B0",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "논이야기 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "논이야기 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "논이야기 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "논이야기 (4)"
+    }
+  ]
+}

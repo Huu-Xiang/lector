@@ -1,0 +1,34 @@
+{
+  "title": "무명초",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 5452,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%AC%B4%EB%AA%85%EC%B4%88",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "무명초 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "무명초 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "무명초 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "무명초 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "무명초 (5)"
+    }
+  ]
+}

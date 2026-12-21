@@ -1435,7 +1435,21 @@
         "reader": "入門讀本"
       },
       "categoryAll": "全部",
-      "filters": "篩選"
+      "filters": "篩選",
+      "length": {
+        "all": "所有篇幅",
+        "short": "短讀（<30分鐘）",
+        "medium": "中篇",
+        "long": "長篇小說"
+      },
+      "lengthFilter": "閱讀篇幅",
+      "discoverShortcut": "想讀3分鐘的現代文章？瀏覽今日探索 →",
+      "shelves": {
+        "beginners": "入門第一本書（A1–A2）",
+        "modern": "現代科技、商業與非虛構",
+        "quick": "短篇速讀（<30分鐘）",
+        "classics": "科幻、哲學與20世紀經典"
+      }
     },
     "empty": {
       "browseBooks": "瀏覽免費書籍",

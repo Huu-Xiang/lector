@@ -1,0 +1,114 @@
+{
+  "title": "Leviathan",
+  "author": "Thomas Hobbes",
+  "level": "C1",
+  "category": "philosophy",
+  "wordCount": 68089,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/thomas-hobbes/leviathan",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Introduction"
+    },
+    {
+      "file": "02.md",
+      "title": "I"
+    },
+    {
+      "file": "03.md",
+      "title": "II"
+    },
+    {
+      "file": "04.md",
+      "title": "III"
+    },
+    {
+      "file": "05.md",
+      "title": "IV"
+    },
+    {
+      "file": "06.md",
+      "title": "V"
+    },
+    {
+      "file": "07.md",
+      "title": "VI"
+    },
+    {
+      "file": "08.md",
+      "title": "VII"
+    },
+    {
+      "file": "09.md",
+      "title": "VIII"
+    },
+    {
+      "file": "10.md",
+      "title": "IX"
+    },
+    {
+      "file": "11.md",
+      "title": "X"
+    },
+    {
+      "file": "12.md",
+      "title": "XI"
+    },
+    {
+      "file": "13.md",
+      "title": "XII"
+    },
+    {
+      "file": "14.md",
+      "title": "XIII"
+    },
+    {
+      "file": "15.md",
+      "title": "XIV"
+    },
+    {
+      "file": "16.md",
+      "title": "XV"
+    },
+    {
+      "file": "17.md",
+      "title": "XVI"
+    },
+    {
+      "file": "18.md",
+      "title": "XVII"
+    },
+    {
+      "file": "19.md",
+      "title": "XVIII"
+    },
+    {
+      "file": "20.md",
+      "title": "XIX"
+    },
+    {
+      "file": "21.md",
+      "title": "XX"
+    },
+    {
+      "file": "22.md",
+      "title": "XXI"
+    },
+    {
+      "file": "23.md",
+      "title": "XXII"
+    },
+    {
+      "file": "24.md",
+      "title": "XXIII"
+    },
+    {
+      "file": "25.md",
+      "title": "XXIV"
+    }
+  ]
+}

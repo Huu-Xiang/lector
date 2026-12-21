@@ -1,0 +1,30 @@
+{
+  "title": "꺼래이",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3999,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%BA%BC%EB%9E%98%EC%9D%B4",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "꺼래이 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "꺼래이 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "꺼래이 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "꺼래이 (4)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "거지",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1288,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B1%B0%EC%A7%80",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "거지 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "거지 (2)"
+    }
+  ]
+}

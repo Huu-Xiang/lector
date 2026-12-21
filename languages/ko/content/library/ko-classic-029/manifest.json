@@ -1,0 +1,22 @@
+{
+  "title": "그림",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1332,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B7%B8%EB%A6%BC",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "그림 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "그림 (2)"
+    }
+  ]
+}

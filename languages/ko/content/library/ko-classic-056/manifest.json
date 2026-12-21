@@ -1,0 +1,22 @@
+{
+  "title": "땡볕",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1641,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%95%A1%EB%B3%95",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "땡볕 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "땡볕 (2)"
+    }
+  ]
+}

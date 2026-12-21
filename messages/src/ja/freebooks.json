@@ -52,7 +52,21 @@
         "reader": "入門読本"
       },
       "categoryAll": "すべて",
-      "filters": "絞り込み"
+      "filters": "絞り込み",
+      "length": {
+        "all": "すべての長さ",
+        "short": "短編（30分未満）",
+        "medium": "中編",
+        "long": "長編小説"
+      },
+      "lengthFilter": "文章の長さ",
+      "discoverShortcut": "3分で読める現代の記事を探すなら、今日の発見へ →",
+      "shelves": {
+        "beginners": "初心者のための最初の本（A1–A2）",
+        "modern": "現代の技術・ビジネス・ノンフィクション",
+        "quick": "短時間で読める本（30分未満）",
+        "classics": "SF・哲学・20世紀の名作"
+      }
     },
     "empty": {
       "browseBooks": "無料の本を見る"

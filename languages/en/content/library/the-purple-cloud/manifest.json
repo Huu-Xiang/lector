@@ -1,0 +1,98 @@
+{
+  "title": "The Purple Cloud",
+  "author": "M. P. Shiel",
+  "level": "B2",
+  "category": "adventure",
+  "wordCount": 104867,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/m-p-shiel/the-purple-cloud",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Introduction"
+    },
+    {
+      "file": "02.md",
+      "title": "The Purple Cloud (Part 1)"
+    },
+    {
+      "file": "03.md",
+      "title": "The Purple Cloud (Part 2)"
+    },
+    {
+      "file": "04.md",
+      "title": "The Purple Cloud (Part 3)"
+    },
+    {
+      "file": "05.md",
+      "title": "The Purple Cloud (Part 4)"
+    },
+    {
+      "file": "06.md",
+      "title": "The Purple Cloud (Part 5)"
+    },
+    {
+      "file": "07.md",
+      "title": "The Purple Cloud (Part 6)"
+    },
+    {
+      "file": "08.md",
+      "title": "The Purple Cloud (Part 7)"
+    },
+    {
+      "file": "09.md",
+      "title": "The Purple Cloud (Part 8)"
+    },
+    {
+      "file": "10.md",
+      "title": "The Purple Cloud (Part 9)"
+    },
+    {
+      "file": "11.md",
+      "title": "The Purple Cloud (Part 10)"
+    },
+    {
+      "file": "12.md",
+      "title": "The Purple Cloud (Part 11)"
+    },
+    {
+      "file": "13.md",
+      "title": "The Purple Cloud (Part 12)"
+    },
+    {
+      "file": "14.md",
+      "title": "The Purple Cloud (Part 13)"
+    },
+    {
+      "file": "15.md",
+      "title": "The Purple Cloud (Part 14)"
+    },
+    {
+      "file": "16.md",
+      "title": "The Purple Cloud (Part 15)"
+    },
+    {
+      "file": "17.md",
+      "title": "The Purple Cloud (Part 16)"
+    },
+    {
+      "file": "18.md",
+      "title": "The Purple Cloud (Part 17)"
+    },
+    {
+      "file": "19.md",
+      "title": "The Purple Cloud (Part 18)"
+    },
+    {
+      "file": "20.md",
+      "title": "The Purple Cloud (Part 19)"
+    },
+    {
+      "file": "21.md",
+      "title": "The Purple Cloud (Part 20)"
+    }
+  ]
+}

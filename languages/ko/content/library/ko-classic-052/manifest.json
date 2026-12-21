@@ -1,0 +1,26 @@
+{
+  "title": "두꺼비 (김유정)",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 2981,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%91%90%EA%BA%BC%EB%B9%84_%28%EA%B9%80%EC%9C%A0%EC%A0%95%29",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "두꺼비 (김유정) (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "두꺼비 (김유정) (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "두꺼비 (김유정) (3)"
+    }
+  ]
+}

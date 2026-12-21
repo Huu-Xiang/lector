@@ -1,0 +1,38 @@
+{
+  "title": "날개",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 5931,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%82%A0%EA%B0%9C",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "날개 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "날개 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "날개 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "날개 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "날개 (5)"
+    },
+    {
+      "file": "06.md",
+      "title": "날개 (6)"
+    }
+  ]
+}

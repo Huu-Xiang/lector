@@ -1,0 +1,26 @@
+{
+  "title": "백금",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3160,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B0%B1%EA%B8%88",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "백금 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "백금 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "백금 (3)"
+    }
+  ]
+}

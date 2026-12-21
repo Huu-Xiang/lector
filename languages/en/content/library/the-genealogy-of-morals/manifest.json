@@ -1,0 +1,46 @@
+{
+  "title": "The Genealogy of Morals",
+  "author": "Friedrich Nietzsche",
+  "level": "C1",
+  "category": "philosophy",
+  "wordCount": 52444,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/friedrich-nietzsche/the-genealogy-of-morals/horace-b-samuel",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Preface"
+    },
+    {
+      "file": "02.md",
+      "title": "First Essay"
+    },
+    {
+      "file": "03.md",
+      "title": "Second Essay"
+    },
+    {
+      "file": "04.md",
+      "title": "Third Essay (Part 1)"
+    },
+    {
+      "file": "05.md",
+      "title": "Third Essay (Part 2)"
+    },
+    {
+      "file": "06.md",
+      "title": "Third Essay (Part 3)"
+    },
+    {
+      "file": "07.md",
+      "title": "Third Essay (Part 4)"
+    },
+    {
+      "file": "08.md",
+      "title": "Third Essay (Part 5)"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "도시와 유령",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 2994,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%8F%84%EC%8B%9C%EC%99%80_%EC%9C%A0%EB%A0%B9",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "도시와 유령 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "도시와 유령 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "도시와 유령 (3)"
+    }
+  ]
+}

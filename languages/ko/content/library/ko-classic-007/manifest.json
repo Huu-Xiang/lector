@@ -1,0 +1,26 @@
+{
+  "title": "가상의 불량소녀",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3327,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B0%80%EC%83%81%EC%9D%98_%EB%B6%88%EB%9F%89%EC%86%8C%EB%85%80",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "가상의 불량소녀 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "가상의 불량소녀 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "가상의 불량소녀 (3)"
+    }
+  ]
+}

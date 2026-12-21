@@ -1,0 +1,34 @@
+{
+  "title": "도정",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 4670,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%8F%84%EC%A0%95",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "도정 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "도정 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "도정 (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "도정 (4)"
+    },
+    {
+      "file": "05.md",
+      "title": "도정 (5)"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "공포의 기록",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 2518,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B3%B5%ED%8F%AC%EC%9D%98_%EA%B8%B0%EB%A1%9D",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "공포의 기록 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "공포의 기록 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "공포의 기록 (3)"
+    }
+  ]
+}

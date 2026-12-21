@@ -1,0 +1,30 @@
+{
+  "title": "그믐달 (이익상)",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 4347,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B7%B8%EB%AF%90%EB%8B%AC_%28%EC%9D%B4%EC%9D%B5%EC%83%81%29",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "그믐달 (이익상) (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "그믐달 (이익상) (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "그믐달 (이익상) (3)"
+    },
+    {
+      "file": "04.md",
+      "title": "그믐달 (이익상) (4)"
+    }
+  ]
+}

@@ -20,6 +20,8 @@ Discover has daily reading in English, French, Chinese, and Spanish, plus a free
 Articles load 24 at a time. Translated summaries load for the articles on screen.
 The catalog has 200 English, 150 French, and 60 Spanish books, with CEFR reading levels.
 It includes English and French short science and travel collections.
+Browse curated shelves for beginners, non-fiction, quick reads, and classics.
+Filter books by length, or open Discover for short modern articles.
 The iOS tabs are Library, Discover, Statistics, and Me. You can add Practice or Journal.
 
 Statistics includes a weekly reading leaderboard, with an anonymous fox alias by

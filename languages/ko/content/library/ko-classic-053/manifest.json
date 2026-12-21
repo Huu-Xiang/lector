@@ -1,0 +1,18 @@
+{
+  "title": "드문 사람들",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1098,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%93%9C%EB%AC%B8_%EC%82%AC%EB%9E%8C%EB%93%A4",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "드문 사람들"
+    }
+  ]
+}

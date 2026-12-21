@@ -1,0 +1,22 @@
+{
+  "title": "불",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1744,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B6%88",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "불 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "불 (2)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "가을 (김유정)",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1900,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EA%B0%80%EC%9D%84_%28%EA%B9%80%EC%9C%A0%EC%A0%95%29",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "가을 (김유정) (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "가을 (김유정) (2)"
+    }
+  ]
+}

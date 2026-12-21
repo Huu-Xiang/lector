@@ -1,0 +1,114 @@
+{
+  "title": "We",
+  "author": "Yevgeny Zamyatin",
+  "level": "B2",
+  "category": "novel",
+  "wordCount": 40185,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/yevgeny-zamyatin/we/gregory-zilboorg",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Foreword"
+    },
+    {
+      "file": "02.md",
+      "title": "Record One"
+    },
+    {
+      "file": "03.md",
+      "title": "Record Two"
+    },
+    {
+      "file": "04.md",
+      "title": "Record Three"
+    },
+    {
+      "file": "05.md",
+      "title": "Record Four"
+    },
+    {
+      "file": "06.md",
+      "title": "Record Five"
+    },
+    {
+      "file": "07.md",
+      "title": "Record Six"
+    },
+    {
+      "file": "08.md",
+      "title": "Record Seven"
+    },
+    {
+      "file": "09.md",
+      "title": "Record Eight"
+    },
+    {
+      "file": "10.md",
+      "title": "Record Nine"
+    },
+    {
+      "file": "11.md",
+      "title": "Record Ten"
+    },
+    {
+      "file": "12.md",
+      "title": "Record Eleven"
+    },
+    {
+      "file": "13.md",
+      "title": "Record Twelve"
+    },
+    {
+      "file": "14.md",
+      "title": "Record Thirteen"
+    },
+    {
+      "file": "15.md",
+      "title": "Record Fourteen"
+    },
+    {
+      "file": "16.md",
+      "title": "Record Fifteen"
+    },
+    {
+      "file": "17.md",
+      "title": "Record Sixteen"
+    },
+    {
+      "file": "18.md",
+      "title": "Record Seventeen"
+    },
+    {
+      "file": "19.md",
+      "title": "Record Eighteen"
+    },
+    {
+      "file": "20.md",
+      "title": "Record Nineteen"
+    },
+    {
+      "file": "21.md",
+      "title": "Record Twenty"
+    },
+    {
+      "file": "22.md",
+      "title": "Record Twenty-One"
+    },
+    {
+      "file": "23.md",
+      "title": "Record Twenty-Two"
+    },
+    {
+      "file": "24.md",
+      "title": "Record Twenty-Three"
+    },
+    {
+      "file": "25.md",
+      "title": "Record Twenty-Four"
+    }
+  ]
+}

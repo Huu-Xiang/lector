@@ -71,7 +71,7 @@ describe('multi-language vocab test data and storage', () => {
   }
 
   for (const [lang, count, pattern] of [
-    ['ko', 16, /^[가-힣]+$/],
+    ['ko', 100, /^[가-힣]+$/],
     ['zh', 23, /^[\u4e00-\u9fff]+$/],
   ] as const) {
     it(`loads complete ${lang} pools and book coverage`, () => {

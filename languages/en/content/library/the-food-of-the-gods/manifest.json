@@ -1,0 +1,62 @@
+{
+  "title": "The Food of the Gods",
+  "author": "H. G. Wells",
+  "level": "B2",
+  "category": "adventure",
+  "wordCount": 74946,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-food-of-the-gods",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I"
+    },
+    {
+      "file": "02.md",
+      "title": "II"
+    },
+    {
+      "file": "03.md",
+      "title": "III"
+    },
+    {
+      "file": "04.md",
+      "title": "IV"
+    },
+    {
+      "file": "05.md",
+      "title": "V"
+    },
+    {
+      "file": "06.md",
+      "title": "I"
+    },
+    {
+      "file": "07.md",
+      "title": "II"
+    },
+    {
+      "file": "08.md",
+      "title": "I"
+    },
+    {
+      "file": "09.md",
+      "title": "II"
+    },
+    {
+      "file": "10.md",
+      "title": "III"
+    },
+    {
+      "file": "11.md",
+      "title": "IV"
+    },
+    {
+      "file": "12.md",
+      "title": "V"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "대동강은 속삭인다",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 3233,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%8C%80%EB%8F%99%EA%B0%95%EC%9D%80_%EC%86%8D%EC%82%AD%EC%9D%B8%EB%8B%A4",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "대동강은 속삭인다 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "대동강은 속삭인다 (2)"
+    },
+    {
+      "file": "03.md",
+      "title": "대동강은 속삭인다 (3)"
+    }
+  ]
+}

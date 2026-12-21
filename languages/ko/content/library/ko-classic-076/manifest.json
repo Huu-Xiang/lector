@@ -1,0 +1,22 @@
+{
+  "title": "벙어리 삼룡이",
+  "author": "한국 고전 · 위키문헌",
+  "level": "B1",
+  "category": "stories",
+  "wordCount": 1784,
+  "source": {
+    "name": "한국어 위키문헌 (Wikisource)",
+    "url": "https://ko.wikisource.org/wiki/%EB%B2%99%EC%96%B4%EB%A6%AC_%EC%82%BC%EB%A3%A1%EC%9D%B4",
+    "license": "Public Domain / CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "벙어리 삼룡이 (1)"
+    },
+    {
+      "file": "02.md",
+      "title": "벙어리 삼룡이 (2)"
+    }
+  ]
+}
