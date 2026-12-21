@@ -1,0 +1,54 @@
+{
+  "title": "This Side of Paradise",
+  "author": "F. Scott Fitzgerald",
+  "level": "B2",
+  "category": "novel",
+  "wordCount": 87427,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/this-side-of-paradise",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I"
+    },
+    {
+      "file": "02.md",
+      "title": "II"
+    },
+    {
+      "file": "03.md",
+      "title": "III"
+    },
+    {
+      "file": "04.md",
+      "title": "IV"
+    },
+    {
+      "file": "05.md",
+      "title": "Interlude"
+    },
+    {
+      "file": "06.md",
+      "title": "I"
+    },
+    {
+      "file": "07.md",
+      "title": "II"
+    },
+    {
+      "file": "08.md",
+      "title": "III"
+    },
+    {
+      "file": "09.md",
+      "title": "IV"
+    },
+    {
+      "file": "10.md",
+      "title": "V"
+    }
+  ]
+}

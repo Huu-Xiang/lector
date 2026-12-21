@@ -1,0 +1,70 @@
+{
+  "title": "Introduction to Business (Reader Edition)",
+  "author": "OpenStax / Lawrence J. Gitman et al.",
+  "level": "B2",
+  "category": "nonfiction",
+  "wordCount": 23723,
+  "source": {
+    "name": "OpenStax",
+    "url": "https://openstax.org/details/books/introduction-business",
+    "license": "CC BY 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Understanding the Business Environment"
+    },
+    {
+      "file": "02.md",
+      "title": "How Business and Economics Work"
+    },
+    {
+      "file": "03.md",
+      "title": "Macroeconomics: The Big Picture"
+    },
+    {
+      "file": "04.md",
+      "title": "Achieving Macroeconomic Goals"
+    },
+    {
+      "file": "05.md",
+      "title": "Microeconomics: Zeroing in on Businesses and Consumers"
+    },
+    {
+      "file": "06.md",
+      "title": "Competing in a Free Market"
+    },
+    {
+      "file": "07.md",
+      "title": "Trends in the Business Environment and Competition"
+    },
+    {
+      "file": "08.md",
+      "title": "The Nature of Business"
+    },
+    {
+      "file": "09.md",
+      "title": "Understanding Business Ethics"
+    },
+    {
+      "file": "10.md",
+      "title": "How Organizations Influence Ethical Conduct"
+    },
+    {
+      "file": "11.md",
+      "title": "Managing a Socially Responsible Business"
+    },
+    {
+      "file": "12.md",
+      "title": "Responsibilities to Stakeholders"
+    },
+    {
+      "file": "13.md",
+      "title": "Trends in Ethics and Corporate Social Responsibility"
+    },
+    {
+      "file": "14.md",
+      "title": "Global Trade in the United States"
+    }
+  ]
+}

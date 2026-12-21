@@ -1,0 +1,58 @@
+{
+  "title": "Money & World Economy: Simple English Reader",
+  "author": "Simple English Wikipedia contributors",
+  "level": "B1",
+  "category": "reader",
+  "wordCount": 8273,
+  "source": {
+    "name": "Simple English Wikipedia",
+    "url": "https://simple.wikipedia.org/",
+    "license": "CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Economics"
+    },
+    {
+      "file": "02.md",
+      "title": "Inflation"
+    },
+    {
+      "file": "03.md",
+      "title": "Stock market"
+    },
+    {
+      "file": "04.md",
+      "title": "Bank"
+    },
+    {
+      "file": "05.md",
+      "title": "Supply and demand"
+    },
+    {
+      "file": "06.md",
+      "title": "Globalization"
+    },
+    {
+      "file": "07.md",
+      "title": "Cryptocurrency"
+    },
+    {
+      "file": "08.md",
+      "title": "Gross domestic product"
+    },
+    {
+      "file": "09.md",
+      "title": "Money"
+    },
+    {
+      "file": "10.md",
+      "title": "Tax"
+    },
+    {
+      "file": "11.md",
+      "title": "Capitalism"
+    }
+  ]
+}

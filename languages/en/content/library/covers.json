@@ -5,11 +5,29 @@
     "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
     "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
   },
+  "a-connecticut-yankee-in-king-arthur-s-court": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
+  },
+  "a-girl-of-the-limberlost": {
+    "file": "anna-karenina.webp",
+    "kind": "art",
+    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
+    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
+  },
   "a-little-princess": {
     "file": "a-little-princess.webp",
     "kind": "art",
     "credit": "Sara Crewe and Becky, illustration by Harold Piffard for A Little Princess (Frederick Warne & Co., 1905)",
     "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_Sara_Crewe_(right)_and_Becky_(left)_in_A_Little_Princess_(Frederick_Warne_%26_Co.%2C_1905).jpg"
+  },
+  "a-princess-of-mars": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "a-study-in-scarlet": {
     "file": "a-study-in-scarlet.webp",
@@ -18,6 +36,12 @@
     "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
   },
   "a-tale-of-two-cities": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
+  },
+  "adventures-of-huckleberry-finn": {
     "file": "a-tale-of-two-cities.webp",
     "kind": "art",
     "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
@@ -71,11 +95,23 @@
     "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
     "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
   },
+  "anne-of-avonlea": {
+    "file": "aldine-first-reader.webp",
+    "kind": "art",
+    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
+    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
+  },
   "anne-of-green-gables": {
     "file": "anne-of-green-gables.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/45"
+  },
+  "anne-of-the-island": {
+    "file": "aldine-first-reader.webp",
+    "kind": "art",
+    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
+    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
   },
   "apology": {
     "file": "apology.webp",
@@ -88,6 +124,18 @@
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/103"
+  },
+  "at-the-back-of-the-north-wind": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
+  "at-the-earth-s-core": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "autobiography-of-benjamin-franklin": {
     "file": "autobiography-of-benjamin-franklin.webp",
@@ -107,11 +155,23 @@
     "credit": "Adriaan van der Hoop’s Trotter “De Vlugge” (The Fast One) in a Meadow, a painting completed in 1828 by Anthony Oberman",
     "source": "https://github.com/standardebooks/anna-sewell_black-beauty"
   },
+  "cast-upon-the-breakers": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
+  },
   "chuang-tzu": {
     "file": "chuang-tzu.webp",
     "kind": "art",
     "credit": "Zhuangzi Dreaming of a Butterfly, ink on silk, Lu Zhi, mid-16th century",
     "source": "https://commons.wikimedia.org/wiki/File:Dschuang-Dsi-Schmetterlingstraum-Zhuangzi-Butterfly-Dream.jpg"
+  },
+  "clotelle-or-the-colored-heroine": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
   },
   "crime-and-punishment": {
     "file": "crime-and-punishment.webp",
@@ -149,6 +209,12 @@
     "credit": "Portrait of René Descartes, a painting completed circa 1655 by Frans Hals",
     "source": "https://github.com/standardebooks/rene-descartes_philosophical-works_john-veitch"
   },
+  "dorothy-and-the-wizard-in-oz": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
   "dr-jekyll-and-mr-hyde": {
     "file": "dr-jekyll-and-mr-hyde.webp",
     "kind": "book",
@@ -160,6 +226,18 @@
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/345"
+  },
+  "dream-days": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
+  "dubliners": {
+    "file": "dubliners.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Dubliners)",
+    "source": "https://github.com/standardebooks/james-joyce_dubliners"
   },
   "emma": {
     "file": "emma.webp",
@@ -173,6 +251,24 @@
     "credit": "The Well of the World's End, plate for English Fairy Tales, John D. Batten, 1890",
     "source": "https://commons.wikimedia.org/wiki/File:Page_227_illustration_in_English_Fairy_Tales.png"
   },
+  "fables": {
+    "file": "aesops-fables.webp",
+    "kind": "art",
+    "credit": "The Fox Visiting the Heron, a painting completed between 1630 and 1640 by Frans Snyders",
+    "source": "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones"
+  },
+  "fantastic-fables": {
+    "file": "aesops-fables.webp",
+    "kind": "art",
+    "credit": "The Fox Visiting the Heron, a painting completed between 1630 and 1640 by Frans Snyders",
+    "source": "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones"
+  },
+  "far-from-the-madding-crowd": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "fifty-famous-stories-retold": {
     "file": "fifty-famous-stories-retold.webp",
     "kind": "art",
@@ -185,11 +281,29 @@
     "credit": "Zandafgraving, a painting completed in 1839 by Johannes Tavenraat",
     "source": "https://github.com/standardebooks/e-nesbit_five-children-and-it"
   },
+  "flatland-a-romance-of-many-dimensions": {
+    "file": "beyond-good-and-evil.webp",
+    "kind": "art",
+    "credit": "The Garden of Earthly Delights, a painting completed between 1490 and 1510 by Hieronymus Bosch",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern"
+  },
+  "flower-fables": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
   "frankenstein": {
     "file": "frankenstein.webp",
     "kind": "art",
     "credit": "Portrait of Adam, a painting completed in 1578 by Giuseppe Arcimboldo",
     "source": "https://github.com/standardebooks/mary-shelley_frankenstein"
+  },
+  "from-the-earth-to-the-moon-and-round-the-moon": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "fundamental-principles-of-the-metaphysic-of-morals": {
     "file": "fundamental-principles-of-the-metaphysic-of-morals.webp",
@@ -233,17 +347,47 @@
     "credit": "Spring in the Alps, a painting completed in 1897 by Giovanni Segantini",
     "source": "https://github.com/standardebooks/johanna-spyri_heidi_elisabeth-p-stork"
   },
+  "herland": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
+  },
+  "indian-boyhood": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "jane-eyre": {
     "file": "jane-eyre.webp",
     "kind": "art",
     "credit": "Portrait of a Young Girl, a painting completed between 1903 and 1904 by Vilhelm Hammershøi",
     "source": "https://github.com/standardebooks/charlotte-bronte_jane-eyre"
   },
+  "jungle-tales-of-tarzan": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "just-david": {
+    "file": "anna-karenina.webp",
+    "kind": "art",
+    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
+    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
+  },
   "just-so-stories": {
     "file": "just-so-stories.webp",
     "kind": "art",
     "credit": "How the Camel Got His Hump, a painting completed in 1912 by Joseph M. Gleeson",
     "source": "https://github.com/standardebooks/rudyard-kipling_just-so-stories"
+  },
+  "kidnapped": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
   },
   "kittens-and-cats": {
     "file": "kittens-and-cats.webp",
@@ -268,6 +412,12 @@
     "kind": "art",
     "credit": "They All Drew to the Fire, a painting completed in 1915 by Jessie Willcox Smith",
     "source": "https://github.com/standardebooks/louisa-may-alcott_little-women"
+  },
+  "mansfield-park": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "martin-eden": {
     "file": "martin-eden.webp",
@@ -317,6 +467,18 @@
     "credit": "The Flying Dutchman, a painting completed in 1887 by Albert Pinkham Ryder",
     "source": "https://github.com/standardebooks/herman-melville_moby-dick"
   },
+  "mrs-dalloway": {
+    "file": "mrs-dalloway.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Mrs. Dalloway)",
+    "source": "https://github.com/standardebooks/virginia-woolf_mrs-dalloway"
+  },
+  "narrative-of-the-life-of-frederick-douglass": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
+  },
   "nature-emerson": {
     "file": "nature-emerson.webp",
     "kind": "art",
@@ -329,11 +491,23 @@
     "credit": "The School of Athens, a painting completed in 1511 by Raphael",
     "source": "https://github.com/standardebooks/aristotle_nicomachean-ethics_f-h-peters"
   },
+  "o-pioneers": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "of-human-bondage": {
     "file": "of-human-bondage.webp",
     "kind": "art",
     "credit": "Portrait of Fyodor Shalyapin, a painting completed in 1905 by Konstantin Korovin",
     "source": "https://github.com/standardebooks/w-somerset-maugham_of-human-bondage"
+  },
+  "old-indian-legends": {
+    "file": "aesops-fables.webp",
+    "kind": "art",
+    "credit": "The Fox Visiting the Heron, a painting completed between 1630 and 1640 by Frans Snyders",
+    "source": "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones"
   },
   "oliver-twist": {
     "file": "oliver-twist.webp",
@@ -347,11 +521,35 @@
     "credit": "Liberty Leading the People, a painting completed in 1830 by Eugène Delacroix",
     "source": "https://github.com/standardebooks/john-stuart-mill_on-liberty"
   },
+  "on-the-duty-of-civil-disobedience": {
+    "file": "apology.webp",
+    "kind": "art",
+    "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
+    "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
+  },
+  "openstax-intro-to-business": {
+    "file": "autobiography-of-benjamin-franklin.webp",
+    "kind": "art",
+    "credit": "Public domain portrait art via Readfox Library",
+    "source": "https://openstax.org/details/books/introduction-business"
+  },
   "pascals-pensees": {
     "file": "pascals-pensees.webp",
     "kind": "art",
     "credit": "Portrait of Blaise Pascal, a painting of about 1690 after François II Quesnel (Château de Versailles)",
     "source": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG"
+  },
+  "paul-prescott-s-charge": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
+  },
+  "penrod": {
+    "file": "aldine-first-reader.webp",
+    "kind": "art",
+    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
+    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
   },
   "persuasion": {
     "file": "persuasion.webp",
@@ -395,6 +593,48 @@
     "credit": "At the Mirror, a painting completed in 1827 by Georg Friedrich Kersting",
     "source": "https://github.com/standardebooks/jane-austen_sense-and-sensibility"
   },
+  "short-fiction-fitzgerald": {
+    "file": "short-fiction-fitzgerald.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Jazz Age Short Stories)",
+    "source": "https://github.com/standardebooks/f-scott-fitzgerald_short-fiction"
+  },
+  "short-fiction-lovecraft": {
+    "file": "short-fiction-lovecraft.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Cosmic Horror Stories)",
+    "source": "https://github.com/standardebooks/h-p-lovecraft_short-fiction"
+  },
+  "short-reads-science-and-travel-1": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "simple-reader-modern-history": {
+    "file": "around-the-world-in-eighty-days.webp",
+    "kind": "art",
+    "credit": "Public domain illustration art via Readfox Library",
+    "source": "https://simple.wikipedia.org/"
+  },
+  "simple-reader-money-and-economy": {
+    "file": "on-liberty.webp",
+    "kind": "art",
+    "credit": "Public domain classical painting via Readfox Library",
+    "source": "https://simple.wikipedia.org/"
+  },
+  "simple-reader-space-and-science": {
+    "file": "the-war-of-the-worlds.webp",
+    "kind": "art",
+    "credit": "Public domain illustration art via Readfox Library",
+    "source": "https://simple.wikipedia.org/"
+  },
+  "simple-reader-tech-and-ai": {
+    "file": "the-time-machine.webp",
+    "kind": "art",
+    "credit": "Public domain illustration art via Readfox Library",
+    "source": "https://simple.wikipedia.org/"
+  },
   "stories-from-hans-andersen": {
     "file": "stories-from-hans-andersen.webp",
     "kind": "art",
@@ -425,11 +665,29 @@
     "credit": "The Kangxi Emperor's Southern Inspection Tour, Scroll Three: Ji'nan to Mount Tai, a painting completed in 1698 by Wang Hui",
     "source": "https://github.com/standardebooks/laozi_tao-te-ching_james-legge"
   },
+  "tarzan-and-the-jewels-of-opar": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "tarzan-of-the-apes": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "tess-of-the-durbervilles": {
     "file": "tess-of-the-durbervilles.webp",
     "kind": "art",
     "credit": "The Milkmaid of Bordeaux, a painting completed in 1827 by Francisco Goya",
     "source": "https://github.com/standardebooks/thomas-hardy_tess-of-the-durbervilles"
+  },
+  "the-30-000-bequest-and-other-stories": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
   },
   "the-adventures-of-pinocchio": {
     "file": "the-adventures-of-pinocchio.webp",
@@ -455,11 +713,35 @@
     "credit": "Portrait of the Imperial Bodyguard Zhanyinbao, a painting completed in 1760 by an unknown artist",
     "source": "https://github.com/standardebooks/sun-tzu_the-art-of-war_lionel-giles"
   },
+  "the-awakening-and-selected-short-stories": {
+    "file": "anna-karenina.webp",
+    "kind": "art",
+    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
+    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
+  },
+  "the-beasts-of-tarzan": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "the-call-of-the-wild": {
     "file": "the-call-of-the-wild.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/215"
+  },
+  "the-cash-boy": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
+  },
+  "the-communist-manifesto": {
+    "file": "apology.webp",
+    "kind": "art",
+    "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
+    "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
   },
   "the-consolation-of-philosophy": {
     "file": "the-consolation-of-philosophy.webp",
@@ -479,11 +761,41 @@
     "credit": "Portrait of Francis Bacon, Paul van Somer (attributed), 1617",
     "source": "https://commons.wikimedia.org/wiki/File:Somer_Francis_Bacon.jpg"
   },
+  "the-federalist-papers": {
+    "file": "apology.webp",
+    "kind": "art",
+    "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
+    "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
+  },
+  "the-forged-coupon-and-other-stories": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
+  },
   "the-four-million": {
     "file": "the-four-million.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/2776"
+  },
+  "the-gods-of-mars": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "the-golden-age": {
+    "file": "aldine-first-reader.webp",
+    "kind": "art",
+    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
+    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
+  },
+  "the-golden-road": {
+    "file": "aldine-first-reader.webp",
+    "kind": "art",
+    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
+    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
   },
   "the-great-gatsby": {
     "file": "the-great-gatsby.webp",
@@ -497,11 +809,29 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/30120"
   },
+  "the-haunted-bookshop": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
+  "the-haunted-hotel-a-mystery-of-modern-venice": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
   "the-hound-of-the-baskervilles": {
     "file": "the-hound-of-the-baskervilles.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/2852"
+  },
+  "the-innocence-of-father-brown": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
   },
   "the-invisible-man": {
     "file": "the-invisible-man.webp",
@@ -509,11 +839,23 @@
     "credit": "Village in the Snow, a painting completed in 1894 by Paul Gauguin",
     "source": "https://github.com/standardebooks/h-g-wells_the-invisible-man"
   },
+  "the-island-of-doctor-moreau": {
+    "file": "the-island-of-doctor-moreau.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Island of Doctor Moreau)",
+    "source": "https://github.com/standardebooks/h-g-wells_the-island-of-doctor-moreau"
+  },
   "the-jungle-book": {
     "file": "the-jungle-book.webp",
     "kind": "art",
     "credit": "The Day of Reckoning, a painting completed circa 1900 by Cuthbert Edmund Swan",
     "source": "https://github.com/standardebooks/rudyard-kipling_the-jungle-book"
+  },
+  "the-legend-of-sleepy-hollow": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
   },
   "the-little-red-hen": {
     "file": "the-little-red-hen.webp",
@@ -521,11 +863,59 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/18735"
   },
+  "the-lost-continent": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "the-lost-prince": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
+  },
+  "the-lost-world": {
+    "file": "the-lost-world.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Lost World)",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_the-lost-world"
+  },
+  "the-magic-of-oz": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
+  "the-marvelous-land-of-oz": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
+  "the-master-key": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "the-memoirs-of-sherlock-holmes": {
     "file": "the-memoirs-of-sherlock-holmes.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/834"
+  },
+  "the-merry-men-and-other-tales-and-fables": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
+  "the-monster-men": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "the-moon-and-sixpence": {
     "file": "the-moon-and-sixpence.webp",
@@ -533,11 +923,29 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/222"
   },
+  "the-moonstone": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
+  "the-phantom-of-the-opera": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
   "the-picture-of-dorian-gray": {
     "file": "the-picture-of-dorian-gray.webp",
     "kind": "art",
     "credit": "The Garden, a painting completed in 1899 by John Collier",
     "source": "https://github.com/standardebooks/oscar-wilde_the-picture-of-dorian-gray"
+  },
+  "the-poison-belt": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "the-prince": {
     "file": "the-prince.webp",
@@ -550,6 +958,12 @@
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/1837"
+  },
+  "the-prisoner-of-zenda": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
   },
   "the-problems-of-philosophy": {
     "file": "the-problems-of-philosophy.webp",
@@ -569,6 +983,12 @@
     "credit": "La Gare de Saint-Lazare, a painting completed in 1877 by Claude Monet",
     "source": "https://github.com/standardebooks/e-nesbit_the-railway-children"
   },
+  "the-red-badge-of-courage": {
+    "file": "anna-karenina.webp",
+    "kind": "art",
+    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
+    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
+  },
   "the-republic": {
     "file": "the-republic.webp",
     "kind": "art",
@@ -581,11 +1001,23 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/108"
   },
+  "the-return-of-tarzan": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
   "the-scarlet-letter": {
     "file": "the-scarlet-letter.webp",
     "kind": "art",
     "credit": "The Scarlet Letter, a painting completed in 1861 by Hugues Merle",
     "source": "https://github.com/standardebooks/nathaniel-hawthorne_the-scarlet-letter"
+  },
+  "the-scarlet-pimpernel": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
   },
   "the-secret-garden": {
     "file": "the-secret-garden.webp",
@@ -604,6 +1036,18 @@
     "kind": "art",
     "credit": "Jean-Jacques Rousseau, a painting completed in 1766 by Allan Ramsay",
     "source": "https://github.com/standardebooks/jean-jacques-rousseau_the-social-contract_g-d-h-cole"
+  },
+  "the-son-of-tarzan": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "the-song-of-the-lark": {
+    "file": "anna-karenina.webp",
+    "kind": "art",
+    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
+    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
   },
   "the-story-of-my-life": {
     "file": "the-story-of-my-life.webp",
@@ -683,6 +1127,12 @@
     "credit": "The Black Marble Clock, a painting completed circa 1870 by Paul Cézanne",
     "source": "https://github.com/standardebooks/h-g-wells_the-time-machine"
   },
+  "the-turn-of-the-screw": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
   "the-velveteen-rabbit": {
     "file": "the-velveteen-rabbit.webp",
     "kind": "art",
@@ -695,11 +1145,29 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/36"
   },
+  "the-warlord-of-mars": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "the-white-people": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
   "the-wind-in-the-willows": {
     "file": "the-wind-in-the-willows.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/289"
+  },
+  "the-wisdom-of-father-brown": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
   },
   "the-wonderful-wizard-of-oz": {
     "file": "the-wonderful-wizard-of-oz.webp",
@@ -707,17 +1175,59 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/55"
   },
+  "this-side-of-paradise": {
+    "file": "this-side-of-paradise.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (This Side of Paradise)",
+    "source": "https://github.com/standardebooks/f-scott-fitzgerald_this-side-of-paradise"
+  },
+  "through-the-looking-glass": {
+    "file": "andersens-fairy-tales.webp",
+    "kind": "art",
+    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
+    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
+  },
   "thus-spake-zarathustra": {
     "file": "thus-spake-zarathustra.webp",
     "kind": "art",
     "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
     "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
+  "thuvia-maid-of-mars": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "to-the-lighthouse": {
+    "file": "to-the-lighthouse.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (To the Lighthouse)",
+    "source": "https://github.com/standardebooks/virginia-woolf_to-the-lighthouse"
+  },
+  "tom-sawyer-abroad": {
+    "file": "a-tale-of-two-cities.webp",
+    "kind": "art",
+    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
+    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
+  },
+  "tom-sawyer-detective": {
+    "file": "a-study-in-scarlet.webp",
+    "kind": "art",
+    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
+    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+  },
   "treasure-island": {
     "file": "treasure-island.webp",
     "kind": "book",
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/120"
+  },
+  "twenty-thousand-leagues-under-the-sea": {
+    "file": "thus-spake-zarathustra.webp",
+    "kind": "art",
+    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
+    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
   "vanity-fair": {
     "file": "vanity-fair.webp",
@@ -737,6 +1247,12 @@
     "credit": "1807, Friedland, a painting completed between 1861 and 1875 by Ernest Meissonier",
     "source": "https://github.com/standardebooks/leo-tolstoy_war-and-peace_louise-maude_aylmer-maude"
   },
+  "what-is-man-and-other-essays": {
+    "file": "a-christmas-carol.webp",
+    "kind": "art",
+    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
+    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
+  },
   "white-fang": {
     "file": "white-fang.webp",
     "kind": "book",
@@ -748,455 +1264,5 @@
     "kind": "art",
     "credit": "Edith Villiers, a painting completed in 1862 by George Frederic Watts",
     "source": "https://github.com/standardebooks/emily-bronte_wuthering-heights"
-  },
-  "short-reads-science-and-travel-1": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "through-the-looking-glass": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "anne-of-the-island": {
-    "file": "aldine-first-reader.webp",
-    "kind": "art",
-    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
-    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
-  },
-  "the-legend-of-sleepy-hollow": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-song-of-the-lark": {
-    "file": "anna-karenina.webp",
-    "kind": "art",
-    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
-    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
-  },
-  "the-marvelous-land-of-oz": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "anne-of-avonlea": {
-    "file": "aldine-first-reader.webp",
-    "kind": "art",
-    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
-    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
-  },
-  "a-girl-of-the-limberlost": {
-    "file": "anna-karenina.webp",
-    "kind": "art",
-    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
-    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
-  },
-  "adventures-of-huckleberry-finn": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "mansfield-park": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "flower-fables": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "at-the-back-of-the-north-wind": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "the-turn-of-the-screw": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "clotelle-or-the-colored-heroine": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "the-golden-age": {
-    "file": "aldine-first-reader.webp",
-    "kind": "art",
-    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
-    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
-  },
-  "dream-days": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "old-indian-legends": {
-    "file": "aesops-fables.webp",
-    "kind": "art",
-    "credit": "The Fox Visiting the Heron, a painting completed between 1630 and 1640 by Frans Snyders",
-    "source": "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones"
-  },
-  "the-golden-road": {
-    "file": "aldine-first-reader.webp",
-    "kind": "art",
-    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
-    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
-  },
-  "the-cash-boy": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "indian-boyhood": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "paul-prescott-s-charge": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "fables": {
-    "file": "aesops-fables.webp",
-    "kind": "art",
-    "credit": "The Fox Visiting the Heron, a painting completed between 1630 and 1640 by Frans Snyders",
-    "source": "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones"
-  },
-  "the-merry-men-and-other-tales-and-fables": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "fantastic-fables": {
-    "file": "aesops-fables.webp",
-    "kind": "art",
-    "credit": "The Fox Visiting the Heron, a painting completed between 1630 and 1640 by Frans Snyders",
-    "source": "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones"
-  },
-  "the-lost-prince": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "cast-upon-the-breakers": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "the-master-key": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-magic-of-oz": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "penrod": {
-    "file": "aldine-first-reader.webp",
-    "kind": "art",
-    "credit": "Nurse Reading to a Little Girl, Mary Cassatt, 1895",
-    "source": "https://commons.wikimedia.org/wiki/File:Nurse_Reading_to_a_Little_Girl_MET_DT7250.jpg"
-  },
-  "the-white-people": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "kidnapped": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "dorothy-and-the-wizard-in-oz": {
-    "file": "andersens-fairy-tales.webp",
-    "kind": "art",
-    "credit": "The Snow Queen, from Stories from Hans Andersen, Edmund Dulac, 1911",
-    "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Snow_Queen.jpg"
-  },
-  "just-david": {
-    "file": "anna-karenina.webp",
-    "kind": "art",
-    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
-    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
-  },
-  "a-princess-of-mars": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-gods-of-mars": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-warlord-of-mars": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "thuvia-maid-of-mars": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "tarzan-of-the-apes": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-scarlet-pimpernel": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "from-the-earth-to-the-moon-and-round-the-moon": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-beasts-of-tarzan": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-return-of-tarzan": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "a-connecticut-yankee-in-king-arthur-s-court": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "tom-sawyer-abroad": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "tom-sawyer-detective": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-son-of-tarzan": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "tarzan-and-the-jewels-of-opar": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "flatland-a-romance-of-many-dimensions": {
-    "file": "beyond-good-and-evil.webp",
-    "kind": "art",
-    "credit": "The Garden of Earthly Delights, a painting completed between 1490 and 1510 by Hieronymus Bosch",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_beyond-good-and-evil_helen-zimmern"
-  },
-  "jungle-tales-of-tarzan": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-prisoner-of-zenda": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "at-the-earth-s-core": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-monster-men": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-lost-continent": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-30-000-bequest-and-other-stories": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "the-lost-world": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-poison-belt": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-island-of-doctor-moreau": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-moonstone": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-awakening-and-selected-short-stories": {
-    "file": "anna-karenina.webp",
-    "kind": "art",
-    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
-    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
-  },
-  "the-haunted-bookshop": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-haunted-hotel-a-mystery-of-modern-venice": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "twenty-thousand-leagues-under-the-sea": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "the-innocence-of-father-brown": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-phantom-of-the-opera": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-wisdom-of-father-brown": {
-    "file": "a-study-in-scarlet.webp",
-    "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
-  },
-  "the-forged-coupon-and-other-stories": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "the-federalist-papers": {
-    "file": "apology.webp",
-    "kind": "art",
-    "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
-    "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
-  },
-  "the-communist-manifesto": {
-    "file": "apology.webp",
-    "kind": "art",
-    "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
-    "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
-  },
-  "narrative-of-the-life-of-frederick-douglass": {
-    "file": "a-tale-of-two-cities.webp",
-    "kind": "art",
-    "credit": "Camille Desmoulins au Palais-Royal, a painting completed in 1888 by Félix-Joseph Barrias",
-    "source": "https://github.com/standardebooks/charles-dickens_a-tale-of-two-cities"
-  },
-  "far-from-the-madding-crowd": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "herland": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "o-pioneers": {
-    "file": "thus-spake-zarathustra.webp",
-    "kind": "art",
-    "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
-    "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
-  },
-  "on-the-duty-of-civil-disobedience": {
-    "file": "apology.webp",
-    "kind": "art",
-    "credit": "L'Ecole de Platon, a painting completed in 1898 by Jean Delville",
-    "source": "https://github.com/standardebooks/plato_dialogues_benjamin-jowett"
-  },
-  "what-is-man-and-other-essays": {
-    "file": "a-christmas-carol.webp",
-    "kind": "art",
-    "credit": "The New Bonnet, a painting completed in 1876 by Eastman Johnson",
-    "source": "https://github.com/standardebooks/charles-dickens_a-christmas-carol"
-  },
-  "the-red-badge-of-courage": {
-    "file": "anna-karenina.webp",
-    "kind": "art",
-    "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
-    "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
   }
 }

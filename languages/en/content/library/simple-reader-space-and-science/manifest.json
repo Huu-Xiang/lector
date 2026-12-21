@@ -1,0 +1,62 @@
+{
+  "title": "Space & Our Planet: Simple English Reader",
+  "author": "Simple English Wikipedia contributors",
+  "level": "A2",
+  "category": "reader",
+  "wordCount": 32739,
+  "source": {
+    "name": "Simple English Wikipedia",
+    "url": "https://simple.wikipedia.org/",
+    "license": "CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Black hole"
+    },
+    {
+      "file": "02.md",
+      "title": "Mars"
+    },
+    {
+      "file": "03.md",
+      "title": "Solar System"
+    },
+    {
+      "file": "04.md",
+      "title": "Climate change"
+    },
+    {
+      "file": "05.md",
+      "title": "DNA"
+    },
+    {
+      "file": "06.md",
+      "title": "Evolution"
+    },
+    {
+      "file": "07.md",
+      "title": "Volcano"
+    },
+    {
+      "file": "08.md",
+      "title": "Ocean"
+    },
+    {
+      "file": "09.md",
+      "title": "Gravity"
+    },
+    {
+      "file": "10.md",
+      "title": "Earthquake"
+    },
+    {
+      "file": "11.md",
+      "title": "Milky Way"
+    },
+    {
+      "file": "12.md",
+      "title": "Global warming"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "title": "Jazz Age Short Stories",
+  "author": "F. Scott Fitzgerald",
+  "level": "B2",
+  "category": "stories",
+  "wordCount": 105894,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/short-fiction",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Tarquin of Cheapside"
+    },
+    {
+      "file": "02.md",
+      "title": "Porcelain and Pink"
+    },
+    {
+      "file": "03.md",
+      "title": "Head and Shoulders"
+    },
+    {
+      "file": "04.md",
+      "title": "Benediction"
+    },
+    {
+      "file": "05.md",
+      "title": "Dalyrimple Goes Wrong"
+    },
+    {
+      "file": "06.md",
+      "title": "Mr. Icky"
+    },
+    {
+      "file": "07.md",
+      "title": "The Camel’s Back"
+    },
+    {
+      "file": "08.md",
+      "title": "Bernice Bobs Her Hair"
+    },
+    {
+      "file": "09.md",
+      "title": "The Ice Palace"
+    },
+    {
+      "file": "10.md",
+      "title": "The Offshore Pirate"
+    },
+    {
+      "file": "11.md",
+      "title": "The Cut-Glass Bowl"
+    },
+    {
+      "file": "12.md",
+      "title": "The Four Fists"
+    },
+    {
+      "file": "13.md",
+      "title": "May Day"
+    },
+    {
+      "file": "14.md",
+      "title": "The Jelly-Bean"
+    },
+    {
+      "file": "15.md",
+      "title": "The Lees of Happiness"
+    }
+  ]
+}

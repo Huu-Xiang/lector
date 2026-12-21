@@ -1,0 +1,66 @@
+{
+  "title": "Mrs. Dalloway",
+  "author": "Virginia Woolf",
+  "level": "C1",
+  "category": "novel",
+  "wordCount": 63854,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Part 1"
+    },
+    {
+      "file": "02.md",
+      "title": "Part 2"
+    },
+    {
+      "file": "03.md",
+      "title": "Part 3"
+    },
+    {
+      "file": "04.md",
+      "title": "Part 4"
+    },
+    {
+      "file": "05.md",
+      "title": "Part 5"
+    },
+    {
+      "file": "06.md",
+      "title": "Part 6"
+    },
+    {
+      "file": "07.md",
+      "title": "Part 7"
+    },
+    {
+      "file": "08.md",
+      "title": "Part 8"
+    },
+    {
+      "file": "09.md",
+      "title": "Part 9"
+    },
+    {
+      "file": "10.md",
+      "title": "Part 10"
+    },
+    {
+      "file": "11.md",
+      "title": "Part 11"
+    },
+    {
+      "file": "12.md",
+      "title": "Part 12"
+    },
+    {
+      "file": "13.md",
+      "title": "Part 13"
+    }
+  ]
+}

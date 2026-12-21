@@ -1,0 +1,74 @@
+{
+  "title": "Cosmic Horror Stories",
+  "author": "H. P. Lovecraft",
+  "level": "B2",
+  "category": "stories",
+  "wordCount": 44779,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-p-lovecraft/short-fiction",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "The Alchemist"
+    },
+    {
+      "file": "02.md",
+      "title": "A Reminiscence of Dr. Samuel Johnson"
+    },
+    {
+      "file": "03.md",
+      "title": "Beyond the Wall of Sleep"
+    },
+    {
+      "file": "04.md",
+      "title": "Dagon"
+    },
+    {
+      "file": "05.md",
+      "title": "The White Ship"
+    },
+    {
+      "file": "06.md",
+      "title": "The Statement of Randolph Carter"
+    },
+    {
+      "file": "07.md",
+      "title": "Nyarlathotep"
+    },
+    {
+      "file": "08.md",
+      "title": "Polaris"
+    },
+    {
+      "file": "09.md",
+      "title": "Ex Oblivione"
+    },
+    {
+      "file": "10.md",
+      "title": "Facts Concerning the Late Arthur Jermyn and His Family1"
+    },
+    {
+      "file": "11.md",
+      "title": "The Picture in the House"
+    },
+    {
+      "file": "12.md",
+      "title": "The Music of Erich Zann"
+    },
+    {
+      "file": "13.md",
+      "title": "Celephaïs"
+    },
+    {
+      "file": "14.md",
+      "title": "The Lurking Fear"
+    },
+    {
+      "file": "15.md",
+      "title": "Hypnos"
+    }
+  ]
+}

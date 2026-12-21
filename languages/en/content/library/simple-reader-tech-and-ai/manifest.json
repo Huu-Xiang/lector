@@ -1,0 +1,62 @@
+{
+  "title": "Modern Tech & AI: Simple English Reader",
+  "author": "Simple English Wikipedia contributors",
+  "level": "A2",
+  "category": "reader",
+  "wordCount": 14212,
+  "source": {
+    "name": "Simple English Wikipedia",
+    "url": "https://simple.wikipedia.org/",
+    "license": "CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Artificial intelligence"
+    },
+    {
+      "file": "02.md",
+      "title": "Internet"
+    },
+    {
+      "file": "03.md",
+      "title": "Smartphone"
+    },
+    {
+      "file": "04.md",
+      "title": "Computer"
+    },
+    {
+      "file": "05.md",
+      "title": "Robot"
+    },
+    {
+      "file": "06.md",
+      "title": "Electric vehicle"
+    },
+    {
+      "file": "07.md",
+      "title": "Quantum computer"
+    },
+    {
+      "file": "08.md",
+      "title": "Social network service"
+    },
+    {
+      "file": "09.md",
+      "title": "Cryptography"
+    },
+    {
+      "file": "10.md",
+      "title": "World Wide Web"
+    },
+    {
+      "file": "11.md",
+      "title": "Global Positioning System"
+    },
+    {
+      "file": "12.md",
+      "title": "Cloud computing"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "title": "To the Lighthouse",
+  "author": "Virginia Woolf",
+  "level": "C1",
+  "category": "novel",
+  "wordCount": 69581,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/virginia-woolf/to-the-lighthouse",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I"
+    },
+    {
+      "file": "02.md",
+      "title": "III"
+    },
+    {
+      "file": "03.md",
+      "title": "IV"
+    },
+    {
+      "file": "04.md",
+      "title": "V"
+    },
+    {
+      "file": "05.md",
+      "title": "VI"
+    },
+    {
+      "file": "06.md",
+      "title": "VII"
+    },
+    {
+      "file": "07.md",
+      "title": "VIII"
+    },
+    {
+      "file": "08.md",
+      "title": "IX"
+    },
+    {
+      "file": "09.md",
+      "title": "X"
+    },
+    {
+      "file": "10.md",
+      "title": "XI"
+    },
+    {
+      "file": "11.md",
+      "title": "XII"
+    },
+    {
+      "file": "12.md",
+      "title": "XIII"
+    },
+    {
+      "file": "13.md",
+      "title": "XIV"
+    },
+    {
+      "file": "14.md",
+      "title": "XVI"
+    },
+    {
+      "file": "15.md",
+      "title": "XVII"
+    },
+    {
+      "file": "16.md",
+      "title": "XVIII"
+    },
+    {
+      "file": "17.md",
+      "title": "XIX"
+    },
+    {
+      "file": "18.md",
+      "title": "II"
+    },
+    {
+      "file": "19.md",
+      "title": "III"
+    },
+    {
+      "file": "20.md",
+      "title": "IV"
+    },
+    {
+      "file": "21.md",
+      "title": "V"
+    },
+    {
+      "file": "22.md",
+      "title": "VI"
+    },
+    {
+      "file": "23.md",
+      "title": "VII"
+    },
+    {
+      "file": "24.md",
+      "title": "VIII"
+    },
+    {
+      "file": "25.md",
+      "title": "IX"
+    },
+    {
+      "file": "26.md",
+      "title": "X"
+    },
+    {
+      "file": "27.md",
+      "title": "I"
+    },
+    {
+      "file": "28.md",
+      "title": "II"
+    },
+    {
+      "file": "29.md",
+      "title": "III"
+    },
+    {
+      "file": "30.md",
+      "title": "IV"
+    },
+    {
+      "file": "31.md",
+      "title": "V"
+    },
+    {
+      "file": "32.md",
+      "title": "VII"
+    },
+    {
+      "file": "33.md",
+      "title": "VIII"
+    },
+    {
+      "file": "34.md",
+      "title": "X"
+    },
+    {
+      "file": "35.md",
+      "title": "XI"
+    },
+    {
+      "file": "36.md",
+      "title": "XII"
+    },
+    {
+      "file": "37.md",
+      "title": "XIII"
+    }
+  ]
+}

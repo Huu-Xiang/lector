@@ -1,0 +1,74 @@
+{
+  "title": "Dubliners",
+  "author": "James Joyce",
+  "level": "B2",
+  "category": "stories",
+  "wordCount": 68689,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/james-joyce/dubliners",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "The Sisters"
+    },
+    {
+      "file": "02.md",
+      "title": "An Encounter"
+    },
+    {
+      "file": "03.md",
+      "title": "Araby"
+    },
+    {
+      "file": "04.md",
+      "title": "Eveline"
+    },
+    {
+      "file": "05.md",
+      "title": "After the Race"
+    },
+    {
+      "file": "06.md",
+      "title": "Two Gallants"
+    },
+    {
+      "file": "07.md",
+      "title": "The Boarding House"
+    },
+    {
+      "file": "08.md",
+      "title": "A Little Cloud"
+    },
+    {
+      "file": "09.md",
+      "title": "Counterparts"
+    },
+    {
+      "file": "10.md",
+      "title": "Clay"
+    },
+    {
+      "file": "11.md",
+      "title": "A Painful Case"
+    },
+    {
+      "file": "12.md",
+      "title": "Ivy Day in the Committee Room"
+    },
+    {
+      "file": "13.md",
+      "title": "A Mother"
+    },
+    {
+      "file": "14.md",
+      "title": "Grace"
+    },
+    {
+      "file": "15.md",
+      "title": "The Dead"
+    }
+  ]
+}

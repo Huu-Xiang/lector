@@ -1,0 +1,62 @@
+{
+  "title": "Modern World & Great Minds: Simple English Reader",
+  "author": "Simple English Wikipedia contributors",
+  "level": "B1",
+  "category": "reader",
+  "wordCount": 16303,
+  "source": {
+    "name": "Simple English Wikipedia",
+    "url": "https://simple.wikipedia.org/",
+    "license": "CC BY-SA 4.0"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Industrial Revolution"
+    },
+    {
+      "file": "02.md",
+      "title": "Space Race"
+    },
+    {
+      "file": "03.md",
+      "title": "Cold War"
+    },
+    {
+      "file": "04.md",
+      "title": "Renaissance"
+    },
+    {
+      "file": "05.md",
+      "title": "Alan Turing"
+    },
+    {
+      "file": "06.md",
+      "title": "Marie Curie"
+    },
+    {
+      "file": "07.md",
+      "title": "Albert Einstein"
+    },
+    {
+      "file": "08.md",
+      "title": "Isaac Newton"
+    },
+    {
+      "file": "09.md",
+      "title": "Charles Darwin"
+    },
+    {
+      "file": "10.md",
+      "title": "Printing press"
+    },
+    {
+      "file": "11.md",
+      "title": "United Nations"
+    },
+    {
+      "file": "12.md",
+      "title": "European Union"
+    }
+  ]
+}
