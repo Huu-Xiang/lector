@@ -1,0 +1,78 @@
+{
+  "title": "A Portrait of the Artist as a Young Man",
+  "author": "James Joyce",
+  "level": "C1",
+  "category": "novel",
+  "wordCount": 87823,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/james-joyce/a-portrait-of-the-artist-as-a-young-man",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I (Part 1)"
+    },
+    {
+      "file": "02.md",
+      "title": "I (Part 2)"
+    },
+    {
+      "file": "03.md",
+      "title": "I (Part 3)"
+    },
+    {
+      "file": "04.md",
+      "title": "I (Part 4)"
+    },
+    {
+      "file": "05.md",
+      "title": "II"
+    },
+    {
+      "file": "06.md",
+      "title": "III (Part 1)"
+    },
+    {
+      "file": "07.md",
+      "title": "III (Part 2)"
+    },
+    {
+      "file": "08.md",
+      "title": "III (Part 3)"
+    },
+    {
+      "file": "09.md",
+      "title": "III (Part 4)"
+    },
+    {
+      "file": "10.md",
+      "title": "IV"
+    },
+    {
+      "file": "11.md",
+      "title": "V (Part 1)"
+    },
+    {
+      "file": "12.md",
+      "title": "V (Part 2)"
+    },
+    {
+      "file": "13.md",
+      "title": "V (Part 3)"
+    },
+    {
+      "file": "14.md",
+      "title": "V (Part 4)"
+    },
+    {
+      "file": "15.md",
+      "title": "V (Part 5)"
+    },
+    {
+      "file": "16.md",
+      "title": "V (Part 6)"
+    }
+  ]
+}

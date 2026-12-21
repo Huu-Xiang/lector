@@ -11,7 +11,7 @@ import LegalLinks from '@/components/LegalLinks';
 import PublicLink from '@/components/PublicLink';
 import WelcomeOfferNote from '@/components/WelcomeOfferNote';
 import { LANGUAGES, NATIVE_LANGUAGES } from '@/lib/languages';
-import { PUBLIC_BOOK_LANGUAGES } from '@/lib/public-books';
+import { PUBLIC_BOOK_LANGUAGES, publicLibraryCounts } from '@/lib/public-books';
 import { LOCALE_COOKIE, UI_LOCALES } from '@/i18n/locales';
 import { LANDING_ROOT_ID } from '@/lib/api-base';
 import NativeAppRedirect from '@/components/NativeAppRedirect';
@@ -73,6 +73,9 @@ export default async function LandingPage() {
     code,
     name: names.of(code) ?? code,
   }));
+  const libraryCounts = publicLibraryCounts();
+  const totalBooks = libraryCounts.reduce((total, entry) => total + entry.count, 0);
+  const flags = { en: '🇬🇧', fr: '🇫🇷', ko: '🇰🇷', es: '🇪🇸', zh: '🇨🇳' };
   const soonCount = Object.keys(LANGUAGES).length - PUBLIC_BOOK_LANGUAGES.length;
   const softwareLd = {
     '@context': 'https://schema.org',
@@ -159,6 +162,46 @@ export default async function LandingPage() {
             </p>
           </div>
           <LandingDemo initialSet={demo.id} fromCookie={demo.fromCookie} />
+        </section>
+
+        <section
+          className="mx-auto w-full max-w-5xl px-4 pb-8"
+          aria-labelledby="free-library-title"
+          data-testid="landing-library-showcase"
+        >
+          <div className="rounded-2xl border border-primary/20 bg-[var(--primary-soft)] p-5 sm:p-6">
+            <PublicLink
+              href="/books"
+              className="inline-flex rounded-full border border-primary/20 px-3 py-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
+            >
+              {t('libraryShowcase.updates')}
+            </PublicLink>
+            <h2
+              id="free-library-title"
+              className="mt-3 text-2xl font-bold tracking-tight text-foreground"
+            >
+              {t('libraryShowcase.title', { count: totalBooks })}
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+              {t('libraryShowcase.body')}
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {libraryCounts.map(({ language, count }) => (
+                <li key={language}>
+                  <PublicLink
+                    href={`/books/${language}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/40 hover:bg-accent"
+                  >
+                    <span aria-hidden="true">{flags[language]}</span>
+                    <span className="font-medium">{names.of(language) ?? language}</span>
+                    <span className="text-muted-foreground">
+                      · {t('libraryShowcase.books', { count })}
+                    </span>
+                  </PublicLink>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="mx-auto w-full max-w-5xl px-4 pb-4">

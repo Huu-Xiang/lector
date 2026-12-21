@@ -1,0 +1,74 @@
+{
+  "title": "The Souls of Black Folk",
+  "author": "W. E. B. Du Bois",
+  "level": "B2",
+  "category": "nonfiction",
+  "wordCount": 70067,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/w-e-b-du-bois/the-souls-of-black-folk",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "The Forethought"
+    },
+    {
+      "file": "02.md",
+      "title": "I"
+    },
+    {
+      "file": "03.md",
+      "title": "II"
+    },
+    {
+      "file": "04.md",
+      "title": "III"
+    },
+    {
+      "file": "05.md",
+      "title": "IV"
+    },
+    {
+      "file": "06.md",
+      "title": "V"
+    },
+    {
+      "file": "07.md",
+      "title": "VI"
+    },
+    {
+      "file": "08.md",
+      "title": "VII"
+    },
+    {
+      "file": "09.md",
+      "title": "VIII"
+    },
+    {
+      "file": "10.md",
+      "title": "IX"
+    },
+    {
+      "file": "11.md",
+      "title": "X"
+    },
+    {
+      "file": "12.md",
+      "title": "XI"
+    },
+    {
+      "file": "13.md",
+      "title": "XII"
+    },
+    {
+      "file": "14.md",
+      "title": "XIII"
+    },
+    {
+      "file": "15.md",
+      "title": "XIV"
+    }
+  ]
+}

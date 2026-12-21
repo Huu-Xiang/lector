@@ -1,0 +1,54 @@
+{
+  "title": "The Thirty-Nine Steps",
+  "author": "John Buchan",
+  "level": "B1",
+  "category": "adventure",
+  "wordCount": 41026,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/john-buchan/the-thirty-nine-steps",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I"
+    },
+    {
+      "file": "02.md",
+      "title": "II"
+    },
+    {
+      "file": "03.md",
+      "title": "III"
+    },
+    {
+      "file": "04.md",
+      "title": "IV"
+    },
+    {
+      "file": "05.md",
+      "title": "V"
+    },
+    {
+      "file": "06.md",
+      "title": "VI"
+    },
+    {
+      "file": "07.md",
+      "title": "VII"
+    },
+    {
+      "file": "08.md",
+      "title": "VIII"
+    },
+    {
+      "file": "09.md",
+      "title": "IX"
+    },
+    {
+      "file": "10.md",
+      "title": "X"
+    }
+  ]
+}

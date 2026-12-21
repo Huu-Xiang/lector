@@ -18,7 +18,8 @@ Practise it. Send it to Anki. A self-host stores data in one SQLite file.
 On phones, Library shows a continue-reading card and a three-column cover grid.
 Discover has daily reading in English, French, Chinese, and Spanish, plus a free book catalog.
 Articles load 24 at a time. Translated summaries load for the articles on screen.
-The catalog has 200 English, 150 French, and 60 Spanish books, with CEFR reading levels.
+The catalog has English, French, Korean, Spanish, and Chinese books, with CEFR reading levels.
+The homepage shows current free book counts by language and links to each catalog.
 It includes English and French short science and travel collections.
 Browse curated shelves for beginners, non-fiction, quick reads, and classics.
 Filter books by length, or open Discover for short modern articles.

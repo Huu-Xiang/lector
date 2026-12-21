@@ -1,0 +1,134 @@
+{
+  "title": "The Brothers Karamazov",
+  "author": "Fyodor Dostoevsky",
+  "level": "C1",
+  "category": "novel",
+  "wordCount": 88462,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/fyodor-dostoevsky/the-brothers-karamazov/constance-garnett",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "I"
+    },
+    {
+      "file": "02.md",
+      "title": "II"
+    },
+    {
+      "file": "03.md",
+      "title": "III"
+    },
+    {
+      "file": "04.md",
+      "title": "IV"
+    },
+    {
+      "file": "05.md",
+      "title": "V"
+    },
+    {
+      "file": "06.md",
+      "title": "I"
+    },
+    {
+      "file": "07.md",
+      "title": "II"
+    },
+    {
+      "file": "08.md",
+      "title": "III"
+    },
+    {
+      "file": "09.md",
+      "title": "IV"
+    },
+    {
+      "file": "10.md",
+      "title": "V"
+    },
+    {
+      "file": "11.md",
+      "title": "VI"
+    },
+    {
+      "file": "12.md",
+      "title": "VII"
+    },
+    {
+      "file": "13.md",
+      "title": "VIII"
+    },
+    {
+      "file": "14.md",
+      "title": "I"
+    },
+    {
+      "file": "15.md",
+      "title": "II"
+    },
+    {
+      "file": "16.md",
+      "title": "III"
+    },
+    {
+      "file": "17.md",
+      "title": "IV"
+    },
+    {
+      "file": "18.md",
+      "title": "V"
+    },
+    {
+      "file": "19.md",
+      "title": "VI"
+    },
+    {
+      "file": "20.md",
+      "title": "VII"
+    },
+    {
+      "file": "21.md",
+      "title": "VIII"
+    },
+    {
+      "file": "22.md",
+      "title": "IX"
+    },
+    {
+      "file": "23.md",
+      "title": "X"
+    },
+    {
+      "file": "24.md",
+      "title": "XI"
+    },
+    {
+      "file": "25.md",
+      "title": "I"
+    },
+    {
+      "file": "26.md",
+      "title": "II"
+    },
+    {
+      "file": "27.md",
+      "title": "III"
+    },
+    {
+      "file": "28.md",
+      "title": "IV"
+    },
+    {
+      "file": "29.md",
+      "title": "V"
+    },
+    {
+      "file": "30.md",
+      "title": "VI"
+    }
+  ]
+}

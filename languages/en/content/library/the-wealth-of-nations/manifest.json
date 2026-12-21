@@ -1,0 +1,214 @@
+{
+  "title": "The Wealth of Nations",
+  "author": "Adam Smith",
+  "level": "C1",
+  "category": "philosophy",
+  "wordCount": 230486,
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/adam-smith/the-wealth-of-nations",
+    "license": "CC0 1.0 (Public Domain)"
+  },
+  "lessons": [
+    {
+      "file": "01.md",
+      "title": "Editor’s Introduction (Part 1)"
+    },
+    {
+      "file": "02.md",
+      "title": "Editor’s Introduction (Part 2)"
+    },
+    {
+      "file": "03.md",
+      "title": "Editor’s Introduction (Part 3)"
+    },
+    {
+      "file": "04.md",
+      "title": "Editor’s Introduction (Part 4)"
+    },
+    {
+      "file": "05.md",
+      "title": "Introduction and Plan of the Work"
+    },
+    {
+      "file": "06.md",
+      "title": "I"
+    },
+    {
+      "file": "07.md",
+      "title": "II"
+    },
+    {
+      "file": "08.md",
+      "title": "III"
+    },
+    {
+      "file": "09.md",
+      "title": "IV"
+    },
+    {
+      "file": "10.md",
+      "title": "V"
+    },
+    {
+      "file": "11.md",
+      "title": "VI"
+    },
+    {
+      "file": "12.md",
+      "title": "VII"
+    },
+    {
+      "file": "13.md",
+      "title": "VIII"
+    },
+    {
+      "file": "14.md",
+      "title": "IX"
+    },
+    {
+      "file": "15.md",
+      "title": "X (Part 1)"
+    },
+    {
+      "file": "16.md",
+      "title": "X (Part 2)"
+    },
+    {
+      "file": "17.md",
+      "title": "X (Part 3)"
+    },
+    {
+      "file": "18.md",
+      "title": "X (Part 4)"
+    },
+    {
+      "file": "19.md",
+      "title": "XI (Part 1)"
+    },
+    {
+      "file": "20.md",
+      "title": "XI (Part 2)"
+    },
+    {
+      "file": "21.md",
+      "title": "XI (Part 3)"
+    },
+    {
+      "file": "22.md",
+      "title": "XI (Part 4)"
+    },
+    {
+      "file": "23.md",
+      "title": "XI (Part 5)"
+    },
+    {
+      "file": "24.md",
+      "title": "XI (Part 6)"
+    },
+    {
+      "file": "25.md",
+      "title": "XI (Part 7)"
+    },
+    {
+      "file": "26.md",
+      "title": "XI (Part 8)"
+    },
+    {
+      "file": "27.md",
+      "title": "XI (Part 9)"
+    },
+    {
+      "file": "28.md",
+      "title": "Introduction"
+    },
+    {
+      "file": "29.md",
+      "title": "I"
+    },
+    {
+      "file": "30.md",
+      "title": "II (Part 1)"
+    },
+    {
+      "file": "31.md",
+      "title": "II (Part 2)"
+    },
+    {
+      "file": "32.md",
+      "title": "II (Part 3)"
+    },
+    {
+      "file": "33.md",
+      "title": "II (Part 4)"
+    },
+    {
+      "file": "34.md",
+      "title": "III"
+    },
+    {
+      "file": "35.md",
+      "title": "IV"
+    },
+    {
+      "file": "36.md",
+      "title": "V"
+    },
+    {
+      "file": "37.md",
+      "title": "I"
+    },
+    {
+      "file": "38.md",
+      "title": "II"
+    },
+    {
+      "file": "39.md",
+      "title": "III"
+    },
+    {
+      "file": "40.md",
+      "title": "IV"
+    },
+    {
+      "file": "41.md",
+      "title": "Introduction"
+    },
+    {
+      "file": "42.md",
+      "title": "I"
+    },
+    {
+      "file": "43.md",
+      "title": "II"
+    },
+    {
+      "file": "44.md",
+      "title": "III"
+    },
+    {
+      "file": "45.md",
+      "title": "IV"
+    },
+    {
+      "file": "46.md",
+      "title": "V (Part 1)"
+    },
+    {
+      "file": "47.md",
+      "title": "V (Part 2)"
+    },
+    {
+      "file": "48.md",
+      "title": "V (Part 3)"
+    },
+    {
+      "file": "49.md",
+      "title": "V (Part 4)"
+    },
+    {
+      "file": "50.md",
+      "title": "VI"
+    }
+  ]
+}

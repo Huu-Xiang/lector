@@ -644,6 +644,12 @@
       "badge": "Essayez de toucher un mot",
       "hint": "Touchez un mot surligné pour voir son sens instantané — sans inscription.",
       "cta": "Lire des livres entiers gratuitement"
+    },
+    "libraryShowcase": {
+      "title": "{count} livres gratuits et des articles renouvelés chaque jour",
+      "body": "Livres en texte intégral et voix neuronales Studio gratuits, du niveau A1 au C2. Découvrez aussi des articles renouvelés sur l’actualité, les sciences et les voyages.",
+      "updates": "Mises à jour quotidiennes",
+      "books": "{count, plural, one {# livre} other {# livres}}"
     }
   },
   "settings": {

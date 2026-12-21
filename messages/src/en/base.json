@@ -265,6 +265,12 @@
       "badge": "Try tapping a word",
       "hint": "Tap any highlighted word to see instant meaning — no sign-up needed.",
       "cta": "Read full books free"
+    },
+    "libraryShowcase": {
+      "title": "{count} Free Books & Daily Rolling Articles",
+      "body": "Free full-text books with Studio neural audio, from A1 to C2. Explore rolling news, science and travel articles, too.",
+      "updates": "Daily rolling updates",
+      "books": "{count, plural, one {# book} other {# books}}"
     }
   },
   "settings": {

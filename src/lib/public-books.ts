@@ -350,3 +350,10 @@ export function breadcrumbJsonLd(steps: Array<{ name: string; path: string }>, l
     })),
   };
 }
+
+export function publicLibraryCounts(books: readonly PublicBook[] = listPublicBooks()) {
+  return PUBLIC_BOOK_LANGUAGES.map((language) => ({
+    language,
+    count: books.filter((book) => book.language === language).length,
+  })).sort((a, b) => b.count - a.count);
+}

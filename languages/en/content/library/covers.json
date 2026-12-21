@@ -23,6 +23,12 @@
     "credit": "Sara Crewe and Becky, illustration by Harold Piffard for A Little Princess (Frederick Warne & Co., 1905)",
     "source": "https://commons.wikimedia.org/wiki/File:Illustration_of_Sara_Crewe_(right)_and_Becky_(left)_in_A_Little_Princess_(Frederick_Warne_%26_Co.%2C_1905).jpg"
   },
+  "a-portrait-of-the-artist-as-a-young-man": {
+    "file": "a-portrait-of-the-artist-as-a-young-man.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (A Portrait of the Artist as a Young Man)",
+    "source": "https://github.com/standardebooks/james-joyce_a-portrait-of-the-artist-as-a-young-man"
+  },
   "a-princess-of-mars": {
     "file": "thus-spake-zarathustra.webp",
     "kind": "art",
@@ -515,6 +521,12 @@
     "credit": "The School of Athens, a painting completed in 1511 by Raphael",
     "source": "https://github.com/standardebooks/aristotle_nicomachean-ethics_f-h-peters"
   },
+  "notes-from-underground": {
+    "file": "notes-from-underground.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Notes from Underground)",
+    "source": "https://github.com/standardebooks/fyodor-dostoevsky_notes-from-underground_constance-garnett"
+  },
   "o-pioneers": {
     "file": "thus-spake-zarathustra.webp",
     "kind": "art",
@@ -749,6 +761,12 @@
     "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
     "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
   },
+  "the-brothers-karamazov": {
+    "file": "the-brothers-karamazov.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Brothers Karamazov)",
+    "source": "https://github.com/standardebooks/fyodor-dostoevsky_the-brothers-karamazov_constance-garnett"
+  },
   "the-call-of-the-wild": {
     "file": "the-call-of-the-wild.webp",
     "kind": "book",
@@ -772,6 +790,12 @@
     "kind": "art",
     "credit": "The Prisoner, a painting completed between 1787 and 1790 by Joseph Wright of Derby",
     "source": "https://github.com/standardebooks/boethius_the-consolation-of-philosophy_h-r-james"
+  },
+  "the-count-of-monte-cristo": {
+    "file": "the-count-of-monte-cristo.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Count of Monte Cristo)",
+    "source": "https://github.com/standardebooks/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall"
   },
   "the-enchiridion": {
     "file": "the-enchiridion.webp",
@@ -972,16 +996,16 @@
     "source": "https://www.gutenberg.org/ebooks/222"
   },
   "the-moonstone": {
-    "file": "a-study-in-scarlet.webp",
+    "file": "the-moonstone.webp",
     "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+    "credit": "Public domain cover art from Standard Ebooks (The Moonstone)",
+    "source": "https://github.com/standardebooks/wilkie-collins_the-moonstone"
   },
   "the-phantom-of-the-opera": {
-    "file": "a-study-in-scarlet.webp",
+    "file": "the-phantom-of-the-opera.webp",
     "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+    "credit": "Public domain cover art from Standard Ebooks (The Phantom of the Opera)",
+    "source": "https://github.com/standardebooks/gaston-leroux_the-phantom-of-the-opera_alexander-teixeira-de-mattos"
   },
   "the-picture-of-dorian-gray": {
     "file": "the-picture-of-dorian-gray.webp",
@@ -1103,6 +1127,12 @@
     "credit": "Elizabeth Winthrop Chanler (Mrs. John Jay Chapman), a painting completed in 1893 by John Singer Sargent",
     "source": "https://github.com/standardebooks/leo-tolstoy_anna-karenina_constance-garnett"
   },
+  "the-souls-of-black-folk": {
+    "file": "the-souls-of-black-folk.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Souls of Black Folk)",
+    "source": "https://github.com/standardebooks/w-e-b-du-bois_the-souls-of-black-folk"
+  },
   "the-story-of-my-life": {
     "file": "the-story-of-my-life.webp",
     "kind": "art",
@@ -1175,6 +1205,18 @@
     "credit": "Cover of the Project Gutenberg edition",
     "source": "https://www.gutenberg.org/ebooks/45264"
   },
+  "the-thirty-nine-steps": {
+    "file": "the-thirty-nine-steps.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Thirty-Nine Steps)",
+    "source": "https://github.com/standardebooks/john-buchan_the-thirty-nine-steps"
+  },
+  "the-three-musketeers": {
+    "file": "the-three-musketeers.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Three Musketeers)",
+    "source": "https://github.com/standardebooks/alexandre-dumas_the-three-musketeers_william-robson"
+  },
   "the-time-machine": {
     "file": "the-time-machine.webp",
     "kind": "art",
@@ -1182,10 +1224,10 @@
     "source": "https://github.com/standardebooks/h-g-wells_the-time-machine"
   },
   "the-turn-of-the-screw": {
-    "file": "a-study-in-scarlet.webp",
+    "file": "the-turn-of-the-screw.webp",
     "kind": "art",
-    "credit": "Lost or Strayed?, a painting completed in 1905 by Briton Rivière",
-    "source": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet"
+    "credit": "Public domain cover art from Standard Ebooks (The Turn of the Screw)",
+    "source": "https://github.com/standardebooks/henry-james_the-turn-of-the-screw"
   },
   "the-varieties-of-religious-experience": {
     "file": "the-varieties-of-religious-experience.webp",
@@ -1210,6 +1252,12 @@
     "kind": "art",
     "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
     "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "the-wealth-of-nations": {
+    "file": "the-wealth-of-nations.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (The Wealth of Nations)",
+    "source": "https://github.com/standardebooks/adam-smith_the-wealth-of-nations"
   },
   "the-white-people": {
     "file": "a-study-in-scarlet.webp",
@@ -1288,6 +1336,12 @@
     "kind": "art",
     "credit": "Sunrise on the Matterhorn, a painting completed after 1875 by Albert Bierstadt",
     "source": "https://github.com/standardebooks/friedrich-nietzsche_thus-spake-zarathustra_thomas-common"
+  },
+  "two-treatises-of-government": {
+    "file": "two-treatises-of-government.webp",
+    "kind": "art",
+    "credit": "Public domain cover art from Standard Ebooks (Two Treatises of Government)",
+    "source": "https://github.com/standardebooks/john-locke_two-treatises-of-government"
   },
   "vanity-fair": {
     "file": "vanity-fair.webp",

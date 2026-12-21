@@ -151,6 +151,44 @@
       "tr": "Londra'daki yatılı okulda okuyan zengin kız Sara Crewe, babası ölünce her şeyini kaybeder ama yine de bir prenses gibi davranmayı sürdürür."
     }
   },
+  "a-portrait-of-the-artist-as-a-young-man": {
+    "title": {
+      "en": "A Portrait of the Artist as a Young Man",
+      "zh-CN": "青年艺术家的画像",
+      "zh-TW": "青年艺术家的画像",
+      "es": "A Portrait of the Artist as a Young Man",
+      "fr": "A Portrait of the Artist as a Young Man",
+      "de": "A Portrait of the Artist as a Young Man",
+      "it": "A Portrait of the Artist as a Young Man",
+      "pt": "A Portrait of the Artist as a Young Man",
+      "ru": "A Portrait of the Artist as a Young Man",
+      "ja": "A Portrait of the Artist as a Young Man",
+      "ko": "A Portrait of the Artist as a Young Man",
+      "ar": "A Portrait of the Artist as a Young Man",
+      "hi": "A Portrait of the Artist as a Young Man",
+      "id": "A Portrait of the Artist as a Young Man",
+      "vi": "A Portrait of the Artist as a Young Man",
+      "tr": "A Portrait of the Artist as a Young Man"
+    },
+    "blurb": {
+      "en": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "zh-CN": "乔伊斯半自传体杰作，记录青年斯蒂芬冲破宗教与世俗束缚的觉醒之路。",
+      "zh-TW": "乔伊斯半自传体杰作，记录青年斯蒂芬冲破宗教与世俗束缚的觉醒之路。",
+      "es": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "fr": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "de": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "it": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "pt": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "ru": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "ja": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "ko": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "ar": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "hi": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "id": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "vi": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland.",
+      "tr": "Stephen Dedalus's intellectual and artistic awakening in turn-of-the-century Ireland."
+    }
+  },
   "a-princess-of-mars": {
     "title": {
       "en": "A Princess of Mars",
@@ -3267,6 +3305,44 @@
       "tr": "Aristoteles iyi hayatın ne olduğunu sorar; erdemi, dostluğu ve mutluluğu alıştırmayla biçimlenen alışkanlıklar olarak açıklar."
     }
   },
+  "notes-from-underground": {
+    "title": {
+      "en": "Notes from Underground",
+      "zh-CN": "地下室手记",
+      "zh-TW": "地下室手记",
+      "es": "Notes from Underground",
+      "fr": "Notes from Underground",
+      "de": "Notes from Underground",
+      "it": "Notes from Underground",
+      "pt": "Notes from Underground",
+      "ru": "Notes from Underground",
+      "ja": "Notes from Underground",
+      "ko": "Notes from Underground",
+      "ar": "Notes from Underground",
+      "hi": "Notes from Underground",
+      "id": "Notes from Underground",
+      "vi": "Notes from Underground",
+      "tr": "Notes from Underground"
+    },
+    "blurb": {
+      "en": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "zh-CN": "被誉为存在主义小说鼻祖的犀利心理独白，直面人性矛盾与自由意志。",
+      "zh-TW": "被誉为存在主义小说鼻祖的犀利心理独白，直面人性矛盾与自由意志。",
+      "es": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "fr": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "de": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "it": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "pt": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "ru": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "ja": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "ko": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "ar": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "hi": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "id": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "vi": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel.",
+      "tr": "A sharp, darkly comic psychological monologue often hailed as the first existentialist novel."
+    }
+  },
   "o-pioneers": {
     "title": {
       "en": "O Pioneers!",
@@ -4749,6 +4825,44 @@
       "tr": "Tarzan, Akut — Hayatta kalmayı, aile bağlarını ve insanla hayvan arasındaki sınırı sınayan orman maceraları."
     }
   },
+  "the-brothers-karamazov": {
+    "title": {
+      "en": "The Brothers Karamazov",
+      "zh-CN": "卡拉马佐夫兄弟",
+      "zh-TW": "卡拉马佐夫兄弟",
+      "es": "The Brothers Karamazov",
+      "fr": "The Brothers Karamazov",
+      "de": "The Brothers Karamazov",
+      "it": "The Brothers Karamazov",
+      "pt": "The Brothers Karamazov",
+      "ru": "The Brothers Karamazov",
+      "ja": "The Brothers Karamazov",
+      "ko": "The Brothers Karamazov",
+      "ar": "The Brothers Karamazov",
+      "hi": "The Brothers Karamazov",
+      "id": "The Brothers Karamazov",
+      "vi": "The Brothers Karamazov",
+      "tr": "The Brothers Karamazov"
+    },
+    "blurb": {
+      "en": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "zh-CN": "陀思妥耶夫斯基探讨信仰、自由意志、道德与家庭悲剧的巅峰哲理巨著。",
+      "zh-TW": "陀思妥耶夫斯基探讨信仰、自由意志、道德与家庭悲剧的巅峰哲理巨著。",
+      "es": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "fr": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "de": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "it": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "pt": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "ru": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "ja": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "ko": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "ar": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "hi": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "id": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "vi": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy.",
+      "tr": "Dostoevsky's towering philosophical novel of faith, doubt, free will, and family tragedy."
+    }
+  },
   "the-call-of-the-wild": {
     "title": {
       "en": "The Call of the Wild",
@@ -4899,6 +5013,44 @@
       "id": "Di penjara menunggu eksekusi, Boethius dikunjungi Nyonya Filsafat yang berbicara tentang nasib, kebahagiaan, dan takdir.",
       "vi": "Trong tù chờ ngày xử tử, Boethius được Nữ thần Triết học đến thăm và trò chuyện về vận may, hạnh phúc và số phận.",
       "tr": "Hapiste idam edilmeyi bekleyen Boethius'u Felsefe Hanım ziyaret eder ve talih, mutluluk ve kader üzerine konuşur."
+    }
+  },
+  "the-count-of-monte-cristo": {
+    "title": {
+      "en": "The Count of Monte Cristo",
+      "zh-CN": "基督山伯爵",
+      "zh-TW": "基督山伯爵",
+      "es": "The Count of Monte Cristo",
+      "fr": "The Count of Monte Cristo",
+      "de": "The Count of Monte Cristo",
+      "it": "The Count of Monte Cristo",
+      "pt": "The Count of Monte Cristo",
+      "ru": "The Count of Monte Cristo",
+      "ja": "The Count of Monte Cristo",
+      "ko": "The Count of Monte Cristo",
+      "ar": "The Count of Monte Cristo",
+      "hi": "The Count of Monte Cristo",
+      "id": "The Count of Monte Cristo",
+      "vi": "The Count of Monte Cristo",
+      "tr": "The Count of Monte Cristo"
+    },
+    "blurb": {
+      "en": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "zh-CN": "遭人陷害入狱十四年的埃德蒙·唐泰斯越狱归来，化身基督山伯爵展开惊心动魄的复仇传奇。",
+      "zh-TW": "遭人陷害入狱十四年的埃德蒙·唐泰斯越狱归来，化身基督山伯爵展开惊心动魄的复仇传奇。",
+      "es": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "fr": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "de": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "it": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "pt": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "ru": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "ja": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "ko": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "ar": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "hi": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "id": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "vi": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge.",
+      "tr": "Betrayed and imprisoned for fourteen years, Edmond Dantès escapes to execute a breathtaking plan of justice and revenge."
     }
   },
   "the-enchiridion": {
@@ -6158,8 +6310,8 @@
   "the-moonstone": {
     "title": {
       "en": "The Moonstone",
-      "zh-CN": "The Moonstone",
-      "zh-TW": "The Moonstone",
+      "zh-CN": "月亮宝石",
+      "zh-TW": "月亮宝石",
       "es": "The Moonstone",
       "fr": "The Moonstone",
       "de": "The Moonstone",
@@ -6175,29 +6327,29 @@
       "tr": "The Moonstone"
     },
     "blurb": {
-      "en": "The theft of an Indian diamond is reconstructed through the accounts of witnesses and investigators.",
-      "zh-CN": "Rachel Verinder, Franklin Blake — 沿着线索、隐秘动机与意外推理，追寻案件真相。",
-      "zh-TW": "Rachel Verinder, Franklin Blake — 沿著線索、隱祕動機與意外推理，追尋案件真相。",
-      "es": "Rachel Verinder, Franklin Blake — Pistas, motivos ocultos y deducciones inesperadas conducen por un misterio criminal.",
-      "fr": "Rachel Verinder, Franklin Blake — Indices, mobiles cachés et déductions inattendues éclairent une énigme criminelle.",
-      "de": "Rachel Verinder, Franklin Blake — Spuren, verborgene Motive und überraschende Schlüsse führen durch einen Kriminalfall.",
-      "it": "Rachel Verinder, Franklin Blake — Indizi, motivi nascosti e deduzioni inattese guidano in un mistero criminale.",
-      "pt": "Rachel Verinder, Franklin Blake — Pistas, motivos ocultos e deduções inesperadas conduzem por um mistério criminal.",
-      "ru": "Rachel Verinder, Franklin Blake — Улики, тайные мотивы и неожиданные выводы ведут через загадку преступления.",
-      "ja": "Rachel Verinder, Franklin Blake — 手がかり、隠れた動機、意外な推理が導く犯罪の謎。",
-      "ko": "Rachel Verinder, Franklin Blake — 단서와 숨겨진 동기, 뜻밖의 추론으로 풀어 가는 범죄 미스터리.",
-      "ar": "Rachel Verinder, Franklin Blake — قرائن ودوافع خفية واستنتاجات مفاجئة تقود عبر لغز جريمة.",
-      "hi": "Rachel Verinder, Franklin Blake — सुराग, छिपे इरादे और अनपेक्षित तर्क एक अपराध के रहस्य तक ले जाते हैं।",
-      "id": "Rachel Verinder, Franklin Blake — Petunjuk, motif tersembunyi, dan kesimpulan tak terduga membawa pembaca menelusuri misteri kejahatan.",
-      "vi": "Rachel Verinder, Franklin Blake — Manh mối, động cơ ẩn giấu và suy luận bất ngờ dẫn qua bí ẩn tội phạm.",
-      "tr": "Rachel Verinder, Franklin Blake — İpuçları, gizli amaçlar ve beklenmedik çıkarımlarla ilerleyen bir suç gizemi."
+      "en": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "zh-CN": "稀世印度钻石在英国庄园离奇失窃，被公认为现代侦探推理小说的开山之作。",
+      "zh-TW": "稀世印度钻石在英国庄园离奇失窃，被公认为现代侦探推理小说的开山之作。",
+      "es": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "fr": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "de": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "it": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "pt": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "ru": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "ja": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "ko": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "ar": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "hi": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "id": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "vi": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction.",
+      "tr": "A priceless Indian diamond vanishes from an English country house in the pioneering classic of detective fiction."
     }
   },
   "the-phantom-of-the-opera": {
     "title": {
       "en": "The Phantom of the Opera",
-      "zh-CN": "The Phantom of the Opera",
-      "zh-TW": "The Phantom of the Opera",
+      "zh-CN": "歌剧魅影",
+      "zh-TW": "歌剧魅影",
       "es": "The Phantom of the Opera",
       "fr": "The Phantom of the Opera",
       "de": "The Phantom of the Opera",
@@ -6213,22 +6365,22 @@
       "tr": "The Phantom of the Opera"
     },
     "blurb": {
-      "en": "Christine Daaé is caught between love, ambition and the mysterious figure haunting the Paris Opera.",
-      "zh-CN": "Christine Daaé, Erik — 离奇事件和隐藏的秘密，让熟悉的地方充满谜团。",
-      "zh-TW": "Christine Daaé, Erik — 離奇事件和隱藏的祕密，讓熟悉的地方充滿謎團。",
-      "es": "Christine Daaé, Erik — Sucesos extraños y secretos ocultos convierten lugares conocidos en un misterio.",
-      "fr": "Christine Daaé, Erik — Des événements étranges et des secrets cachés rendent les lieux familiers mystérieux.",
-      "de": "Christine Daaé, Erik — Seltsame Ereignisse und verborgene Geheimnisse machen vertraute Orte rätselhaft.",
-      "it": "Christine Daaé, Erik — Strani eventi e segreti nascosti trasformano luoghi familiari in un mistero.",
-      "pt": "Christine Daaé, Erik — Acontecimentos estranhos e segredos ocultos tornam misteriosos lugares familiares.",
-      "ru": "Christine Daaé, Erik — Странные события и скрытые тайны меняют знакомые места.",
-      "ja": "Christine Daaé, Erik — 奇妙な出来事と隠された秘密が、見慣れた場所を謎に変える。",
-      "ko": "Christine Daaé, Erik — 이상한 사건과 숨겨진 비밀이 익숙한 장소를 수수께끼로 바꾼다.",
-      "ar": "Christine Daaé, Erik — أحداث غريبة وأسرار خفية تحول الأماكن المألوفة إلى لغز.",
-      "hi": "Christine Daaé, Erik — अजीब घटनाएँ और छिपे रहस्य परिचित जगहों को रहस्यमय बना देते हैं।",
-      "id": "Christine Daaé, Erik — Peristiwa aneh dan rahasia tersembunyi mengubah tempat yang akrab menjadi misteri.",
-      "vi": "Christine Daaé, Erik — Sự kiện kỳ lạ và bí mật ẩn giấu khiến nơi quen thuộc trở nên bí ẩn.",
-      "tr": "Christine Daaé, Erik — Tuhaf olaylar ve gizli sırlar, tanıdık yerleri bir gizeme dönüştürür."
+      "en": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "zh-CN": "巴黎歌剧院地下迷宫中隐藏着一位神秘的戴面具音乐天才，浪漫与悬疑交织的哥特经典。",
+      "zh-TW": "巴黎歌剧院地下迷宫中隐藏着一位神秘的戴面具音乐天才，浪漫与悬疑交织的哥特经典。",
+      "es": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "fr": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "de": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "it": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "pt": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "ru": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "ja": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "ko": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "ar": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "hi": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "id": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "vi": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller.",
+      "tr": "A masked musical genius haunts the labyrinth beneath the Paris Opera House in a timeless Gothic thriller."
     }
   },
   "the-picture-of-dorian-gray": {
@@ -6991,6 +7143,44 @@
       "tr": "Thea Kronborg — Yetenek, hırs, aile bağları ve dünyada bir yer arayışı."
     }
   },
+  "the-souls-of-black-folk": {
+    "title": {
+      "en": "The Souls of Black Folk",
+      "zh-CN": "黑人的灵魂",
+      "zh-TW": "黑人的灵魂",
+      "es": "The Souls of Black Folk",
+      "fr": "The Souls of Black Folk",
+      "de": "The Souls of Black Folk",
+      "it": "The Souls of Black Folk",
+      "pt": "The Souls of Black Folk",
+      "ru": "The Souls of Black Folk",
+      "ja": "The Souls of Black Folk",
+      "ko": "The Souls of Black Folk",
+      "ar": "The Souls of Black Folk",
+      "hi": "The Souls of Black Folk",
+      "id": "The Souls of Black Folk",
+      "vi": "The Souls of Black Folk",
+      "tr": "The Souls of Black Folk"
+    },
+    "blurb": {
+      "en": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "zh-CN": "杜波依斯探讨种族、双重意识、历史与人类尊严的经典社会学与文化散文集。",
+      "zh-TW": "杜波依斯探讨种族、双重意识、历史与人类尊严的经典社会学与文化散文集。",
+      "es": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "fr": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "de": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "it": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "pt": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "ru": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "ja": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "ko": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "ar": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "hi": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "id": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "vi": "A seminal collection of essays on race, double consciousness, history, and human dignity in America.",
+      "tr": "A seminal collection of essays on race, double consciousness, history, and human dignity in America."
+    }
+  },
   "the-story-of-my-life": {
     "title": {
       "en": "The Story of My Life",
@@ -7447,6 +7637,82 @@
       "tr": "İki fare güzel bir oyuncak bebek evine gizlice girer, yiyeceklerin alçıdan olduğunu görünce öfkeyle her şeyi kırar."
     }
   },
+  "the-thirty-nine-steps": {
+    "title": {
+      "en": "The Thirty-Nine Steps",
+      "zh-CN": "三十九级台阶",
+      "zh-TW": "三十九级台阶",
+      "es": "The Thirty-Nine Steps",
+      "fr": "The Thirty-Nine Steps",
+      "de": "The Thirty-Nine Steps",
+      "it": "The Thirty-Nine Steps",
+      "pt": "The Thirty-Nine Steps",
+      "ru": "The Thirty-Nine Steps",
+      "ja": "The Thirty-Nine Steps",
+      "ko": "The Thirty-Nine Steps",
+      "ar": "The Thirty-Nine Steps",
+      "hi": "The Thirty-Nine Steps",
+      "id": "The Thirty-Nine Steps",
+      "vi": "The Thirty-Nine Steps",
+      "tr": "The Thirty-Nine Steps"
+    },
+    "blurb": {
+      "en": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "zh-CN": "被诬陷为杀人犯的汉内逃亡苏格兰高地，一路追查跨国间谍阴谋的经典谍战悬疑。",
+      "zh-TW": "被诬陷为杀人犯的汉内逃亡苏格兰高地，一路追查跨国间谍阴谋的经典谍战悬疑。",
+      "es": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "fr": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "de": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "it": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "pt": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "ru": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "ja": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "ko": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "ar": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "hi": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "id": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "vi": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot.",
+      "tr": "Wrongly accused of murder, Richard Hannay flees across Scotland to uncover an international spy plot."
+    }
+  },
+  "the-three-musketeers": {
+    "title": {
+      "en": "The Three Musketeers",
+      "zh-CN": "三个火枪手",
+      "zh-TW": "三个火枪手",
+      "es": "The Three Musketeers",
+      "fr": "The Three Musketeers",
+      "de": "The Three Musketeers",
+      "it": "The Three Musketeers",
+      "pt": "The Three Musketeers",
+      "ru": "The Three Musketeers",
+      "ja": "The Three Musketeers",
+      "ko": "The Three Musketeers",
+      "ar": "The Three Musketeers",
+      "hi": "The Three Musketeers",
+      "id": "The Three Musketeers",
+      "vi": "The Three Musketeers",
+      "tr": "The Three Musketeers"
+    },
+    "blurb": {
+      "en": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "zh-CN": "热血青年达达尼昂结识三位火枪手，卷入十七世纪法国宫廷阴谋与剑客冒险。",
+      "zh-TW": "热血青年达达尼昂结识三位火枪手，卷入十七世纪法国宫廷阴谋与剑客冒险。",
+      "es": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "fr": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "de": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "it": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "pt": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "ru": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "ja": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "ko": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "ar": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "hi": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "id": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "vi": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France.",
+      "tr": "Young d'Artagnan joins Athos, Porthos, and Aramis in swashbuckling intrigue across 17th-century France."
+    }
+  },
   "the-time-machine": {
     "title": {
       "en": "The Time Machine",
@@ -7488,8 +7754,8 @@
   "the-turn-of-the-screw": {
     "title": {
       "en": "The Turn of the Screw",
-      "zh-CN": "The Turn of the Screw",
-      "zh-TW": "The Turn of the Screw",
+      "zh-CN": "螺丝在拧紧",
+      "zh-TW": "螺丝在拧紧",
       "es": "The Turn of the Screw",
       "fr": "The Turn of the Screw",
       "de": "The Turn of the Screw",
@@ -7505,22 +7771,22 @@
       "tr": "The Turn of the Screw"
     },
     "blurb": {
-      "en": "A governess at Bly tries to protect two children while confronting appearances she believes are ghosts.",
-      "zh-CN": "Bly — 离奇事件和隐藏的秘密，让熟悉的地方充满谜团。",
-      "zh-TW": "Bly — 離奇事件和隱藏的祕密，讓熟悉的地方充滿謎團。",
-      "es": "Bly — Sucesos extraños y secretos ocultos convierten lugares conocidos en un misterio.",
-      "fr": "Bly — Des événements étranges et des secrets cachés rendent les lieux familiers mystérieux.",
-      "de": "Bly — Seltsame Ereignisse und verborgene Geheimnisse machen vertraute Orte rätselhaft.",
-      "it": "Bly — Strani eventi e segreti nascosti trasformano luoghi familiari in un mistero.",
-      "pt": "Bly — Acontecimentos estranhos e segredos ocultos tornam misteriosos lugares familiares.",
-      "ru": "Bly — Странные события и скрытые тайны меняют знакомые места.",
-      "ja": "Bly — 奇妙な出来事と隠された秘密が、見慣れた場所を謎に変える。",
-      "ko": "Bly — 이상한 사건과 숨겨진 비밀이 익숙한 장소를 수수께끼로 바꾼다.",
-      "ar": "Bly — أحداث غريبة وأسرار خفية تحول الأماكن المألوفة إلى لغز.",
-      "hi": "Bly — अजीब घटनाएँ और छिपे रहस्य परिचित जगहों को रहस्यमय बना देते हैं।",
-      "id": "Bly — Peristiwa aneh dan rahasia tersembunyi mengubah tempat yang akrab menjadi misteri.",
-      "vi": "Bly — Sự kiện kỳ lạ và bí mật ẩn giấu khiến nơi quen thuộc trở nên bí ẩn.",
-      "tr": "Bly — Tuhaf olaylar ve gizli sırlar, tanıdık yerleri bir gizeme dönüştürür."
+      "en": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "zh-CN": "偏远庄园的年轻女家庭教师怀疑两个孩子正被幽灵纠缠，心理悬疑文学的极致杰作。",
+      "zh-TW": "偏远庄园的年轻女家庭教师怀疑两个孩子正被幽灵纠缠，心理悬疑文学的极致杰作。",
+      "es": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "fr": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "de": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "it": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "pt": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "ru": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "ja": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "ko": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "ar": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "hi": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "id": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "vi": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care.",
+      "tr": "A young governess at a secluded English estate suspects ghostly forces are haunting the two children in her care."
     }
   },
   "the-varieties-of-religious-experience": {
@@ -7673,6 +7939,44 @@
       "id": "John Carter, Dejah Thoris — Petualangan di Mars di antara bangsa bersaing, kota hilang, dan penyelamatan berani.",
       "vi": "John Carter, Dejah Thoris — Phiêu lưu trên sao Hỏa giữa các dân tộc đối địch, thành phố thất lạc và cuộc giải cứu táo bạo.",
       "tr": "John Carter, Dejah Thoris — Rakip halklar, kayıp şehirler ve cesur kurtarışlar arasında Mars maceraları."
+    }
+  },
+  "the-wealth-of-nations": {
+    "title": {
+      "en": "The Wealth of Nations",
+      "zh-CN": "国富论",
+      "zh-TW": "国富论",
+      "es": "The Wealth of Nations",
+      "fr": "The Wealth of Nations",
+      "de": "The Wealth of Nations",
+      "it": "The Wealth of Nations",
+      "pt": "The Wealth of Nations",
+      "ru": "The Wealth of Nations",
+      "ja": "The Wealth of Nations",
+      "ko": "The Wealth of Nations",
+      "ar": "The Wealth of Nations",
+      "hi": "The Wealth of Nations",
+      "id": "The Wealth of Nations",
+      "vi": "The Wealth of Nations",
+      "tr": "The Wealth of Nations"
+    },
+    "blurb": {
+      "en": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "zh-CN": "亚当·斯密奠定现代经济学基石的不朽巨著，剖析市场、分工与贸易规律。",
+      "zh-TW": "亚当·斯密奠定现代经济学基石的不朽巨著，剖析市场、分工与贸易规律。",
+      "es": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "fr": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "de": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "it": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "pt": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "ru": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "ja": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "ko": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "ar": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "hi": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "id": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "vi": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics.",
+      "tr": "Adam Smith's foundational treatise on markets, division of labor, trade, and modern economics."
     }
   },
   "the-white-people": {
@@ -8167,6 +8471,44 @@
       "id": "Captain Nemo, Nautilus — Penjelajahan dan penemuan membawa pertemuan dengan tempat asing dan bahaya tak terduga.",
       "vi": "Captain Nemo, Nautilus — Khám phá và phát minh mở ra những vùng đất lạ cùng hiểm nguy bất ngờ.",
       "tr": "Captain Nemo, Nautilus — Keşifler ve icatlar bilinmeyen yerlere ve beklenmedik tehlikelere götürür."
+    }
+  },
+  "two-treatises-of-government": {
+    "title": {
+      "en": "Two Treatises of Government",
+      "zh-CN": "政府论",
+      "zh-TW": "政府论",
+      "es": "Two Treatises of Government",
+      "fr": "Two Treatises of Government",
+      "de": "Two Treatises of Government",
+      "it": "Two Treatises of Government",
+      "pt": "Two Treatises of Government",
+      "ru": "Two Treatises of Government",
+      "ja": "Two Treatises of Government",
+      "ko": "Two Treatises of Government",
+      "ar": "Two Treatises of Government",
+      "hi": "Two Treatises of Government",
+      "id": "Two Treatises of Government",
+      "vi": "Two Treatises of Government",
+      "tr": "Two Treatises of Government"
+    },
+    "blurb": {
+      "en": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "zh-CN": "约翰·洛克阐述天赋人权、社会契约与现代宪政自由的政治哲学经典。",
+      "zh-TW": "约翰·洛克阐述天赋人权、社会契约与现代宪政自由的政治哲学经典。",
+      "es": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "fr": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "de": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "it": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "pt": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "ru": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "ja": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "ko": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "ar": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "hi": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "id": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "vi": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty.",
+      "tr": "John Locke's influential defense of natural rights, consent of the governed, and constitutional liberty."
     }
   },
   "vanity-fair": {
