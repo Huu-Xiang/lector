@@ -68,11 +68,6 @@ export default async function LandingPage() {
     requestHeaders.get('accept-language'),
   );
   const names = new Intl.DisplayNames([locale], { type: 'language' });
-  // The free-library languages are the ones production opens in setup (SETUP_READY_LANGUAGES).
-  const ready = PUBLIC_BOOK_LANGUAGES.map((code) => ({
-    code,
-    name: names.of(code) ?? code,
-  }));
   const libraryCounts = publicLibraryCounts();
   const totalBooks = libraryCounts.reduce((total, entry) => total + entry.count, 0);
   const flags = { en: '🇬🇧', fr: '🇫🇷', ko: '🇰🇷', es: '🇪🇸', zh: '🇨🇳' };
@@ -165,72 +160,70 @@ export default async function LandingPage() {
         </section>
 
         <section
-          className="mx-auto w-full max-w-5xl px-4 pb-8"
+          className="mx-auto w-full max-w-5xl px-4 pb-6"
           aria-labelledby="free-library-title"
           data-testid="landing-library-showcase"
         >
-          <div className="rounded-2xl border border-primary/20 bg-[var(--primary-soft)] p-5 sm:p-6">
-            <PublicLink
-              href="/books"
-              className="inline-flex rounded-full border border-primary/20 px-3 py-1 text-xs font-medium text-primary underline-offset-4 hover:underline"
-            >
-              {t('libraryShowcase.updates')}
-            </PublicLink>
-            <h2
-              id="free-library-title"
-              className="mt-3 text-2xl font-bold tracking-tight text-foreground"
-            >
-              {t('libraryShowcase.title', { count: totalBooks })}
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-              {t('libraryShowcase.body')}
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2">
+          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs sm:p-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  id="free-library-title"
+                  className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+                >
+                  {t('libraryShowcase.title', { count: totalBooks })}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">{t('libraryShowcase.body')}</p>
+              </div>
+              <PublicLink
+                href="/books"
+                className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs font-medium text-primary transition-colors hover:border-primary/40 hover:bg-background sm:self-auto"
+              >
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                {t('libraryShowcase.updates')}
+              </PublicLink>
+            </div>
+
+            <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
               {libraryCounts.map(({ language, count }) => (
                 <li key={language}>
                   <PublicLink
                     href={`/books/${language}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/40 hover:bg-accent"
+                    className="group flex h-full flex-col justify-between rounded-xl border border-border/70 bg-background/70 px-3.5 py-3 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-background hover:shadow-xs"
                   >
-                    <span aria-hidden="true">{flags[language]}</span>
-                    <span className="font-medium">{names.of(language) ?? language}</span>
-                    <span className="text-muted-foreground">
-                      · {t('libraryShowcase.books', { count })}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-base leading-none" aria-hidden="true">
+                        {flags[language]}
+                      </span>
+                      <span className="truncate text-sm font-medium text-foreground group-hover:text-primary">
+                        {names.of(language) ?? language}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs font-medium text-muted-foreground tabular-nums">
+                      <span className="text-base font-bold text-foreground">{count}</span>{' '}
+                      {t('libraryShowcase.books', { count }).replace(String(count), '').trim()}
+                    </p>
                   </PublicLink>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
 
-        <section className="mx-auto w-full max-w-5xl px-4 pb-4">
-          <div
-            className="rounded-2xl border border-border bg-card px-5 py-4"
-            data-testid="landing-languages"
-          >
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-medium text-foreground">{t('languagesNow')}</span>
-              {ready.map(({ code, name }) => (
-                <PublicLink
-                  key={code}
-                  href={`/books/${code}`}
-                  className="rounded-full border border-primary/40 bg-[var(--primary-soft)] px-2.5 py-0.5 text-foreground hover:bg-primary/15"
-                >
-                  {name}
-                </PublicLink>
-              ))}
-              <span className="text-muted-foreground">
+            <div
+              className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground"
+              data-testid="landing-languages"
+            >
+              <span>
+                {t('languagesUi', {
+                  ui: UI_LOCALES.map((l) => l.native).join(' / '),
+                  count: NATIVE_LANGUAGES.length,
+                })}
+              </span>
+              <span className="font-medium text-foreground/75">
                 {t('languagesSoon', { count: soonCount })}
               </span>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {t('languagesUi', {
-                ui: UI_LOCALES.map((l) => l.native).join(' / '),
-                count: NATIVE_LANGUAGES.length,
-              })}
-            </p>
           </div>
+
           <LandingReaderDemo />
         </section>
 
