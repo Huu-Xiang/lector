@@ -125,23 +125,25 @@ export default async function LandingPage() {
         </nav>
       </header>
 
-      <main>
-        <section className="mx-auto grid w-full max-w-5xl items-center gap-8 px-4 py-10 sm:grid-cols-2 sm:py-16">
+      <main className="space-y-10 pb-14 sm:space-y-14 sm:pb-20">
+        <section className="mx-auto grid w-full max-w-5xl items-center gap-10 px-4 pt-10 sm:grid-cols-2 sm:pt-16">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="text-4xl leading-[1.12] font-bold tracking-tight text-foreground sm:text-5xl">
               {t('heroTitle')}
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">{t('heroBody')}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {t('heroBody')}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/register"
-                className="rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90"
+                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-2xs transition-opacity hover:opacity-90 sm:text-base"
               >
                 {t('createAccount')}
               </Link>
               <PublicLink
                 href="/books"
-                className="rounded-lg border border-border px-5 py-2.5 font-semibold text-foreground hover:bg-accent"
+                className="rounded-xl border border-border/90 bg-card/60 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent sm:text-base"
               >
                 {t('freeBooks')}
               </PublicLink>
@@ -159,12 +161,16 @@ export default async function LandingPage() {
           <LandingDemo initialSet={demo.id} fromCookie={demo.fromCookie} />
         </section>
 
+        <section className="mx-auto w-full max-w-5xl px-4">
+          <LandingReaderDemo />
+        </section>
+
         <section
-          className="mx-auto w-full max-w-5xl px-4 pb-6"
+          className="mx-auto w-full max-w-5xl px-4"
           aria-labelledby="free-library-title"
           data-testid="landing-library-showcase"
         >
-          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs sm:p-6">
+          <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs sm:p-7">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2
@@ -209,7 +215,7 @@ export default async function LandingPage() {
             </ul>
 
             <div
-              className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground"
+              className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3.5 text-xs text-muted-foreground"
               data-testid="landing-languages"
             >
               <span>
@@ -223,32 +229,47 @@ export default async function LandingPage() {
               </span>
             </div>
           </div>
-
-          <LandingReaderDemo />
         </section>
 
-        <section className="mx-auto w-full max-w-5xl px-4 py-8" aria-labelledby="features">
-          <h2 id="features" className="mb-6 text-2xl font-bold tracking-tight text-foreground">
+        <section className="mx-auto w-full max-w-5xl px-4" aria-labelledby="features">
+          <h2
+            id="features"
+            className="mb-5 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+          >
             {t('howTitle')}
           </h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map(({ key, icon: Icon }) => (
-              <li key={key} className="rounded-2xl border border-border bg-card p-5">
-                <Icon className="mb-3 h-6 w-6 text-primary" aria-hidden="true" />
-                <h3 className="font-semibold text-foreground">{t(`features.${key}.title`)}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{t(`features.${key}.body`)}</p>
+          <ul className="grid gap-3.5 sm:grid-cols-6">
+            {features.map(({ key, icon: Icon }, idx) => (
+              <li
+                key={key}
+                className={`rounded-2xl border border-border/80 bg-card p-5 transition-colors hover:border-border ${
+                  idx < 3 ? 'sm:col-span-2' : 'sm:col-span-3'
+                }`}
+              >
+                <div className="mb-3 inline-flex size-9 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-primary">
+                  <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-semibold text-foreground">
+                  {t(`features.${key}.title`)}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {t(`features.${key}.body`)}
+                </p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mx-auto w-full max-w-5xl px-4 py-10">
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="text-xl font-bold tracking-tight text-foreground">{t('openTitle')}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
+        <section className="mx-auto w-full max-w-5xl px-4">
+          <div className="rounded-2xl border border-border/80 bg-card/70 p-6">
+            <h2 className="text-lg font-bold tracking-tight text-foreground">{t('openTitle')}</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
               {t.rich('openBody', {
                 privacy: (chunks) => (
-                  <PublicLink href="/privacy" className="underline">
+                  <PublicLink
+                    href="/privacy"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
                     {chunks}
                   </PublicLink>
                 ),

@@ -122,14 +122,24 @@ export default function LandingReaderDemo() {
   return (
     <div
       data-testid="landing-reader-demo"
-      className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-sm"
+      className="w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs"
     >
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          {t('badge')}
-        </span>
-        <div className="flex gap-1" role="tablist" aria-label={t('badge')}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 px-5 py-3.5 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            {t('badge')}
+          </span>
+          <span className="text-border" aria-hidden="true">
+            ·
+          </span>
+          <span className="text-xs font-medium text-muted-foreground">{sample.bookTitle}</span>
+        </div>
+        <div
+          className="inline-flex rounded-lg bg-background/80 p-0.5 ring-1 ring-border/70"
+          role="tablist"
+          aria-label={t('badge')}
+        >
           {SAMPLES.map((item) => (
             <button
               key={item.id}
@@ -137,10 +147,10 @@ export default function LandingReaderDemo() {
               role="tab"
               aria-selected={item.id === sample.id}
               onClick={() => switchSample(item)}
-              className={`rounded-md px-2 py-0.5 text-xs font-medium transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                 item.id === sample.id
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                  ? 'bg-primary text-primary-foreground shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {item.label}
@@ -149,55 +159,66 @@ export default function LandingReaderDemo() {
         </div>
       </div>
 
-      <p className="mb-2 text-xs font-medium text-muted-foreground">{sample.bookTitle}</p>
-
-      <p lang={sample.id} className="font-serif text-lg leading-relaxed text-foreground">
-        {sample.tokens.map((tok, idx) =>
-          tok.gloss ? (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setSelectedIndex(idx)}
-              aria-pressed={idx === selectedIndex}
-              className={`inline cursor-pointer rounded px-0.5 transition-colors ${
-                idx === selectedIndex
-                  ? 'bg-primary/20 font-semibold text-foreground ring-1 ring-primary'
-                  : 'bg-[var(--primary-soft)] text-foreground hover:bg-primary/15'
-              }`}
-            >
-              {tok.text}
-            </button>
-          ) : (
-            <span key={idx}>{tok.text}</span>
-          ),
-        )}
-      </p>
-
-      {activeWord && (
-        <div
-          data-testid="landing-demo-gloss"
-          className="mt-4 rounded-xl border border-border bg-background/80 p-3.5"
-        >
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="font-serif text-base font-bold text-foreground">
-              {activeWord.text}
-            </span>
-            {activeWord.pos && (
-              <span className="text-xs text-muted-foreground">{activeWord.pos}</span>
+      <div className="grid md:grid-cols-12">
+        <div className="flex flex-col justify-center p-5 sm:p-7 md:col-span-7">
+          <p
+            lang={sample.id}
+            className="font-serif text-xl leading-[1.85] text-foreground sm:text-[22px]"
+          >
+            {sample.tokens.map((tok, idx) =>
+              tok.gloss ? (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedIndex(idx)}
+                  aria-pressed={idx === selectedIndex}
+                  className={`inline cursor-pointer rounded-md px-1 py-0.5 transition-all ${
+                    idx === selectedIndex
+                      ? 'bg-primary/20 font-medium text-foreground ring-1 ring-primary'
+                      : 'bg-[var(--primary-soft)] text-foreground hover:bg-primary/15'
+                  }`}
+                >
+                  {tok.text}
+                </button>
+              ) : (
+                <span key={idx}>{tok.text}</span>
+              ),
             )}
-          </div>
-          <p className="mt-1 text-sm font-medium text-foreground">{activeWord.gloss}</p>
-          {activeWord.note && (
-            <p className="mt-0.5 text-xs text-muted-foreground">{activeWord.note}</p>
-          )}
+          </p>
         </div>
-      )}
 
-      <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>{t('hint')}</span>
-        <Link href="/books" className="shrink-0 font-semibold text-primary hover:underline">
-          {t('cta')}
-        </Link>
+        <div className="flex flex-col justify-between gap-4 border-t border-border/60 bg-background/45 p-5 sm:p-6 md:col-span-5 md:border-t-0 md:border-l">
+          {activeWord && (
+            <div data-testid="landing-demo-gloss">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-serif text-xl font-bold text-foreground">
+                  {activeWord.text}
+                </span>
+                {activeWord.pos && (
+                  <span className="rounded-full border border-border/70 bg-card px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    {activeWord.pos}
+                  </span>
+                )}
+              </div>
+              <p className="mt-2.5 text-base font-medium text-foreground">{activeWord.gloss}</p>
+              {activeWord.note && (
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  {activeWord.note}
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs text-muted-foreground">
+            <span>{t('hint')}</span>
+            <Link
+              href="/books"
+              className="shrink-0 font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {t('cta')}
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );
